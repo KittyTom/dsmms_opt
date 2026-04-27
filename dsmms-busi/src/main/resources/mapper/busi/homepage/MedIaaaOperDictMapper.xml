@@ -1,0 +1,165 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.org.dsmms.busi.homepage.mapper.MedIaaaOperDictMapper">
+    
+    <resultMap type="MedIaaaOperDict" id="MedIaaaOperDictResult">
+        <result property="medIaaaOperDictId"  column="MED_IAAA_OPER_DICT_ID" />
+        <result property="dataVersion"  column="DATA_VERSION" />
+        <result property="dataYear"  column="DATA_YEAR" />
+        <result property="operationCode"  column="OPERATION_CODE" />
+        <result property="operationName"  column="OPERATION_NAME" />
+        <result property="operTypeCode"  column="OPER_TYPE_CODE" />
+        <result property="operTypeName"  column="OPER_TYPE_NAME" />
+        <result property="anaesFlag"  column="ANAES_FLAG" />
+        <result property="anaesFlagName"  column="ANAES_FLAG_NAME" />
+        <result property="signShadowFlag"  column="SIGN_SHADOW_FLAG" />
+        <result property="signShadowFlagName"  column="SIGN_SHADOW_FLAG_NAME" />
+        <result property="suborderCode"  column="SUBORDER_CODE" />
+        <result property="suborderName"  column="SUBORDER_NAME" />
+        <result property="categoryCode"  column="CATEGORY_CODE" />
+        <result property="categoryName"  column="CATEGORY_NAME" />
+        <result property="codeType"  column="CODE_TYPE" />
+        <result property="operCtlg"  column="OPER_CTLG" />
+        <result property="operCtlgName"  column="OPER_CTLG_NAME" />
+        <result property="statusCd"  column="STATUS_CD" />
+        <result property="createStaff"  column="CREATE_STAFF" />
+        <result property="updateStaff"  column="UPDATE_STAFF" />
+        <result property="createDate"  column="CREATE_DATE" />
+        <result property="statusDate"  column="STATUS_DATE" />
+        <result property="updateDate"  column="UPDATE_DATE" />
+    </resultMap>
+
+    <sql id="selectMedIaaaOperDictVo">
+        select MED_IAAA_OPER_DICT_ID, DATA_VERSION, DATA_YEAR, OPERATION_CODE, OPERATION_NAME, OPER_TYPE_CODE, OPER_TYPE_NAME, ANAES_FLAG, ANAES_FLAG_NAME, SIGN_SHADOW_FLAG, SIGN_SHADOW_FLAG_NAME, SUBORDER_CODE, SUBORDER_NAME, CATEGORY_CODE, CATEGORY_NAME, CODE_TYPE, OPER_CTLG, OPER_CTLG_NAME, STATUS_CD, CREATE_STAFF, UPDATE_STAFF, CREATE_DATE, STATUS_DATE, UPDATE_DATE from med_iaaa_oper_dict
+    </sql>
+
+    <select id="selectMedIaaaOperDictList" parameterType="MedIaaaOperDict" resultMap="MedIaaaOperDictResult">
+        <include refid="selectMedIaaaOperDictVo"/>
+        <where>  
+            <if test="dataVersion != null  and dataVersion != ''"> and DATA_VERSION = #{dataVersion}</if>
+            <if test="dataYear != null  and dataYear != ''"> and DATA_YEAR = #{dataYear}</if>
+            <if test="operationCode != null  and operationCode != ''"> and OPERATION_CODE = #{operationCode}</if>
+            <if test="operationName != null  and operationName != ''"> and OPERATION_NAME like concat('%', #{operationName}, '%')</if>
+            <if test="operTypeCode != null  and operTypeCode != ''"> and OPER_TYPE_CODE = #{operTypeCode}</if>
+            <if test="operTypeName != null  and operTypeName != ''"> and OPER_TYPE_NAME like concat('%', #{operTypeName}, '%')</if>
+            <if test="anaesFlag != null  and anaesFlag != ''"> and ANAES_FLAG = #{anaesFlag}</if>
+            <if test="anaesFlagName != null  and anaesFlagName != ''"> and ANAES_FLAG_NAME like concat('%', #{anaesFlagName}, '%')</if>
+            <if test="signShadowFlag != null  and signShadowFlag != ''"> and SIGN_SHADOW_FLAG = #{signShadowFlag}</if>
+            <if test="signShadowFlagName != null  and signShadowFlagName != ''"> and SIGN_SHADOW_FLAG_NAME like concat('%', #{signShadowFlagName}, '%')</if>
+            <if test="suborderCode != null  and suborderCode != ''"> and SUBORDER_CODE = #{suborderCode}</if>
+            <if test="suborderName != null  and suborderName != ''"> and SUBORDER_NAME like concat('%', #{suborderName}, '%')</if>
+            <if test="categoryCode != null  and categoryCode != ''"> and CATEGORY_CODE = #{categoryCode}</if>
+            <if test="categoryName != null  and categoryName != ''"> and CATEGORY_NAME like concat('%', #{categoryName}, '%')</if>
+            <if test="codeType != null  and codeType != ''"> and CODE_TYPE = #{codeType}</if>
+            <if test="operCtlg != null  and operCtlg != ''"> and OPER_CTLG = #{operCtlg}</if>
+            <if test="operCtlgName != null  and operCtlgName != ''"> and OPER_CTLG_NAME like concat('%', #{operCtlgName}, '%')</if>
+            <if test="statusCd != null  and statusCd != ''"> and STATUS_CD = #{statusCd}</if>
+            <if test="createStaff != null  and createStaff != ''"> and CREATE_STAFF = #{createStaff}</if>
+            <if test="updateStaff != null  and updateStaff != ''"> and UPDATE_STAFF = #{updateStaff}</if>
+            <if test="createDate != null "> and CREATE_DATE = #{createDate}</if>
+            <if test="statusDate != null "> and STATUS_DATE = #{statusDate}</if>
+            <if test="updateDate != null "> and UPDATE_DATE = #{updateDate}</if>
+        </where>
+    </select>
+    
+    <select id="selectMedIaaaOperDictByMedIaaaOperDictId" parameterType="Long" resultMap="MedIaaaOperDictResult">
+        <include refid="selectMedIaaaOperDictVo"/>
+        where MED_IAAA_OPER_DICT_ID = #{medIaaaOperDictId}
+    </select>
+        
+    <insert id="insertMedIaaaOperDict" parameterType="MedIaaaOperDict" useGeneratedKeys="true" keyProperty="medIaaaOperDictId">
+        insert into med_iaaa_oper_dict
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="dataVersion != null">DATA_VERSION,</if>
+            <if test="dataYear != null">DATA_YEAR,</if>
+            <if test="operationCode != null">OPERATION_CODE,</if>
+            <if test="operationName != null">OPERATION_NAME,</if>
+            <if test="operTypeCode != null">OPER_TYPE_CODE,</if>
+            <if test="operTypeName != null">OPER_TYPE_NAME,</if>
+            <if test="anaesFlag != null">ANAES_FLAG,</if>
+            <if test="anaesFlagName != null">ANAES_FLAG_NAME,</if>
+            <if test="signShadowFlag != null">SIGN_SHADOW_FLAG,</if>
+            <if test="signShadowFlagName != null">SIGN_SHADOW_FLAG_NAME,</if>
+            <if test="suborderCode != null">SUBORDER_CODE,</if>
+            <if test="suborderName != null">SUBORDER_NAME,</if>
+            <if test="categoryCode != null">CATEGORY_CODE,</if>
+            <if test="categoryName != null">CATEGORY_NAME,</if>
+            <if test="codeType != null">CODE_TYPE,</if>
+            <if test="operCtlg != null">OPER_CTLG,</if>
+            <if test="operCtlgName != null">OPER_CTLG_NAME,</if>
+            <if test="statusCd != null and statusCd != ''">STATUS_CD,</if>
+            <if test="createStaff != null">CREATE_STAFF,</if>
+            <if test="updateStaff != null">UPDATE_STAFF,</if>
+            <if test="createDate != null">CREATE_DATE,</if>
+            <if test="statusDate != null">STATUS_DATE,</if>
+            <if test="updateDate != null">UPDATE_DATE,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="dataVersion != null">#{dataVersion},</if>
+            <if test="dataYear != null">#{dataYear},</if>
+            <if test="operationCode != null">#{operationCode},</if>
+            <if test="operationName != null">#{operationName},</if>
+            <if test="operTypeCode != null">#{operTypeCode},</if>
+            <if test="operTypeName != null">#{operTypeName},</if>
+            <if test="anaesFlag != null">#{anaesFlag},</if>
+            <if test="anaesFlagName != null">#{anaesFlagName},</if>
+            <if test="signShadowFlag != null">#{signShadowFlag},</if>
+            <if test="signShadowFlagName != null">#{signShadowFlagName},</if>
+            <if test="suborderCode != null">#{suborderCode},</if>
+            <if test="suborderName != null">#{suborderName},</if>
+            <if test="categoryCode != null">#{categoryCode},</if>
+            <if test="categoryName != null">#{categoryName},</if>
+            <if test="codeType != null">#{codeType},</if>
+            <if test="operCtlg != null">#{operCtlg},</if>
+            <if test="operCtlgName != null">#{operCtlgName},</if>
+            <if test="statusCd != null and statusCd != ''">#{statusCd},</if>
+            <if test="createStaff != null">#{createStaff},</if>
+            <if test="updateStaff != null">#{updateStaff},</if>
+            <if test="createDate != null">#{createDate},</if>
+            <if test="statusDate != null">#{statusDate},</if>
+            <if test="updateDate != null">#{updateDate},</if>
+         </trim>
+    </insert>
+
+    <update id="updateMedIaaaOperDict" parameterType="MedIaaaOperDict">
+        update med_iaaa_oper_dict
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="dataVersion != null">DATA_VERSION = #{dataVersion},</if>
+            <if test="dataYear != null">DATA_YEAR = #{dataYear},</if>
+            <if test="operationCode != null">OPERATION_CODE = #{operationCode},</if>
+            <if test="operationName != null">OPERATION_NAME = #{operationName},</if>
+            <if test="operTypeCode != null">OPER_TYPE_CODE = #{operTypeCode},</if>
+            <if test="operTypeName != null">OPER_TYPE_NAME = #{operTypeName},</if>
+            <if test="anaesFlag != null">ANAES_FLAG = #{anaesFlag},</if>
+            <if test="anaesFlagName != null">ANAES_FLAG_NAME = #{anaesFlagName},</if>
+            <if test="signShadowFlag != null">SIGN_SHADOW_FLAG = #{signShadowFlag},</if>
+            <if test="signShadowFlagName != null">SIGN_SHADOW_FLAG_NAME = #{signShadowFlagName},</if>
+            <if test="suborderCode != null">SUBORDER_CODE = #{suborderCode},</if>
+            <if test="suborderName != null">SUBORDER_NAME = #{suborderName},</if>
+            <if test="categoryCode != null">CATEGORY_CODE = #{categoryCode},</if>
+            <if test="categoryName != null">CATEGORY_NAME = #{categoryName},</if>
+            <if test="codeType != null">CODE_TYPE = #{codeType},</if>
+            <if test="operCtlg != null">OPER_CTLG = #{operCtlg},</if>
+            <if test="operCtlgName != null">OPER_CTLG_NAME = #{operCtlgName},</if>
+            <if test="statusCd != null and statusCd != ''">STATUS_CD = #{statusCd},</if>
+            <if test="createStaff != null">CREATE_STAFF = #{createStaff},</if>
+            <if test="updateStaff != null">UPDATE_STAFF = #{updateStaff},</if>
+            <if test="createDate != null">CREATE_DATE = #{createDate},</if>
+            <if test="statusDate != null">STATUS_DATE = #{statusDate},</if>
+            <if test="updateDate != null">UPDATE_DATE = #{updateDate},</if>
+        </trim>
+        where MED_IAAA_OPER_DICT_ID = #{medIaaaOperDictId}
+    </update>
+
+    <delete id="deleteMedIaaaOperDictByMedIaaaOperDictId" parameterType="Long">
+        delete from med_iaaa_oper_dict where MED_IAAA_OPER_DICT_ID = #{medIaaaOperDictId}
+    </delete>
+
+    <delete id="deleteMedIaaaOperDictByMedIaaaOperDictIds" parameterType="String">
+        delete from med_iaaa_oper_dict where MED_IAAA_OPER_DICT_ID in 
+        <foreach item="medIaaaOperDictId" collection="array" open="(" separator="," close=")">
+            #{medIaaaOperDictId}
+        </foreach>
+    </delete>
+
+</mapper>

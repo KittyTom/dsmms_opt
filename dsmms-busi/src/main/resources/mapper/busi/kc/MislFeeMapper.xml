@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.org.dsmms.busi.kc.mapper.MislFeeMapper">
+
+    <resultMap type="MislFee" id="MislFeeResult">
+        <result property="mislFeeId" column="misl_fee_id"/>
+        <result property="aaz217" column="aaz217"/>
+        <result property="feeKind" column="fee_kind"/>
+        <result property="fee" column="fee"/>
+        <result property="feeJl" column="fee_jl"/>
+        <result property="feeYx" column="fee_yx"/>
+        <result property="feeZf" column="fee_zf"/>
+        <result property="feeQt" column="fee_qt"/>
+        <result property="mislId" column="misl_id"/>
+        <result property="aae100" column="aae100"/>
+        <result property="statusCd" column="STATUS_CD"/>
+        <result property="createDate" column="CREATE_DATE"/>
+        <result property="statusDate" column="STATUS_DATE"/>
+        <result property="updateDate" column="UPDATE_DATE"/>
+        <result property="createStaff" column="CREATE_STAFF"/>
+        <result property="updateStaff" column="UPDATE_STAFF"/>
+        <result property="remark" column="REMARK"/>
+    </resultMap>
+
+    <sql id="selectMislFeeVo">
+        select misl_fee_id,
+               aaz217,
+               fee_kind,
+               fee,
+               fee_jl,
+               fee_yx,
+               fee_zf,
+               fee_qt,
+               misl_id,
+               aae100,
+               STATUS_CD,
+               CREATE_DATE,
+               STATUS_DATE,
+               UPDATE_DATE,
+               CREATE_STAFF,
+               UPDATE_STAFF,
+               REMARK
+        from misl_fee
+    </sql>
+
+    <select id="selectMislFeeList" parameterType="MislFee" resultMap="MislFeeResult">
+        <include refid="selectMislFeeVo"/>
+        <where>
+            <if test="aaz217 != null  and aaz217 != ''">and aaz217 = #{aaz217}</if>
+            <if test="feeKind != null ">and fee_kind = #{feeKind}</if>
+            <if test="fee != null ">and fee = #{fee}</if>
+            <if test="feeJl != null ">and fee_jl = #{feeJl}</if>
+            <if test="feeYx != null ">and fee_yx = #{feeYx}</if>
+            <if test="feeZf != null ">and fee_zf = #{feeZf}</if>
+            <if test="feeQt != null ">and fee_qt = #{feeQt}</if>
+            <if test="mislId != null ">and misl_id = #{mislId}</if>
+            <if test="aae100 != null ">and aae100 = #{aae100}</if>
+            <if test="statusCd != null  and statusCd != ''">and STATUS_CD = #{statusCd}</if>
+            <if test="createDate != null ">and CREATE_DATE = #{createDate}</if>
+            <if test="statusDate != null ">and STATUS_DATE = #{statusDate}</if>
+            <if test="updateDate != null ">and UPDATE_DATE = #{updateDate}</if>
+            <if test="createStaff != null ">and CREATE_STAFF = #{createStaff}</if>
+            <if test="updateStaff != null ">and UPDATE_STAFF = #{updateStaff}</if>
+            <if test="remark != null  and remark != ''">and REMARK = #{remark}</if>
+        </where>
+    </select>
+
+    <select id="selectMislFeeByMislFeeId" parameterType="Long" resultMap="MislFeeResult">
+        <include refid="selectMislFeeVo"/>
+        where misl_fee_id = #{mislFeeId}
+    </select>
+
+    <insert id="insertMislFee" parameterType="MislFee">
+        insert into misl_fee
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="mislFeeId != null">misl_fee_id,</if>
+            <if test="aaz217 != null and aaz217 != ''">aaz217,</if>
+            <if test="feeKind != null">fee_kind,</if>
+            <if test="fee != null">fee,</if>
+            <if test="feeJl != null">fee_jl,</if>
+            <if test="feeYx != null">fee_yx,</if>
+            <if test="feeZf != null">fee_zf,</if>
+            <if test="feeQt != null">fee_qt,</if>
+            <if test="mislId != null">misl_id,</if>
+            <if test="aae100 != null">aae100,</if>
+            <if test="statusCd != null and statusCd != ''">STATUS_CD,</if>
+            <if test="createDate != null">CREATE_DATE,</if>
+            <if test="statusDate != null">STATUS_DATE,</if>
+            <if test="updateDate != null">UPDATE_DATE,</if>
+            <if test="createStaff != null">CREATE_STAFF,</if>
+            <if test="updateStaff != null">UPDATE_STAFF,</if>
+            <if test="remark != null">REMARK,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="mislFeeId != null">#{mislFeeId},</if>
+            <if test="aaz217 != null and aaz217 != ''">#{aaz217},</if>
+            <if test="feeKind != null">#{feeKind},</if>
+            <if test="fee != null">#{fee},</if>
+            <if test="feeJl != null">#{feeJl},</if>
+            <if test="feeYx != null">#{feeYx},</if>
+            <if test="feeZf != null">#{feeZf},</if>
+            <if test="feeQt != null">#{feeQt},</if>
+            <if test="mislId != null">#{mislId},</if>
+            <if test="aae100 != null">#{aae100},</if>
+            <if test="statusCd != null and statusCd != ''">#{statusCd},</if>
+            <if test="createDate != null">#{createDate},</if>
+            <if test="statusDate != null">#{statusDate},</if>
+            <if test="updateDate != null">#{updateDate},</if>
+            <if test="createStaff != null">#{createStaff},</if>
+            <if test="updateStaff != null">#{updateStaff},</if>
+            <if test="remark != null">#{REMARK},</if>
+        </trim>
+    </insert>
+
+    <update id="updateMislFee" parameterType="MislFee">
+        update misl_fee
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="aaz217 != null and aaz217 != ''">aaz217 = #{aaz217},</if>
+            <if test="feeKind != null">fee_kind = #{feeKind},</if>
+            <if test="fee != null">fee = #{fee},</if>
+            <if test="feeJl != null">fee_jl = #{feeJl},</if>
+            <if test="feeYx != null">fee_yx = #{feeYx},</if>
+            <if test="feeZf != null">fee_zf = #{feeZf},</if>
+            <if test="feeQt != null">fee_qt = #{feeQt},</if>
+            <if test="mislId != null">misl_id = #{mislId},</if>
+            <if test="aae100 != null">aae100 = #{aae100},</if>
+            <if test="statusCd != null and statusCd != ''">STATUS_CD = #{statusCd},</if>
+            <if test="createDate != null">CREATE_DATE = #{createDate},</if>
+            <if test="statusDate != null">STATUS_DATE = #{statusDate},</if>
+            <if test="updateDate != null">UPDATE_DATE = #{updateDate},</if>
+            <if test="createStaff != null">CREATE_STAFF = #{createStaff},</if>
+            <if test="updateStaff != null">UPDATE_STAFF = #{updateStaff},</if>
+            <if test="remark != null">REMARK = #{REMARK},</if>
+        </trim>
+        where misl_fee_id = #{mislFeeId}
+    </update>
+
+    <delete id="deleteMislFeeByMislFeeId" parameterType="Long">
+        delete
+        from misl_fee
+        where misl_fee_id = #{mislFeeId}
+    </delete>
+
+    <delete id="deleteMislFeeByMislFeeIds" parameterType="String">
+        delete from misl_fee where misl_fee_id in
+        <foreach item="mislFeeId" collection="array" open="(" separator="," close=")">
+            #{mislFeeId}
+        </foreach>
+    </delete>
+
+</mapper>

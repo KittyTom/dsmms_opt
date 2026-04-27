@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.org.dsmms.busi.kc.mapper.MislZkkbMapper">
+
+    <resultMap type="MislZkkb" id="MislZkkbResult">
+        <result property="mislZkkbId" column="misl_zkkb_id"/>
+        <result property="mislId" column="misl_id"/>
+        <result property="zkkbName" column="zkkb_name"/>
+        <result property="zkkbCode" column="zkkb_code"/>
+        <result property="intoDate" column="into_date"/>
+        <result property="outDate" column="out_date"/>
+        <result property="aae100" column="aae100"/>
+        <result property="statusCd" column="STATUS_CD"/>
+        <result property="createDate" column="CREATE_DATE"/>
+        <result property="statusDate" column="STATUS_DATE"/>
+        <result property="updateDate" column="UPDATE_DATE"/>
+        <result property="createStaff" column="CREATE_STAFF"/>
+        <result property="updateStaff" column="UPDATE_STAFF"/>
+        <result property="remark" column="REMARK"/>
+    </resultMap>
+
+    <sql id="selectMislZkkbVo">
+        select misl_zkkb_id,
+               misl_id,
+               zkkb_name,
+               zkkb_code,
+               into_date,
+               out_date,
+               aae100,
+               STATUS_CD,
+               CREATE_DATE,
+               STATUS_DATE,
+               UPDATE_DATE,
+               CREATE_STAFF,
+               UPDATE_STAFF,
+               REMARK
+        from misl_zkkb
+    </sql>
+
+    <select id="selectMislZkkbList" parameterType="MislZkkb" resultMap="MislZkkbResult">
+        <include refid="selectMislZkkbVo"/>
+        <where>
+            <if test="mislId != null ">and misl_id = #{mislId}</if>
+            <if test="zkkbName != null  and zkkbName != ''">and zkkb_name like concat('%', #{zkkbName}, '%')</if>
+            <if test="zkkbCode != null  and zkkbCode != ''">and zkkb_code = #{zkkbCode}</if>
+            <if test="intoDate != null ">and into_date = #{intoDate}</if>
+            <if test="outDate != null ">and out_date = #{outDate}</if>
+            <if test="aae100 != null ">and aae100 = #{aae100}</if>
+            <if test="statusCd != null  and statusCd != ''">and STATUS_CD = #{statusCd}</if>
+            <if test="createDate != null ">and CREATE_DATE = #{createDate}</if>
+            <if test="statusDate != null ">and STATUS_DATE = #{statusDate}</if>
+            <if test="updateDate != null ">and UPDATE_DATE = #{updateDate}</if>
+            <if test="createStaff != null ">and CREATE_STAFF = #{createStaff}</if>
+            <if test="updateStaff != null ">and UPDATE_STAFF = #{updateStaff}</if>
+            <if test="remark != null  and remark != ''">and REMARK = #{remark}</if>
+        </where>
+    </select>
+
+    <select id="selectMislZkkbByMislZkkbId" parameterType="Long" resultMap="MislZkkbResult">
+        <include refid="selectMislZkkbVo"/>
+        where misl_zkkb_id = #{mislZkkbId}
+    </select>
+
+    <insert id="insertMislZkkb" parameterType="MislZkkb">
+        insert into misl_zkkb
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="mislZkkbId != null">misl_zkkb_id,</if>
+            <if test="mislId != null">misl_id,</if>
+            <if test="zkkbName != null">zkkb_name,</if>
+            <if test="zkkbCode != null">zkkb_code,</if>
+            <if test="intoDate != null">into_date,</if>
+            <if test="outDate != null">out_date,</if>
+            <if test="aae100 != null">aae100,</if>
+            <if test="statusCd != null and statusCd != ''">STATUS_CD,</if>
+            <if test="createDate != null">CREATE_DATE,</if>
+            <if test="statusDate != null">STATUS_DATE,</if>
+            <if test="updateDate != null">UPDATE_DATE,</if>
+            <if test="createStaff != null">CREATE_STAFF,</if>
+            <if test="updateStaff != null">UPDATE_STAFF,</if>
+            <if test="remark != null">REMARK,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="mislZkkbId != null">#{mislZkkbId},</if>
+            <if test="mislId != null">#{mislId},</if>
+            <if test="zkkbName != null">#{zkkbName},</if>
+            <if test="zkkbCode != null">#{zkkbCode},</if>
+            <if test="intoDate != null">#{intoDate},</if>
+            <if test="outDate != null">#{outDate},</if>
+            <if test="aae100 != null">#{aae100},</if>
+            <if test="statusCd != null and statusCd != ''">#{statusCd},</if>
+            <if test="createDate != null">#{createDate},</if>
+            <if test="statusDate != null">#{statusDate},</if>
+            <if test="updateDate != null">#{updateDate},</if>
+            <if test="createStaff != null">#{createStaff},</if>
+            <if test="updateStaff != null">#{updateStaff},</if>
+            <if test="remark != null">#{REMARK},</if>
+        </trim>
+    </insert>
+
+    <update id="updateMislZkkb" parameterType="MislZkkb">
+        update misl_zkkb
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="mislId != null">misl_id = #{mislId},</if>
+            <if test="zkkbName != null">zkkb_name = #{zkkbName},</if>
+            <if test="zkkbCode != null">zkkb_code = #{zkkbCode},</if>
+            <if test="intoDate != null">into_date = #{intoDate},</if>
+            <if test="outDate != null">out_date = #{outDate},</if>
+            <if test="aae100 != null">aae100 = #{aae100},</if>
+            <if test="statusCd != null and statusCd != ''">STATUS_CD = #{statusCd},</if>
+            <if test="createDate != null">CREATE_DATE = #{createDate},</if>
+            <if test="statusDate != null">STATUS_DATE = #{statusDate},</if>
+            <if test="updateDate != null">UPDATE_DATE = #{updateDate},</if>
+            <if test="createStaff != null">CREATE_STAFF = #{createStaff},</if>
+            <if test="updateStaff != null">UPDATE_STAFF = #{updateStaff},</if>
+            <if test="remark != null">REMARK = #{REMARK},</if>
+        </trim>
+        where misl_zkkb_id = #{mislZkkbId}
+    </update>
+
+    <delete id="deleteMislZkkbByMislZkkbId" parameterType="Long">
+        delete
+        from misl_zkkb
+        where misl_zkkb_id = #{mislZkkbId}
+    </delete>
+
+    <delete id="deleteMislZkkbByMislZkkbIds" parameterType="String">
+        delete from misl_zkkb where misl_zkkb_id in
+        <foreach item="mislZkkbId" collection="array" open="(" separator="," close=")">
+            #{mislZkkbId}
+        </foreach>
+    </delete>
+
+</mapper>

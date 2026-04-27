@@ -1,0 +1,235 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.org.dsmms.busi.homepage.mapper.VerifAuditRuleDictMapper">
+    
+    <resultMap type="VerifAuditRuleDict" id="VerifAuditRuleDictResult">
+        <result property="verifAuditRuleDictId"  column="VERIF_AUDIT_RULE_DICT_ID" />
+        <result property="ruleDictNbr"  column="RULE_DICT_NBR" />
+        <result property="applyMethod"  column="APPLY_METHOD" />
+        <result property="preconditions"  column="PRECONDITIONS" />
+        <result property="preconditionsName"  column="PRECONDITIONS_NAME" />
+        <result property="enColumnName"  column="EN_COLUMN_NAME" />
+        <result property="cnColumnName"  column="CN_COLUMN_NAME" />
+        <result property="tipsMsg"  column="TIPS_MSG" />
+        <result property="firstAuditTypeCode"  column="FIRST_AUDIT_TYPE_CODE" />
+        <result property="firstAuditTypeName"  column="FIRST_AUDIT_TYPE_NAME" />
+        <result property="secondAuditTypeCode"  column="SECOND_AUDIT_TYPE_CODE" />
+        <result property="secondAuditTypeName"  column="SECOND_AUDIT_TYPE_NAME" />
+        <result property="verifAuditRuleDictCode"  column="VERIF_AUDIT_RULE_DICT_CODE" />
+        <result property="verifAuditRuleDictName"  column="VERIF_AUDIT_RULE_DICT_NAME" />
+        <result property="auditNatureCode"  column="AUDIT_NATURE_CODE" />
+        <result property="auditNatureName"  column="AUDIT_NATURE_NAME" />
+        <result property="hipaymtdCode"  column="HIPAYMTD_CODE" />
+        <result property="hipaymtdName"  column="HIPAYMTD_NAME" />
+        <result property="usePositionCode"  column="USE_POSITION_CODE" />
+        <result property="usePositionName"  column="USE_POSITION_NAME" />
+        <result property="auditCureTypeCode"  column="AUDIT_CURE_TYPE_CODE" />
+        <result property="auditCureTypeName"  column="AUDIT_CURE_TYPE_NAME" />
+        <result property="showSort"  column="SHOW_SORT" />
+        <result property="paramType"  column="PARAM_TYPE" />
+        <result property="verifAuditRulePreExpression"  column="VERIF_AUDIT_RULE_PRE_EXPRESSION" />
+        <result property="verifAuditRuleExpression"  column="VERIF_AUDIT_RULE_EXPRESSION" />
+        <result property="defaultValue"  column="DEFAULT_VALUE" />
+        <result property="statusCd"  column="STATUS_CD" />
+        <result property="createStaff"  column="CREATE_STAFF" />
+        <result property="updateStaff"  column="UPDATE_STAFF" />
+        <result property="createDate"  column="CREATE_DATE" />
+        <result property="statusDate"  column="STATUS_DATE" />
+        <result property="updateDate"  column="UPDATE_DATE" />
+        <result property="remark"  column="REMARK" />
+        <result property="extAttrId"  column="EXT_ATTR_ID" />
+        <result property="grpAttrNbr"  column="GRP_ATTR_NBR" />
+        <result property="precondFormulaMsg"  column="PRECOND_FORMULA_MSG" />
+        <result property="columnFormulaMsg"  column="COLUMN_FORMULA_MSG" />
+    </resultMap>
+
+    <sql id="selectVerifAuditRuleDictVo">
+        select VERIF_AUDIT_RULE_DICT_ID, RULE_DICT_NBR, APPLY_METHOD, PRECONDITIONS, PRECONDITIONS_NAME, EN_COLUMN_NAME, CN_COLUMN_NAME, TIPS_MSG, FIRST_AUDIT_TYPE_CODE, FIRST_AUDIT_TYPE_NAME, SECOND_AUDIT_TYPE_CODE, SECOND_AUDIT_TYPE_NAME, VERIF_AUDIT_RULE_DICT_CODE, VERIF_AUDIT_RULE_DICT_NAME, AUDIT_NATURE_CODE, AUDIT_NATURE_NAME, HIPAYMTD_CODE, HIPAYMTD_NAME, USE_POSITION_CODE, USE_POSITION_NAME, AUDIT_CURE_TYPE_CODE, AUDIT_CURE_TYPE_NAME, SHOW_SORT, PARAM_TYPE, VERIF_AUDIT_RULE_PRE_EXPRESSION, VERIF_AUDIT_RULE_EXPRESSION, DEFAULT_VALUE, STATUS_CD, CREATE_STAFF, UPDATE_STAFF, CREATE_DATE, STATUS_DATE, UPDATE_DATE, REMARK, EXT_ATTR_ID, GRP_ATTR_NBR, PRECOND_FORMULA_MSG, COLUMN_FORMULA_MSG from verif_audit_rule_dict
+    </sql>
+
+    <select id="selectVerifAuditRuleDictList" parameterType="VerifAuditRuleDict" resultMap="VerifAuditRuleDictResult">
+        <include refid="selectVerifAuditRuleDictVo"/>
+        <where>  
+            <if test="ruleDictNbr != null  and ruleDictNbr != ''"> and RULE_DICT_NBR = #{ruleDictNbr}</if>
+            <if test="applyMethod != null  and applyMethod != ''"> and APPLY_METHOD = #{applyMethod}</if>
+            <if test="preconditions != null  and preconditions != ''"> and PRECONDITIONS = #{preconditions}</if>
+            <if test="preconditionsName != null  and preconditionsName != ''"> and PRECONDITIONS_NAME like concat('%', #{preconditionsName}, '%')</if>
+            <if test="enColumnName != null  and enColumnName != ''"> and EN_COLUMN_NAME like concat('%', #{enColumnName}, '%')</if>
+            <if test="cnColumnName != null  and cnColumnName != ''"> and CN_COLUMN_NAME like concat('%', #{cnColumnName}, '%')</if>
+            <if test="tipsMsg != null  and tipsMsg != ''"> and TIPS_MSG = #{tipsMsg}</if>
+            <if test="firstAuditTypeCode != null  and firstAuditTypeCode != ''"> and FIRST_AUDIT_TYPE_CODE = #{firstAuditTypeCode}</if>
+            <if test="firstAuditTypeName != null  and firstAuditTypeName != ''"> and FIRST_AUDIT_TYPE_NAME like concat('%', #{firstAuditTypeName}, '%')</if>
+            <if test="secondAuditTypeCode != null  and secondAuditTypeCode != ''"> and SECOND_AUDIT_TYPE_CODE = #{secondAuditTypeCode}</if>
+            <if test="secondAuditTypeName != null  and secondAuditTypeName != ''"> and SECOND_AUDIT_TYPE_NAME like concat('%', #{secondAuditTypeName}, '%')</if>
+            <if test="verifAuditRuleDictCode != null  and verifAuditRuleDictCode != ''"> and VERIF_AUDIT_RULE_DICT_CODE = #{verifAuditRuleDictCode}</if>
+            <if test="verifAuditRuleDictName != null  and verifAuditRuleDictName != ''"> and VERIF_AUDIT_RULE_DICT_NAME like concat('%', #{verifAuditRuleDictName}, '%')</if>
+            <if test="auditNatureCode != null  and auditNatureCode != ''"> and AUDIT_NATURE_CODE = #{auditNatureCode}</if>
+            <if test="auditNatureName != null  and auditNatureName != ''"> and AUDIT_NATURE_NAME like concat('%', #{auditNatureName}, '%')</if>
+            <if test="hipaymtdCode != null  and hipaymtdCode != ''"> and HIPAYMTD_CODE = #{hipaymtdCode}</if>
+            <if test="hipaymtdName != null  and hipaymtdName != ''"> and HIPAYMTD_NAME like concat('%', #{hipaymtdName}, '%')</if>
+            <if test="usePositionCode != null  and usePositionCode != ''"> and USE_POSITION_CODE = #{usePositionCode}</if>
+            <if test="usePositionName != null  and usePositionName != ''"> and USE_POSITION_NAME like concat('%', #{usePositionName}, '%')</if>
+            <if test="auditCureTypeCode != null  and auditCureTypeCode != ''"> and AUDIT_CURE_TYPE_CODE = #{auditCureTypeCode}</if>
+            <if test="auditCureTypeName != null  and auditCureTypeName != ''"> and AUDIT_CURE_TYPE_NAME like concat('%', #{auditCureTypeName}, '%')</if>
+            <if test="showSort != null "> and SHOW_SORT = #{showSort}</if>
+            <if test="paramType != null  and paramType != ''"> and PARAM_TYPE = #{paramType}</if>
+            <if test="verifAuditRulePreExpression != null  and verifAuditRulePreExpression != ''"> and VERIF_AUDIT_RULE_PRE_EXPRESSION = #{verifAuditRulePreExpression}</if>
+            <if test="verifAuditRuleExpression != null  and verifAuditRuleExpression != ''"> and VERIF_AUDIT_RULE_EXPRESSION = #{verifAuditRuleExpression}</if>
+            <if test="defaultValue != null  and defaultValue != ''"> and DEFAULT_VALUE = #{defaultValue}</if>
+            <if test="statusCd != null  and statusCd != ''"> and STATUS_CD = #{statusCd}</if>
+            <if test="createStaff != null  and createStaff != ''"> and CREATE_STAFF = #{createStaff}</if>
+            <if test="updateStaff != null  and updateStaff != ''"> and UPDATE_STAFF = #{updateStaff}</if>
+            <if test="createDate != null "> and CREATE_DATE = #{createDate}</if>
+            <if test="statusDate != null "> and STATUS_DATE = #{statusDate}</if>
+            <if test="updateDate != null "> and UPDATE_DATE = #{updateDate}</if>
+            <if test="remark != null  and remark != ''"> and REMARK = #{remark}</if>
+            <if test="extAttrId != null  and extAttrId != ''"> and EXT_ATTR_ID = #{extAttrId}</if>
+            <if test="grpAttrNbr != null  and grpAttrNbr != ''"> and GRP_ATTR_NBR = #{grpAttrNbr}</if>
+            <if test="precondFormulaMsg != null  and precondFormulaMsg != ''"> and PRECOND_FORMULA_MSG = #{precondFormulaMsg}</if>
+            <if test="columnFormulaMsg != null  and columnFormulaMsg != ''"> and COLUMN_FORMULA_MSG = #{columnFormulaMsg}</if>
+        </where>
+    </select>
+    
+    <select id="selectVerifAuditRuleDictByVerifAuditRuleDictId" parameterType="Long" resultMap="VerifAuditRuleDictResult">
+        <include refid="selectVerifAuditRuleDictVo"/>
+        where VERIF_AUDIT_RULE_DICT_ID = #{verifAuditRuleDictId}
+    </select>
+        
+    <insert id="insertVerifAuditRuleDict" parameterType="VerifAuditRuleDict" useGeneratedKeys="true" keyProperty="verifAuditRuleDictId">
+        insert into verif_audit_rule_dict
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="ruleDictNbr != null and ruleDictNbr != ''">RULE_DICT_NBR,</if>
+            <if test="applyMethod != null">APPLY_METHOD,</if>
+            <if test="preconditions != null">PRECONDITIONS,</if>
+            <if test="preconditionsName != null">PRECONDITIONS_NAME,</if>
+            <if test="enColumnName != null">EN_COLUMN_NAME,</if>
+            <if test="cnColumnName != null">CN_COLUMN_NAME,</if>
+            <if test="tipsMsg != null">TIPS_MSG,</if>
+            <if test="firstAuditTypeCode != null">FIRST_AUDIT_TYPE_CODE,</if>
+            <if test="firstAuditTypeName != null">FIRST_AUDIT_TYPE_NAME,</if>
+            <if test="secondAuditTypeCode != null">SECOND_AUDIT_TYPE_CODE,</if>
+            <if test="secondAuditTypeName != null">SECOND_AUDIT_TYPE_NAME,</if>
+            <if test="verifAuditRuleDictCode != null">VERIF_AUDIT_RULE_DICT_CODE,</if>
+            <if test="verifAuditRuleDictName != null">VERIF_AUDIT_RULE_DICT_NAME,</if>
+            <if test="auditNatureCode != null">AUDIT_NATURE_CODE,</if>
+            <if test="auditNatureName != null">AUDIT_NATURE_NAME,</if>
+            <if test="hipaymtdCode != null">HIPAYMTD_CODE,</if>
+            <if test="hipaymtdName != null">HIPAYMTD_NAME,</if>
+            <if test="usePositionCode != null">USE_POSITION_CODE,</if>
+            <if test="usePositionName != null">USE_POSITION_NAME,</if>
+            <if test="auditCureTypeCode != null">AUDIT_CURE_TYPE_CODE,</if>
+            <if test="auditCureTypeName != null">AUDIT_CURE_TYPE_NAME,</if>
+            <if test="showSort != null">SHOW_SORT,</if>
+            <if test="paramType != null">PARAM_TYPE,</if>
+            <if test="verifAuditRulePreExpression != null">VERIF_AUDIT_RULE_PRE_EXPRESSION,</if>
+            <if test="verifAuditRuleExpression != null">VERIF_AUDIT_RULE_EXPRESSION,</if>
+            <if test="defaultValue != null">DEFAULT_VALUE,</if>
+            <if test="statusCd != null and statusCd != ''">STATUS_CD,</if>
+            <if test="createStaff != null">CREATE_STAFF,</if>
+            <if test="updateStaff != null">UPDATE_STAFF,</if>
+            <if test="createDate != null">CREATE_DATE,</if>
+            <if test="statusDate != null">STATUS_DATE,</if>
+            <if test="updateDate != null">UPDATE_DATE,</if>
+            <if test="remark != null">REMARK,</if>
+            <if test="extAttrId != null">EXT_ATTR_ID,</if>
+            <if test="grpAttrNbr != null">GRP_ATTR_NBR,</if>
+            <if test="precondFormulaMsg != null">PRECOND_FORMULA_MSG,</if>
+            <if test="columnFormulaMsg != null">COLUMN_FORMULA_MSG,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="ruleDictNbr != null and ruleDictNbr != ''">#{ruleDictNbr},</if>
+            <if test="applyMethod != null">#{applyMethod},</if>
+            <if test="preconditions != null">#{preconditions},</if>
+            <if test="preconditionsName != null">#{preconditionsName},</if>
+            <if test="enColumnName != null">#{enColumnName},</if>
+            <if test="cnColumnName != null">#{cnColumnName},</if>
+            <if test="tipsMsg != null">#{tipsMsg},</if>
+            <if test="firstAuditTypeCode != null">#{firstAuditTypeCode},</if>
+            <if test="firstAuditTypeName != null">#{firstAuditTypeName},</if>
+            <if test="secondAuditTypeCode != null">#{secondAuditTypeCode},</if>
+            <if test="secondAuditTypeName != null">#{secondAuditTypeName},</if>
+            <if test="verifAuditRuleDictCode != null">#{verifAuditRuleDictCode},</if>
+            <if test="verifAuditRuleDictName != null">#{verifAuditRuleDictName},</if>
+            <if test="auditNatureCode != null">#{auditNatureCode},</if>
+            <if test="auditNatureName != null">#{auditNatureName},</if>
+            <if test="hipaymtdCode != null">#{hipaymtdCode},</if>
+            <if test="hipaymtdName != null">#{hipaymtdName},</if>
+            <if test="usePositionCode != null">#{usePositionCode},</if>
+            <if test="usePositionName != null">#{usePositionName},</if>
+            <if test="auditCureTypeCode != null">#{auditCureTypeCode},</if>
+            <if test="auditCureTypeName != null">#{auditCureTypeName},</if>
+            <if test="showSort != null">#{showSort},</if>
+            <if test="paramType != null">#{paramType},</if>
+            <if test="verifAuditRulePreExpression != null">#{verifAuditRulePreExpression},</if>
+            <if test="verifAuditRuleExpression != null">#{verifAuditRuleExpression},</if>
+            <if test="defaultValue != null">#{defaultValue},</if>
+            <if test="statusCd != null and statusCd != ''">#{statusCd},</if>
+            <if test="createStaff != null">#{createStaff},</if>
+            <if test="updateStaff != null">#{updateStaff},</if>
+            <if test="createDate != null">#{createDate},</if>
+            <if test="statusDate != null">#{statusDate},</if>
+            <if test="updateDate != null">#{updateDate},</if>
+            <if test="remark != null">#{remark},</if>
+            <if test="extAttrId != null">#{extAttrId},</if>
+            <if test="grpAttrNbr != null">#{grpAttrNbr},</if>
+            <if test="precondFormulaMsg != null">#{precondFormulaMsg},</if>
+            <if test="columnFormulaMsg != null">#{columnFormulaMsg},</if>
+         </trim>
+    </insert>
+
+    <update id="updateVerifAuditRuleDict" parameterType="VerifAuditRuleDict">
+        update verif_audit_rule_dict
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="ruleDictNbr != null and ruleDictNbr != ''">RULE_DICT_NBR = #{ruleDictNbr},</if>
+            <if test="applyMethod != null">APPLY_METHOD = #{applyMethod},</if>
+            <if test="preconditions != null">PRECONDITIONS = #{preconditions},</if>
+            <if test="preconditionsName != null">PRECONDITIONS_NAME = #{preconditionsName},</if>
+            <if test="enColumnName != null">EN_COLUMN_NAME = #{enColumnName},</if>
+            <if test="cnColumnName != null">CN_COLUMN_NAME = #{cnColumnName},</if>
+            <if test="tipsMsg != null">TIPS_MSG = #{tipsMsg},</if>
+            <if test="firstAuditTypeCode != null">FIRST_AUDIT_TYPE_CODE = #{firstAuditTypeCode},</if>
+            <if test="firstAuditTypeName != null">FIRST_AUDIT_TYPE_NAME = #{firstAuditTypeName},</if>
+            <if test="secondAuditTypeCode != null">SECOND_AUDIT_TYPE_CODE = #{secondAuditTypeCode},</if>
+            <if test="secondAuditTypeName != null">SECOND_AUDIT_TYPE_NAME = #{secondAuditTypeName},</if>
+            <if test="verifAuditRuleDictCode != null">VERIF_AUDIT_RULE_DICT_CODE = #{verifAuditRuleDictCode},</if>
+            <if test="verifAuditRuleDictName != null">VERIF_AUDIT_RULE_DICT_NAME = #{verifAuditRuleDictName},</if>
+            <if test="auditNatureCode != null">AUDIT_NATURE_CODE = #{auditNatureCode},</if>
+            <if test="auditNatureName != null">AUDIT_NATURE_NAME = #{auditNatureName},</if>
+            <if test="hipaymtdCode != null">HIPAYMTD_CODE = #{hipaymtdCode},</if>
+            <if test="hipaymtdName != null">HIPAYMTD_NAME = #{hipaymtdName},</if>
+            <if test="usePositionCode != null">USE_POSITION_CODE = #{usePositionCode},</if>
+            <if test="usePositionName != null">USE_POSITION_NAME = #{usePositionName},</if>
+            <if test="auditCureTypeCode != null">AUDIT_CURE_TYPE_CODE = #{auditCureTypeCode},</if>
+            <if test="auditCureTypeName != null">AUDIT_CURE_TYPE_NAME = #{auditCureTypeName},</if>
+            <if test="showSort != null">SHOW_SORT = #{showSort},</if>
+            <if test="paramType != null">PARAM_TYPE = #{paramType},</if>
+            <if test="verifAuditRulePreExpression != null">VERIF_AUDIT_RULE_PRE_EXPRESSION = #{verifAuditRulePreExpression},</if>
+            <if test="verifAuditRuleExpression != null">VERIF_AUDIT_RULE_EXPRESSION = #{verifAuditRuleExpression},</if>
+            <if test="defaultValue != null">DEFAULT_VALUE = #{defaultValue},</if>
+            <if test="statusCd != null and statusCd != ''">STATUS_CD = #{statusCd},</if>
+            <if test="createStaff != null">CREATE_STAFF = #{createStaff},</if>
+            <if test="updateStaff != null">UPDATE_STAFF = #{updateStaff},</if>
+            <if test="createDate != null">CREATE_DATE = #{createDate},</if>
+            <if test="statusDate != null">STATUS_DATE = #{statusDate},</if>
+            <if test="updateDate != null">UPDATE_DATE = #{updateDate},</if>
+            <if test="remark != null">REMARK = #{remark},</if>
+            <if test="extAttrId != null">EXT_ATTR_ID = #{extAttrId},</if>
+            <if test="grpAttrNbr != null">GRP_ATTR_NBR = #{grpAttrNbr},</if>
+            <if test="precondFormulaMsg != null">PRECOND_FORMULA_MSG = #{precondFormulaMsg},</if>
+            <if test="columnFormulaMsg != null">COLUMN_FORMULA_MSG = #{columnFormulaMsg},</if>
+        </trim>
+        where VERIF_AUDIT_RULE_DICT_ID = #{verifAuditRuleDictId}
+    </update>
+
+    <delete id="deleteVerifAuditRuleDictByVerifAuditRuleDictId" parameterType="Long">
+        delete from verif_audit_rule_dict where VERIF_AUDIT_RULE_DICT_ID = #{verifAuditRuleDictId}
+    </delete>
+
+    <delete id="deleteVerifAuditRuleDictByVerifAuditRuleDictIds" parameterType="String">
+        delete from verif_audit_rule_dict where VERIF_AUDIT_RULE_DICT_ID in 
+        <foreach item="verifAuditRuleDictId" collection="array" open="(" separator="," close=")">
+            #{verifAuditRuleDictId}
+        </foreach>
+    </delete>
+
+</mapper>

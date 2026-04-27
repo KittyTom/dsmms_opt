@@ -1,0 +1,259 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.org.dsmms.busi.common.mapper.InsuranceTypeDictMapper">
+
+    <resultMap type="InsuranceTypeDict" id="InsuranceTypeDictResult">
+        <result property="insuranceTypeDictId" column="INSURANCE_TYPE_DICT_ID"/>
+        <result property="insuranceTypeCode" column="INSURANCE_TYPE_CODE"/>
+        <result property="insuranceTypeName" column="INSURANCE_TYPE_NAME"/>
+        <result property="insuranceSort" column="INSURANCE_SORT"/>
+        <result property="rangeSt" column="RANGE_ST"/>
+        <result property="rangeStName" column="RANGE_ST_NAME"/>
+        <result property="rangeNd" column="RANGE_ND"/>
+        <result property="rangeNdName" column="RANGE_ND_NAME"/>
+        <result property="rangeRd" column="RANGE_RD"/>
+        <result property="rangeRdName" column="RANGE_RD_NAME"/>
+        <result property="rangeTh" column="RANGE_TH"/>
+        <result property="rangeThName" column="RANGE_TH_NAME"/>
+        <result property="rangeFth" column="RANGE_FTH"/>
+        <result property="rangeFthName" column="RANGE_FTH_NAME"/>
+        <result property="statusCd" column="STATUS_CD"/>
+        <result property="createStaff" column="CREATE_STAFF"/>
+        <result property="createDate" column="CREATE_DATE"/>
+        <result property="updateDate" column="UPDATE_DATE"/>
+        <result property="updateStaff" column="UPDATE_STAFF"/>
+        <result property="remark" column="REMARK"/>
+    </resultMap>
+
+    <sql id="selectInsuranceTypeDictVo">
+        select INSURANCE_TYPE_DICT_ID,
+               INSURANCE_TYPE_CODE,
+               INSURANCE_TYPE_NAME,
+               INSURANCE_SORT,
+               RANGE_ST,
+               RANGE_ST_NAME,
+               RANGE_ND,
+               RANGE_ND_NAME,
+               RANGE_RD,
+               RANGE_RD_NAME,
+               RANGE_TH,
+               RANGE_TH_NAME,
+               RANGE_FTH,
+               RANGE_FTH_NAME,
+               STATUS_CD,
+               CREATE_STAFF,
+               CREATE_DATE,
+               UPDATE_DATE,
+               UPDATE_STAFF,
+               REMARK
+        from insurance_type_dict
+    </sql>
+
+    <select id="selectInsuranceTypeDictList" parameterType="InsuranceTypeDict" resultMap="InsuranceTypeDictResult">
+        <include refid="selectInsuranceTypeDictVo"/>
+        <where>
+            <if test="insuranceTypeCode != null  and insuranceTypeCode != ''">and INSURANCE_TYPE_CODE =
+                #{insuranceTypeCode}
+            </if>
+            <if test="insuranceTypeName != null  and insuranceTypeName != ''">and INSURANCE_TYPE_NAME like concat('%',
+                #{insuranceTypeName}, '%')
+            </if>
+            <if test="insuranceSort != null ">and INSURANCE_SORT = #{insuranceSort}</if>
+            <if test="rangeSt != null  and rangeSt != ''">and RANGE_ST = #{rangeSt}</if>
+            <if test="rangeStName != null  and rangeStName != ''">and RANGE_ST_NAME like concat('%', #{rangeStName},
+                '%')
+            </if>
+            <if test="rangeNd != null  and rangeNd != ''">and RANGE_ND = #{rangeNd}</if>
+            <if test="rangeNdName != null  and rangeNdName != ''">and RANGE_ND_NAME like concat('%', #{rangeNdName},
+                '%')
+            </if>
+            <if test="rangeRd != null  and rangeRd != ''">and RANGE_RD = #{rangeRd}</if>
+            <if test="rangeRdName != null  and rangeRdName != ''">and RANGE_RD_NAME like concat('%', #{rangeRdName},
+                '%')
+            </if>
+            <if test="rangeTh != null  and rangeTh != ''">and RANGE_TH = #{rangeTh}</if>
+            <if test="rangeThName != null  and rangeThName != ''">and RANGE_TH_NAME like concat('%', #{rangeThName},
+                '%')
+            </if>
+            <if test="rangeFth != null  and rangeFth != ''">and RANGE_FTH = #{rangeFth}</if>
+            <if test="rangeFthName != null  and rangeFthName != ''">and RANGE_FTH_NAME like concat('%', #{rangeFthName},
+                '%')
+            </if>
+            <if test="statusCd != null  and statusCd != ''">and STATUS_CD = #{statusCd}</if>
+            <if test="createStaff != null  and createStaff != ''">and CREATE_STAFF = #{createStaff}</if>
+            <if test="createDate != null ">and CREATE_DATE = #{createDate}</if>
+            <if test="updateDate != null ">and UPDATE_DATE = #{updateDate}</if>
+            <if test="updateStaff != null  and updateStaff != ''">and UPDATE_STAFF = #{updateStaff}</if>
+            <if test="remark != null  and remark != ''">and REMARK = #{remark}</if>
+        </where>
+        order by INSURANCE_SORT
+    </select>
+
+    <select id="selectInsuranceTypeDictByInsuranceTypeDictId" parameterType="Long" resultMap="InsuranceTypeDictResult">
+        <include refid="selectInsuranceTypeDictVo"/>
+        where INSURANCE_TYPE_DICT_ID = #{insuranceTypeDictId}
+    </select>
+    <select id="selectInsuranceTypeName"
+            resultMap="com.org.dsmms.busi.common.mapper.FuncTypeDictMapper.FuncTypeDictResult">
+        SELECT f.*
+        FROM `insurance_type_dict` i
+                 LEFT JOIN fund_insurance_rel rel
+                           ON i.`INSURANCE_TYPE_DICT_ID` = rel.`INSURANCE_TYPE_DICT_ID`
+                 LEFT JOIN func_type_dict f
+                           ON rel.`FUNC_TYPE_DICT_ID` = f.`FUNC_TYPE_DICT_ID`
+        WHERE i.`INSURANCE_TYPE_NAME` = #{insuranceTypeName}
+          and FUND_TYPE_STATUS = '0'
+    </select>
+    <select id="checkInsruanceTypeDictUniqueName" resultMap="InsuranceTypeDictResult">
+        SELECT `INSURANCE_TYPE_DICT_ID`, `INSURANCE_TYPE_NAME`, `INSURANCE_TYPE_CODE`
+        FROM `insurance_type_dict`
+        WHERE `INSURANCE_TYPE_DICT_ID` = #{insuranceTypeDictName}
+    </select>
+    <select id="checkInsruanceTypeDictUniqueCode" resultMap="InsuranceTypeDictResult">
+        SELECT `INSURANCE_TYPE_DICT_ID`, `INSURANCE_TYPE_NAME`, `INSURANCE_TYPE_CODE`
+        FROM `insurance_type_dict`
+        WHERE `INSURANCE_TYPE_DICT_ID` = #{insuranceTypeCode}
+    </select>
+    <select id="selectFuncByInsuranceAndUns" resultMap="com.org.dsmms.busi.common.mapper.FuncTypeDictMapper.FuncTypeDictResult">
+        SELECT f.*
+        FROM `insurance_type_dict` i
+                 LEFT JOIN fund_insurance_rel rel
+                           ON i.`INSURANCE_TYPE_DICT_ID` = rel.`INSURANCE_TYPE_DICT_ID`
+                 LEFT JOIN func_type_dict f
+                           ON rel.`FUNC_TYPE_DICT_ID` = f.`FUNC_TYPE_DICT_ID`
+        WHERE i.`INSURANCE_TYPE_CODE` = #{insuranceTypeCode}
+          and FUND_TYPE_STATUS = '1'
+    </select>
+
+    <insert id="insertInsuranceTypeDict" parameterType="InsuranceTypeDict" useGeneratedKeys="true"
+            keyProperty="insuranceTypeDictId">
+        insert into insurance_type_dict
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="insuranceTypeCode != null">INSURANCE_TYPE_CODE,</if>
+            <if test="insuranceTypeName != null">INSURANCE_TYPE_NAME,</if>
+            <if test="insuranceSort != null">INSURANCE_SORT,</if>
+            <if test="rangeSt != null">RANGE_ST,</if>
+            <if test="rangeStName != null">RANGE_ST_NAME,</if>
+            <if test="rangeNd != null">RANGE_ND,</if>
+            <if test="rangeNdName != null">RANGE_ND_NAME,</if>
+            <if test="rangeRd != null">RANGE_RD,</if>
+            <if test="rangeRdName != null">RANGE_RD_NAME,</if>
+            <if test="rangeTh != null">RANGE_TH,</if>
+            <if test="rangeThName != null">RANGE_TH_NAME,</if>
+            <if test="rangeFth != null">RANGE_FTH,</if>
+            <if test="rangeFthName != null">RANGE_FTH_NAME,</if>
+            <if test="statusCd != null">STATUS_CD,</if>
+            <if test="createStaff != null">CREATE_STAFF,</if>
+            <if test="createDate != null">CREATE_DATE,</if>
+            <if test="updateDate != null">UPDATE_DATE,</if>
+            <if test="updateStaff != null">UPDATE_STAFF,</if>
+            <if test="remark != null">REMARK,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="insuranceTypeCode != null">#{insuranceTypeCode},</if>
+            <if test="insuranceTypeName != null">#{insuranceTypeName},</if>
+            <if test="insuranceSort != null">#{insuranceSort},</if>
+            <if test="rangeSt != null">#{rangeSt},</if>
+            <if test="rangeStName != null">#{rangeStName},</if>
+            <if test="rangeNd != null">#{rangeNd},</if>
+            <if test="rangeNdName != null">#{rangeNdName},</if>
+            <if test="rangeRd != null">#{rangeRd},</if>
+            <if test="rangeRdName != null">#{rangeRdName},</if>
+            <if test="rangeTh != null">#{rangeTh},</if>
+            <if test="rangeThName != null">#{rangeThName},</if>
+            <if test="rangeFth != null">#{rangeFth},</if>
+            <if test="rangeFthName != null">#{rangeFthName},</if>
+            <if test="statusCd != null">#{statusCd},</if>
+            <if test="createStaff != null">#{createStaff},</if>
+            <if test="createDate != null">#{createDate},</if>
+            <if test="updateDate != null">#{updateDate},</if>
+            <if test="updateStaff != null">#{updateStaff},</if>
+            <if test="remark != null">#{REMARK},</if>
+        </trim>
+    </insert>
+    <insert id="insertInsuranceTypeDicts">
+        insert into insurance_type_dict(
+        INSURANCE_TYPE_CODE,
+        INSURANCE_TYPE_NAME,
+        INSURANCE_SORT,
+        RANGE_ST,
+        RANGE_ST_NAME,
+        RANGE_ND,
+        RANGE_ND_NAME,
+        RANGE_RD,
+        RANGE_RD_NAME,
+        RANGE_TH,
+        RANGE_TH_NAME,
+        RANGE_FTH,
+        RANGE_FTH_NAME,
+        STATUS_CD,
+        CREATE_STAFF,
+        CREATE_DATE,
+        UPDATE_DATE,
+        UPDATE_STAFF,
+        REMARK)
+        values
+        <foreach item="insuranceTypeDict" collection="list" separator=",">
+            (
+            #{insuranceTypeDict.insuranceTypeCode},
+            #{insuranceTypeDict.insuranceTypeName},
+            #{insuranceTypeDict.insuranceSort},
+            #{insuranceTypeDict.rangeSt},
+            #{insuranceTypeDict.rangeStName},
+            #{insuranceTypeDict.rangeNd},
+            #{insuranceTypeDict.rangeNdName},
+            #{insuranceTypeDict.rangeRd},
+            #{insuranceTypeDict.rangeRdName},
+            #{insuranceTypeDict.rangeTh},
+            #{insuranceTypeDict.rangeThName},
+            #{insuranceTypeDict.rangeFth},
+            #{insuranceTypeDict.rangeFthName},
+            #{insuranceTypeDict.statusCd},
+            #{insuranceTypeDict.createStaff},
+            #{insuranceTypeDict.createDate},
+            #{insuranceTypeDict.updateDate},
+            #{insuranceTypeDict.updateStaff},
+            #{insuranceTypeDict.remark})
+        </foreach>
+    </insert>
+
+    <update id="updateInsuranceTypeDict" parameterType="InsuranceTypeDict">
+        update insurance_type_dict
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="insuranceTypeCode != null">INSURANCE_TYPE_CODE = #{insuranceTypeCode},</if>
+            <if test="insuranceTypeName != null">INSURANCE_TYPE_NAME = #{insuranceTypeName},</if>
+            <if test="insuranceSort != null">INSURANCE_SORT = #{insuranceSort},</if>
+            <if test="rangeSt != null">RANGE_ST = #{rangeSt},</if>
+            <if test="rangeStName != null">RANGE_ST_NAME = #{rangeStName},</if>
+            <if test="rangeNd != null">RANGE_ND = #{rangeNd},</if>
+            <if test="rangeNdName != null">RANGE_ND_NAME = #{rangeNdName},</if>
+            <if test="rangeRd != null">RANGE_RD = #{rangeRd},</if>
+            <if test="rangeRdName != null">RANGE_RD_NAME = #{rangeRdName},</if>
+            <if test="rangeTh != null">RANGE_TH = #{rangeTh},</if>
+            <if test="rangeThName != null">RANGE_TH_NAME = #{rangeThName},</if>
+            <if test="rangeFth != null">RANGE_FTH = #{rangeFth},</if>
+            <if test="rangeFthName != null">RANGE_FTH_NAME = #{rangeFthName},</if>
+            <if test="statusCd != null">STATUS_CD = #{statusCd},</if>
+            <if test="createStaff != null">CREATE_STAFF = #{createStaff},</if>
+            <if test="createDate != null">CREATE_DATE = #{createDate},</if>
+            <if test="updateDate != null">UPDATE_DATE = #{updateDate},</if>
+            <if test="updateStaff != null">UPDATE_STAFF = #{updateStaff},</if>
+            <if test="remark != null">REMARK = #{REMARK},</if>
+        </trim>
+        where INSURANCE_TYPE_DICT_ID = #{insuranceTypeDictId}
+    </update>
+
+    <delete id="deleteInsuranceTypeDictByInsuranceTypeDictId" parameterType="Long">
+        delete
+        from insurance_type_dict
+        where INSURANCE_TYPE_DICT_ID = #{insuranceTypeDictId}
+    </delete>
+
+    <delete id="deleteInsuranceTypeDictByInsuranceTypeDictIds" parameterType="String">
+        delete from insurance_type_dict where INSURANCE_TYPE_DICT_ID in
+        <foreach item="insuranceTypeDictId" collection="array" open="(" separator="," close=")">
+            #{insuranceTypeDictId}
+        </foreach>
+    </delete>
+
+</mapper>

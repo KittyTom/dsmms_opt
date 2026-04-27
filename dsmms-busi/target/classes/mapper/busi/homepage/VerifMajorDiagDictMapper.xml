@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.org.dsmms.busi.homepage.mapper.VerifMajorDiagDictMapper">
+    
+    <resultMap type="VerifMajorDiagDict" id="VerifMajorDiagDictResult">
+        <result property="verifMajorDiagDictId"  column="VERIF_MAJOR_DIAG_DICT_ID" />
+        <result property="dataVersion"  column="DATA_VERSION" />
+        <result property="dataYear"  column="DATA_YEAR" />
+        <result property="majorDiag"  column="MAJOR_DIAG" />
+        <result property="majorDiagCode"  column="MAJOR_DIAG_CODE" />
+        <result property="majorDiagName"  column="MAJOR_DIAG_NAME" />
+        <result property="cataId"  column="CATA_ID" />
+        <result property="cataCode"  column="CATA_CODE" />
+        <result property="showSort"  column="SHOW_SORT" />
+        <result property="statusCd"  column="STATUS_CD" />
+        <result property="createStaff"  column="CREATE_STAFF" />
+        <result property="updateStaff"  column="UPDATE_STAFF" />
+        <result property="createDate"  column="CREATE_DATE" />
+        <result property="statusDate"  column="STATUS_DATE" />
+        <result property="updateDate"  column="UPDATE_DATE" />
+        <result property="remark"  column="REMARK" />
+    </resultMap>
+
+    <sql id="selectVerifMajorDiagDictVo">
+        select VERIF_MAJOR_DIAG_DICT_ID, DATA_VERSION, DATA_YEAR, MAJOR_DIAG, MAJOR_DIAG_CODE, MAJOR_DIAG_NAME, CATA_ID, CATA_CODE, SHOW_SORT, STATUS_CD, CREATE_STAFF, UPDATE_STAFF, CREATE_DATE, STATUS_DATE, UPDATE_DATE, REMARK from verif_major_diag_dict
+    </sql>
+
+    <select id="selectVerifMajorDiagDictList" parameterType="VerifMajorDiagDict" resultMap="VerifMajorDiagDictResult">
+        <include refid="selectVerifMajorDiagDictVo"/>
+        <where>  
+            <if test="dataVersion != null  and dataVersion != ''"> and DATA_VERSION = #{dataVersion}</if>
+            <if test="dataYear != null  and dataYear != ''"> and DATA_YEAR = #{dataYear}</if>
+            <if test="majorDiag != null  and majorDiag != ''"> and MAJOR_DIAG = #{majorDiag}</if>
+            <if test="majorDiagCode != null  and majorDiagCode != ''"> and MAJOR_DIAG_CODE = #{majorDiagCode}</if>
+            <if test="majorDiagName != null  and majorDiagName != ''"> and MAJOR_DIAG_NAME like concat('%', #{majorDiagName}, '%')</if>
+            <if test="cataId != null "> and CATA_ID = #{cataId}</if>
+            <if test="cataCode != null  and cataCode != ''"> and CATA_CODE = #{cataCode}</if>
+            <if test="showSort != null "> and SHOW_SORT = #{showSort}</if>
+            <if test="statusCd != null  and statusCd != ''"> and STATUS_CD = #{statusCd}</if>
+            <if test="createStaff != null "> and CREATE_STAFF = #{createStaff}</if>
+            <if test="updateStaff != null "> and UPDATE_STAFF = #{updateStaff}</if>
+            <if test="createDate != null "> and CREATE_DATE = #{createDate}</if>
+            <if test="statusDate != null "> and STATUS_DATE = #{statusDate}</if>
+            <if test="updateDate != null "> and UPDATE_DATE = #{updateDate}</if>
+            <if test="remark != null  and remark != ''"> and REMARK = #{remark}</if>
+        </where>
+    </select>
+    
+    <select id="selectVerifMajorDiagDictByVerifMajorDiagDictId" parameterType="Long" resultMap="VerifMajorDiagDictResult">
+        <include refid="selectVerifMajorDiagDictVo"/>
+        where VERIF_MAJOR_DIAG_DICT_ID = #{verifMajorDiagDictId}
+    </select>
+        
+    <insert id="insertVerifMajorDiagDict" parameterType="VerifMajorDiagDict" useGeneratedKeys="true" keyProperty="verifMajorDiagDictId">
+        insert into verif_major_diag_dict
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="dataVersion != null">DATA_VERSION,</if>
+            <if test="dataYear != null">DATA_YEAR,</if>
+            <if test="majorDiag != null">MAJOR_DIAG,</if>
+            <if test="majorDiagCode != null">MAJOR_DIAG_CODE,</if>
+            <if test="majorDiagName != null">MAJOR_DIAG_NAME,</if>
+            <if test="cataId != null">CATA_ID,</if>
+            <if test="cataCode != null">CATA_CODE,</if>
+            <if test="showSort != null">SHOW_SORT,</if>
+            <if test="statusCd != null and statusCd != ''">STATUS_CD,</if>
+            <if test="createStaff != null">CREATE_STAFF,</if>
+            <if test="updateStaff != null">UPDATE_STAFF,</if>
+            <if test="createDate != null">CREATE_DATE,</if>
+            <if test="statusDate != null">STATUS_DATE,</if>
+            <if test="updateDate != null">UPDATE_DATE,</if>
+            <if test="remark != null">REMARK,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="dataVersion != null">#{dataVersion},</if>
+            <if test="dataYear != null">#{dataYear},</if>
+            <if test="majorDiag != null">#{majorDiag},</if>
+            <if test="majorDiagCode != null">#{majorDiagCode},</if>
+            <if test="majorDiagName != null">#{majorDiagName},</if>
+            <if test="cataId != null">#{cataId},</if>
+            <if test="cataCode != null">#{cataCode},</if>
+            <if test="showSort != null">#{showSort},</if>
+            <if test="statusCd != null and statusCd != ''">#{statusCd},</if>
+            <if test="createStaff != null">#{createStaff},</if>
+            <if test="updateStaff != null">#{updateStaff},</if>
+            <if test="createDate != null">#{createDate},</if>
+            <if test="statusDate != null">#{statusDate},</if>
+            <if test="updateDate != null">#{updateDate},</if>
+            <if test="remark != null">#{remark},</if>
+         </trim>
+    </insert>
+
+    <update id="updateVerifMajorDiagDict" parameterType="VerifMajorDiagDict">
+        update verif_major_diag_dict
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="dataVersion != null">DATA_VERSION = #{dataVersion},</if>
+            <if test="dataYear != null">DATA_YEAR = #{dataYear},</if>
+            <if test="majorDiag != null">MAJOR_DIAG = #{majorDiag},</if>
+            <if test="majorDiagCode != null">MAJOR_DIAG_CODE = #{majorDiagCode},</if>
+            <if test="majorDiagName != null">MAJOR_DIAG_NAME = #{majorDiagName},</if>
+            <if test="cataId != null">CATA_ID = #{cataId},</if>
+            <if test="cataCode != null">CATA_CODE = #{cataCode},</if>
+            <if test="showSort != null">SHOW_SORT = #{showSort},</if>
+            <if test="statusCd != null and statusCd != ''">STATUS_CD = #{statusCd},</if>
+            <if test="createStaff != null">CREATE_STAFF = #{createStaff},</if>
+            <if test="updateStaff != null">UPDATE_STAFF = #{updateStaff},</if>
+            <if test="createDate != null">CREATE_DATE = #{createDate},</if>
+            <if test="statusDate != null">STATUS_DATE = #{statusDate},</if>
+            <if test="updateDate != null">UPDATE_DATE = #{updateDate},</if>
+            <if test="remark != null">REMARK = #{remark},</if>
+        </trim>
+        where VERIF_MAJOR_DIAG_DICT_ID = #{verifMajorDiagDictId}
+    </update>
+
+    <delete id="deleteVerifMajorDiagDictByVerifMajorDiagDictId" parameterType="Long">
+        delete from verif_major_diag_dict where VERIF_MAJOR_DIAG_DICT_ID = #{verifMajorDiagDictId}
+    </delete>
+
+    <delete id="deleteVerifMajorDiagDictByVerifMajorDiagDictIds" parameterType="String">
+        delete from verif_major_diag_dict where VERIF_MAJOR_DIAG_DICT_ID in 
+        <foreach item="verifMajorDiagDictId" collection="array" open="(" separator="," close=")">
+            #{verifMajorDiagDictId}
+        </foreach>
+    </delete>
+
+</mapper>

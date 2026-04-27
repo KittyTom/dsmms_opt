@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.org.dsmms.busi.kc.mapper.MislIcuMapper">
+
+    <resultMap type="MislIcu" id="MislIcuResult">
+        <result property="mislIcuId" column="misl_icu_id"/>
+        <result property="aaz217" column="aaz217"/>
+        <result property="bflx" column="bflx"/>
+        <result property="icuJrsj" column="icu_jrsj"/>
+        <result property="icuZcsj" column="icu_zcsj"/>
+        <result property="icuHjxs" column="icu_hjxs"/>
+        <result property="icuNo" column="icu_no"/>
+        <result property="mislId" column="misl_id"/>
+        <result property="aae100" column="aae100"/>
+        <result property="statusCd" column="STATUS_CD"/>
+        <result property="createDate" column="CREATE_DATE"/>
+        <result property="statusDate" column="STATUS_DATE"/>
+        <result property="updateDate" column="UPDATE_DATE"/>
+        <result property="createStaff" column="CREATE_STAFF"/>
+        <result property="updateStaff" column="UPDATE_STAFF"/>
+        <result property="remark" column="REMARK"/>
+    </resultMap>
+
+    <sql id="selectMislIcuVo">
+        select misl_icu_id,
+               aaz217,
+               bflx,
+               icu_jrsj,
+               icu_zcsj,
+               icu_hjxs,
+               icu_no,
+               misl_id,
+               aae100,
+               STATUS_CD,
+               CREATE_DATE,
+               STATUS_DATE,
+               UPDATE_DATE,
+               CREATE_STAFF,
+               UPDATE_STAFF,
+               REMARK
+        from misl_icu
+    </sql>
+
+    <select id="selectMislIcuList" parameterType="MislIcu" resultMap="MislIcuResult">
+        <include refid="selectMislIcuVo"/>
+        <where>
+            <if test="aaz217 != null  and aaz217 != ''">and aaz217 = #{aaz217}</if>
+            <if test="bflx != null  and bflx != ''">and bflx = #{bflx}</if>
+            <if test="icuJrsj != null ">and icu_jrsj = #{icuJrsj}</if>
+            <if test="icuZcsj != null ">and icu_zcsj = #{icuZcsj}</if>
+            <if test="icuHjxs != null ">and icu_hjxs = #{icuHjxs}</if>
+            <if test="icuNo != null ">and icu_no = #{icuNo}</if>
+            <if test="mislId != null ">and misl_id = #{mislId}</if>
+            <if test="aae100 != null ">and aae100 = #{aae100}</if>
+            <if test="statusCd != null  and statusCd != ''">and STATUS_CD = #{statusCd}</if>
+            <if test="createDate != null ">and CREATE_DATE = #{createDate}</if>
+            <if test="statusDate != null ">and STATUS_DATE = #{statusDate}</if>
+            <if test="updateDate != null ">and UPDATE_DATE = #{updateDate}</if>
+            <if test="createStaff != null ">and CREATE_STAFF = #{createStaff}</if>
+            <if test="updateStaff != null ">and UPDATE_STAFF = #{updateStaff}</if>
+            <if test="remark != null  and remark != ''">and REMARK = #{remark}</if>
+        </where>
+    </select>
+
+    <select id="selectMislIcuByMislIcuId" parameterType="Long" resultMap="MislIcuResult">
+        <include refid="selectMislIcuVo"/>
+        where misl_icu_id = #{mislIcuId}
+    </select>
+
+    <insert id="insertMislIcu" parameterType="MislIcu">
+        insert into misl_icu
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="mislIcuId != null">misl_icu_id,</if>
+            <if test="aaz217 != null and aaz217 != ''">aaz217,</if>
+            <if test="bflx != null and bflx != ''">bflx,</if>
+            <if test="icuJrsj != null">icu_jrsj,</if>
+            <if test="icuZcsj != null">icu_zcsj,</if>
+            <if test="icuHjxs != null">icu_hjxs,</if>
+            <if test="icuNo != null">icu_no,</if>
+            <if test="mislId != null">misl_id,</if>
+            <if test="aae100 != null">aae100,</if>
+            <if test="statusCd != null and statusCd != ''">STATUS_CD,</if>
+            <if test="createDate != null">CREATE_DATE,</if>
+            <if test="statusDate != null">STATUS_DATE,</if>
+            <if test="updateDate != null">UPDATE_DATE,</if>
+            <if test="createStaff != null">CREATE_STAFF,</if>
+            <if test="updateStaff != null">UPDATE_STAFF,</if>
+            <if test="remark != null">REMARK,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="mislIcuId != null">#{mislIcuId},</if>
+            <if test="aaz217 != null and aaz217 != ''">#{aaz217},</if>
+            <if test="bflx != null and bflx != ''">#{bflx},</if>
+            <if test="icuJrsj != null">#{icuJrsj},</if>
+            <if test="icuZcsj != null">#{icuZcsj},</if>
+            <if test="icuHjxs != null">#{icuHjxs},</if>
+            <if test="icuNo != null">#{icuNo},</if>
+            <if test="mislId != null">#{mislId},</if>
+            <if test="aae100 != null">#{aae100},</if>
+            <if test="statusCd != null and statusCd != ''">#{statusCd},</if>
+            <if test="createDate != null">#{createDate},</if>
+            <if test="statusDate != null">#{statusDate},</if>
+            <if test="updateDate != null">#{updateDate},</if>
+            <if test="createStaff != null">#{createStaff},</if>
+            <if test="updateStaff != null">#{updateStaff},</if>
+            <if test="remark != null">#{REMARK},</if>
+        </trim>
+    </insert>
+
+    <update id="updateMislIcu" parameterType="MislIcu">
+        update misl_icu
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="aaz217 != null and aaz217 != ''">aaz217 = #{aaz217},</if>
+            <if test="bflx != null and bflx != ''">bflx = #{bflx},</if>
+            <if test="icuJrsj != null">icu_jrsj = #{icuJrsj},</if>
+            <if test="icuZcsj != null">icu_zcsj = #{icuZcsj},</if>
+            <if test="icuHjxs != null">icu_hjxs = #{icuHjxs},</if>
+            <if test="icuNo != null">icu_no = #{icuNo},</if>
+            <if test="mislId != null">misl_id = #{mislId},</if>
+            <if test="aae100 != null">aae100 = #{aae100},</if>
+            <if test="statusCd != null and statusCd != ''">STATUS_CD = #{statusCd},</if>
+            <if test="createDate != null">CREATE_DATE = #{createDate},</if>
+            <if test="statusDate != null">STATUS_DATE = #{statusDate},</if>
+            <if test="updateDate != null">UPDATE_DATE = #{updateDate},</if>
+            <if test="createStaff != null">CREATE_STAFF = #{createStaff},</if>
+            <if test="updateStaff != null">UPDATE_STAFF = #{updateStaff},</if>
+            <if test="remark != null">REMARK = #{REMARK},</if>
+        </trim>
+        where misl_icu_id = #{mislIcuId}
+    </update>
+
+    <delete id="deleteMislIcuByMislIcuId" parameterType="Long">
+        delete
+        from misl_icu
+        where misl_icu_id = #{mislIcuId}
+    </delete>
+
+    <delete id="deleteMislIcuByMislIcuIds" parameterType="String">
+        delete from misl_icu where misl_icu_id in
+        <foreach item="mislIcuId" collection="array" open="(" separator="," close=")">
+            #{mislIcuId}
+        </foreach>
+    </delete>
+
+</mapper>

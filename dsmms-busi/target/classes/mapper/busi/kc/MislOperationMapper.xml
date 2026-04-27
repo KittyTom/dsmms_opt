@@ -1,0 +1,210 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.org.dsmms.busi.kc.mapper.MislOperationMapper">
+
+    <resultMap type="MislOperation" id="MislOperationResult">
+        <result property="mislOperationId" column="misl_operation_id"/>
+        <result property="aaz217" column="aaz217"/>
+        <result property="operationCode" column="operation_code"/>
+        <result property="operationName" column="operation_name"/>
+        <result property="operationNo" column="operation_no"/>
+        <result property="operationDate" column="operation_date"/>
+        <result property="narcosisKindCode" column="narcosis_kind_code"/>
+        <result property="operationDocCode" column="operation_doc_code"/>
+        <result property="operationDocName" column="operation_doc_name"/>
+        <result property="narcosisDocCode" column="narcosis_doc_code"/>
+        <result property="narcosisDocName" column="narcosis_doc_name"/>
+        <result property="mislId" column="misl_id"/>
+        <result property="operationKind" column="operation_kind"/>
+        <result property="narcosisStartTime" column="narcosis_start_time"/>
+        <result property="narcosisEndTime" column="narcosis_end_time"/>
+        <result property="operationStartTime" column="operation_start_time"/>
+        <result property="operationEndTime" column="operation_end_time"/>
+        <result property="aae100" column="aae100"/>
+        <result property="statusCd" column="STATUS_CD"/>
+        <result property="createDate" column="CREATE_DATE"/>
+        <result property="statusDate" column="STATUS_DATE"/>
+        <result property="updateDate" column="UPDATE_DATE"/>
+        <result property="createStaff" column="CREATE_STAFF"/>
+        <result property="updateStaff" column="UPDATE_STAFF"/>
+        <result property="remark" column="REMARK"/>
+    </resultMap>
+
+    <sql id="selectMislOperationVo">
+        select misl_operation_id,
+               aaz217,
+               operation_code,
+               operation_name,
+               operation_no,
+               operation_date,
+               narcosis_kind_code,
+               operation_doc_code,
+               operation_doc_name,
+               narcosis_doc_code,
+               narcosis_doc_name,
+               misl_id,
+               operation_kind,
+               narcosis_start_time,
+               narcosis_end_time,
+               operation_start_time,
+               operation_end_time,
+               aae100,
+               STATUS_CD,
+               CREATE_DATE,
+               STATUS_DATE,
+               UPDATE_DATE,
+               CREATE_STAFF,
+               UPDATE_STAFF,
+               REMARK
+        from misl_operation
+    </sql>
+
+    <select id="selectMislOperationList" parameterType="MislOperation" resultMap="MislOperationResult">
+        <include refid="selectMislOperationVo"/>
+        <where>
+            <if test="aaz217 != null  and aaz217 != ''">and aaz217 = #{aaz217}</if>
+            <if test="operationCode != null  and operationCode != ''">and operation_code = #{operationCode}</if>
+            <if test="operationName != null  and operationName != ''">and operation_name like concat('%',
+                #{operationName}, '%')
+            </if>
+            <if test="operationNo != null ">and operation_no = #{operationNo}</if>
+            <if test="operationDate != null ">and operation_date = #{operationDate}</if>
+            <if test="narcosisKindCode != null  and narcosisKindCode != ''">and narcosis_kind_code =
+                #{narcosisKindCode}
+            </if>
+            <if test="operationDocCode != null  and operationDocCode != ''">and operation_doc_code =
+                #{operationDocCode}
+            </if>
+            <if test="operationDocName != null  and operationDocName != ''">and operation_doc_name like concat('%',
+                #{operationDocName}, '%')
+            </if>
+            <if test="narcosisDocCode != null  and narcosisDocCode != ''">and narcosis_doc_code = #{narcosisDocCode}
+            </if>
+            <if test="narcosisDocName != null  and narcosisDocName != ''">and narcosis_doc_name like concat('%',
+                #{narcosisDocName}, '%')
+            </if>
+            <if test="mislId != null ">and misl_id = #{mislId}</if>
+            <if test="operationKind != null ">and operation_kind = #{operationKind}</if>
+            <if test="narcosisStartTime != null ">and narcosis_start_time = #{narcosisStartTime}</if>
+            <if test="narcosisEndTime != null ">and narcosis_end_time = #{narcosisEndTime}</if>
+            <if test="operationStartTime != null ">and operation_start_time = #{operationStartTime}</if>
+            <if test="operationEndTime != null ">and operation_end_time = #{operationEndTime}</if>
+            <if test="aae100 != null ">and aae100 = #{aae100}</if>
+            <if test="statusCd != null  and statusCd != ''">and STATUS_CD = #{statusCd}</if>
+            <if test="createDate != null ">and CREATE_DATE = #{createDate}</if>
+            <if test="statusDate != null ">and STATUS_DATE = #{statusDate}</if>
+            <if test="updateDate != null ">and UPDATE_DATE = #{updateDate}</if>
+            <if test="createStaff != null ">and CREATE_STAFF = #{createStaff}</if>
+            <if test="updateStaff != null ">and UPDATE_STAFF = #{updateStaff}</if>
+            <if test="remark != null  and remark != ''">and REMARK = #{remark}</if>
+        </where>
+    </select>
+
+    <select id="selectMislOperationByMislOperationId" parameterType="Long" resultMap="MislOperationResult">
+        <include refid="selectMislOperationVo"/>
+        where misl_operation_id = #{mislOperationId}
+    </select>
+
+    <insert id="insertMislOperation" parameterType="MislOperation">
+        insert into misl_operation
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="mislOperationId != null">misl_operation_id,</if>
+            <if test="aaz217 != null">aaz217,</if>
+            <if test="operationCode != null">operation_code,</if>
+            <if test="operationName != null">operation_name,</if>
+            <if test="operationNo != null">operation_no,</if>
+            <if test="operationDate != null">operation_date,</if>
+            <if test="narcosisKindCode != null">narcosis_kind_code,</if>
+            <if test="operationDocCode != null">operation_doc_code,</if>
+            <if test="operationDocName != null">operation_doc_name,</if>
+            <if test="narcosisDocCode != null">narcosis_doc_code,</if>
+            <if test="narcosisDocName != null">narcosis_doc_name,</if>
+            <if test="mislId != null">misl_id,</if>
+            <if test="operationKind != null">operation_kind,</if>
+            <if test="narcosisStartTime != null">narcosis_start_time,</if>
+            <if test="narcosisEndTime != null">narcosis_end_time,</if>
+            <if test="operationStartTime != null">operation_start_time,</if>
+            <if test="operationEndTime != null">operation_end_time,</if>
+            <if test="aae100 != null">aae100,</if>
+            <if test="statusCd != null and statusCd != ''">STATUS_CD,</if>
+            <if test="createDate != null">CREATE_DATE,</if>
+            <if test="statusDate != null">STATUS_DATE,</if>
+            <if test="updateDate != null">UPDATE_DATE,</if>
+            <if test="createStaff != null">CREATE_STAFF,</if>
+            <if test="updateStaff != null">UPDATE_STAFF,</if>
+            <if test="remark != null">REMARK,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="mislOperationId != null">#{mislOperationId},</if>
+            <if test="aaz217 != null">#{aaz217},</if>
+            <if test="operationCode != null">#{operationCode},</if>
+            <if test="operationName != null">#{operationName},</if>
+            <if test="operationNo != null">#{operationNo},</if>
+            <if test="operationDate != null">#{operationDate},</if>
+            <if test="narcosisKindCode != null">#{narcosisKindCode},</if>
+            <if test="operationDocCode != null">#{operationDocCode},</if>
+            <if test="operationDocName != null">#{operationDocName},</if>
+            <if test="narcosisDocCode != null">#{narcosisDocCode},</if>
+            <if test="narcosisDocName != null">#{narcosisDocName},</if>
+            <if test="mislId != null">#{mislId},</if>
+            <if test="operationKind != null">#{operationKind},</if>
+            <if test="narcosisStartTime != null">#{narcosisStartTime},</if>
+            <if test="narcosisEndTime != null">#{narcosisEndTime},</if>
+            <if test="operationStartTime != null">#{operationStartTime},</if>
+            <if test="operationEndTime != null">#{operationEndTime},</if>
+            <if test="aae100 != null">#{aae100},</if>
+            <if test="statusCd != null and statusCd != ''">#{statusCd},</if>
+            <if test="createDate != null">#{createDate},</if>
+            <if test="statusDate != null">#{statusDate},</if>
+            <if test="updateDate != null">#{updateDate},</if>
+            <if test="createStaff != null">#{createStaff},</if>
+            <if test="updateStaff != null">#{updateStaff},</if>
+            <if test="remark != null">#{REMARK},</if>
+        </trim>
+    </insert>
+
+    <update id="updateMislOperation" parameterType="MislOperation">
+        update misl_operation
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="aaz217 != null">aaz217 = #{aaz217},</if>
+            <if test="operationCode != null">operation_code = #{operationCode},</if>
+            <if test="operationName != null">operation_name = #{operationName},</if>
+            <if test="operationNo != null">operation_no = #{operationNo},</if>
+            <if test="operationDate != null">operation_date = #{operationDate},</if>
+            <if test="narcosisKindCode != null">narcosis_kind_code = #{narcosisKindCode},</if>
+            <if test="operationDocCode != null">operation_doc_code = #{operationDocCode},</if>
+            <if test="operationDocName != null">operation_doc_name = #{operationDocName},</if>
+            <if test="narcosisDocCode != null">narcosis_doc_code = #{narcosisDocCode},</if>
+            <if test="narcosisDocName != null">narcosis_doc_name = #{narcosisDocName},</if>
+            <if test="mislId != null">misl_id = #{mislId},</if>
+            <if test="operationKind != null">operation_kind = #{operationKind},</if>
+            <if test="narcosisStartTime != null">narcosis_start_time = #{narcosisStartTime},</if>
+            <if test="narcosisEndTime != null">narcosis_end_time = #{narcosisEndTime},</if>
+            <if test="operationStartTime != null">operation_start_time = #{operationStartTime},</if>
+            <if test="operationEndTime != null">operation_end_time = #{operationEndTime},</if>
+            <if test="aae100 != null">aae100 = #{aae100},</if>
+            <if test="statusCd != null and statusCd != ''">STATUS_CD = #{statusCd},</if>
+            <if test="createDate != null">CREATE_DATE = #{createDate},</if>
+            <if test="statusDate != null">STATUS_DATE = #{statusDate},</if>
+            <if test="updateDate != null">UPDATE_DATE = #{updateDate},</if>
+            <if test="createStaff != null">CREATE_STAFF = #{createStaff},</if>
+            <if test="updateStaff != null">UPDATE_STAFF = #{updateStaff},</if>
+            <if test="remark != null">REMARK = #{REMARK},</if>
+        </trim>
+        where misl_operation_id = #{mislOperationId}
+    </update>
+
+    <delete id="deleteMislOperationByMislOperationId" parameterType="Long">
+        delete
+        from misl_operation
+        where misl_operation_id = #{mislOperationId}
+    </delete>
+
+    <delete id="deleteMislOperationByMislOperationIds" parameterType="String">
+        delete from misl_operation where misl_operation_id in
+        <foreach item="mislOperationId" collection="array" open="(" separator="," close=")">
+            #{mislOperationId}
+        </foreach>
+    </delete>
+
+</mapper>

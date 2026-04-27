@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.org.dsmms.busi.settl.mapper.MdedrecordsFeeSubMapper">
+
+    <resultMap type="MdedrecordsFeeSub" id="MdedrecordsFeeSubResult">
+        <result property="mdedrecordsFeeSubId"  column="MDEDRECORDS_FEE_SUB_ID" />
+        <result property="mdedrecordsInfoId"  column="MDEDRECORDS_INFO_ID" />
+        <result property="parFeeSubId"  column="PAR_FEE_SUB_ID" />
+        <result property="feeItemSort"  column="FEE_ITEM_SORT" />
+        <result property="feeType"  column="FEE_TYPE" />
+        <result property="feeTypeName"  column="FEE_TYPE_NAME" />
+        <result property="feeItemType"  column="FEE_ITEM_TYPE" />
+        <result property="feeItemTypeName"  column="FEE_ITEM_TYPE_NAME" />
+        <result property="feeItemId"  column="FEE_ITEM_ID" />
+        <result property="feeItemName"  column="FEE_ITEM_NAME" />
+        <result property="feeItemPrice"  column="FEE_ITEM_PRICE" />
+        <result property="feeItemDate"  column="FEE_ITEM_DATE" />
+        <result property="huaeSub"  column="HUAE_SUB" />
+        <result property="createDate"  column="CREATE_DATE" />
+        <result property="statusDate"  column="STATUS_DATE" />
+        <result property="updateDate"  column="UPDATE_DATE" />
+        <result property="createStaff"  column="CREATE_STAFF" />
+        <result property="updateStaff"  column="UPDATE_STAFF" />
+
+    </resultMap>
+
+    <sql id="selectMdedrecordsFeeSubVo">
+        select MDEDRECORDS_FEE_SUB_ID, MDEDRECORDS_INFO_ID, PAR_FEE_SUB_ID, FEE_ITEM_SORT, FEE_TYPE, FEE_TYPE_NAME, FEE_ITEM_TYPE, FEE_ITEM_TYPE_NAME, FEE_ITEM_ID, FEE_ITEM_NAME, FEE_ITEM_PRICE, FEE_ITEM_DATE, HUAE_SUB, CREATE_DATE, STATUS_DATE, UPDATE_DATE, CREATE_STAFF, UPDATE_STAFF, REMARK from mdedrecords_fee_sub
+    </sql>
+
+    <select id="selectMdedrecordsFeeSubList" parameterType="MdedrecordsFeeSub" resultMap="MdedrecordsFeeSubResult">
+        <include refid="selectMdedrecordsFeeSubVo"/>
+        <where>
+            <if test="mdedrecordsInfoId != null "> and MDEDRECORDS_INFO_ID = #{mdedrecordsInfoId}</if>
+            <if test="parFeeSubId != null "> and PAR_FEE_SUB_ID = #{parFeeSubId}</if>
+            <if test="feeItemSort != null "> and FEE_ITEM_SORT = #{feeItemSort}</if>
+            <if test="feeType != null "> and FEE_TYPE = #{feeType}</if>
+            <if test="feeTypeName != null "> and FEE_TYPE_NAME like concat('%', #{feeTypeName}, '%')</if>
+            <if test="feeItemType != null "> and FEE_ITEM_TYPE = #{feeItemType}</if>
+            <if test="feeItemTypeName != null "> and FEE_ITEM_TYPE_NAME like concat('%', #{feeItemTypeName}, '%')</if>
+            <if test="feeItemId != null "> and FEE_ITEM_ID = #{feeItemId}</if>
+            <if test="feeItemName != null "> and FEE_ITEM_NAME like concat('%', #{feeItemName}, '%')</if>
+            <if test="feeItemPrice != null "> and FEE_ITEM_PRICE = #{feeItemPrice}</if>
+            <if test="feeItemDate != null "> and FEE_ITEM_DATE = #{feeItemDate}</if>
+            <if test="huaeSub != null  and huaeSub != ''"> and HUAE_SUB = #{huaeSub}</if>
+            <if test="createDate != null "> and CREATE_DATE = #{createDate}</if>
+            <if test="statusDate != null "> and STATUS_DATE = #{statusDate}</if>
+            <if test="updateDate != null "> and UPDATE_DATE = #{updateDate}</if>
+            <if test="createStaff != null "> and CREATE_STAFF = #{createStaff}</if>
+            <if test="updateStaff != null "> and UPDATE_STAFF = #{updateStaff}</if>
+            <if test="remark != null  and remark != ''"> and REMARK = #{remark}</if>
+        </where>
+    </select>
+
+    <select id="selectMdedrecordsFeeSubByMdedrecordsFeeSubId" parameterType="Long" resultMap="MdedrecordsFeeSubResult">
+        <include refid="selectMdedrecordsFeeSubVo"/>
+        where MDEDRECORDS_FEE_SUB_ID = #{mdedrecordsFeeSubId}
+    </select>
+
+    <insert id="insertMdedrecordsFeeSub" parameterType="MdedrecordsFeeSub">
+        insert into mdedrecords_fee_sub
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="mdedrecordsFeeSubId != null">MDEDRECORDS_FEE_SUB_ID,</if>
+            <if test="mdedrecordsInfoId != null">MDEDRECORDS_INFO_ID,</if>
+            <if test="parFeeSubId != null">PAR_FEE_SUB_ID,</if>
+            <if test="feeItemSort != null">FEE_ITEM_SORT,</if>
+            <if test="feeType != null">FEE_TYPE,</if>
+            <if test="feeTypeName != null">FEE_TYPE_NAME,</if>
+            <if test="feeItemType != null">FEE_ITEM_TYPE,</if>
+            <if test="feeItemTypeName != null">FEE_ITEM_TYPE_NAME,</if>
+            <if test="feeItemId != null">FEE_ITEM_ID,</if>
+            <if test="feeItemName != null">FEE_ITEM_NAME,</if>
+            <if test="feeItemPrice != null">FEE_ITEM_PRICE,</if>
+            <if test="feeItemDate != null">FEE_ITEM_DATE,</if>
+            <if test="huaeSub != null">HUAE_SUB,</if>
+            <if test="createDate != null">CREATE_DATE,</if>
+            <if test="statusDate != null">STATUS_DATE,</if>
+            <if test="updateDate != null">UPDATE_DATE,</if>
+            <if test="createStaff != null">CREATE_STAFF,</if>
+            <if test="updateStaff != null">UPDATE_STAFF,</if>
+            <if test="remark != null">REMARK,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="mdedrecordsFeeSubId != null">#{mdedrecordsFeeSubId},</if>
+            <if test="mdedrecordsInfoId != null">#{mdedrecordsInfoId},</if>
+            <if test="parFeeSubId != null">#{parFeeSubId},</if>
+            <if test="feeItemSort != null">#{feeItemSort},</if>
+            <if test="feeType != null">#{feeType},</if>
+            <if test="feeTypeName != null">#{feeTypeName},</if>
+            <if test="feeItemType != null">#{feeItemType},</if>
+            <if test="feeItemTypeName != null">#{feeItemTypeName},</if>
+            <if test="feeItemId != null">#{feeItemId},</if>
+            <if test="feeItemName != null">#{feeItemName},</if>
+            <if test="feeItemPrice != null">#{feeItemPrice},</if>
+            <if test="feeItemDate != null">#{feeItemDate},</if>
+            <if test="huaeSub != null">#{huaeSub},</if>
+            <if test="createDate != null">#{createDate},</if>
+            <if test="statusDate != null">#{statusDate},</if>
+            <if test="updateDate != null">#{updateDate},</if>
+            <if test="createStaff != null">#{createStaff},</if>
+            <if test="updateStaff != null">#{updateStaff},</if>
+            <if test="remark != null">#{REMARK},</if>
+         </trim>
+    </insert>
+
+    <update id="updateMdedrecordsFeeSub" parameterType="MdedrecordsFeeSub">
+        update mdedrecords_fee_sub
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="mdedrecordsInfoId != null">MDEDRECORDS_INFO_ID = #{mdedrecordsInfoId},</if>
+            <if test="parFeeSubId != null">PAR_FEE_SUB_ID = #{parFeeSubId},</if>
+            <if test="feeItemSort != null">FEE_ITEM_SORT = #{feeItemSort},</if>
+            <if test="feeType != null">FEE_TYPE = #{feeType},</if>
+            <if test="feeTypeName != null">FEE_TYPE_NAME = #{feeTypeName},</if>
+            <if test="feeItemType != null">FEE_ITEM_TYPE = #{feeItemType},</if>
+            <if test="feeItemTypeName != null">FEE_ITEM_TYPE_NAME = #{feeItemTypeName},</if>
+            <if test="feeItemId != null">FEE_ITEM_ID = #{feeItemId},</if>
+            <if test="feeItemName != null">FEE_ITEM_NAME = #{feeItemName},</if>
+            <if test="feeItemPrice != null">FEE_ITEM_PRICE = #{feeItemPrice},</if>
+            <if test="feeItemDate != null">FEE_ITEM_DATE = #{feeItemDate},</if>
+            <if test="huaeSub != null">HUAE_SUB = #{huaeSub},</if>
+            <if test="createDate != null">CREATE_DATE = #{createDate},</if>
+            <if test="statusDate != null">STATUS_DATE = #{statusDate},</if>
+            <if test="updateDate != null">UPDATE_DATE = #{updateDate},</if>
+            <if test="createStaff != null">CREATE_STAFF = #{createStaff},</if>
+            <if test="updateStaff != null">UPDATE_STAFF = #{updateStaff},</if>
+            <if test="remark != null">REMARK = #{REMARK},</if>
+        </trim>
+        where MDEDRECORDS_FEE_SUB_ID = #{mdedrecordsFeeSubId}
+    </update>
+
+    <delete id="deleteMdedrecordsFeeSubByMdedrecordsFeeSubId" parameterType="Long">
+        delete from mdedrecords_fee_sub where MDEDRECORDS_FEE_SUB_ID = #{mdedrecordsFeeSubId}
+    </delete>
+
+    <delete id="deleteMdedrecordsFeeSubByMdedrecordsFeeSubIds" parameterType="String">
+        delete from mdedrecords_fee_sub where MDEDRECORDS_FEE_SUB_ID in
+        <foreach item="mdedrecordsFeeSubId" collection="array" open="(" separator="," close=")">
+            #{mdedrecordsFeeSubId}
+        </foreach>
+    </delete>
+
+</mapper>

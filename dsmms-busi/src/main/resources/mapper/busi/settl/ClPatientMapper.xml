@@ -1,0 +1,262 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.org.dsmms.busi.settl.mapper.ClPatientMapper">
+    
+    <resultMap type="ClPatient" id="ClPatientResult">
+        <result property="clPatientId"  column="CL_PATIENT_ID" />
+        <result property="patientId"  column="PATIENT_ID" />
+        <result property="visitSn"  column="VISIT_SN" />
+        <result property="visitType"  column="VISIT_TYPE" />
+        <result property="visitCardNo"  column="VISIT_CARD_NO" />
+        <result property="outpatientNo"  column="OUTPATIENT_NO" />
+        <result property="visitTimes"  column="VISIT_TIMES" />
+        <result property="NAME"  column="NAME" />
+        <result property="regisSn"  column="REGIS_SN" />
+        <result property="regisDatetime"  column="REGIS_DATETIME" />
+        <result property="visitDatetime"  column="VISIT_DATETIME" />
+        <result property="firstVisitMark"  column="FIRST_VISIT_MARK" />
+        <result property="regisMethodCode"  column="REGIS_METHOD_CODE" />
+        <result property="regisMethod"  column="REGIS_METHOD" />
+        <result property="regisTypeCode"  column="REGIS_TYPE_CODE" />
+        <result property="regisType"  column="REGIS_TYPE" />
+        <result property="regisChargePrice"  column="REGIS_CHARGE_PRICE" />
+        <result property="regisPaidPrice"  column="REGIS_PAID_PRICE" />
+        <result property="regisDeptCode"  column="REGIS_DEPT_CODE" />
+        <result property="regisDeptName"  column="REGIS_DEPT_NAME" />
+        <result property="visitDoctorNo"  column="VISIT_DOCTOR_NO" />
+        <result property="technicalTitle"  column="TECHNICAL_TITLE" />
+        <result property="jobTitle"  column="JOB_TITLE" />
+        <result property="extendData1"  column="EXTEND_DATA1" />
+        <result property="extendData2"  column="EXTEND_DATA2" />
+        <result property="statusCd"  column="STATUS_CD" />
+        <result property="standardRegisMethod"  column="STANDARD_REGIS_METHOD" />
+        <result property="standardRegisType"  column="STANDARD_REGIS_TYPE" />
+        <result property="standardRegisDeptName"  column="STANDARD_REGIS_DEPT_NAME" />
+        <result property="standardTechnicalTitle"  column="STANDARD_TECHNICAL_TITLE" />
+        <result property="standardJobTitle"  column="STANDARD_JOB_TITLE" />
+        <result property="standardVisitType"  column="STANDARD_VISIT_TYPE" />
+        <result property="jsonRegisMethod"  column="JSON_REGIS_METHOD" />
+        <result property="jsonRegisType"  column="JSON_REGIS_TYPE" />
+        <result property="jsonRegisDeptName"  column="JSON_REGIS_DEPT_NAME" />
+        <result property="jsonTechnicalTitle"  column="JSON_TECHNICAL_TITLE" />
+        <result property="jsonJobTitle"  column="JSON_JOB_TITLE" />
+        <result property="jsonVisitType"  column="JSON_VISIT_TYPE" />
+        <result property="yyId"  column="YY_ID" />
+        <result property="updateTime"  column="UPDATE_TIME" />
+        <result property="createTime"  column="CREATE_TIME" />
+        <result property="createStaff"  column="CREATE_STAFF" />
+        <result property="updateStaff"  column="UPDATE_STAFF" />
+    </resultMap>
+
+    <sql id="selectClPatientVo">
+        select CL_PATIENT_ID, PATIENT_ID, VISIT_SN, VISIT_TYPE, VISIT_CARD_NO, OUTPATIENT_NO, VISIT_TIMES, NAME, REGIS_SN, REGIS_DATETIME, VISIT_DATETIME, FIRST_VISIT_MARK, REGIS_METHOD_CODE, REGIS_METHOD, REGIS_TYPE_CODE, REGIS_TYPE, REGIS_CHARGE_PRICE, REGIS_PAID_PRICE, REGIS_DEPT_CODE, REGIS_DEPT_NAME, VISIT_DOCTOR_NO, TECHNICAL_TITLE, JOB_TITLE, EXTEND_DATA1, EXTEND_DATA2, STATUS_CD, STANDARD_REGIS_METHOD, STANDARD_REGIS_TYPE, STANDARD_REGIS_DEPT_NAME, STANDARD_TECHNICAL_TITLE, STANDARD_JOB_TITLE, STANDARD_VISIT_TYPE, JSON_REGIS_METHOD, JSON_REGIS_TYPE, JSON_REGIS_DEPT_NAME, JSON_TECHNICAL_TITLE, JSON_JOB_TITLE, JSON_VISIT_TYPE, YY_ID, UPDATE_TIME, CREATE_TIME, CREATE_STAFF, UPDATE_STAFF from cl_patient
+    </sql>
+
+    <select id="selectClPatientList" parameterType="ClPatient" resultMap="ClPatientResult">
+        <include refid="selectClPatientVo"/>
+        <where>  
+            <if test="patientId != null  and patientId != ''"> and PATIENT_ID = #{patientId}</if>
+            <if test="visitSn != null  and visitSn != ''"> and VISIT_SN = #{visitSn}</if>
+            <if test="visitType != null  and visitType != ''"> and VISIT_TYPE = #{visitType}</if>
+            <if test="visitCardNo != null  and visitCardNo != ''"> and VISIT_CARD_NO = #{visitCardNo}</if>
+            <if test="outpatientNo != null  and outpatientNo != ''"> and OUTPATIENT_NO = #{outpatientNo}</if>
+            <if test="visitTimes != null "> and VISIT_TIMES = #{visitTimes}</if>
+            <if test="NAME != null  and NAME != ''"> and NAME like concat('%', #{NAME}, '%')</if>
+            <if test="regisSn != null  and regisSn != ''"> and REGIS_SN = #{regisSn}</if>
+            <if test="regisDatetime != null "> and REGIS_DATETIME = #{regisDatetime}</if>
+            <if test="visitDatetime != null "> and VISIT_DATETIME = #{visitDatetime}</if>
+            <if test="firstVisitMark != null  and firstVisitMark != ''"> and FIRST_VISIT_MARK = #{firstVisitMark}</if>
+            <if test="regisMethodCode != null  and regisMethodCode != ''"> and REGIS_METHOD_CODE = #{regisMethodCode}</if>
+            <if test="regisMethod != null  and regisMethod != ''"> and REGIS_METHOD = #{regisMethod}</if>
+            <if test="regisTypeCode != null  and regisTypeCode != ''"> and REGIS_TYPE_CODE = #{regisTypeCode}</if>
+            <if test="regisType != null  and regisType != ''"> and REGIS_TYPE = #{regisType}</if>
+            <if test="regisChargePrice != null "> and REGIS_CHARGE_PRICE = #{regisChargePrice}</if>
+            <if test="regisPaidPrice != null "> and REGIS_PAID_PRICE = #{regisPaidPrice}</if>
+            <if test="regisDeptCode != null  and regisDeptCode != ''"> and REGIS_DEPT_CODE = #{regisDeptCode}</if>
+            <if test="regisDeptName != null  and regisDeptName != ''"> and REGIS_DEPT_NAME like concat('%', #{regisDeptName}, '%')</if>
+            <if test="visitDoctorNo != null  and visitDoctorNo != ''"> and VISIT_DOCTOR_NO = #{visitDoctorNo}</if>
+            <if test="technicalTitle != null  and technicalTitle != ''"> and TECHNICAL_TITLE = #{technicalTitle}</if>
+            <if test="jobTitle != null  and jobTitle != ''"> and JOB_TITLE = #{jobTitle}</if>
+            <if test="extendData1 != null  and extendData1 != ''"> and EXTEND_DATA1 = #{extendData1}</if>
+            <if test="extendData2 != null  and extendData2 != ''"> and EXTEND_DATA2 = #{extendData2}</if>
+            <if test="statusCd != null "> and STATUS_CD = #{statusCd}</if>
+            <if test="standardRegisMethod != null  and standardRegisMethod != ''"> and STANDARD_REGIS_METHOD = #{standardRegisMethod}</if>
+            <if test="standardRegisType != null  and standardRegisType != ''"> and STANDARD_REGIS_TYPE = #{standardRegisType}</if>
+            <if test="standardRegisDeptName != null  and standardRegisDeptName != ''"> and STANDARD_REGIS_DEPT_NAME like concat('%', #{standardRegisDeptName}, '%')</if>
+            <if test="standardTechnicalTitle != null  and standardTechnicalTitle != ''"> and STANDARD_TECHNICAL_TITLE = #{standardTechnicalTitle}</if>
+            <if test="standardJobTitle != null  and standardJobTitle != ''"> and STANDARD_JOB_TITLE = #{standardJobTitle}</if>
+            <if test="standardVisitType != null  and standardVisitType != ''"> and STANDARD_VISIT_TYPE = #{standardVisitType}</if>
+            <if test="jsonRegisMethod != null  and jsonRegisMethod != ''"> and JSON_REGIS_METHOD = #{jsonRegisMethod}</if>
+            <if test="jsonRegisType != null  and jsonRegisType != ''"> and JSON_REGIS_TYPE = #{jsonRegisType}</if>
+            <if test="jsonRegisDeptName != null  and jsonRegisDeptName != ''"> and JSON_REGIS_DEPT_NAME like concat('%', #{jsonRegisDeptName}, '%')</if>
+            <if test="jsonTechnicalTitle != null  and jsonTechnicalTitle != ''"> and JSON_TECHNICAL_TITLE = #{jsonTechnicalTitle}</if>
+            <if test="jsonJobTitle != null  and jsonJobTitle != ''"> and JSON_JOB_TITLE = #{jsonJobTitle}</if>
+            <if test="jsonVisitType != null  and jsonVisitType != ''"> and JSON_VISIT_TYPE = #{jsonVisitType}</if>
+            <if test="yyId != null  and yyId != ''"> and YY_ID = #{yyId}</if>
+            <if test="updateTime != null "> and UPDATE_TIME = #{updateTime}</if>
+            <if test="createTime != null "> and CREATE_TIME = #{createTime}</if>
+            <if test="createStaff != null "> and CREATE_STAFF = #{createStaff}</if>
+            <if test="updateStaff != null "> and UPDATE_STAFF = #{updateStaff}</if>
+        </where>
+    </select>
+    
+    <select id="selectClPatientByClPatientId" parameterType="Long" resultMap="ClPatientResult">
+        <include refid="selectClPatientVo"/>
+        where CL_PATIENT_ID = #{clPatientId}
+    </select>
+        
+    <insert id="insertClPatient" parameterType="ClPatient">
+        insert into cl_patient
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="clPatientId != null">CL_PATIENT_ID,</if>
+            <if test="patientId != null">PATIENT_ID,</if>
+            <if test="visitSn != null">VISIT_SN,</if>
+            <if test="visitType != null">VISIT_TYPE,</if>
+            <if test="visitCardNo != null">VISIT_CARD_NO,</if>
+            <if test="outpatientNo != null">OUTPATIENT_NO,</if>
+            <if test="visitTimes != null">VISIT_TIMES,</if>
+            <if test="NAME != null">NAME,</if>
+            <if test="regisSn != null">REGIS_SN,</if>
+            <if test="regisDatetime != null">REGIS_DATETIME,</if>
+            <if test="visitDatetime != null">VISIT_DATETIME,</if>
+            <if test="firstVisitMark != null">FIRST_VISIT_MARK,</if>
+            <if test="regisMethodCode != null">REGIS_METHOD_CODE,</if>
+            <if test="regisMethod != null">REGIS_METHOD,</if>
+            <if test="regisTypeCode != null">REGIS_TYPE_CODE,</if>
+            <if test="regisType != null">REGIS_TYPE,</if>
+            <if test="regisChargePrice != null">REGIS_CHARGE_PRICE,</if>
+            <if test="regisPaidPrice != null">REGIS_PAID_PRICE,</if>
+            <if test="regisDeptCode != null">REGIS_DEPT_CODE,</if>
+            <if test="regisDeptName != null">REGIS_DEPT_NAME,</if>
+            <if test="visitDoctorNo != null">VISIT_DOCTOR_NO,</if>
+            <if test="technicalTitle != null">TECHNICAL_TITLE,</if>
+            <if test="jobTitle != null">JOB_TITLE,</if>
+            <if test="extendData1 != null">EXTEND_DATA1,</if>
+            <if test="extendData2 != null">EXTEND_DATA2,</if>
+            <if test="statusCd != null">STATUS_CD,</if>
+            <if test="standardRegisMethod != null">STANDARD_REGIS_METHOD,</if>
+            <if test="standardRegisType != null">STANDARD_REGIS_TYPE,</if>
+            <if test="standardRegisDeptName != null">STANDARD_REGIS_DEPT_NAME,</if>
+            <if test="standardTechnicalTitle != null">STANDARD_TECHNICAL_TITLE,</if>
+            <if test="standardJobTitle != null">STANDARD_JOB_TITLE,</if>
+            <if test="standardVisitType != null">STANDARD_VISIT_TYPE,</if>
+            <if test="jsonRegisMethod != null">JSON_REGIS_METHOD,</if>
+            <if test="jsonRegisType != null">JSON_REGIS_TYPE,</if>
+            <if test="jsonRegisDeptName != null">JSON_REGIS_DEPT_NAME,</if>
+            <if test="jsonTechnicalTitle != null">JSON_TECHNICAL_TITLE,</if>
+            <if test="jsonJobTitle != null">JSON_JOB_TITLE,</if>
+            <if test="jsonVisitType != null">JSON_VISIT_TYPE,</if>
+            <if test="yyId != null">YY_ID,</if>
+            <if test="updateTime != null">UPDATE_TIME,</if>
+            <if test="createTime != null">CREATE_TIME,</if>
+            <if test="createStaff != null">CREATE_STAFF,</if>
+            <if test="updateStaff != null">UPDATE_STAFF,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="clPatientId != null">#{clPatientId},</if>
+            <if test="patientId != null">#{patientId},</if>
+            <if test="visitSn != null">#{visitSn},</if>
+            <if test="visitType != null">#{visitType},</if>
+            <if test="visitCardNo != null">#{visitCardNo},</if>
+            <if test="outpatientNo != null">#{outpatientNo},</if>
+            <if test="visitTimes != null">#{visitTimes},</if>
+            <if test="NAME != null">#{NAME},</if>
+            <if test="regisSn != null">#{regisSn},</if>
+            <if test="regisDatetime != null">#{regisDatetime},</if>
+            <if test="visitDatetime != null">#{visitDatetime},</if>
+            <if test="firstVisitMark != null">#{firstVisitMark},</if>
+            <if test="regisMethodCode != null">#{regisMethodCode},</if>
+            <if test="regisMethod != null">#{regisMethod},</if>
+            <if test="regisTypeCode != null">#{regisTypeCode},</if>
+            <if test="regisType != null">#{regisType},</if>
+            <if test="regisChargePrice != null">#{regisChargePrice},</if>
+            <if test="regisPaidPrice != null">#{regisPaidPrice},</if>
+            <if test="regisDeptCode != null">#{regisDeptCode},</if>
+            <if test="regisDeptName != null">#{regisDeptName},</if>
+            <if test="visitDoctorNo != null">#{visitDoctorNo},</if>
+            <if test="technicalTitle != null">#{technicalTitle},</if>
+            <if test="jobTitle != null">#{jobTitle},</if>
+            <if test="extendData1 != null">#{extendData1},</if>
+            <if test="extendData2 != null">#{extendData2},</if>
+            <if test="statusCd != null">#{statusCd},</if>
+            <if test="standardRegisMethod != null">#{standardRegisMethod},</if>
+            <if test="standardRegisType != null">#{standardRegisType},</if>
+            <if test="standardRegisDeptName != null">#{standardRegisDeptName},</if>
+            <if test="standardTechnicalTitle != null">#{standardTechnicalTitle},</if>
+            <if test="standardJobTitle != null">#{standardJobTitle},</if>
+            <if test="standardVisitType != null">#{standardVisitType},</if>
+            <if test="jsonRegisMethod != null">#{jsonRegisMethod},</if>
+            <if test="jsonRegisType != null">#{jsonRegisType},</if>
+            <if test="jsonRegisDeptName != null">#{jsonRegisDeptName},</if>
+            <if test="jsonTechnicalTitle != null">#{jsonTechnicalTitle},</if>
+            <if test="jsonJobTitle != null">#{jsonJobTitle},</if>
+            <if test="jsonVisitType != null">#{jsonVisitType},</if>
+            <if test="yyId != null">#{yyId},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="createStaff != null">#{createStaff},</if>
+            <if test="updateStaff != null">#{updateStaff},</if>
+         </trim>
+    </insert>
+
+    <update id="updateClPatient" parameterType="ClPatient">
+        update cl_patient
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="patientId != null">PATIENT_ID = #{patientId},</if>
+            <if test="visitSn != null">VISIT_SN = #{visitSn},</if>
+            <if test="visitType != null">VISIT_TYPE = #{visitType},</if>
+            <if test="visitCardNo != null">VISIT_CARD_NO = #{visitCardNo},</if>
+            <if test="outpatientNo != null">OUTPATIENT_NO = #{outpatientNo},</if>
+            <if test="visitTimes != null">VISIT_TIMES = #{visitTimes},</if>
+            <if test="NAME != null">NAME = #{NAME},</if>
+            <if test="regisSn != null">REGIS_SN = #{regisSn},</if>
+            <if test="regisDatetime != null">REGIS_DATETIME = #{regisDatetime},</if>
+            <if test="visitDatetime != null">VISIT_DATETIME = #{visitDatetime},</if>
+            <if test="firstVisitMark != null">FIRST_VISIT_MARK = #{firstVisitMark},</if>
+            <if test="regisMethodCode != null">REGIS_METHOD_CODE = #{regisMethodCode},</if>
+            <if test="regisMethod != null">REGIS_METHOD = #{regisMethod},</if>
+            <if test="regisTypeCode != null">REGIS_TYPE_CODE = #{regisTypeCode},</if>
+            <if test="regisType != null">REGIS_TYPE = #{regisType},</if>
+            <if test="regisChargePrice != null">REGIS_CHARGE_PRICE = #{regisChargePrice},</if>
+            <if test="regisPaidPrice != null">REGIS_PAID_PRICE = #{regisPaidPrice},</if>
+            <if test="regisDeptCode != null">REGIS_DEPT_CODE = #{regisDeptCode},</if>
+            <if test="regisDeptName != null">REGIS_DEPT_NAME = #{regisDeptName},</if>
+            <if test="visitDoctorNo != null">VISIT_DOCTOR_NO = #{visitDoctorNo},</if>
+            <if test="technicalTitle != null">TECHNICAL_TITLE = #{technicalTitle},</if>
+            <if test="jobTitle != null">JOB_TITLE = #{jobTitle},</if>
+            <if test="extendData1 != null">EXTEND_DATA1 = #{extendData1},</if>
+            <if test="extendData2 != null">EXTEND_DATA2 = #{extendData2},</if>
+            <if test="statusCd != null">STATUS_CD = #{statusCd},</if>
+            <if test="standardRegisMethod != null">STANDARD_REGIS_METHOD = #{standardRegisMethod},</if>
+            <if test="standardRegisType != null">STANDARD_REGIS_TYPE = #{standardRegisType},</if>
+            <if test="standardRegisDeptName != null">STANDARD_REGIS_DEPT_NAME = #{standardRegisDeptName},</if>
+            <if test="standardTechnicalTitle != null">STANDARD_TECHNICAL_TITLE = #{standardTechnicalTitle},</if>
+            <if test="standardJobTitle != null">STANDARD_JOB_TITLE = #{standardJobTitle},</if>
+            <if test="standardVisitType != null">STANDARD_VISIT_TYPE = #{standardVisitType},</if>
+            <if test="jsonRegisMethod != null">JSON_REGIS_METHOD = #{jsonRegisMethod},</if>
+            <if test="jsonRegisType != null">JSON_REGIS_TYPE = #{jsonRegisType},</if>
+            <if test="jsonRegisDeptName != null">JSON_REGIS_DEPT_NAME = #{jsonRegisDeptName},</if>
+            <if test="jsonTechnicalTitle != null">JSON_TECHNICAL_TITLE = #{jsonTechnicalTitle},</if>
+            <if test="jsonJobTitle != null">JSON_JOB_TITLE = #{jsonJobTitle},</if>
+            <if test="jsonVisitType != null">JSON_VISIT_TYPE = #{jsonVisitType},</if>
+            <if test="yyId != null">YY_ID = #{yyId},</if>
+            <if test="updateTime != null">UPDATE_TIME = #{updateTime},</if>
+            <if test="createTime != null">CREATE_TIME = #{createTime},</if>
+            <if test="createStaff != null">CREATE_STAFF = #{createStaff},</if>
+            <if test="updateStaff != null">UPDATE_STAFF = #{updateStaff},</if>
+        </trim>
+        where CL_PATIENT_ID = #{clPatientId}
+    </update>
+
+    <delete id="deleteClPatientByClPatientId" parameterType="Long">
+        delete from cl_patient where CL_PATIENT_ID = #{clPatientId}
+    </delete>
+
+    <delete id="deleteClPatientByClPatientIds" parameterType="String">
+        delete from cl_patient where CL_PATIENT_ID in 
+        <foreach item="clPatientId" collection="array" open="(" separator="," close=")">
+            #{clPatientId}
+        </foreach>
+    </delete>
+
+</mapper>

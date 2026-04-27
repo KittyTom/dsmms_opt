@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.org.dsmms.busi.dip.mapper.DipDiseaseCtlgStMapper">
+    
+    <resultMap type="DipDiseaseCtlgSt" id="DipDiseaseCtlgStResult">
+        <result property="ctlgStId"  column="CTLG_ST_ID" />
+        <result property="serialNo"  column="SERIAL_NO" />
+        <result property="dataVersion"  column="DATA_VERSION" />
+        <result property="dataYear"  column="DATA_YEAR" />
+        <result property="ctlgIdSt"  column="CTLG_ID_ST" />
+        <result property="ctlgCodeSt"  column="CTLG_CODE_ST" />
+        <result property="ctlgNameSt"  column="CTLG_NAME_ST" />
+        <result property="statusCd"  column="STATUS_CD" />
+        <result property="updateDate"  column="UPDATE_DATE" />
+        <result property="createDate"  column="CREATE_DATE" />
+        <result property="createStaff"  column="CREATE_STAFF" />
+        <result property="updateStaff"  column="UPDATE_STAFF" />
+    </resultMap>
+
+    <sql id="selectDipDiseaseCtlgStVo">
+        select CTLG_ST_ID, SERIAL_NO, DATA_VERSION, DATA_YEAR, CTLG_ID_ST, CTLG_CODE_ST, CTLG_NAME_ST, STATUS_CD, UPDATE_DATE, CREATE_DATE, CREATE_STAFF, UPDATE_STAFF from dip_disease_ctlg_st
+    </sql>
+
+    <select id="selectDipDiseaseCtlgStList" parameterType="DipDiseaseCtlgSt" resultMap="DipDiseaseCtlgStResult">
+        <include refid="selectDipDiseaseCtlgStVo"/>
+        <where>  
+            <if test="serialNo != null  and serialNo != ''"> and SERIAL_NO = #{serialNo}</if>
+            <if test="dataVersion != null  and dataVersion != ''"> and DATA_VERSION = #{dataVersion}</if>
+            <if test="dataYear != null  and dataYear != ''"> and DATA_YEAR = #{dataYear}</if>
+            <if test="ctlgIdSt != null  and ctlgIdSt != ''"> and CTLG_ID_ST = #{ctlgIdSt}</if>
+            <if test="ctlgCodeSt != null  and ctlgCodeSt != ''"> and CTLG_CODE_ST = #{ctlgCodeSt}</if>
+            <if test="ctlgNameSt != null  and ctlgNameSt != ''"> and CTLG_NAME_ST = #{ctlgNameSt}</if>
+            <if test="statusCd != null  and statusCd != ''"> and STATUS_CD = #{statusCd}</if>
+            <if test="updateDate != null "> and UPDATE_DATE = #{updateDate}</if>
+            <if test="createDate != null "> and CREATE_DATE = #{createDate}</if>
+            <if test="createStaff != null "> and CREATE_STAFF = #{createStaff}</if>
+            <if test="updateStaff != null "> and UPDATE_STAFF = #{updateStaff}</if>
+        </where>
+    </select>
+    
+    <select id="selectDipDiseaseCtlgStByCtlgStId" parameterType="Long" resultMap="DipDiseaseCtlgStResult">
+        <include refid="selectDipDiseaseCtlgStVo"/>
+        where CTLG_ST_ID = #{ctlgStId}
+    </select>
+        
+    <insert id="insertDipDiseaseCtlgSt" parameterType="DipDiseaseCtlgSt">
+        insert into dip_disease_ctlg_st
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="ctlgStId != null">CTLG_ST_ID,</if>
+            <if test="serialNo != null">SERIAL_NO,</if>
+            <if test="dataVersion != null">DATA_VERSION,</if>
+            <if test="dataYear != null">DATA_YEAR,</if>
+            <if test="ctlgIdSt != null">CTLG_ID_ST,</if>
+            <if test="ctlgCodeSt != null">CTLG_CODE_ST,</if>
+            <if test="ctlgNameSt != null">CTLG_NAME_ST,</if>
+            <if test="statusCd != null">STATUS_CD,</if>
+            <if test="updateDate != null">UPDATE_DATE,</if>
+            <if test="createDate != null">CREATE_DATE,</if>
+            <if test="createStaff != null">CREATE_STAFF,</if>
+            <if test="updateStaff != null">UPDATE_STAFF,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="ctlgStId != null">#{ctlgStId},</if>
+            <if test="serialNo != null">#{serialNo},</if>
+            <if test="dataVersion != null">#{dataVersion},</if>
+            <if test="dataYear != null">#{dataYear},</if>
+            <if test="ctlgIdSt != null">#{ctlgIdSt},</if>
+            <if test="ctlgCodeSt != null">#{ctlgCodeSt},</if>
+            <if test="ctlgNameSt != null">#{ctlgNameSt},</if>
+            <if test="statusCd != null">#{statusCd},</if>
+            <if test="updateDate != null">#{updateDate},</if>
+            <if test="createDate != null">#{createDate},</if>
+            <if test="createStaff != null">#{createStaff},</if>
+            <if test="updateStaff != null">#{updateStaff},</if>
+         </trim>
+    </insert>
+
+    <update id="updateDipDiseaseCtlgSt" parameterType="DipDiseaseCtlgSt">
+        update dip_disease_ctlg_st
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="serialNo != null">SERIAL_NO = #{serialNo},</if>
+            <if test="dataVersion != null">DATA_VERSION = #{dataVersion},</if>
+            <if test="dataYear != null">DATA_YEAR = #{dataYear},</if>
+            <if test="ctlgIdSt != null">CTLG_ID_ST = #{ctlgIdSt},</if>
+            <if test="ctlgCodeSt != null">CTLG_CODE_ST = #{ctlgCodeSt},</if>
+            <if test="ctlgNameSt != null">CTLG_NAME_ST = #{ctlgNameSt},</if>
+            <if test="statusCd != null">STATUS_CD = #{statusCd},</if>
+            <if test="updateDate != null">UPDATE_DATE = #{updateDate},</if>
+            <if test="createDate != null">CREATE_DATE = #{createDate},</if>
+            <if test="createStaff != null">CREATE_STAFF = #{createStaff},</if>
+            <if test="updateStaff != null">UPDATE_STAFF = #{updateStaff},</if>
+        </trim>
+        where CTLG_ST_ID = #{ctlgStId}
+    </update>
+
+    <delete id="deleteDipDiseaseCtlgStByCtlgStId" parameterType="Long">
+        delete from dip_disease_ctlg_st where CTLG_ST_ID = #{ctlgStId}
+    </delete>
+
+    <delete id="deleteDipDiseaseCtlgStByCtlgStIds" parameterType="String">
+        delete from dip_disease_ctlg_st where CTLG_ST_ID in 
+        <foreach item="ctlgStId" collection="array" open="(" separator="," close=")">
+            #{ctlgStId}
+        </foreach>
+    </delete>
+
+</mapper>

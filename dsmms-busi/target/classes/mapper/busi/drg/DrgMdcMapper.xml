@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.org.dsmms.busi.drg.mapper.DrgMdcMapper">
+    
+    <resultMap type="DrgMdc" id="DrgMdcResult">
+        <result property="drgMdcId"  column="DRG_MDC_ID" />
+        <result property="mdcCode"  column="MDC_CODE" />
+        <result property="mdcName"  column="MDC_NAME" />
+        <result property="isUseDiag"  column="IS_USE_DIAG" />
+        <result property="isUseOper"  column="IS_USE_OPER" />
+        <result property="isUseSex"  column="IS_USE_SEX" />
+        <result property="isUseAge"  column="IS_USE_AGE" />
+        <result property="isUseOngAge"  column="IS_USE_ONG_AGE" />
+        <result property="mdcType"  column="MDC_TYPE" />
+        <result property="mdcRemaek"  column="MDC_REMAEK" />
+        <result property="statusCd"  column="STATUS_CD" />
+        <result property="createStaff"  column="CREATE_STAFF" />
+        <result property="createDate"  column="CREATE_DATE" />
+        <result property="updateDate"  column="UPDATE_DATE" />
+        <result property="updateStaff"  column="UPDATE_STAFF" />
+        <result property="remark"  column="REMARK" />
+    </resultMap>
+
+    <sql id="selectDrgMdcVo">
+        select DRG_MDC_ID, MDC_CODE, MDC_NAME, IS_USE_DIAG, IS_USE_OPER, IS_USE_SEX, IS_USE_AGE, IS_USE_ONG_AGE, MDC_TYPE, MDC_REMAEK, STATUS_CD, CREATE_STAFF, CREATE_DATE, UPDATE_DATE, UPDATE_STAFF, REMARK from drg_mdc
+    </sql>
+
+    <select id="selectDrgMdcList" parameterType="DrgMdc" resultMap="DrgMdcResult">
+        <include refid="selectDrgMdcVo"/>
+        <where>  
+            <if test="mdcCode != null  and mdcCode != ''"> and MDC_CODE = #{mdcCode}</if>
+            <if test="mdcName != null  and mdcName != ''"> and MDC_NAME like concat('%', #{mdcName}, '%')</if>
+            <if test="isUseDiag != null  and isUseDiag != ''"> and IS_USE_DIAG = #{isUseDiag}</if>
+            <if test="isUseOper != null  and isUseOper != ''"> and IS_USE_OPER = #{isUseOper}</if>
+            <if test="isUseSex != null  and isUseSex != ''"> and IS_USE_SEX = #{isUseSex}</if>
+            <if test="isUseAge != null  and isUseAge != ''"> and IS_USE_AGE = #{isUseAge}</if>
+            <if test="isUseOngAge != null  and isUseOngAge != ''"> and IS_USE_ONG_AGE = #{isUseOngAge}</if>
+            <if test="mdcType != null  and mdcType != ''"> and MDC_TYPE = #{mdcType}</if>
+            <if test="mdcRemaek != null  and mdcRemaek != ''"> and MDC_REMAEK = #{mdcRemaek}</if>
+            <if test="statusCd != null  and statusCd != ''"> and STATUS_CD = #{statusCd}</if>
+            <if test="createStaff != null  and createStaff != ''"> and CREATE_STAFF = #{createStaff}</if>
+            <if test="createDate != null "> and CREATE_DATE = #{createDate}</if>
+            <if test="updateDate != null "> and UPDATE_DATE = #{updateDate}</if>
+            <if test="updateStaff != null  and updateStaff != ''"> and UPDATE_STAFF = #{updateStaff}</if>
+            <if test="remark != null  and remark != ''"> and REMARK = #{remark}</if>
+        </where>
+    </select>
+    
+    <select id="selectDrgMdcByDrgMdcId" parameterType="Long" resultMap="DrgMdcResult">
+        <include refid="selectDrgMdcVo"/>
+        where DRG_MDC_ID = #{drgMdcId}
+    </select>
+        
+    <insert id="insertDrgMdc" parameterType="DrgMdc" useGeneratedKeys="true" keyProperty="drgMdcId">
+        insert into drg_mdc
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="mdcCode != null">MDC_CODE,</if>
+            <if test="mdcName != null">MDC_NAME,</if>
+            <if test="isUseDiag != null">IS_USE_DIAG,</if>
+            <if test="isUseOper != null">IS_USE_OPER,</if>
+            <if test="isUseSex != null">IS_USE_SEX,</if>
+            <if test="isUseAge != null">IS_USE_AGE,</if>
+            <if test="isUseOngAge != null">IS_USE_ONG_AGE,</if>
+            <if test="mdcType != null">MDC_TYPE,</if>
+            <if test="mdcRemaek != null">MDC_REMAEK,</if>
+            <if test="statusCd != null and statusCd != ''">STATUS_CD,</if>
+            <if test="createStaff != null">CREATE_STAFF,</if>
+            <if test="createDate != null">CREATE_DATE,</if>
+            <if test="updateDate != null">UPDATE_DATE,</if>
+            <if test="updateStaff != null">UPDATE_STAFF,</if>
+            <if test="remark != null">REMARK,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="mdcCode != null">#{mdcCode},</if>
+            <if test="mdcName != null">#{mdcName},</if>
+            <if test="isUseDiag != null">#{isUseDiag},</if>
+            <if test="isUseOper != null">#{isUseOper},</if>
+            <if test="isUseSex != null">#{isUseSex},</if>
+            <if test="isUseAge != null">#{isUseAge},</if>
+            <if test="isUseOngAge != null">#{isUseOngAge},</if>
+            <if test="mdcType != null">#{mdcType},</if>
+            <if test="mdcRemaek != null">#{mdcRemaek},</if>
+            <if test="statusCd != null and statusCd != ''">#{statusCd},</if>
+            <if test="createStaff != null">#{createStaff},</if>
+            <if test="createDate != null">#{createDate},</if>
+            <if test="updateDate != null">#{updateDate},</if>
+            <if test="updateStaff != null">#{updateStaff},</if>
+            <if test="remark != null">#{REMARK},</if>
+         </trim>
+    </insert>
+
+    <update id="updateDrgMdc" parameterType="DrgMdc">
+        update drg_mdc
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="mdcCode != null">MDC_CODE = #{mdcCode},</if>
+            <if test="mdcName != null">MDC_NAME = #{mdcName},</if>
+            <if test="isUseDiag != null">IS_USE_DIAG = #{isUseDiag},</if>
+            <if test="isUseOper != null">IS_USE_OPER = #{isUseOper},</if>
+            <if test="isUseSex != null">IS_USE_SEX = #{isUseSex},</if>
+            <if test="isUseAge != null">IS_USE_AGE = #{isUseAge},</if>
+            <if test="isUseOngAge != null">IS_USE_ONG_AGE = #{isUseOngAge},</if>
+            <if test="mdcType != null">MDC_TYPE = #{mdcType},</if>
+            <if test="mdcRemaek != null">MDC_REMAEK = #{mdcRemaek},</if>
+            <if test="statusCd != null and statusCd != ''">STATUS_CD = #{statusCd},</if>
+            <if test="createStaff != null">CREATE_STAFF = #{createStaff},</if>
+            <if test="createDate != null">CREATE_DATE = #{createDate},</if>
+            <if test="updateDate != null">UPDATE_DATE = #{updateDate},</if>
+            <if test="updateStaff != null">UPDATE_STAFF = #{updateStaff},</if>
+            <if test="remark != null">REMARK = #{REMARK},</if>
+        </trim>
+        where DRG_MDC_ID = #{drgMdcId}
+    </update>
+
+    <delete id="deleteDrgMdcByDrgMdcId" parameterType="Long">
+        delete from drg_mdc where DRG_MDC_ID = #{drgMdcId}
+    </delete>
+
+    <delete id="deleteDrgMdcByDrgMdcIds" parameterType="String">
+        delete from drg_mdc where DRG_MDC_ID in 
+        <foreach item="drgMdcId" collection="array" open="(" separator="," close=")">
+            #{drgMdcId}
+        </foreach>
+    </delete>
+
+</mapper>

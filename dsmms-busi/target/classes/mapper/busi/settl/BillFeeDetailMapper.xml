@@ -1,0 +1,222 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.org.dsmms.busi.settl.mapper.BillFeeDetailMapper">
+    
+    <resultMap type="BillFeeDetail" id="BillFeeDetailResult">
+        <result property="billFeeDetailId"  column="BILL_FEE_DETAIL_ID" />
+        <result property="patientId"  column="PATIENT_ID" />
+        <result property="visitSn"  column="VISIT_SN" />
+        <result property="TRADENO"  column="TRADENO" />
+        <result property="claimTypeId"  column="CLAIM_TYPE_ID" />
+        <result property="claimTypeName"  column="CLAIM_TYPE_NAME" />
+        <result property="unusualFlag"  column="UNUSUAL_FLAG" />
+        <result property="inPatientTransferFlag"  column="IN_PATIENT_TRANSFER_FLAG" />
+        <result property="hospitalFeeId"  column="HOSPITAL_FEE_ID" />
+        <result property="hospitalFeeName"  column="HOSPITAL_FEE_NAME" />
+        <result property="hospitalOutName"  column="HOSPITAL_OUT_NAME" />
+        <result property="areaId"  column="AREA_ID" />
+        <result property="areaName"  column="AREA_NAME" />
+        <result property="fundTypeId"  column="FUND_TYPE_ID" />
+        <result property="fundTypeName"  column="FUND_TYPE_NAME" />
+        <result property="benefitTypeId"  column="BENEFIT_TYPE_ID" />
+        <result property="benefitTypeName"  column="BENEFIT_TYPE_NAME" />
+        <result property="benefitGroupId"  column="BENEFIT_GROUP_ID" />
+        <result property="benefitGroupName"  column="BENEFIT_GROUP_NAME" />
+        <result property="BILLDATE"  column="BILLDATE" />
+        <result property="billNo"  column="BILL_NO" />
+        <result property="bmiCode"  column="BMI_CODE" />
+        <result property="bmiName"  column="BMI_NAME" />
+        <result property="totalAmount"  column="TOTAL_AMOUNT" />
+        <result property="TCZF"  column="TCZF" />
+        <result property="specifiedDiseases"  column="SPECIFIED_DISEASES" />
+        <result property="wipedMoney"  column="WIPED_MONEY" />
+        <result property="cashPay"  column="CASH_PAY" />
+        <result property="LONGTERM"  column="LONGTERM" />
+        <result property="statusCd"  column="STATUS_CD" />
+        <result property="yyId"  column="YY_ID" />
+        <result property="updateTime"  column="UPDATE_TIME" />
+        <result property="createTime"  column="CREATE_TIME" />
+        <result property="createStaff"  column="CREATE_STAFF" />
+        <result property="updateStaff"  column="UPDATE_STAFF" />
+    </resultMap>
+
+    <sql id="selectBillFeeDetailVo">
+        select BILL_FEE_DETAIL_ID, PATIENT_ID, VISIT_SN, TRADENO, CLAIM_TYPE_ID, CLAIM_TYPE_NAME, UNUSUAL_FLAG, IN_PATIENT_TRANSFER_FLAG, HOSPITAL_FEE_ID, HOSPITAL_FEE_NAME, HOSPITAL_OUT_NAME, AREA_ID, AREA_NAME, FUND_TYPE_ID, FUND_TYPE_NAME, BENEFIT_TYPE_ID, BENEFIT_TYPE_NAME, BENEFIT_GROUP_ID, BENEFIT_GROUP_NAME, BILLDATE, BILL_NO, BMI_CODE, BMI_NAME, TOTAL_AMOUNT, TCZF, SPECIFIED_DISEASES, WIPED_MONEY, CASH_PAY, LONGTERM, STATUS_CD, YY_ID, UPDATE_TIME, CREATE_TIME, CREATE_STAFF, UPDATE_STAFF from bill_fee_detail
+    </sql>
+
+    <select id="selectBillFeeDetailList" parameterType="BillFeeDetail" resultMap="BillFeeDetailResult">
+        <include refid="selectBillFeeDetailVo"/>
+        <where>  
+            <if test="patientId != null  and patientId != ''"> and PATIENT_ID = #{patientId}</if>
+            <if test="visitSn != null  and visitSn != ''"> and VISIT_SN = #{visitSn}</if>
+            <if test="TRADENO != null  and TRADENO != ''"> and TRADENO = #{TRADENO}</if>
+            <if test="claimTypeId != null  and claimTypeId != ''"> and CLAIM_TYPE_ID = #{claimTypeId}</if>
+            <if test="claimTypeName != null  and claimTypeName != ''"> and CLAIM_TYPE_NAME like concat('%', #{claimTypeName}, '%')</if>
+            <if test="unusualFlag != null  and unusualFlag != ''"> and UNUSUAL_FLAG = #{unusualFlag}</if>
+            <if test="inPatientTransferFlag != null  and inPatientTransferFlag != ''"> and IN_PATIENT_TRANSFER_FLAG = #{inPatientTransferFlag}</if>
+            <if test="hospitalFeeId != null  and hospitalFeeId != ''"> and HOSPITAL_FEE_ID = #{hospitalFeeId}</if>
+            <if test="hospitalFeeName != null  and hospitalFeeName != ''"> and HOSPITAL_FEE_NAME like concat('%', #{hospitalFeeName}, '%')</if>
+            <if test="hospitalOutName != null  and hospitalOutName != ''"> and HOSPITAL_OUT_NAME like concat('%', #{hospitalOutName}, '%')</if>
+            <if test="areaId != null  and areaId != ''"> and AREA_ID = #{areaId}</if>
+            <if test="areaName != null  and areaName != ''"> and AREA_NAME like concat('%', #{areaName}, '%')</if>
+            <if test="fundTypeId != null  and fundTypeId != ''"> and FUND_TYPE_ID = #{fundTypeId}</if>
+            <if test="fundTypeName != null  and fundTypeName != ''"> and FUND_TYPE_NAME like concat('%', #{fundTypeName}, '%')</if>
+            <if test="benefitTypeId != null  and benefitTypeId != ''"> and BENEFIT_TYPE_ID = #{benefitTypeId}</if>
+            <if test="benefitTypeName != null  and benefitTypeName != ''"> and BENEFIT_TYPE_NAME like concat('%', #{benefitTypeName}, '%')</if>
+            <if test="benefitGroupId != null  and benefitGroupId != ''"> and BENEFIT_GROUP_ID = #{benefitGroupId}</if>
+            <if test="benefitGroupName != null  and benefitGroupName != ''"> and BENEFIT_GROUP_NAME like concat('%', #{benefitGroupName}, '%')</if>
+            <if test="BILLDATE != null  and BILLDATE != ''"> and BILLDATE = #{BILLDATE}</if>
+            <if test="billNo != null  and billNo != ''"> and BILL_NO = #{billNo}</if>
+            <if test="bmiCode != null  and bmiCode != ''"> and BMI_CODE = #{bmiCode}</if>
+            <if test="bmiName != null  and bmiName != ''"> and BMI_NAME like concat('%', #{bmiName}, '%')</if>
+            <if test="totalAmount != null  and totalAmount != ''"> and TOTAL_AMOUNT = #{totalAmount}</if>
+            <if test="TCZF != null  and TCZF != ''"> and TCZF = #{TCZF}</if>
+            <if test="specifiedDiseases != null  and specifiedDiseases != ''"> and SPECIFIED_DISEASES = #{specifiedDiseases}</if>
+            <if test="wipedMoney != null  and wipedMoney != ''"> and WIPED_MONEY = #{wipedMoney}</if>
+            <if test="cashPay != null  and cashPay != ''"> and CASH_PAY = #{cashPay}</if>
+            <if test="LONGTERM != null  and LONGTERM != ''"> and LONGTERM = #{LONGTERM}</if>
+            <if test="statusCd != null "> and STATUS_CD = #{statusCd}</if>
+            <if test="yyId != null  and yyId != ''"> and YY_ID = #{yyId}</if>
+            <if test="updateTime != null "> and UPDATE_TIME = #{updateTime}</if>
+            <if test="createTime != null "> and CREATE_TIME = #{createTime}</if>
+            <if test="createStaff != null "> and CREATE_STAFF = #{createStaff}</if>
+            <if test="updateStaff != null "> and UPDATE_STAFF = #{updateStaff}</if>
+        </where>
+    </select>
+    
+    <select id="selectBillFeeDetailByBillFeeDetailId" parameterType="Long" resultMap="BillFeeDetailResult">
+        <include refid="selectBillFeeDetailVo"/>
+        where BILL_FEE_DETAIL_ID = #{billFeeDetailId}
+    </select>
+        
+    <insert id="insertBillFeeDetail" parameterType="BillFeeDetail">
+        insert into bill_fee_detail
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="billFeeDetailId != null">BILL_FEE_DETAIL_ID,</if>
+            <if test="patientId != null">PATIENT_ID,</if>
+            <if test="visitSn != null">VISIT_SN,</if>
+            <if test="TRADENO != null">TRADENO,</if>
+            <if test="claimTypeId != null">CLAIM_TYPE_ID,</if>
+            <if test="claimTypeName != null">CLAIM_TYPE_NAME,</if>
+            <if test="unusualFlag != null">UNUSUAL_FLAG,</if>
+            <if test="inPatientTransferFlag != null">IN_PATIENT_TRANSFER_FLAG,</if>
+            <if test="hospitalFeeId != null">HOSPITAL_FEE_ID,</if>
+            <if test="hospitalFeeName != null">HOSPITAL_FEE_NAME,</if>
+            <if test="hospitalOutName != null">HOSPITAL_OUT_NAME,</if>
+            <if test="areaId != null">AREA_ID,</if>
+            <if test="areaName != null">AREA_NAME,</if>
+            <if test="fundTypeId != null">FUND_TYPE_ID,</if>
+            <if test="fundTypeName != null">FUND_TYPE_NAME,</if>
+            <if test="benefitTypeId != null">BENEFIT_TYPE_ID,</if>
+            <if test="benefitTypeName != null">BENEFIT_TYPE_NAME,</if>
+            <if test="benefitGroupId != null">BENEFIT_GROUP_ID,</if>
+            <if test="benefitGroupName != null">BENEFIT_GROUP_NAME,</if>
+            <if test="BILLDATE != null">BILLDATE,</if>
+            <if test="billNo != null">BILL_NO,</if>
+            <if test="bmiCode != null">BMI_CODE,</if>
+            <if test="bmiName != null">BMI_NAME,</if>
+            <if test="totalAmount != null">TOTAL_AMOUNT,</if>
+            <if test="TCZF != null">TCZF,</if>
+            <if test="specifiedDiseases != null">SPECIFIED_DISEASES,</if>
+            <if test="wipedMoney != null">WIPED_MONEY,</if>
+            <if test="cashPay != null">CASH_PAY,</if>
+            <if test="LONGTERM != null">LONGTERM,</if>
+            <if test="statusCd != null">STATUS_CD,</if>
+            <if test="yyId != null">YY_ID,</if>
+            <if test="updateTime != null">UPDATE_TIME,</if>
+            <if test="createTime != null">CREATE_TIME,</if>
+            <if test="createStaff != null">CREATE_STAFF,</if>
+            <if test="updateStaff != null">UPDATE_STAFF,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="billFeeDetailId != null">#{billFeeDetailId},</if>
+            <if test="patientId != null">#{patientId},</if>
+            <if test="visitSn != null">#{visitSn},</if>
+            <if test="TRADENO != null">#{TRADENO},</if>
+            <if test="claimTypeId != null">#{claimTypeId},</if>
+            <if test="claimTypeName != null">#{claimTypeName},</if>
+            <if test="unusualFlag != null">#{unusualFlag},</if>
+            <if test="inPatientTransferFlag != null">#{inPatientTransferFlag},</if>
+            <if test="hospitalFeeId != null">#{hospitalFeeId},</if>
+            <if test="hospitalFeeName != null">#{hospitalFeeName},</if>
+            <if test="hospitalOutName != null">#{hospitalOutName},</if>
+            <if test="areaId != null">#{areaId},</if>
+            <if test="areaName != null">#{areaName},</if>
+            <if test="fundTypeId != null">#{fundTypeId},</if>
+            <if test="fundTypeName != null">#{fundTypeName},</if>
+            <if test="benefitTypeId != null">#{benefitTypeId},</if>
+            <if test="benefitTypeName != null">#{benefitTypeName},</if>
+            <if test="benefitGroupId != null">#{benefitGroupId},</if>
+            <if test="benefitGroupName != null">#{benefitGroupName},</if>
+            <if test="BILLDATE != null">#{BILLDATE},</if>
+            <if test="billNo != null">#{billNo},</if>
+            <if test="bmiCode != null">#{bmiCode},</if>
+            <if test="bmiName != null">#{bmiName},</if>
+            <if test="totalAmount != null">#{totalAmount},</if>
+            <if test="TCZF != null">#{TCZF},</if>
+            <if test="specifiedDiseases != null">#{specifiedDiseases},</if>
+            <if test="wipedMoney != null">#{wipedMoney},</if>
+            <if test="cashPay != null">#{cashPay},</if>
+            <if test="LONGTERM != null">#{LONGTERM},</if>
+            <if test="statusCd != null">#{statusCd},</if>
+            <if test="yyId != null">#{yyId},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="createStaff != null">#{createStaff},</if>
+            <if test="updateStaff != null">#{updateStaff},</if>
+         </trim>
+    </insert>
+
+    <update id="updateBillFeeDetail" parameterType="BillFeeDetail">
+        update bill_fee_detail
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="patientId != null">PATIENT_ID = #{patientId},</if>
+            <if test="visitSn != null">VISIT_SN = #{visitSn},</if>
+            <if test="TRADENO != null">TRADENO = #{TRADENO},</if>
+            <if test="claimTypeId != null">CLAIM_TYPE_ID = #{claimTypeId},</if>
+            <if test="claimTypeName != null">CLAIM_TYPE_NAME = #{claimTypeName},</if>
+            <if test="unusualFlag != null">UNUSUAL_FLAG = #{unusualFlag},</if>
+            <if test="inPatientTransferFlag != null">IN_PATIENT_TRANSFER_FLAG = #{inPatientTransferFlag},</if>
+            <if test="hospitalFeeId != null">HOSPITAL_FEE_ID = #{hospitalFeeId},</if>
+            <if test="hospitalFeeName != null">HOSPITAL_FEE_NAME = #{hospitalFeeName},</if>
+            <if test="hospitalOutName != null">HOSPITAL_OUT_NAME = #{hospitalOutName},</if>
+            <if test="areaId != null">AREA_ID = #{areaId},</if>
+            <if test="areaName != null">AREA_NAME = #{areaName},</if>
+            <if test="fundTypeId != null">FUND_TYPE_ID = #{fundTypeId},</if>
+            <if test="fundTypeName != null">FUND_TYPE_NAME = #{fundTypeName},</if>
+            <if test="benefitTypeId != null">BENEFIT_TYPE_ID = #{benefitTypeId},</if>
+            <if test="benefitTypeName != null">BENEFIT_TYPE_NAME = #{benefitTypeName},</if>
+            <if test="benefitGroupId != null">BENEFIT_GROUP_ID = #{benefitGroupId},</if>
+            <if test="benefitGroupName != null">BENEFIT_GROUP_NAME = #{benefitGroupName},</if>
+            <if test="BILLDATE != null">BILLDATE = #{BILLDATE},</if>
+            <if test="billNo != null">BILL_NO = #{billNo},</if>
+            <if test="bmiCode != null">BMI_CODE = #{bmiCode},</if>
+            <if test="bmiName != null">BMI_NAME = #{bmiName},</if>
+            <if test="totalAmount != null">TOTAL_AMOUNT = #{totalAmount},</if>
+            <if test="TCZF != null">TCZF = #{TCZF},</if>
+            <if test="specifiedDiseases != null">SPECIFIED_DISEASES = #{specifiedDiseases},</if>
+            <if test="wipedMoney != null">WIPED_MONEY = #{wipedMoney},</if>
+            <if test="cashPay != null">CASH_PAY = #{cashPay},</if>
+            <if test="LONGTERM != null">LONGTERM = #{LONGTERM},</if>
+            <if test="statusCd != null">STATUS_CD = #{statusCd},</if>
+            <if test="yyId != null">YY_ID = #{yyId},</if>
+            <if test="updateTime != null">UPDATE_TIME = #{updateTime},</if>
+            <if test="createTime != null">CREATE_TIME = #{createTime},</if>
+            <if test="createStaff != null">CREATE_STAFF = #{createStaff},</if>
+            <if test="updateStaff != null">UPDATE_STAFF = #{updateStaff},</if>
+        </trim>
+        where BILL_FEE_DETAIL_ID = #{billFeeDetailId}
+    </update>
+
+    <delete id="deleteBillFeeDetailByBillFeeDetailId" parameterType="Long">
+        delete from bill_fee_detail where BILL_FEE_DETAIL_ID = #{billFeeDetailId}
+    </delete>
+
+    <delete id="deleteBillFeeDetailByBillFeeDetailIds" parameterType="String">
+        delete from bill_fee_detail where BILL_FEE_DETAIL_ID in 
+        <foreach item="billFeeDetailId" collection="array" open="(" separator="," close=")">
+            #{billFeeDetailId}
+        </foreach>
+    </delete>
+
+</mapper>

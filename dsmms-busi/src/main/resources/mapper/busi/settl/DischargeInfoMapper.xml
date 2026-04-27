@@ -1,0 +1,177 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.org.dsmms.busi.settl.mapper.DischargeInfoMapper">
+    
+    <resultMap type="DischargeInfo" id="DischargeInfoResult">
+        <result property="dischargeInfoId"  column="DISCHARGE_INFO_ID" />
+        <result property="patientId"  column="PATIENT_ID" />
+        <result property="visitSn"  column="VISIT_SN" />
+        <result property="medicalRecordNo"  column="MEDICAL_RECORD_NO" />
+        <result property="inpatientNo"  column="INPATIENT_NO" />
+        <result property="hospitalizationTimes"  column="HOSPITALIZATION_TIMES" />
+        <result property="recordSn"  column="RECORD_SN" />
+        <result property="recordDatetime"  column="RECORD_DATETIME" />
+        <result property="admissionDatetime"  column="ADMISSION_DATETIME" />
+        <result property="dischargeOrder"  column="DISCHARGE_ORDER" />
+        <result property="dischargeDatetime"  column="DISCHARGE_DATETIME" />
+        <result property="lengthOfStay"  column="LENGTH_OF_STAY" />
+        <result property="kpsScore"  column="KPS_SCORE" />
+        <result property="ecogScore"  column="ECOG_SCORE" />
+        <result property="recordText"  column="RECORD_TEXT" />
+        <result property="admissionCondition"  column="ADMISSION_CONDITION" />
+        <result property="treatmentInfo"  column="TREATMENT_INFO" />
+        <result property="dischargeCondition"  column="DISCHARGE_CONDITION" />
+        <result property="extendData1"  column="EXTEND_DATA1" />
+        <result property="extendData2"  column="EXTEND_DATA2" />
+        <result property="statusCd"  column="STATUS_CD" />
+        <result property="yyId"  column="YY_ID" />
+        <result property="updateTime"  column="UPDATE_TIME" />
+        <result property="createTime"  column="CREATE_TIME" />
+        <result property="createStaff"  column="CREATE_STAFF" />
+        <result property="updateStaff"  column="UPDATE_STAFF" />
+    </resultMap>
+
+    <sql id="selectDischargeInfoVo">
+        select DISCHARGE_INFO_ID, PATIENT_ID, VISIT_SN, MEDICAL_RECORD_NO, INPATIENT_NO, HOSPITALIZATION_TIMES, RECORD_SN, RECORD_DATETIME, ADMISSION_DATETIME, DISCHARGE_ORDER, DISCHARGE_DATETIME, LENGTH_OF_STAY, KPS_SCORE, ECOG_SCORE, RECORD_TEXT, ADMISSION_CONDITION, TREATMENT_INFO, DISCHARGE_CONDITION, EXTEND_DATA1, EXTEND_DATA2, STATUS_CD, YY_ID, UPDATE_TIME, CREATE_TIME, CREATE_STAFF, UPDATE_STAFF from discharge_info
+    </sql>
+
+    <select id="selectDischargeInfoList" parameterType="DischargeInfo" resultMap="DischargeInfoResult">
+        <include refid="selectDischargeInfoVo"/>
+        <where>  
+            <if test="patientId != null  and patientId != ''"> and PATIENT_ID = #{patientId}</if>
+            <if test="visitSn != null  and visitSn != ''"> and VISIT_SN = #{visitSn}</if>
+            <if test="medicalRecordNo != null  and medicalRecordNo != ''"> and MEDICAL_RECORD_NO = #{medicalRecordNo}</if>
+            <if test="inpatientNo != null  and inpatientNo != ''"> and INPATIENT_NO = #{inpatientNo}</if>
+            <if test="hospitalizationTimes != null  and hospitalizationTimes != ''"> and HOSPITALIZATION_TIMES = #{hospitalizationTimes}</if>
+            <if test="recordSn != null  and recordSn != ''"> and RECORD_SN = #{recordSn}</if>
+            <if test="recordDatetime != null "> and RECORD_DATETIME = #{recordDatetime}</if>
+            <if test="admissionDatetime != null "> and ADMISSION_DATETIME = #{admissionDatetime}</if>
+            <if test="dischargeOrder != null  and dischargeOrder != ''"> and DISCHARGE_ORDER = #{dischargeOrder}</if>
+            <if test="dischargeDatetime != null "> and DISCHARGE_DATETIME = #{dischargeDatetime}</if>
+            <if test="lengthOfStay != null "> and LENGTH_OF_STAY = #{lengthOfStay}</if>
+            <if test="kpsScore != null  and kpsScore != ''"> and KPS_SCORE = #{kpsScore}</if>
+            <if test="ecogScore != null  and ecogScore != ''"> and ECOG_SCORE = #{ecogScore}</if>
+            <if test="recordText != null  and recordText != ''"> and RECORD_TEXT = #{recordText}</if>
+            <if test="admissionCondition != null  and admissionCondition != ''"> and ADMISSION_CONDITION = #{admissionCondition}</if>
+            <if test="treatmentInfo != null  and treatmentInfo != ''"> and TREATMENT_INFO = #{treatmentInfo}</if>
+            <if test="dischargeCondition != null  and dischargeCondition != ''"> and DISCHARGE_CONDITION = #{dischargeCondition}</if>
+            <if test="extendData1 != null  and extendData1 != ''"> and EXTEND_DATA1 = #{extendData1}</if>
+            <if test="extendData2 != null  and extendData2 != ''"> and EXTEND_DATA2 = #{extendData2}</if>
+            <if test="statusCd != null "> and STATUS_CD = #{statusCd}</if>
+            <if test="yyId != null  and yyId != ''"> and YY_ID = #{yyId}</if>
+            <if test="updateTime != null "> and UPDATE_TIME = #{updateTime}</if>
+            <if test="createTime != null "> and CREATE_TIME = #{createTime}</if>
+            <if test="createStaff != null "> and CREATE_STAFF = #{createStaff}</if>
+            <if test="updateStaff != null "> and UPDATE_STAFF = #{updateStaff}</if>
+        </where>
+    </select>
+    
+    <select id="selectDischargeInfoByDischargeInfoId" parameterType="Long" resultMap="DischargeInfoResult">
+        <include refid="selectDischargeInfoVo"/>
+        where DISCHARGE_INFO_ID = #{dischargeInfoId}
+    </select>
+        
+    <insert id="insertDischargeInfo" parameterType="DischargeInfo">
+        insert into discharge_info
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="dischargeInfoId != null">DISCHARGE_INFO_ID,</if>
+            <if test="patientId != null">PATIENT_ID,</if>
+            <if test="visitSn != null">VISIT_SN,</if>
+            <if test="medicalRecordNo != null">MEDICAL_RECORD_NO,</if>
+            <if test="inpatientNo != null">INPATIENT_NO,</if>
+            <if test="hospitalizationTimes != null">HOSPITALIZATION_TIMES,</if>
+            <if test="recordSn != null">RECORD_SN,</if>
+            <if test="recordDatetime != null">RECORD_DATETIME,</if>
+            <if test="admissionDatetime != null">ADMISSION_DATETIME,</if>
+            <if test="dischargeOrder != null">DISCHARGE_ORDER,</if>
+            <if test="dischargeDatetime != null">DISCHARGE_DATETIME,</if>
+            <if test="lengthOfStay != null">LENGTH_OF_STAY,</if>
+            <if test="kpsScore != null">KPS_SCORE,</if>
+            <if test="ecogScore != null">ECOG_SCORE,</if>
+            <if test="recordText != null">RECORD_TEXT,</if>
+            <if test="admissionCondition != null">ADMISSION_CONDITION,</if>
+            <if test="treatmentInfo != null">TREATMENT_INFO,</if>
+            <if test="dischargeCondition != null">DISCHARGE_CONDITION,</if>
+            <if test="extendData1 != null">EXTEND_DATA1,</if>
+            <if test="extendData2 != null">EXTEND_DATA2,</if>
+            <if test="statusCd != null">STATUS_CD,</if>
+            <if test="yyId != null">YY_ID,</if>
+            <if test="updateTime != null">UPDATE_TIME,</if>
+            <if test="createTime != null">CREATE_TIME,</if>
+            <if test="createStaff != null">CREATE_STAFF,</if>
+            <if test="updateStaff != null">UPDATE_STAFF,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="dischargeInfoId != null">#{dischargeInfoId},</if>
+            <if test="patientId != null">#{patientId},</if>
+            <if test="visitSn != null">#{visitSn},</if>
+            <if test="medicalRecordNo != null">#{medicalRecordNo},</if>
+            <if test="inpatientNo != null">#{inpatientNo},</if>
+            <if test="hospitalizationTimes != null">#{hospitalizationTimes},</if>
+            <if test="recordSn != null">#{recordSn},</if>
+            <if test="recordDatetime != null">#{recordDatetime},</if>
+            <if test="admissionDatetime != null">#{admissionDatetime},</if>
+            <if test="dischargeOrder != null">#{dischargeOrder},</if>
+            <if test="dischargeDatetime != null">#{dischargeDatetime},</if>
+            <if test="lengthOfStay != null">#{lengthOfStay},</if>
+            <if test="kpsScore != null">#{kpsScore},</if>
+            <if test="ecogScore != null">#{ecogScore},</if>
+            <if test="recordText != null">#{recordText},</if>
+            <if test="admissionCondition != null">#{admissionCondition},</if>
+            <if test="treatmentInfo != null">#{treatmentInfo},</if>
+            <if test="dischargeCondition != null">#{dischargeCondition},</if>
+            <if test="extendData1 != null">#{extendData1},</if>
+            <if test="extendData2 != null">#{extendData2},</if>
+            <if test="statusCd != null">#{statusCd},</if>
+            <if test="yyId != null">#{yyId},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="createStaff != null">#{createStaff},</if>
+            <if test="updateStaff != null">#{updateStaff},</if>
+         </trim>
+    </insert>
+
+    <update id="updateDischargeInfo" parameterType="DischargeInfo">
+        update discharge_info
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="patientId != null">PATIENT_ID = #{patientId},</if>
+            <if test="visitSn != null">VISIT_SN = #{visitSn},</if>
+            <if test="medicalRecordNo != null">MEDICAL_RECORD_NO = #{medicalRecordNo},</if>
+            <if test="inpatientNo != null">INPATIENT_NO = #{inpatientNo},</if>
+            <if test="hospitalizationTimes != null">HOSPITALIZATION_TIMES = #{hospitalizationTimes},</if>
+            <if test="recordSn != null">RECORD_SN = #{recordSn},</if>
+            <if test="recordDatetime != null">RECORD_DATETIME = #{recordDatetime},</if>
+            <if test="admissionDatetime != null">ADMISSION_DATETIME = #{admissionDatetime},</if>
+            <if test="dischargeOrder != null">DISCHARGE_ORDER = #{dischargeOrder},</if>
+            <if test="dischargeDatetime != null">DISCHARGE_DATETIME = #{dischargeDatetime},</if>
+            <if test="lengthOfStay != null">LENGTH_OF_STAY = #{lengthOfStay},</if>
+            <if test="kpsScore != null">KPS_SCORE = #{kpsScore},</if>
+            <if test="ecogScore != null">ECOG_SCORE = #{ecogScore},</if>
+            <if test="recordText != null">RECORD_TEXT = #{recordText},</if>
+            <if test="admissionCondition != null">ADMISSION_CONDITION = #{admissionCondition},</if>
+            <if test="treatmentInfo != null">TREATMENT_INFO = #{treatmentInfo},</if>
+            <if test="dischargeCondition != null">DISCHARGE_CONDITION = #{dischargeCondition},</if>
+            <if test="extendData1 != null">EXTEND_DATA1 = #{extendData1},</if>
+            <if test="extendData2 != null">EXTEND_DATA2 = #{extendData2},</if>
+            <if test="statusCd != null">STATUS_CD = #{statusCd},</if>
+            <if test="yyId != null">YY_ID = #{yyId},</if>
+            <if test="updateTime != null">UPDATE_TIME = #{updateTime},</if>
+            <if test="createTime != null">CREATE_TIME = #{createTime},</if>
+            <if test="createStaff != null">CREATE_STAFF = #{createStaff},</if>
+            <if test="updateStaff != null">UPDATE_STAFF = #{updateStaff},</if>
+        </trim>
+        where DISCHARGE_INFO_ID = #{dischargeInfoId}
+    </update>
+
+    <delete id="deleteDischargeInfoByDischargeInfoId" parameterType="Long">
+        delete from discharge_info where DISCHARGE_INFO_ID = #{dischargeInfoId}
+    </delete>
+
+    <delete id="deleteDischargeInfoByDischargeInfoIds" parameterType="String">
+        delete from discharge_info where DISCHARGE_INFO_ID in 
+        <foreach item="dischargeInfoId" collection="array" open="(" separator="," close=")">
+            #{dischargeInfoId}
+        </foreach>
+    </delete>
+
+</mapper>

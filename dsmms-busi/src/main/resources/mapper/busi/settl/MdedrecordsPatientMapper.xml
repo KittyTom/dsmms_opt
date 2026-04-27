@@ -1,0 +1,277 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.org.dsmms.busi.settl.mapper.MdedrecordsPatientMapper">
+
+    <resultMap type="MdedrecordsPatient" id="MdedrecordsPatientResult">
+        <result property="mdedrecordsPatientId"  column="MDEDRECORDS_PATIENT_ID" />
+        <result property="mdedrecordsInfoId"  column="MDEDRECORDS_INFO_ID" />
+        <result property="AAZ217"  column="AAZ217" />
+        <result property="inHospTimes"  column="IN_HOSP_TIMES" />
+        <result property="healthCardId"  column="HEALTH_CARD_ID" />
+        <result property="healthCardNo"  column="HEALTH_CARD_NO" />
+        <result property="payMode"  column="PAY_MODE" />
+        <result property="payModeCode"  column="PAY_MODE_CODE" />
+        <result property="patientName"  column="PATIENT_NAME" />
+        <result property="GENDER"  column="GENDER" />
+        <result property="BIRTHDAY"  column="BIRTHDAY" />
+        <result property="AGE"  column="AGE" />
+        <result property="NATIONALITY"  column="NATIONALITY" />
+        <result property="MARRIAGE"  column="MARRIAGE" />
+        <result property="OCCUPATION"  column="OCCUPATION" />
+        <result property="NATION"  column="NATION" />
+        <result property="nationCode"  column="NATION_CODE" />
+        <result property="certType"  column="CERT_TYPE" />
+        <result property="certNumber"  column="CERT_NUMBER" />
+        <result property="birthAddr"  column="BIRTH_ADDR" />
+        <result property="nativeProvince"  column="NATIVE_PROVINCE" />
+        <result property="residentAddr"  column="RESIDENT_ADDR" />
+        <result property="residentPostCode"  column="RESIDENT_POST_CODE" />
+        <result property="liveAddr"  column="LIVE_ADDR" />
+        <result property="livePhone"  column="LIVE_PHONE" />
+        <result property="livePostCode"  column="LIVE_POST_CODE" />
+        <result property="workUnitAddr"  column="WORK_UNIT_ADDR" />
+        <result property="workUnitPhone"  column="WORK_UNIT_PHONE" />
+        <result property="workUnitPostCode"  column="WORK_UNIT_POST_CODE" />
+        <result property="contactName"  column="CONTACT_NAME" />
+        <result property="contactRel"  column="CONTACT_REL" />
+        <result property="contactAddr"  column="CONTACT_ADDR" />
+        <result property="contactPhone"  column="CONTACT_PHONE" />
+        <result property="ALLERGIES"  column="ALLERGIES" />
+        <result property="allergiesMedicine"  column="ALLERGIES_MEDICINE" />
+        <result property="AUTOPSY"  column="AUTOPSY" />
+        <result property="aboBloodType"  column="ABO_BLOOD_TYPE" />
+        <result property="aboBloodCode"  column="ABO_BLOOD_CODE" />
+        <result property="rhBloodType"  column="RH_BLOOD_TYPE" />
+        <result property="rhBloodCode"  column="RH_BLOOD_CODE" />
+        <result property="createDate"  column="CREATE_DATE" />
+        <result property="statusDate"  column="STATUS_DATE" />
+        <result property="updateDate"  column="UPDATE_DATE" />
+        <result property="createStaff"  column="CREATE_STAFF" />
+        <result property="updateStaff"  column="UPDATE_STAFF" />
+
+    </resultMap>
+
+    <sql id="selectMdedrecordsPatientVo">
+        select MDEDRECORDS_PATIENT_ID, MDEDRECORDS_INFO_ID, AAZ217, IN_HOSP_TIMES, HEALTH_CARD_ID, HEALTH_CARD_NO, PAY_MODE, PAY_MODE_CODE, PATIENT_NAME, GENDER, BIRTHDAY, AGE, NATIONALITY, MARRIAGE, OCCUPATION, NATION, NATION_CODE, CERT_TYPE, CERT_NUMBER, BIRTH_ADDR, NATIVE_PROVINCE, RESIDENT_ADDR, RESIDENT_POST_CODE, LIVE_ADDR, LIVE_PHONE, LIVE_POST_CODE, WORK_UNIT_ADDR, WORK_UNIT_PHONE, WORK_UNIT_POST_CODE, CONTACT_NAME, CONTACT_REL, CONTACT_ADDR, CONTACT_PHONE, ALLERGIES, ALLERGIES_MEDICINE, AUTOPSY, ABO_BLOOD_TYPE, ABO_BLOOD_CODE, RH_BLOOD_TYPE, RH_BLOOD_CODE, CREATE_DATE, STATUS_DATE, UPDATE_DATE, CREATE_STAFF, UPDATE_STAFF, REMARK from mdedrecords_patient
+    </sql>
+
+    <select id="selectMdedrecordsPatientList" parameterType="MdedrecordsPatient" resultMap="MdedrecordsPatientResult">
+        <include refid="selectMdedrecordsPatientVo"/>
+        <where>
+            <if test="mdedrecordsInfoId != null "> and MDEDRECORDS_INFO_ID = #{mdedrecordsInfoId}</if>
+            <if test="AAZ217 != null  and AAZ217 != ''"> and AAZ217 = #{AAZ217}</if>
+            <if test="inHospTimes != null "> and IN_HOSP_TIMES = #{inHospTimes}</if>
+            <if test="healthCardId != null  and healthCardId != ''"> and HEALTH_CARD_ID = #{healthCardId}</if>
+            <if test="healthCardNo != null  and healthCardNo != ''"> and HEALTH_CARD_NO = #{healthCardNo}</if>
+            <if test="payMode != null  and payMode != ''"> and PAY_MODE = #{payMode}</if>
+            <if test="payModeCode != null  and payModeCode != ''"> and PAY_MODE_CODE = #{payModeCode}</if>
+            <if test="patientName != null  and patientName != ''"> and PATIENT_NAME like concat('%', #{patientName}, '%')</if>
+            <if test="GENDER != null  and GENDER != ''"> and GENDER = #{GENDER}</if>
+            <if test="BIRTHDAY != null "> and BIRTHDAY = #{BIRTHDAY}</if>
+            <if test="AGE != null "> and AGE = #{AGE}</if>
+            <if test="NATIONALITY != null  and NATIONALITY != ''"> and NATIONALITY = #{NATIONALITY}</if>
+            <if test="MARRIAGE != null  and MARRIAGE != ''"> and MARRIAGE = #{MARRIAGE}</if>
+            <if test="OCCUPATION != null  and OCCUPATION != ''"> and OCCUPATION = #{OCCUPATION}</if>
+            <if test="NATION != null  and NATION != ''"> and NATION = #{NATION}</if>
+            <if test="nationCode != null  and nationCode != ''"> and NATION_CODE = #{nationCode}</if>
+            <if test="certType != null  and certType != ''"> and CERT_TYPE = #{certType}</if>
+            <if test="certNumber != null  and certNumber != ''"> and CERT_NUMBER = #{certNumber}</if>
+            <if test="birthAddr != null  and birthAddr != ''"> and BIRTH_ADDR = #{birthAddr}</if>
+            <if test="nativeProvince != null  and nativeProvince != ''"> and NATIVE_PROVINCE = #{nativeProvince}</if>
+            <if test="residentAddr != null  and residentAddr != ''"> and RESIDENT_ADDR = #{residentAddr}</if>
+            <if test="residentPostCode != null  and residentPostCode != ''"> and RESIDENT_POST_CODE = #{residentPostCode}</if>
+            <if test="liveAddr != null  and liveAddr != ''"> and LIVE_ADDR = #{liveAddr}</if>
+            <if test="livePhone != null  and livePhone != ''"> and LIVE_PHONE = #{livePhone}</if>
+            <if test="livePostCode != null  and livePostCode != ''"> and LIVE_POST_CODE = #{livePostCode}</if>
+            <if test="workUnitAddr != null  and workUnitAddr != ''"> and WORK_UNIT_ADDR = #{workUnitAddr}</if>
+            <if test="workUnitPhone != null  and workUnitPhone != ''"> and WORK_UNIT_PHONE = #{workUnitPhone}</if>
+            <if test="workUnitPostCode != null  and workUnitPostCode != ''"> and WORK_UNIT_POST_CODE = #{workUnitPostCode}</if>
+            <if test="contactName != null  and contactName != ''"> and CONTACT_NAME like concat('%', #{contactName}, '%')</if>
+            <if test="contactRel != null  and contactRel != ''"> and CONTACT_REL = #{contactRel}</if>
+            <if test="contactAddr != null  and contactAddr != ''"> and CONTACT_ADDR = #{contactAddr}</if>
+            <if test="contactPhone != null  and contactPhone != ''"> and CONTACT_PHONE = #{contactPhone}</if>
+            <if test="ALLERGIES != null  and ALLERGIES != ''"> and ALLERGIES = #{ALLERGIES}</if>
+            <if test="allergiesMedicine != null  and allergiesMedicine != ''"> and ALLERGIES_MEDICINE = #{allergiesMedicine}</if>
+            <if test="AUTOPSY != null  and AUTOPSY != ''"> and AUTOPSY = #{AUTOPSY}</if>
+            <if test="aboBloodType != null  and aboBloodType != ''"> and ABO_BLOOD_TYPE = #{aboBloodType}</if>
+            <if test="aboBloodCode != null  and aboBloodCode != ''"> and ABO_BLOOD_CODE = #{aboBloodCode}</if>
+            <if test="rhBloodType != null  and rhBloodType != ''"> and RH_BLOOD_TYPE = #{rhBloodType}</if>
+            <if test="rhBloodCode != null  and rhBloodCode != ''"> and RH_BLOOD_CODE = #{rhBloodCode}</if>
+            <if test="createDate != null "> and CREATE_DATE = #{createDate}</if>
+            <if test="statusDate != null "> and STATUS_DATE = #{statusDate}</if>
+            <if test="updateDate != null "> and UPDATE_DATE = #{updateDate}</if>
+            <if test="createStaff != null "> and CREATE_STAFF = #{createStaff}</if>
+            <if test="updateStaff != null "> and UPDATE_STAFF = #{updateStaff}</if>
+            <if test="remark != null  and remark != ''"> and REMARK = #{remark}</if>
+        </where>
+    </select>
+
+    <select id="selectMdedrecordsPatientByMdedrecordsPatientId" parameterType="Long" resultMap="MdedrecordsPatientResult">
+        <include refid="selectMdedrecordsPatientVo"/>
+        where MDEDRECORDS_PATIENT_ID = #{mdedrecordsPatientId}
+    </select>
+
+    <insert id="insertMdedrecordsPatient" parameterType="MdedrecordsPatient">
+        insert into mdedrecords_patient
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="mdedrecordsPatientId != null">MDEDRECORDS_PATIENT_ID,</if>
+            <if test="mdedrecordsInfoId != null">MDEDRECORDS_INFO_ID,</if>
+            <if test="AAZ217 != null">AAZ217,</if>
+            <if test="inHospTimes != null">IN_HOSP_TIMES,</if>
+            <if test="healthCardId != null">HEALTH_CARD_ID,</if>
+            <if test="healthCardNo != null">HEALTH_CARD_NO,</if>
+            <if test="payMode != null">PAY_MODE,</if>
+            <if test="payModeCode != null">PAY_MODE_CODE,</if>
+            <if test="patientName != null">PATIENT_NAME,</if>
+            <if test="GENDER != null">GENDER,</if>
+            <if test="BIRTHDAY != null">BIRTHDAY,</if>
+            <if test="AGE != null">AGE,</if>
+            <if test="NATIONALITY != null">NATIONALITY,</if>
+            <if test="MARRIAGE != null">MARRIAGE,</if>
+            <if test="OCCUPATION != null">OCCUPATION,</if>
+            <if test="NATION != null">NATION,</if>
+            <if test="nationCode != null">NATION_CODE,</if>
+            <if test="certType != null">CERT_TYPE,</if>
+            <if test="certNumber != null">CERT_NUMBER,</if>
+            <if test="birthAddr != null">BIRTH_ADDR,</if>
+            <if test="nativeProvince != null">NATIVE_PROVINCE,</if>
+            <if test="residentAddr != null">RESIDENT_ADDR,</if>
+            <if test="residentPostCode != null">RESIDENT_POST_CODE,</if>
+            <if test="liveAddr != null">LIVE_ADDR,</if>
+            <if test="livePhone != null">LIVE_PHONE,</if>
+            <if test="livePostCode != null">LIVE_POST_CODE,</if>
+            <if test="workUnitAddr != null">WORK_UNIT_ADDR,</if>
+            <if test="workUnitPhone != null">WORK_UNIT_PHONE,</if>
+            <if test="workUnitPostCode != null">WORK_UNIT_POST_CODE,</if>
+            <if test="contactName != null">CONTACT_NAME,</if>
+            <if test="contactRel != null">CONTACT_REL,</if>
+            <if test="contactAddr != null">CONTACT_ADDR,</if>
+            <if test="contactPhone != null">CONTACT_PHONE,</if>
+            <if test="ALLERGIES != null">ALLERGIES,</if>
+            <if test="allergiesMedicine != null">ALLERGIES_MEDICINE,</if>
+            <if test="AUTOPSY != null">AUTOPSY,</if>
+            <if test="aboBloodType != null">ABO_BLOOD_TYPE,</if>
+            <if test="aboBloodCode != null">ABO_BLOOD_CODE,</if>
+            <if test="rhBloodType != null">RH_BLOOD_TYPE,</if>
+            <if test="rhBloodCode != null">RH_BLOOD_CODE,</if>
+            <if test="createDate != null">CREATE_DATE,</if>
+            <if test="statusDate != null">STATUS_DATE,</if>
+            <if test="updateDate != null">UPDATE_DATE,</if>
+            <if test="createStaff != null">CREATE_STAFF,</if>
+            <if test="updateStaff != null">UPDATE_STAFF,</if>
+            <if test="remark != null">REMARK,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="mdedrecordsPatientId != null">#{mdedrecordsPatientId},</if>
+            <if test="mdedrecordsInfoId != null">#{mdedrecordsInfoId},</if>
+            <if test="AAZ217 != null">#{AAZ217},</if>
+            <if test="inHospTimes != null">#{inHospTimes},</if>
+            <if test="healthCardId != null">#{healthCardId},</if>
+            <if test="healthCardNo != null">#{healthCardNo},</if>
+            <if test="payMode != null">#{payMode},</if>
+            <if test="payModeCode != null">#{payModeCode},</if>
+            <if test="patientName != null">#{patientName},</if>
+            <if test="GENDER != null">#{GENDER},</if>
+            <if test="BIRTHDAY != null">#{BIRTHDAY},</if>
+            <if test="AGE != null">#{AGE},</if>
+            <if test="NATIONALITY != null">#{NATIONALITY},</if>
+            <if test="MARRIAGE != null">#{MARRIAGE},</if>
+            <if test="OCCUPATION != null">#{OCCUPATION},</if>
+            <if test="NATION != null">#{NATION},</if>
+            <if test="nationCode != null">#{nationCode},</if>
+            <if test="certType != null">#{certType},</if>
+            <if test="certNumber != null">#{certNumber},</if>
+            <if test="birthAddr != null">#{birthAddr},</if>
+            <if test="nativeProvince != null">#{nativeProvince},</if>
+            <if test="residentAddr != null">#{residentAddr},</if>
+            <if test="residentPostCode != null">#{residentPostCode},</if>
+            <if test="liveAddr != null">#{liveAddr},</if>
+            <if test="livePhone != null">#{livePhone},</if>
+            <if test="livePostCode != null">#{livePostCode},</if>
+            <if test="workUnitAddr != null">#{workUnitAddr},</if>
+            <if test="workUnitPhone != null">#{workUnitPhone},</if>
+            <if test="workUnitPostCode != null">#{workUnitPostCode},</if>
+            <if test="contactName != null">#{contactName},</if>
+            <if test="contactRel != null">#{contactRel},</if>
+            <if test="contactAddr != null">#{contactAddr},</if>
+            <if test="contactPhone != null">#{contactPhone},</if>
+            <if test="ALLERGIES != null">#{ALLERGIES},</if>
+            <if test="allergiesMedicine != null">#{allergiesMedicine},</if>
+            <if test="AUTOPSY != null">#{AUTOPSY},</if>
+            <if test="aboBloodType != null">#{aboBloodType},</if>
+            <if test="aboBloodCode != null">#{aboBloodCode},</if>
+            <if test="rhBloodType != null">#{rhBloodType},</if>
+            <if test="rhBloodCode != null">#{rhBloodCode},</if>
+            <if test="createDate != null">#{createDate},</if>
+            <if test="statusDate != null">#{statusDate},</if>
+            <if test="updateDate != null">#{updateDate},</if>
+            <if test="createStaff != null">#{createStaff},</if>
+            <if test="updateStaff != null">#{updateStaff},</if>
+            <if test="remark != null">#{REMARK},</if>
+         </trim>
+    </insert>
+
+    <update id="updateMdedrecordsPatient" parameterType="MdedrecordsPatient">
+        update mdedrecords_patient
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="mdedrecordsInfoId != null">MDEDRECORDS_INFO_ID = #{mdedrecordsInfoId},</if>
+            <if test="AAZ217 != null">AAZ217 = #{AAZ217},</if>
+            <if test="inHospTimes != null">IN_HOSP_TIMES = #{inHospTimes},</if>
+            <if test="healthCardId != null">HEALTH_CARD_ID = #{healthCardId},</if>
+            <if test="healthCardNo != null">HEALTH_CARD_NO = #{healthCardNo},</if>
+            <if test="payMode != null">PAY_MODE = #{payMode},</if>
+            <if test="payModeCode != null">PAY_MODE_CODE = #{payModeCode},</if>
+            <if test="patientName != null">PATIENT_NAME = #{patientName},</if>
+            <if test="GENDER != null">GENDER = #{GENDER},</if>
+            <if test="BIRTHDAY != null">BIRTHDAY = #{BIRTHDAY},</if>
+            <if test="AGE != null">AGE = #{AGE},</if>
+            <if test="NATIONALITY != null">NATIONALITY = #{NATIONALITY},</if>
+            <if test="MARRIAGE != null">MARRIAGE = #{MARRIAGE},</if>
+            <if test="OCCUPATION != null">OCCUPATION = #{OCCUPATION},</if>
+            <if test="NATION != null">NATION = #{NATION},</if>
+            <if test="nationCode != null">NATION_CODE = #{nationCode},</if>
+            <if test="certType != null">CERT_TYPE = #{certType},</if>
+            <if test="certNumber != null">CERT_NUMBER = #{certNumber},</if>
+            <if test="birthAddr != null">BIRTH_ADDR = #{birthAddr},</if>
+            <if test="nativeProvince != null">NATIVE_PROVINCE = #{nativeProvince},</if>
+            <if test="residentAddr != null">RESIDENT_ADDR = #{residentAddr},</if>
+            <if test="residentPostCode != null">RESIDENT_POST_CODE = #{residentPostCode},</if>
+            <if test="liveAddr != null">LIVE_ADDR = #{liveAddr},</if>
+            <if test="livePhone != null">LIVE_PHONE = #{livePhone},</if>
+            <if test="livePostCode != null">LIVE_POST_CODE = #{livePostCode},</if>
+            <if test="workUnitAddr != null">WORK_UNIT_ADDR = #{workUnitAddr},</if>
+            <if test="workUnitPhone != null">WORK_UNIT_PHONE = #{workUnitPhone},</if>
+            <if test="workUnitPostCode != null">WORK_UNIT_POST_CODE = #{workUnitPostCode},</if>
+            <if test="contactName != null">CONTACT_NAME = #{contactName},</if>
+            <if test="contactRel != null">CONTACT_REL = #{contactRel},</if>
+            <if test="contactAddr != null">CONTACT_ADDR = #{contactAddr},</if>
+            <if test="contactPhone != null">CONTACT_PHONE = #{contactPhone},</if>
+            <if test="ALLERGIES != null">ALLERGIES = #{ALLERGIES},</if>
+            <if test="allergiesMedicine != null">ALLERGIES_MEDICINE = #{allergiesMedicine},</if>
+            <if test="AUTOPSY != null">AUTOPSY = #{AUTOPSY},</if>
+            <if test="aboBloodType != null">ABO_BLOOD_TYPE = #{aboBloodType},</if>
+            <if test="aboBloodCode != null">ABO_BLOOD_CODE = #{aboBloodCode},</if>
+            <if test="rhBloodType != null">RH_BLOOD_TYPE = #{rhBloodType},</if>
+            <if test="rhBloodCode != null">RH_BLOOD_CODE = #{rhBloodCode},</if>
+            <if test="createDate != null">CREATE_DATE = #{createDate},</if>
+            <if test="statusDate != null">STATUS_DATE = #{statusDate},</if>
+            <if test="updateDate != null">UPDATE_DATE = #{updateDate},</if>
+            <if test="createStaff != null">CREATE_STAFF = #{createStaff},</if>
+            <if test="updateStaff != null">UPDATE_STAFF = #{updateStaff},</if>
+            <if test="remark != null">REMARK = #{REMARK},</if>
+        </trim>
+        where MDEDRECORDS_PATIENT_ID = #{mdedrecordsPatientId}
+    </update>
+
+    <delete id="deleteMdedrecordsPatientByMdedrecordsPatientId" parameterType="Long">
+        delete from mdedrecords_patient where MDEDRECORDS_PATIENT_ID = #{mdedrecordsPatientId}
+    </delete>
+
+    <delete id="deleteMdedrecordsPatientByMdedrecordsPatientIds" parameterType="String">
+        delete from mdedrecords_patient where MDEDRECORDS_PATIENT_ID in
+        <foreach item="mdedrecordsPatientId" collection="array" open="(" separator="," close=")">
+            #{mdedrecordsPatientId}
+        </foreach>
+    </delete>
+
+</mapper>

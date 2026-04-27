@@ -1,0 +1,200 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.org.dsmms.busi.homepage.mapper.PreconditionColumnRelMapper">
+    
+    <resultMap type="PreconditionColumnRel" id="PreconditionColumnRelResult">
+        <result property="preconditionColumnRelId"  column="PRECONDITION_COLUMN_REL_ID" />
+        <result property="verifRuleDictId"  column="VERIF_RULE_DICT_ID" />
+        <result property="ruleDictNbr"  column="RULE_DICT_NBR" />
+        <result property="verifColumnName"  column="VERIF_COLUMN_NAME" />
+        <result property="relColumnSt"  column="REL_COLUMN_ST" />
+        <result property="relColumnNd"  column="REL_COLUMN_ND" />
+        <result property="relColumnRd"  column="REL_COLUMN_RD" />
+        <result property="relColumnTh"  column="REL_COLUMN_TH" />
+        <result property="relColumnFth"  column="REL_COLUMN_FTH" />
+        <result property="relType"  column="REL_TYPE" />
+        <result property="rangeAttrId"  column="RANGE_ATTR_ID" />
+        <result property="rangeAttrNbr"  column="RANGE_ATTR_NBR" />
+        <result property="rangeNotStr"  column="RANGE_NOT_STR" />
+        <result property="rangeNeedStr"  column="RANGE_NEED_STR" />
+        <result property="columnValueType"  column="COLUMN_VALUE_TYPE" />
+        <result property="columnValueSt"  column="COLUMN_VALUE_ST" />
+        <result property="columnValueNd"  column="COLUMN_VALUE_ND" />
+        <result property="columnValueRd"  column="COLUMN_VALUE_RD" />
+        <result property="columnValueTh"  column="COLUMN_VALUE_TH" />
+        <result property="columnValueFth"  column="COLUMN_VALUE_FTH" />
+        <result property="wholeNumberFlag"  column="WHOLE_NUMBER_FLAG" />
+        <result property="majorLevel"  column="MAJOR_LEVEL" />
+        <result property="showSort"  column="SHOW_SORT" />
+        <result property="PRECONDITION"  column="PRECONDITION" />
+        <result property="preconditionName"  column="PRECONDITION_NAME" />
+        <result property="createStaff"  column="CREATE_STAFF" />
+        <result property="updateStaff"  column="UPDATE_STAFF" />
+        <result property="createDate"  column="CREATE_DATE" />
+        <result property="statusDate"  column="STATUS_DATE" />
+        <result property="updateDate"  column="UPDATE_DATE" />
+        <result property="remark"  column="REMARK" />
+    </resultMap>
+
+    <sql id="selectPreconditionColumnRelVo">
+        select PRECONDITION_COLUMN_REL_ID, VERIF_RULE_DICT_ID, RULE_DICT_NBR, VERIF_COLUMN_NAME, REL_COLUMN_ST, REL_COLUMN_ND, REL_COLUMN_RD, REL_COLUMN_TH, REL_COLUMN_FTH, REL_TYPE, RANGE_ATTR_ID, RANGE_ATTR_NBR, RANGE_NOT_STR, RANGE_NEED_STR, COLUMN_VALUE_TYPE, COLUMN_VALUE_ST, COLUMN_VALUE_ND, COLUMN_VALUE_RD, COLUMN_VALUE_TH, COLUMN_VALUE_FTH, WHOLE_NUMBER_FLAG, MAJOR_LEVEL, SHOW_SORT, PRECONDITION, PRECONDITION_NAME, CREATE_STAFF, UPDATE_STAFF, CREATE_DATE, STATUS_DATE, UPDATE_DATE, REMARK from precondition_column_rel
+    </sql>
+
+    <select id="selectPreconditionColumnRelList" parameterType="PreconditionColumnRel" resultMap="PreconditionColumnRelResult">
+        <include refid="selectPreconditionColumnRelVo"/>
+        <where>  
+            <if test="verifRuleDictId != null "> and VERIF_RULE_DICT_ID = #{verifRuleDictId}</if>
+            <if test="ruleDictNbr != null  and ruleDictNbr != ''"> and RULE_DICT_NBR = #{ruleDictNbr}</if>
+            <if test="verifColumnName != null  and verifColumnName != ''"> and VERIF_COLUMN_NAME like concat('%', #{verifColumnName}, '%')</if>
+            <if test="relColumnSt != null  and relColumnSt != ''"> and REL_COLUMN_ST = #{relColumnSt}</if>
+            <if test="relColumnNd != null  and relColumnNd != ''"> and REL_COLUMN_ND = #{relColumnNd}</if>
+            <if test="relColumnRd != null  and relColumnRd != ''"> and REL_COLUMN_RD = #{relColumnRd}</if>
+            <if test="relColumnTh != null  and relColumnTh != ''"> and REL_COLUMN_TH = #{relColumnTh}</if>
+            <if test="relColumnFth != null  and relColumnFth != ''"> and REL_COLUMN_FTH = #{relColumnFth}</if>
+            <if test="relType != null  and relType != ''"> and REL_TYPE = #{relType}</if>
+            <if test="rangeAttrId != null "> and RANGE_ATTR_ID = #{rangeAttrId}</if>
+            <if test="rangeAttrNbr != null  and rangeAttrNbr != ''"> and RANGE_ATTR_NBR = #{rangeAttrNbr}</if>
+            <if test="rangeNotStr != null  and rangeNotStr != ''"> and RANGE_NOT_STR = #{rangeNotStr}</if>
+            <if test="rangeNeedStr != null  and rangeNeedStr != ''"> and RANGE_NEED_STR = #{rangeNeedStr}</if>
+            <if test="columnValueType != null  and columnValueType != ''"> and COLUMN_VALUE_TYPE = #{columnValueType}</if>
+            <if test="columnValueSt != null  and columnValueSt != ''"> and COLUMN_VALUE_ST = #{columnValueSt}</if>
+            <if test="columnValueNd != null  and columnValueNd != ''"> and COLUMN_VALUE_ND = #{columnValueNd}</if>
+            <if test="columnValueRd != null  and columnValueRd != ''"> and COLUMN_VALUE_RD = #{columnValueRd}</if>
+            <if test="columnValueTh != null  and columnValueTh != ''"> and COLUMN_VALUE_TH = #{columnValueTh}</if>
+            <if test="columnValueFth != null  and columnValueFth != ''"> and COLUMN_VALUE_FTH = #{columnValueFth}</if>
+            <if test="wholeNumberFlag != null  and wholeNumberFlag != ''"> and WHOLE_NUMBER_FLAG = #{wholeNumberFlag}</if>
+            <if test="majorLevel != null  and majorLevel != ''"> and MAJOR_LEVEL = #{majorLevel}</if>
+            <if test="showSort != null "> and SHOW_SORT = #{showSort}</if>
+            <if test="PRECONDITION != null  and PRECONDITION != ''"> and PRECONDITION = #{PRECONDITION}</if>
+            <if test="preconditionName != null  and preconditionName != ''"> and PRECONDITION_NAME like concat('%', #{preconditionName}, '%')</if>
+            <if test="createStaff != null  and createStaff != ''"> and CREATE_STAFF = #{createStaff}</if>
+            <if test="updateStaff != null  and updateStaff != ''"> and UPDATE_STAFF = #{updateStaff}</if>
+            <if test="createDate != null "> and CREATE_DATE = #{createDate}</if>
+            <if test="statusDate != null "> and STATUS_DATE = #{statusDate}</if>
+            <if test="updateDate != null "> and UPDATE_DATE = #{updateDate}</if>
+            <if test="remark != null  and remark != ''"> and REMARK = #{remark}</if>
+        </where>
+    </select>
+    
+    <select id="selectPreconditionColumnRelByPreconditionColumnRelId" parameterType="Long" resultMap="PreconditionColumnRelResult">
+        <include refid="selectPreconditionColumnRelVo"/>
+        where PRECONDITION_COLUMN_REL_ID = #{preconditionColumnRelId}
+    </select>
+        
+    <insert id="insertPreconditionColumnRel" parameterType="PreconditionColumnRel" useGeneratedKeys="true" keyProperty="preconditionColumnRelId">
+        insert into precondition_column_rel
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="verifRuleDictId != null">VERIF_RULE_DICT_ID,</if>
+            <if test="ruleDictNbr != null and ruleDictNbr != ''">RULE_DICT_NBR,</if>
+            <if test="verifColumnName != null">VERIF_COLUMN_NAME,</if>
+            <if test="relColumnSt != null">REL_COLUMN_ST,</if>
+            <if test="relColumnNd != null">REL_COLUMN_ND,</if>
+            <if test="relColumnRd != null">REL_COLUMN_RD,</if>
+            <if test="relColumnTh != null">REL_COLUMN_TH,</if>
+            <if test="relColumnFth != null">REL_COLUMN_FTH,</if>
+            <if test="relType != null">REL_TYPE,</if>
+            <if test="rangeAttrId != null">RANGE_ATTR_ID,</if>
+            <if test="rangeAttrNbr != null">RANGE_ATTR_NBR,</if>
+            <if test="rangeNotStr != null">RANGE_NOT_STR,</if>
+            <if test="rangeNeedStr != null">RANGE_NEED_STR,</if>
+            <if test="columnValueType != null">COLUMN_VALUE_TYPE,</if>
+            <if test="columnValueSt != null">COLUMN_VALUE_ST,</if>
+            <if test="columnValueNd != null">COLUMN_VALUE_ND,</if>
+            <if test="columnValueRd != null">COLUMN_VALUE_RD,</if>
+            <if test="columnValueTh != null">COLUMN_VALUE_TH,</if>
+            <if test="columnValueFth != null">COLUMN_VALUE_FTH,</if>
+            <if test="wholeNumberFlag != null">WHOLE_NUMBER_FLAG,</if>
+            <if test="majorLevel != null">MAJOR_LEVEL,</if>
+            <if test="showSort != null">SHOW_SORT,</if>
+            <if test="PRECONDITION != null">PRECONDITION,</if>
+            <if test="preconditionName != null">PRECONDITION_NAME,</if>
+            <if test="createStaff != null">CREATE_STAFF,</if>
+            <if test="updateStaff != null">UPDATE_STAFF,</if>
+            <if test="createDate != null">CREATE_DATE,</if>
+            <if test="statusDate != null">STATUS_DATE,</if>
+            <if test="updateDate != null">UPDATE_DATE,</if>
+            <if test="remark != null">REMARK,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="verifRuleDictId != null">#{verifRuleDictId},</if>
+            <if test="ruleDictNbr != null and ruleDictNbr != ''">#{ruleDictNbr},</if>
+            <if test="verifColumnName != null">#{verifColumnName},</if>
+            <if test="relColumnSt != null">#{relColumnSt},</if>
+            <if test="relColumnNd != null">#{relColumnNd},</if>
+            <if test="relColumnRd != null">#{relColumnRd},</if>
+            <if test="relColumnTh != null">#{relColumnTh},</if>
+            <if test="relColumnFth != null">#{relColumnFth},</if>
+            <if test="relType != null">#{relType},</if>
+            <if test="rangeAttrId != null">#{rangeAttrId},</if>
+            <if test="rangeAttrNbr != null">#{rangeAttrNbr},</if>
+            <if test="rangeNotStr != null">#{rangeNotStr},</if>
+            <if test="rangeNeedStr != null">#{rangeNeedStr},</if>
+            <if test="columnValueType != null">#{columnValueType},</if>
+            <if test="columnValueSt != null">#{columnValueSt},</if>
+            <if test="columnValueNd != null">#{columnValueNd},</if>
+            <if test="columnValueRd != null">#{columnValueRd},</if>
+            <if test="columnValueTh != null">#{columnValueTh},</if>
+            <if test="columnValueFth != null">#{columnValueFth},</if>
+            <if test="wholeNumberFlag != null">#{wholeNumberFlag},</if>
+            <if test="majorLevel != null">#{majorLevel},</if>
+            <if test="showSort != null">#{showSort},</if>
+            <if test="PRECONDITION != null">#{PRECONDITION},</if>
+            <if test="preconditionName != null">#{preconditionName},</if>
+            <if test="createStaff != null">#{createStaff},</if>
+            <if test="updateStaff != null">#{updateStaff},</if>
+            <if test="createDate != null">#{createDate},</if>
+            <if test="statusDate != null">#{statusDate},</if>
+            <if test="updateDate != null">#{updateDate},</if>
+            <if test="remark != null">#{REMARK},</if>
+         </trim>
+    </insert>
+
+    <update id="updatePreconditionColumnRel" parameterType="PreconditionColumnRel">
+        update precondition_column_rel
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="verifRuleDictId != null">VERIF_RULE_DICT_ID = #{verifRuleDictId},</if>
+            <if test="ruleDictNbr != null and ruleDictNbr != ''">RULE_DICT_NBR = #{ruleDictNbr},</if>
+            <if test="verifColumnName != null">VERIF_COLUMN_NAME = #{verifColumnName},</if>
+            <if test="relColumnSt != null">REL_COLUMN_ST = #{relColumnSt},</if>
+            <if test="relColumnNd != null">REL_COLUMN_ND = #{relColumnNd},</if>
+            <if test="relColumnRd != null">REL_COLUMN_RD = #{relColumnRd},</if>
+            <if test="relColumnTh != null">REL_COLUMN_TH = #{relColumnTh},</if>
+            <if test="relColumnFth != null">REL_COLUMN_FTH = #{relColumnFth},</if>
+            <if test="relType != null">REL_TYPE = #{relType},</if>
+            <if test="rangeAttrId != null">RANGE_ATTR_ID = #{rangeAttrId},</if>
+            <if test="rangeAttrNbr != null">RANGE_ATTR_NBR = #{rangeAttrNbr},</if>
+            <if test="rangeNotStr != null">RANGE_NOT_STR = #{rangeNotStr},</if>
+            <if test="rangeNeedStr != null">RANGE_NEED_STR = #{rangeNeedStr},</if>
+            <if test="columnValueType != null">COLUMN_VALUE_TYPE = #{columnValueType},</if>
+            <if test="columnValueSt != null">COLUMN_VALUE_ST = #{columnValueSt},</if>
+            <if test="columnValueNd != null">COLUMN_VALUE_ND = #{columnValueNd},</if>
+            <if test="columnValueRd != null">COLUMN_VALUE_RD = #{columnValueRd},</if>
+            <if test="columnValueTh != null">COLUMN_VALUE_TH = #{columnValueTh},</if>
+            <if test="columnValueFth != null">COLUMN_VALUE_FTH = #{columnValueFth},</if>
+            <if test="wholeNumberFlag != null">WHOLE_NUMBER_FLAG = #{wholeNumberFlag},</if>
+            <if test="majorLevel != null">MAJOR_LEVEL = #{majorLevel},</if>
+            <if test="showSort != null">SHOW_SORT = #{showSort},</if>
+            <if test="PRECONDITION != null">PRECONDITION = #{PRECONDITION},</if>
+            <if test="preconditionName != null">PRECONDITION_NAME = #{preconditionName},</if>
+            <if test="createStaff != null">CREATE_STAFF = #{createStaff},</if>
+            <if test="updateStaff != null">UPDATE_STAFF = #{updateStaff},</if>
+            <if test="createDate != null">CREATE_DATE = #{createDate},</if>
+            <if test="statusDate != null">STATUS_DATE = #{statusDate},</if>
+            <if test="updateDate != null">UPDATE_DATE = #{updateDate},</if>
+            <if test="remark != null">REMARK = #{REMARK},</if>
+        </trim>
+        where PRECONDITION_COLUMN_REL_ID = #{preconditionColumnRelId}
+    </update>
+
+    <delete id="deletePreconditionColumnRelByPreconditionColumnRelId" parameterType="Long">
+        delete from precondition_column_rel where PRECONDITION_COLUMN_REL_ID = #{preconditionColumnRelId}
+    </delete>
+
+    <delete id="deletePreconditionColumnRelByPreconditionColumnRelIds" parameterType="String">
+        delete from precondition_column_rel where PRECONDITION_COLUMN_REL_ID in 
+        <foreach item="preconditionColumnRelId" collection="array" open="(" separator="," close=")">
+            #{preconditionColumnRelId}
+        </foreach>
+    </delete>
+
+</mapper>

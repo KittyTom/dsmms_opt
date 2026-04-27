@@ -1,0 +1,161 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.org.dsmms.busi.homepage.mapper.MedrecordPathologyMapper">
+
+    <resultMap type="MedrecordPathology" id="MedrecordPathologyResult">
+        <result property="medrecordPathologyId" column="MEDRECORD_PATHOLOGY_ID"/>
+        <result property="medicalHomePageId" column="MEDICAL_HOME_PAGE_ID"/>
+        <result property="admissionNo" column="ADMISSION_NO"/>
+        <result property="medicalRecordId" column="MEDICAL_RECORD_ID"/>
+        <result property="sort" column="SORT"/>
+        <result property="pathologyDiagCode" column="PATHOLOGY_DIAG_CODE"/>
+        <result property="pathologyDiagName" column="PATHOLOGY_DIAG_NAME"/>
+        <result property="pathologyNo" column="PATHOLOGY_NO"/>
+        <result property="pathologyDiagStandard" column="PATHOLOGY_DIAG_STANDARD"/>
+        <result property="sourceDoctorId" column="SOURCE_DOCTOR_ID"/>
+        <result property="sourceDeptId" column="SOURCE_DEPT_ID"/>
+        <result property="sourceDeptCode" column="SOURCE_DEPT_CODE"/>
+        <result property="extPathologyNo" column="EXT_PATHOLOGY_NO"/>
+        <result property="extPathologyNbr" column="EXT_PATHOLOGY_NBR"/>
+        <result property="statusCd" column="STATUS_CD"/>
+        <result property="createDate" column="CREATE_DATE"/>
+        <result property="updateDate" column="UPDATE_DATE"/>
+        <result property="createStaff" column="CREATE_STAFF"/>
+        <result property="updateStaff" column="UPDATE_STAFF"/>
+    </resultMap>
+
+    <sql id="selectMedrecordPathologyVo">
+        select MEDRECORD_PATHOLOGY_ID,
+               MEDICAL_HOME_PAGE_ID,
+               ADMISSION_NO,
+               MEDICAL_RECORD_ID,
+               SORT,
+               PATHOLOGY_DIAG_CODE,
+               PATHOLOGY_DIAG_NAME,
+               PATHOLOGY_NO,
+               PATHOLOGY_DIAG_STANDARD,
+               SOURCE_DOCTOR_ID,
+               SOURCE_DEPT_ID,
+               SOURCE_DEPT_CODE,
+               EXT_PATHOLOGY_NO,
+               EXT_PATHOLOGY_NBR,
+               STATUS_CD,
+               CREATE_DATE,
+               UPDATE_DATE,
+               CREATE_STAFF,
+               UPDATE_STAFF
+        from medrecord_pathology
+    </sql>
+
+    <select id="selectMedrecordPathologyList" parameterType="MedrecordPathology" resultMap="MedrecordPathologyResult">
+        <include refid="selectMedrecordPathologyVo"/>
+        <where>
+            <if test="medicalHomePageId != null ">and MEDICAL_HOME_PAGE_ID = #{medicalHomePageId}</if>
+            <if test="admissionNo != null  and admissionNo != ''">and ADMISSION_NO = #{admissionNo}</if>
+            <if test="medicalRecordId != null  and medicalRecordId != ''">and MEDICAL_RECORD_ID = #{medicalRecordId}</if>
+            <if test="sort != null ">and SORT = #{sort}</if>
+            <if test="pathologyDiagCode != null  and pathologyDiagCode != ''">and PATHOLOGY_DIAG_CODE = #{pathologyDiagCode}</if>
+            <if test="pathologyDiagName != null  and pathologyDiagName != ''">and PATHOLOGY_DIAG_NAME like concat('%',#{pathologyDiagName}, '%')</if>
+            <if test="pathologyNo != null  and pathologyNo != ''">and PATHOLOGY_NO = #{pathologyNo}</if>
+            <if test="pathologyDiagStandard != null  and pathologyDiagStandard != ''">and PATHOLOGY_DIAG_STANDARD = #{pathologyDiagStandard}</if>
+            <if test="sourceDoctorId != null  and sourceDoctorId != ''">and SOURCE_DOCTOR_ID = #{sourceDoctorId}</if>
+            <if test="sourceDeptId != null  and sourceDeptId != ''">and SOURCE_DEPT_ID = #{sourceDeptId}</if>
+            <if test="sourceDeptCode != null  and sourceDeptCode != ''">and SOURCE_DEPT_CODE = #{sourceDeptCode}</if>
+            <if test="extPathologyNo != null  and extPathologyNo != ''">and EXT_PATHOLOGY_NO = #{extPathologyNo}</if>
+            <if test="extPathologyNbr != null  and extPathologyNbr != ''">and EXT_PATHOLOGY_NBR = #{extPathologyNbr}</if>
+            <if test="statusCd != null  and statusCd != ''">and STATUS_CD = #{statusCd}</if>
+            <if test="createDate != null ">and CREATE_DATE = #{createDate}</if>
+            <if test="updateDate != null ">and UPDATE_DATE = #{updateDate}</if>
+            <if test="createStaff != null  and createStaff != ''">and CREATE_STAFF = #{createStaff}</if>
+            <if test="updateStaff != null  and updateStaff != ''">and UPDATE_STAFF = #{updateStaff}</if>
+        </where>
+    </select>
+
+    <select id="selectMedrecordPathologyByMedrecordPathologyId" parameterType="Long" resultMap="MedrecordPathologyResult">
+        <include refid="selectMedrecordPathologyVo"/>
+        where MEDRECORD_PATHOLOGY_ID = #{medrecordPathologyId}
+    </select>
+
+    <insert id="insertMedrecordPathology" parameterType="MedrecordPathology" useGeneratedKeys="true" keyProperty="medrecordPathologyId">
+        insert into medrecord_pathology
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="medicalHomePageId != null">MEDICAL_HOME_PAGE_ID,</if>
+            <if test="admissionNo != null">ADMISSION_NO,</if>
+            <if test="medicalRecordId != null">MEDICAL_RECORD_ID,</if>
+            <if test="sort != null">SORT,</if>
+            <if test="pathologyDiagCode != null">PATHOLOGY_DIAG_CODE,</if>
+            <if test="pathologyDiagName != null">PATHOLOGY_DIAG_NAME,</if>
+            <if test="pathologyNo != null">PATHOLOGY_NO,</if>
+            <if test="pathologyDiagStandard != null">PATHOLOGY_DIAG_STANDARD,</if>
+            <if test="sourceDoctorId != null">SOURCE_DOCTOR_ID,</if>
+            <if test="sourceDeptId != null">SOURCE_DEPT_ID,</if>
+            <if test="sourceDeptCode != null">SOURCE_DEPT_CODE,</if>
+            <if test="extPathologyNo != null">EXT_PATHOLOGY_NO,</if>
+            <if test="extPathologyNbr != null">EXT_PATHOLOGY_NBR,</if>
+            <if test="statusCd != null">STATUS_CD,</if>
+            <if test="createDate != null">CREATE_DATE,</if>
+            <if test="updateDate != null">UPDATE_DATE,</if>
+            <if test="createStaff != null">CREATE_STAFF,</if>
+            <if test="updateStaff != null">UPDATE_STAFF,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="medicalHomePageId != null">#{medicalHomePageId},</if>
+            <if test="admissionNo != null">#{admissionNo},</if>
+            <if test="medicalRecordId != null">#{medicalRecordId},</if>
+            <if test="sort != null">#{sort},</if>
+            <if test="pathologyDiagCode != null">#{pathologyDiagCode},</if>
+            <if test="pathologyDiagName != null">#{pathologyDiagName},</if>
+            <if test="pathologyNo != null">#{pathologyNo},</if>
+            <if test="pathologyDiagStandard != null">#{pathologyDiagStandard},</if>
+            <if test="sourceDoctorId != null">#{sourceDoctorId},</if>
+            <if test="sourceDeptId != null">#{sourceDeptId},</if>
+            <if test="sourceDeptCode != null">#{sourceDeptCode},</if>
+            <if test="extPathologyNo != null">#{extPathologyNo},</if>
+            <if test="extPathologyNbr != null">#{extPathologyNbr},</if>
+            <if test="statusCd != null">#{statusCd},</if>
+            <if test="createDate != null">#{createDate},</if>
+            <if test="updateDate != null">#{updateDate},</if>
+            <if test="createStaff != null">#{createStaff},</if>
+            <if test="updateStaff != null">#{updateStaff},</if>
+        </trim>
+    </insert>
+
+    <update id="updateMedrecordPathology" parameterType="MedrecordPathology">
+        update medrecord_pathology
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="medicalHomePageId != null">MEDICAL_HOME_PAGE_ID = #{medicalHomePageId},</if>
+            <if test="admissionNo != null">ADMISSION_NO = #{admissionNo},</if>
+            <if test="medicalRecordId != null">MEDICAL_RECORD_ID = #{medicalRecordId},</if>
+            <if test="sort != null">SORT = #{sort},</if>
+            <if test="pathologyDiagCode != null">PATHOLOGY_DIAG_CODE = #{pathologyDiagCode},</if>
+            <if test="pathologyDiagName != null">PATHOLOGY_DIAG_NAME = #{pathologyDiagName},</if>
+            <if test="pathologyNo != null">PATHOLOGY_NO = #{pathologyNo},</if>
+            <if test="pathologyDiagStandard != null">PATHOLOGY_DIAG_STANDARD = #{pathologyDiagStandard},</if>
+            <if test="sourceDoctorId != null">SOURCE_DOCTOR_ID = #{sourceDoctorId},</if>
+            <if test="sourceDeptId != null">SOURCE_DEPT_ID = #{sourceDeptId},</if>
+            <if test="sourceDeptCode != null">SOURCE_DEPT_CODE = #{sourceDeptCode},</if>
+            <if test="extPathologyNo != null">EXT_PATHOLOGY_NO = #{extPathologyNo},</if>
+            <if test="extPathologyNbr != null">EXT_PATHOLOGY_NBR = #{extPathologyNbr},</if>
+            <if test="statusCd != null">STATUS_CD = #{statusCd},</if>
+            <if test="createDate != null">CREATE_DATE = #{createDate},</if>
+            <if test="updateDate != null">UPDATE_DATE = #{updateDate},</if>
+            <if test="createStaff != null">CREATE_STAFF = #{createStaff},</if>
+            <if test="updateStaff != null">UPDATE_STAFF = #{updateStaff},</if>
+        </trim>
+        where MEDRECORD_PATHOLOGY_ID = #{medrecordPathologyId}
+    </update>
+
+    <delete id="deleteMedrecordPathologyByMedrecordPathologyId" parameterType="Long">
+        delete
+        from medrecord_pathology
+        where MEDRECORD_PATHOLOGY_ID = #{medrecordPathologyId}
+    </delete>
+
+    <delete id="deleteMedrecordPathologyByMedrecordPathologyIds" parameterType="String">
+        delete from medrecord_pathology where MEDRECORD_PATHOLOGY_ID in
+        <foreach item="medrecordPathologyId" collection="array" open="(" separator="," close=")">
+            #{medrecordPathologyId}
+        </foreach>
+    </delete>
+
+</mapper>

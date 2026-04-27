@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.org.dsmms.busi.settl.mapper.MdedicalRecordsDiagMapper">
+    
+    <resultMap type="MdedicalRecordsDiag" id="MdedicalRecordsDiagResult">
+        <result property="mdedicalRecordsDiagId"  column="MDEDICAL_RECORDS_DIAG_ID" />
+        <result property="mdedrecordsDiagId"  column="MDEDRECORDS_DIAG_ID" />
+        <result property="BALB"  column="BALB" />
+        <result property="diagType"  column="DIAG_TYPE" />
+        <result property="maindiagMark"  column="MAINDIAG_MARK" />
+        <result property="diagCode"  column="DIAG_CODE" />
+        <result property="diagName"  column="DIAG_NAME" />
+        <result property="diagRybq"  column="DIAG_RYBQ" />
+        <result property="diagCyqk"  column="DIAG_CYQK" />
+        <result property="diagOrder"  column="DIAG_ORDER" />
+        <result property="statusCd"  column="STATUS_CD" />
+        <result property="standardDiagName"  column="STANDARD_DIAG_NAME" />
+        <result property="jsonDiagName"  column="JSON_DIAG_NAME" />
+        <result property="yyId"  column="YY_ID" />
+        <result property="updateTime"  column="UPDATE_TIME" />
+        <result property="createTime"  column="CREATE_TIME" />
+        <result property="patientId"  column="PATIENT_ID" />
+        <result property="visitSn"  column="VISIT_SN" />
+        <result property="fkYyId"  column="FK_YY_ID" />
+        <result property="createStaff"  column="CREATE_STAFF" />
+        <result property="updateStaff"  column="UPDATE_STAFF" />
+    </resultMap>
+
+    <sql id="selectMdedicalRecordsDiagVo">
+        select MDEDICAL_RECORDS_DIAG_ID, MDEDRECORDS_DIAG_ID, BALB, DIAG_TYPE, MAINDIAG_MARK, DIAG_CODE, DIAG_NAME, DIAG_RYBQ, DIAG_CYQK, DIAG_ORDER, STATUS_CD, STANDARD_DIAG_NAME, JSON_DIAG_NAME, YY_ID, UPDATE_TIME, CREATE_TIME, PATIENT_ID, VISIT_SN, FK_YY_ID, CREATE_STAFF, UPDATE_STAFF from mdedical_records_diag
+    </sql>
+
+    <select id="selectMdedicalRecordsDiagList" parameterType="MdedicalRecordsDiag" resultMap="MdedicalRecordsDiagResult">
+        <include refid="selectMdedicalRecordsDiagVo"/>
+        <where>  
+            <if test="mdedrecordsDiagId != null "> and MDEDRECORDS_DIAG_ID = #{mdedrecordsDiagId}</if>
+            <if test="BALB != null  and BALB != ''"> and BALB = #{BALB}</if>
+            <if test="diagType != null  and diagType != ''"> and DIAG_TYPE = #{diagType}</if>
+            <if test="maindiagMark != null  and maindiagMark != ''"> and MAINDIAG_MARK = #{maindiagMark}</if>
+            <if test="diagCode != null  and diagCode != ''"> and DIAG_CODE = #{diagCode}</if>
+            <if test="diagName != null  and diagName != ''"> and DIAG_NAME like concat('%', #{diagName}, '%')</if>
+            <if test="diagRybq != null  and diagRybq != ''"> and DIAG_RYBQ = #{diagRybq}</if>
+            <if test="diagCyqk != null  and diagCyqk != ''"> and DIAG_CYQK = #{diagCyqk}</if>
+            <if test="diagOrder != null "> and DIAG_ORDER = #{diagOrder}</if>
+            <if test="statusCd != null "> and STATUS_CD = #{statusCd}</if>
+            <if test="standardDiagName != null  and standardDiagName != ''"> and STANDARD_DIAG_NAME like concat('%', #{standardDiagName}, '%')</if>
+            <if test="jsonDiagName != null  and jsonDiagName != ''"> and JSON_DIAG_NAME like concat('%', #{jsonDiagName}, '%')</if>
+            <if test="yyId != null  and yyId != ''"> and YY_ID = #{yyId}</if>
+            <if test="updateTime != null "> and UPDATE_TIME = #{updateTime}</if>
+            <if test="createTime != null "> and CREATE_TIME = #{createTime}</if>
+            <if test="patientId != null  and patientId != ''"> and PATIENT_ID = #{patientId}</if>
+            <if test="visitSn != null  and visitSn != ''"> and VISIT_SN = #{visitSn}</if>
+            <if test="fkYyId != null  and fkYyId != ''"> and FK_YY_ID = #{fkYyId}</if>
+            <if test="createStaff != null "> and CREATE_STAFF = #{createStaff}</if>
+            <if test="updateStaff != null "> and UPDATE_STAFF = #{updateStaff}</if>
+        </where>
+    </select>
+    
+    <select id="selectMdedicalRecordsDiagByMdedicalRecordsDiagId" parameterType="Long" resultMap="MdedicalRecordsDiagResult">
+        <include refid="selectMdedicalRecordsDiagVo"/>
+        where MDEDICAL_RECORDS_DIAG_ID = #{mdedicalRecordsDiagId}
+    </select>
+        
+    <insert id="insertMdedicalRecordsDiag" parameterType="MdedicalRecordsDiag">
+        insert into mdedical_records_diag
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="mdedicalRecordsDiagId != null">MDEDICAL_RECORDS_DIAG_ID,</if>
+            <if test="mdedrecordsDiagId != null">MDEDRECORDS_DIAG_ID,</if>
+            <if test="BALB != null">BALB,</if>
+            <if test="diagType != null">DIAG_TYPE,</if>
+            <if test="maindiagMark != null">MAINDIAG_MARK,</if>
+            <if test="diagCode != null">DIAG_CODE,</if>
+            <if test="diagName != null">DIAG_NAME,</if>
+            <if test="diagRybq != null">DIAG_RYBQ,</if>
+            <if test="diagCyqk != null">DIAG_CYQK,</if>
+            <if test="diagOrder != null">DIAG_ORDER,</if>
+            <if test="statusCd != null">STATUS_CD,</if>
+            <if test="standardDiagName != null">STANDARD_DIAG_NAME,</if>
+            <if test="jsonDiagName != null">JSON_DIAG_NAME,</if>
+            <if test="yyId != null">YY_ID,</if>
+            <if test="updateTime != null">UPDATE_TIME,</if>
+            <if test="createTime != null">CREATE_TIME,</if>
+            <if test="patientId != null">PATIENT_ID,</if>
+            <if test="visitSn != null">VISIT_SN,</if>
+            <if test="fkYyId != null">FK_YY_ID,</if>
+            <if test="createStaff != null">CREATE_STAFF,</if>
+            <if test="updateStaff != null">UPDATE_STAFF,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="mdedicalRecordsDiagId != null">#{mdedicalRecordsDiagId},</if>
+            <if test="mdedrecordsDiagId != null">#{mdedrecordsDiagId},</if>
+            <if test="BALB != null">#{BALB},</if>
+            <if test="diagType != null">#{diagType},</if>
+            <if test="maindiagMark != null">#{maindiagMark},</if>
+            <if test="diagCode != null">#{diagCode},</if>
+            <if test="diagName != null">#{diagName},</if>
+            <if test="diagRybq != null">#{diagRybq},</if>
+            <if test="diagCyqk != null">#{diagCyqk},</if>
+            <if test="diagOrder != null">#{diagOrder},</if>
+            <if test="statusCd != null">#{statusCd},</if>
+            <if test="standardDiagName != null">#{standardDiagName},</if>
+            <if test="jsonDiagName != null">#{jsonDiagName},</if>
+            <if test="yyId != null">#{yyId},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="patientId != null">#{patientId},</if>
+            <if test="visitSn != null">#{visitSn},</if>
+            <if test="fkYyId != null">#{fkYyId},</if>
+            <if test="createStaff != null">#{createStaff},</if>
+            <if test="updateStaff != null">#{updateStaff},</if>
+         </trim>
+    </insert>
+
+    <update id="updateMdedicalRecordsDiag" parameterType="MdedicalRecordsDiag">
+        update mdedical_records_diag
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="mdedrecordsDiagId != null">MDEDRECORDS_DIAG_ID = #{mdedrecordsDiagId},</if>
+            <if test="BALB != null">BALB = #{BALB},</if>
+            <if test="diagType != null">DIAG_TYPE = #{diagType},</if>
+            <if test="maindiagMark != null">MAINDIAG_MARK = #{maindiagMark},</if>
+            <if test="diagCode != null">DIAG_CODE = #{diagCode},</if>
+            <if test="diagName != null">DIAG_NAME = #{diagName},</if>
+            <if test="diagRybq != null">DIAG_RYBQ = #{diagRybq},</if>
+            <if test="diagCyqk != null">DIAG_CYQK = #{diagCyqk},</if>
+            <if test="diagOrder != null">DIAG_ORDER = #{diagOrder},</if>
+            <if test="statusCd != null">STATUS_CD = #{statusCd},</if>
+            <if test="standardDiagName != null">STANDARD_DIAG_NAME = #{standardDiagName},</if>
+            <if test="jsonDiagName != null">JSON_DIAG_NAME = #{jsonDiagName},</if>
+            <if test="yyId != null">YY_ID = #{yyId},</if>
+            <if test="updateTime != null">UPDATE_TIME = #{updateTime},</if>
+            <if test="createTime != null">CREATE_TIME = #{createTime},</if>
+            <if test="patientId != null">PATIENT_ID = #{patientId},</if>
+            <if test="visitSn != null">VISIT_SN = #{visitSn},</if>
+            <if test="fkYyId != null">FK_YY_ID = #{fkYyId},</if>
+            <if test="createStaff != null">CREATE_STAFF = #{createStaff},</if>
+            <if test="updateStaff != null">UPDATE_STAFF = #{updateStaff},</if>
+        </trim>
+        where MDEDICAL_RECORDS_DIAG_ID = #{mdedicalRecordsDiagId}
+    </update>
+
+    <delete id="deleteMdedicalRecordsDiagByMdedicalRecordsDiagId" parameterType="Long">
+        delete from mdedical_records_diag where MDEDICAL_RECORDS_DIAG_ID = #{mdedicalRecordsDiagId}
+    </delete>
+
+    <delete id="deleteMdedicalRecordsDiagByMdedicalRecordsDiagIds" parameterType="String">
+        delete from mdedical_records_diag where MDEDICAL_RECORDS_DIAG_ID in 
+        <foreach item="mdedicalRecordsDiagId" collection="array" open="(" separator="," close=")">
+            #{mdedicalRecordsDiagId}
+        </foreach>
+    </delete>
+
+</mapper>

@@ -1,0 +1,319 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.org.dsmms.busi.kc.mapper.Kc22N041Mapper">
+
+    <resultMap type="Kc22N041" id="Kc22N041Result">
+        <result property="kc22N041Id" column="kc22_n041_id"/>
+        <result property="kc22Index" column="kc22_index"/>
+        <result property="aae072" column="aae072"/>
+        <result property="akc190" column="akc190"/>
+        <result property="akb020" column="akb020"/>
+        <result property="aab301" column="aab301"/>
+        <result property="aac001" column="aac001"/>
+        <result property="ake001" column="ake001"/>
+        <result property="ake002" column="ake002"/>
+        <result property="ake003" column="ake003"/>
+        <result property="ake005" column="ake005"/>
+        <result property="ake006" column="ake006"/>
+        <result property="aka063" column="aka063"/>
+        <result property="ake007" column="ake007"/>
+        <result property="aka052" column="aka052"/>
+        <result property="akc225" column="akc225"/>
+        <result property="akc226" column="akc226"/>
+        <result property="aka067" column="aka067"/>
+        <result property="aka070" column="aka070"/>
+        <result property="aka074" column="aka074"/>
+        <result property="aae019" column="aae019"/>
+        <result property="akc268" column="akc268"/>
+        <result property="akc228" column="akc228"/>
+        <result property="aaz217" column="aaz217"/>
+        <result property="terminologyType" column="terminology_type"/>
+        <result property="terminologyCode" column="terminology_code"/>
+        <result property="terminologyName" column="terminology_name"/>
+        <result property="akc194" column="akc194"/>
+        <result property="aka065" column="aka065"/>
+        <result property="zzys" column="zzys"/>
+        <result property="rykb" column="rykb"/>
+        <result property="cykb" column="cykb"/>
+        <result property="batnumer" column="batnumer"/>
+        <result property="sbmtTmstmp" column="sbmt_tmstmp"/>
+        <result property="aae100" column="aae100"/>
+        <result property="createBy" column="CREATE_BY"/>
+        <result property="createStaff" column="CREATE_STAFF"/>
+        <result property="createDate" column="CREATE_DATE"/>
+        <result property="isUpload" column="IS_UPLOAD"/>
+        <result property="isValid" column="IS_VALID"/>
+        <result property="operator" column="OPERATOR"/>
+        <result property="operatingDate" column="OPERATING_DATE"/>
+        <result property="yyId" column="YY_ID"/>
+        <result property="updateDate" column="UPDATE_DATE"/>
+        <result property="updateStaff" column="UPDATE_STAFF"/>
+    </resultMap>
+
+    <sql id="selectKc22N041Vo">
+        select kc22_n041_id,
+               kc22_index,
+               aae072,
+               akc190,
+               akb020,
+               aab301,
+               aac001,
+               ake001,
+               ake002,
+               ake003,
+               ake005,
+               ake006,
+               aka063,
+               ake007,
+               aka052,
+               akc225,
+               akc226,
+               aka067,
+               aka070,
+               aka074,
+               aae019,
+               akc268,
+               akc228,
+               aaz217,
+               terminology_type,
+               terminology_code,
+               terminology_name,
+               akc194,
+               aka065,
+               zzys,
+               rykb,
+               cykb,
+               batnumer,
+               sbmt_tmstmp,
+               aae100,
+               CREATE_BY,
+               CREATE_STAFF,
+               CREATE_DATE,
+               IS_UPLOAD,
+               IS_VALID,
+               OPERATOR,
+               OPERATING_DATE,
+               YY_ID,
+               UPDATE_DATE,
+               UPDATE_STAFF
+        from kc22_n041
+    </sql>
+
+    <select id="selectKc22N041List" parameterType="Kc22N041" resultMap="Kc22N041Result">
+        <include refid="selectKc22N041Vo"/>
+        <where>
+            <if test="kc22Index != null  and kc22Index != ''">and kc22_index = #{kc22Index}</if>
+            <if test="aae072 != null  and aae072 != ''">and aae072 = #{aae072}</if>
+            <if test="akc190 != null  and akc190 != ''">and akc190 = #{akc190}</if>
+            <if test="akb020 != null  and akb020 != ''">and akb020 = #{akb020}</if>
+            <if test="aab301 != null  and aab301 != ''">and aab301 = #{aab301}</if>
+            <if test="aac001 != null  and aac001 != ''">and aac001 = #{aac001}</if>
+            <if test="ake001 != null  and ake001 != ''">and ake001 = #{ake001}</if>
+            <if test="ake002 != null  and ake002 != ''">and ake002 = #{ake002}</if>
+            <if test="ake003 != null  and ake003 != ''">and ake003 = #{ake003}</if>
+            <if test="ake005 != null  and ake005 != ''">and ake005 = #{ake005}</if>
+            <if test="ake006 != null  and ake006 != ''">and ake006 = #{ake006}</if>
+            <if test="aka063 != null  and aka063 != ''">and aka063 = #{aka063}</if>
+            <if test="ake007 != null  and ake007 != ''">and ake007 = #{ake007}</if>
+            <if test="aka052 != null  and aka052 != ''">and aka052 = #{aka052}</if>
+            <if test="akc225 != null ">and akc225 = #{akc225}</if>
+            <if test="akc226 != null  and akc226 != ''">and akc226 = #{akc226}</if>
+            <if test="aka067 != null  and aka067 != ''">and aka067 = #{aka067}</if>
+            <if test="aka070 != null  and aka070 != ''">and aka070 = #{aka070}</if>
+            <if test="aka074 != null  and aka074 != ''">and aka074 = #{aka074}</if>
+            <if test="aae019 != null ">and aae019 = #{aae019}</if>
+            <if test="akc268 != null ">and akc268 = #{akc268}</if>
+            <if test="akc228 != null ">and akc228 = #{akc228}</if>
+            <if test="aaz217 != null  and aaz217 != ''">and aaz217 = #{aaz217}</if>
+            <if test="terminologyType != null  and terminologyType != ''">and terminology_type = #{terminologyType}</if>
+            <if test="terminologyCode != null  and terminologyCode != ''">and terminology_code = #{terminologyCode}</if>
+            <if test="terminologyName != null  and terminologyName != ''">and terminology_name like concat('%',
+                #{terminologyName}, '%')
+            </if>
+            <if test="akc194 != null  and akc194 != ''">and akc194 = #{akc194}</if>
+            <if test="aka065 != null  and aka065 != ''">and aka065 = #{aka065}</if>
+            <if test="zzys != null  and zzys != ''">and zzys = #{zzys}</if>
+            <if test="rykb != null  and rykb != ''">and rykb = #{rykb}</if>
+            <if test="cykb != null  and cykb != ''">and cykb = #{cykb}</if>
+            <if test="batnumer != null  and batnumer != ''">and batnumer = #{batnumer}</if>
+            <if test="sbmtTmstmp != null ">and sbmt_tmstmp = #{sbmtTmstmp}</if>
+            <if test="aae100 != null ">and aae100 = #{aae100}</if>
+            <if test="createBy != null  and createBy != ''">and CREATE_BY = #{createBy}</if>
+            <if test="createStaff != null  and createStaff != ''">and CREATE_STAFF = #{createStaff}</if>
+            <if test="createDate != null ">and CREATE_DATE = #{createDate}</if>
+            <if test="isUpload != null  and isUpload != ''">and IS_UPLOAD = #{isUpload}</if>
+            <if test="isValid != null  and isValid != ''">and IS_VALID = #{isValid}</if>
+            <if test="operator != null  and operator != ''">and OPERATOR = #{operator}</if>
+            <if test="operatingDate != null ">and OPERATING_DATE = #{operatingDate}</if>
+            <if test="yyId != null  and yyId != ''">and YY_ID = #{yyId}</if>
+            <if test="updateDate != null ">and UPDATE_DATE = #{updateDate}</if>
+            <if test="updateStaff != null  and updateStaff != ''">and UPDATE_STAFF = #{updateStaff}</if>
+        </where>
+    </select>
+
+    <select id="selectKc22N041ByKc22N041Id" parameterType="Long" resultMap="Kc22N041Result">
+        <include refid="selectKc22N041Vo"/>
+        where kc22_n041_id = #{kc22N041Id}
+    </select>
+
+    <insert id="insertKc22N041" parameterType="Kc22N041" useGeneratedKeys="true" keyProperty="kc22N041Id">
+        insert into kc22_n041
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="kc22Index != null">kc22_index,</if>
+            <if test="aae072 != null">aae072,</if>
+            <if test="akc190 != null">akc190,</if>
+            <if test="akb020 != null">akb020,</if>
+            <if test="aab301 != null">aab301,</if>
+            <if test="aac001 != null">aac001,</if>
+            <if test="ake001 != null">ake001,</if>
+            <if test="ake002 != null">ake002,</if>
+            <if test="ake003 != null">ake003,</if>
+            <if test="ake005 != null">ake005,</if>
+            <if test="ake006 != null">ake006,</if>
+            <if test="aka063 != null">aka063,</if>
+            <if test="ake007 != null">ake007,</if>
+            <if test="aka052 != null">aka052,</if>
+            <if test="akc225 != null">akc225,</if>
+            <if test="akc226 != null">akc226,</if>
+            <if test="aka067 != null">aka067,</if>
+            <if test="aka070 != null">aka070,</if>
+            <if test="aka074 != null">aka074,</if>
+            <if test="aae019 != null">aae019,</if>
+            <if test="akc268 != null">akc268,</if>
+            <if test="akc228 != null">akc228,</if>
+            <if test="aaz217 != null">aaz217,</if>
+            <if test="terminologyType != null">terminology_type,</if>
+            <if test="terminologyCode != null">terminology_code,</if>
+            <if test="terminologyName != null">terminology_name,</if>
+            <if test="akc194 != null">akc194,</if>
+            <if test="aka065 != null">aka065,</if>
+            <if test="zzys != null">zzys,</if>
+            <if test="rykb != null">rykb,</if>
+            <if test="cykb != null">cykb,</if>
+            <if test="batnumer != null">batnumer,</if>
+            <if test="sbmtTmstmp != null">sbmt_tmstmp,</if>
+            <if test="aae100 != null">aae100,</if>
+            <if test="createBy != null">CREATE_BY,</if>
+            <if test="createStaff != null">CREATE_STAFF,</if>
+            <if test="createDate != null">CREATE_DATE,</if>
+            <if test="isUpload != null">IS_UPLOAD,</if>
+            <if test="isValid != null">IS_VALID,</if>
+            <if test="operator != null">OPERATOR,</if>
+            <if test="operatingDate != null">OPERATING_DATE,</if>
+            <if test="yyId != null">YY_ID,</if>
+            <if test="updateDate != null">UPDATE_DATE,</if>
+            <if test="updateStaff != null">UPDATE_STAFF,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="kc22Index != null">#{kc22Index},</if>
+            <if test="aae072 != null">#{aae072},</if>
+            <if test="akc190 != null">#{akc190},</if>
+            <if test="akb020 != null">#{akb020},</if>
+            <if test="aab301 != null">#{aab301},</if>
+            <if test="aac001 != null">#{aac001},</if>
+            <if test="ake001 != null">#{ake001},</if>
+            <if test="ake002 != null">#{ake002},</if>
+            <if test="ake003 != null">#{ake003},</if>
+            <if test="ake005 != null">#{ake005},</if>
+            <if test="ake006 != null">#{ake006},</if>
+            <if test="aka063 != null">#{aka063},</if>
+            <if test="ake007 != null">#{ake007},</if>
+            <if test="aka052 != null">#{aka052},</if>
+            <if test="akc225 != null">#{akc225},</if>
+            <if test="akc226 != null">#{akc226},</if>
+            <if test="aka067 != null">#{aka067},</if>
+            <if test="aka070 != null">#{aka070},</if>
+            <if test="aka074 != null">#{aka074},</if>
+            <if test="aae019 != null">#{aae019},</if>
+            <if test="akc268 != null">#{akc268},</if>
+            <if test="akc228 != null">#{akc228},</if>
+            <if test="aaz217 != null">#{aaz217},</if>
+            <if test="terminologyType != null">#{terminologyType},</if>
+            <if test="terminologyCode != null">#{terminologyCode},</if>
+            <if test="terminologyName != null">#{terminologyName},</if>
+            <if test="akc194 != null">#{akc194},</if>
+            <if test="aka065 != null">#{aka065},</if>
+            <if test="zzys != null">#{zzys},</if>
+            <if test="rykb != null">#{rykb},</if>
+            <if test="cykb != null">#{cykb},</if>
+            <if test="batnumer != null">#{batnumer},</if>
+            <if test="sbmtTmstmp != null">#{sbmtTmstmp},</if>
+            <if test="aae100 != null">#{aae100},</if>
+            <if test="createBy != null">#{createBy},</if>
+            <if test="createStaff != null">#{createStaff},</if>
+            <if test="createDate != null">#{createDate},</if>
+            <if test="isUpload != null">#{isUpload},</if>
+            <if test="isValid != null">#{isValid},</if>
+            <if test="operator != null">#{operator},</if>
+            <if test="operatingDate != null">#{operatingDate},</if>
+            <if test="yyId != null">#{yyId},</if>
+            <if test="updateDate != null">#{updateDate},</if>
+            <if test="updateStaff != null">#{updateStaff},</if>
+        </trim>
+    </insert>
+
+    <update id="updateKc22N041" parameterType="Kc22N041">
+        update kc22_n041
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="kc22Index != null">kc22_index = #{kc22Index},</if>
+            <if test="aae072 != null">aae072 = #{aae072},</if>
+            <if test="akc190 != null">akc190 = #{akc190},</if>
+            <if test="akb020 != null">akb020 = #{akb020},</if>
+            <if test="aab301 != null">aab301 = #{aab301},</if>
+            <if test="aac001 != null">aac001 = #{aac001},</if>
+            <if test="ake001 != null">ake001 = #{ake001},</if>
+            <if test="ake002 != null">ake002 = #{ake002},</if>
+            <if test="ake003 != null">ake003 = #{ake003},</if>
+            <if test="ake005 != null">ake005 = #{ake005},</if>
+            <if test="ake006 != null">ake006 = #{ake006},</if>
+            <if test="aka063 != null">aka063 = #{aka063},</if>
+            <if test="ake007 != null">ake007 = #{ake007},</if>
+            <if test="aka052 != null">aka052 = #{aka052},</if>
+            <if test="akc225 != null">akc225 = #{akc225},</if>
+            <if test="akc226 != null">akc226 = #{akc226},</if>
+            <if test="aka067 != null">aka067 = #{aka067},</if>
+            <if test="aka070 != null">aka070 = #{aka070},</if>
+            <if test="aka074 != null">aka074 = #{aka074},</if>
+            <if test="aae019 != null">aae019 = #{aae019},</if>
+            <if test="akc268 != null">akc268 = #{akc268},</if>
+            <if test="akc228 != null">akc228 = #{akc228},</if>
+            <if test="aaz217 != null">aaz217 = #{aaz217},</if>
+            <if test="terminologyType != null">terminology_type = #{terminologyType},</if>
+            <if test="terminologyCode != null">terminology_code = #{terminologyCode},</if>
+            <if test="terminologyName != null">terminology_name = #{terminologyName},</if>
+            <if test="akc194 != null">akc194 = #{akc194},</if>
+            <if test="aka065 != null">aka065 = #{aka065},</if>
+            <if test="zzys != null">zzys = #{zzys},</if>
+            <if test="rykb != null">rykb = #{rykb},</if>
+            <if test="cykb != null">cykb = #{cykb},</if>
+            <if test="batnumer != null">batnumer = #{batnumer},</if>
+            <if test="sbmtTmstmp != null">sbmt_tmstmp = #{sbmtTmstmp},</if>
+            <if test="aae100 != null">aae100 = #{aae100},</if>
+            <if test="createBy != null">CREATE_BY = #{createBy},</if>
+            <if test="createStaff != null">CREATE_STAFF = #{createStaff},</if>
+            <if test="createDate != null">CREATE_DATE = #{createDate},</if>
+            <if test="isUpload != null">IS_UPLOAD = #{isUpload},</if>
+            <if test="isValid != null">IS_VALID = #{isValid},</if>
+            <if test="operator != null">OPERATOR = #{operator},</if>
+            <if test="operatingDate != null">OPERATING_DATE = #{operatingDate},</if>
+            <if test="yyId != null">YY_ID = #{yyId},</if>
+            <if test="updateDate != null">UPDATE_DATE = #{updateDate},</if>
+            <if test="updateStaff != null">UPDATE_STAFF = #{updateStaff},</if>
+        </trim>
+        where kc22_n041_id = #{kc22N041Id}
+    </update>
+
+    <delete id="deleteKc22N041ByKc22N041Id" parameterType="Long">
+        delete
+        from kc22_n041
+        where kc22_n041_id = #{kc22N041Id}
+    </delete>
+
+    <delete id="deleteKc22N041ByKc22N041Ids" parameterType="String">
+        delete from kc22_n041 where kc22_n041_id in
+        <foreach item="kc22N041Id" collection="array" open="(" separator="," close=")">
+            #{kc22N041Id}
+        </foreach>
+    </delete>
+
+</mapper>

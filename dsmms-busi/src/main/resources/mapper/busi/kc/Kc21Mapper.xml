@@ -1,0 +1,247 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.org.dsmms.busi.kc.mapper.Kc21Mapper">
+    
+    <resultMap type="Kc21" id="Kc21Result">
+        <result property="kc21Id"  column="kc21_id" />
+        <result property="akc190"  column="akc190" />
+        <result property="akb020"  column="akb020" />
+        <result property="akb021"  column="akb021" />
+        <result property="aka101"  column="aka101" />
+        <result property="aab301"  column="aab301" />
+        <result property="aac001"  column="aac001" />
+        <result property="aac002"  column="aac002" />
+        <result property="aac003"  column="aac003" />
+        <result property="aac004"  column="aac004" />
+        <result property="aac006"  column="aac006" />
+        <result property="aae140"  column="aae140" />
+        <result property="aae030"  column="aae030" />
+        <result property="aae031"  column="aae031" />
+        <result property="aka078"  column="aka078" />
+        <result property="akc185"  column="akc185" />
+        <result property="akc196"  column="akc196" />
+        <result property="akc186"  column="akc186" />
+        <result property="akc188"  column="akc188" />
+        <result property="akc187"  column="akc187" />
+        <result property="akc189"  column="akc189" />
+        <result property="aaz217"  column="aaz217" />
+        <result property="patSn"  column="pat_sn" />
+        <result property="visSn"  column="vis_sn" />
+        <result property="akc194"  column="akc194" />
+        <result property="bka006"  column="bka006" />
+        <result property="jzlb"  column="jzlb" />
+        <result property="batnumer"  column="batnumer" />
+        <result property="sbmtTmstmp"  column="sbmt_tmstmp" />
+        <result property="aae100"  column="aae100" />
+        <result property="kc21Status"  column="kc21_status" />
+        <result property="dataStatus"  column="data_status" />
+        <result property="yyscsj"  column="yyscsj" />
+        <result property="statusCd"  column="STATUS_CD" />
+        <result property="createDate"  column="CREATE_DATE" />
+        <result property="statusDate"  column="STATUS_DATE" />
+        <result property="updateDate"  column="UPDATE_DATE" />
+        <result property="createStaff"  column="CREATE_STAFF" />
+        <result property="updateStaff"  column="UPDATE_STAFF" />
+        <result property="remark"  column="REMARK" />
+    </resultMap>
+
+    <sql id="selectKc21Vo">
+        select kc21_id, akc190, akb020, akb021, aka101, aab301, aac001, aac002, aac003, aac004, aac006, aae140, aae030, aae031, aka078, akc185, akc196, akc186, akc188, akc187, akc189, aaz217, pat_sn, vis_sn, akc194, bka006, jzlb, batnumer, sbmt_tmstmp, aae100, kc21_status, data_status, yyscsj, STATUS_CD, CREATE_DATE, STATUS_DATE, UPDATE_DATE, CREATE_STAFF, UPDATE_STAFF, REMARK from kc21
+    </sql>
+
+    <select id="selectKc21List" parameterType="Kc21" resultMap="Kc21Result">
+        <include refid="selectKc21Vo"/>
+        <where>  
+            <if test="akc190 != null  and akc190 != ''"> and akc190 = #{akc190}</if>
+            <if test="akb020 != null  and akb020 != ''"> and akb020 = #{akb020}</if>
+            <if test="akb021 != null  and akb021 != ''"> and akb021 = #{akb021}</if>
+            <if test="aka101 != null  and aka101 != ''"> and aka101 = #{aka101}</if>
+            <if test="aab301 != null  and aab301 != ''"> and aab301 = #{aab301}</if>
+            <if test="aac001 != null  and aac001 != ''"> and aac001 = #{aac001}</if>
+            <if test="aac002 != null  and aac002 != ''"> and aac002 = #{aac002}</if>
+            <if test="aac003 != null  and aac003 != ''"> and aac003 = #{aac003}</if>
+            <if test="aac004 != null  and aac004 != ''"> and aac004 = #{aac004}</if>
+            <if test="aac006 != null  and aac006 != ''"> and aac006 = #{aac006}</if>
+            <if test="aae140 != null  and aae140 != ''"> and aae140 = #{aae140}</if>
+            <if test="aae030 != null "> and aae030 = #{aae030}</if>
+            <if test="aae031 != null "> and aae031 = #{aae031}</if>
+            <if test="aka078 != null  and aka078 != ''"> and aka078 = #{aka078}</if>
+            <if test="akc185 != null  and akc185 != ''"> and akc185 = #{akc185}</if>
+            <if test="akc196 != null  and akc196 != ''"> and akc196 = #{akc196}</if>
+            <if test="akc186 != null  and akc186 != ''"> and akc186 = #{akc186}</if>
+            <if test="akc188 != null  and akc188 != ''"> and akc188 = #{akc188}</if>
+            <if test="akc187 != null  and akc187 != ''"> and akc187 = #{akc187}</if>
+            <if test="akc189 != null  and akc189 != ''"> and akc189 = #{akc189}</if>
+            <if test="aaz217 != null  and aaz217 != ''"> and aaz217 = #{aaz217}</if>
+            <if test="patSn != null  and patSn != ''"> and pat_sn = #{patSn}</if>
+            <if test="visSn != null  and visSn != ''"> and vis_sn = #{visSn}</if>
+            <if test="akc194 != null "> and akc194 = #{akc194}</if>
+            <if test="bka006 != null  and bka006 != ''"> and bka006 = #{bka006}</if>
+            <if test="jzlb != null  and jzlb != ''"> and jzlb = #{jzlb}</if>
+            <if test="batnumer != null  and batnumer != ''"> and batnumer = #{batnumer}</if>
+            <if test="sbmtTmstmp != null "> and sbmt_tmstmp = #{sbmtTmstmp}</if>
+            <if test="aae100 != null "> and aae100 = #{aae100}</if>
+            <if test="kc21Status != null "> and kc21_status = #{kc21Status}</if>
+            <if test="dataStatus != null  and dataStatus != ''"> and data_status = #{dataStatus}</if>
+            <if test="yyscsj != null "> and yyscsj = #{yyscsj}</if>
+            <if test="statusCd != null  and statusCd != ''"> and STATUS_CD = #{statusCd}</if>
+            <if test="createDate != null "> and CREATE_DATE = #{createDate}</if>
+            <if test="statusDate != null "> and STATUS_DATE = #{statusDate}</if>
+            <if test="updateDate != null "> and UPDATE_DATE = #{updateDate}</if>
+            <if test="createStaff != null "> and CREATE_STAFF = #{createStaff}</if>
+            <if test="updateStaff != null "> and UPDATE_STAFF = #{updateStaff}</if>
+            <if test="remark != null  and remark != ''"> and REMARK = #{remark}</if>
+        </where>
+    </select>
+    
+    <select id="selectKc21ByKc21Id" parameterType="Long" resultMap="Kc21Result">
+        <include refid="selectKc21Vo"/>
+        where kc21_id = #{kc21Id}
+    </select>
+        
+    <insert id="insertKc21" parameterType="Kc21">
+        insert into kc21
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="kc21Id != null">kc21_id,</if>
+            <if test="akc190 != null and akc190 != ''">akc190,</if>
+            <if test="akb020 != null and akb020 != ''">akb020,</if>
+            <if test="akb021 != null and akb021 != ''">akb021,</if>
+            <if test="aka101 != null and aka101 != ''">aka101,</if>
+            <if test="aab301 != null and aab301 != ''">aab301,</if>
+            <if test="aac001 != null and aac001 != ''">aac001,</if>
+            <if test="aac002 != null and aac002 != ''">aac002,</if>
+            <if test="aac003 != null and aac003 != ''">aac003,</if>
+            <if test="aac004 != null and aac004 != ''">aac004,</if>
+            <if test="aac006 != null and aac006 != ''">aac006,</if>
+            <if test="aae140 != null and aae140 != ''">aae140,</if>
+            <if test="aae030 != null">aae030,</if>
+            <if test="aae031 != null">aae031,</if>
+            <if test="aka078 != null and aka078 != ''">aka078,</if>
+            <if test="akc185 != null and akc185 != ''">akc185,</if>
+            <if test="akc196 != null and akc196 != ''">akc196,</if>
+            <if test="akc186 != null">akc186,</if>
+            <if test="akc188 != null">akc188,</if>
+            <if test="akc187 != null">akc187,</if>
+            <if test="akc189 != null">akc189,</if>
+            <if test="aaz217 != null and aaz217 != ''">aaz217,</if>
+            <if test="patSn != null and patSn != ''">pat_sn,</if>
+            <if test="visSn != null and visSn != ''">vis_sn,</if>
+            <if test="akc194 != null">akc194,</if>
+            <if test="bka006 != null and bka006 != ''">bka006,</if>
+            <if test="jzlb != null and jzlb != ''">jzlb,</if>
+            <if test="batnumer != null and batnumer != ''">batnumer,</if>
+            <if test="sbmtTmstmp != null">sbmt_tmstmp,</if>
+            <if test="aae100 != null">aae100,</if>
+            <if test="kc21Status != null">kc21_status,</if>
+            <if test="dataStatus != null and dataStatus != ''">data_status,</if>
+            <if test="yyscsj != null">yyscsj,</if>
+            <if test="statusCd != null and statusCd != ''">STATUS_CD,</if>
+            <if test="createDate != null">CREATE_DATE,</if>
+            <if test="statusDate != null">STATUS_DATE,</if>
+            <if test="updateDate != null">UPDATE_DATE,</if>
+            <if test="createStaff != null">CREATE_STAFF,</if>
+            <if test="updateStaff != null">UPDATE_STAFF,</if>
+            <if test="remark != null">REMARK,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="kc21Id != null">#{kc21Id},</if>
+            <if test="akc190 != null and akc190 != ''">#{akc190},</if>
+            <if test="akb020 != null and akb020 != ''">#{akb020},</if>
+            <if test="akb021 != null and akb021 != ''">#{akb021},</if>
+            <if test="aka101 != null and aka101 != ''">#{aka101},</if>
+            <if test="aab301 != null and aab301 != ''">#{aab301},</if>
+            <if test="aac001 != null and aac001 != ''">#{aac001},</if>
+            <if test="aac002 != null and aac002 != ''">#{aac002},</if>
+            <if test="aac003 != null and aac003 != ''">#{aac003},</if>
+            <if test="aac004 != null and aac004 != ''">#{aac004},</if>
+            <if test="aac006 != null and aac006 != ''">#{aac006},</if>
+            <if test="aae140 != null and aae140 != ''">#{aae140},</if>
+            <if test="aae030 != null">#{aae030},</if>
+            <if test="aae031 != null">#{aae031},</if>
+            <if test="aka078 != null and aka078 != ''">#{aka078},</if>
+            <if test="akc185 != null and akc185 != ''">#{akc185},</if>
+            <if test="akc196 != null and akc196 != ''">#{akc196},</if>
+            <if test="akc186 != null">#{akc186},</if>
+            <if test="akc188 != null">#{akc188},</if>
+            <if test="akc187 != null">#{akc187},</if>
+            <if test="akc189 != null">#{akc189},</if>
+            <if test="aaz217 != null and aaz217 != ''">#{aaz217},</if>
+            <if test="patSn != null and patSn != ''">#{patSn},</if>
+            <if test="visSn != null and visSn != ''">#{visSn},</if>
+            <if test="akc194 != null">#{akc194},</if>
+            <if test="bka006 != null and bka006 != ''">#{bka006},</if>
+            <if test="jzlb != null and jzlb != ''">#{jzlb},</if>
+            <if test="batnumer != null and batnumer != ''">#{batnumer},</if>
+            <if test="sbmtTmstmp != null">#{sbmtTmstmp},</if>
+            <if test="aae100 != null">#{aae100},</if>
+            <if test="kc21Status != null">#{kc21Status},</if>
+            <if test="dataStatus != null and dataStatus != ''">#{dataStatus},</if>
+            <if test="yyscsj != null">#{yyscsj},</if>
+            <if test="statusCd != null and statusCd != ''">#{statusCd},</if>
+            <if test="createDate != null">#{createDate},</if>
+            <if test="statusDate != null">#{statusDate},</if>
+            <if test="updateDate != null">#{updateDate},</if>
+            <if test="createStaff != null">#{createStaff},</if>
+            <if test="updateStaff != null">#{updateStaff},</if>
+            <if test="remark != null">#{REMARK},</if>
+         </trim>
+    </insert>
+
+    <update id="updateKc21" parameterType="Kc21">
+        update kc21
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="akc190 != null and akc190 != ''">akc190 = #{akc190},</if>
+            <if test="akb020 != null and akb020 != ''">akb020 = #{akb020},</if>
+            <if test="akb021 != null and akb021 != ''">akb021 = #{akb021},</if>
+            <if test="aka101 != null and aka101 != ''">aka101 = #{aka101},</if>
+            <if test="aab301 != null and aab301 != ''">aab301 = #{aab301},</if>
+            <if test="aac001 != null and aac001 != ''">aac001 = #{aac001},</if>
+            <if test="aac002 != null and aac002 != ''">aac002 = #{aac002},</if>
+            <if test="aac003 != null and aac003 != ''">aac003 = #{aac003},</if>
+            <if test="aac004 != null and aac004 != ''">aac004 = #{aac004},</if>
+            <if test="aac006 != null and aac006 != ''">aac006 = #{aac006},</if>
+            <if test="aae140 != null and aae140 != ''">aae140 = #{aae140},</if>
+            <if test="aae030 != null">aae030 = #{aae030},</if>
+            <if test="aae031 != null">aae031 = #{aae031},</if>
+            <if test="aka078 != null and aka078 != ''">aka078 = #{aka078},</if>
+            <if test="akc185 != null and akc185 != ''">akc185 = #{akc185},</if>
+            <if test="akc196 != null and akc196 != ''">akc196 = #{akc196},</if>
+            <if test="akc186 != null">akc186 = #{akc186},</if>
+            <if test="akc188 != null">akc188 = #{akc188},</if>
+            <if test="akc187 != null">akc187 = #{akc187},</if>
+            <if test="akc189 != null">akc189 = #{akc189},</if>
+            <if test="aaz217 != null and aaz217 != ''">aaz217 = #{aaz217},</if>
+            <if test="patSn != null and patSn != ''">pat_sn = #{patSn},</if>
+            <if test="visSn != null and visSn != ''">vis_sn = #{visSn},</if>
+            <if test="akc194 != null">akc194 = #{akc194},</if>
+            <if test="bka006 != null and bka006 != ''">bka006 = #{bka006},</if>
+            <if test="jzlb != null and jzlb != ''">jzlb = #{jzlb},</if>
+            <if test="batnumer != null and batnumer != ''">batnumer = #{batnumer},</if>
+            <if test="sbmtTmstmp != null">sbmt_tmstmp = #{sbmtTmstmp},</if>
+            <if test="aae100 != null">aae100 = #{aae100},</if>
+            <if test="kc21Status != null">kc21_status = #{kc21Status},</if>
+            <if test="dataStatus != null and dataStatus != ''">data_status = #{dataStatus},</if>
+            <if test="yyscsj != null">yyscsj = #{yyscsj},</if>
+            <if test="statusCd != null and statusCd != ''">STATUS_CD = #{statusCd},</if>
+            <if test="createDate != null">CREATE_DATE = #{createDate},</if>
+            <if test="statusDate != null">STATUS_DATE = #{statusDate},</if>
+            <if test="updateDate != null">UPDATE_DATE = #{updateDate},</if>
+            <if test="createStaff != null">CREATE_STAFF = #{createStaff},</if>
+            <if test="updateStaff != null">UPDATE_STAFF = #{updateStaff},</if>
+            <if test="remark != null">REMARK = #{REMARK},</if>
+        </trim>
+        where kc21_id = #{kc21Id}
+    </update>
+
+    <delete id="deleteKc21ByKc21Id" parameterType="Long">
+        delete from kc21 where kc21_id = #{kc21Id}
+    </delete>
+
+    <delete id="deleteKc21ByKc21Ids" parameterType="String">
+        delete from kc21 where kc21_id in 
+        <foreach item="kc21Id" collection="array" open="(" separator="," close=")">
+            #{kc21Id}
+        </foreach>
+    </delete>
+
+</mapper>

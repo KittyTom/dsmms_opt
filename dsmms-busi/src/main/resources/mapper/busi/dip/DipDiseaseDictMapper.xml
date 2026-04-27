@@ -1,0 +1,257 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.org.dsmms.busi.dip.mapper.DipDiseaseDictMapper">
+    
+    <resultMap type="DipDiseaseDict" id="DipDiseaseDictResult">
+        <result property="dipDiseaseDictId"  column="DIP_DISEASE_DICT_ID" />
+        <result property="serialNo"  column="SERIAL_NO" />
+        <result property="diagCode"  column="DIAG_CODE" />
+        <result property="diagName"  column="DIAG_NAME" />
+        <result property="operCode"  column="OPER_CODE" />
+        <result property="operName"  column="OPER_NAME" />
+        <result property="calcWeight"  column="CALC_WEIGHT" />
+        <result property="diagType"  column="DIAG_TYPE" />
+        <result property="diagTypeName"  column="DIAG_TYPE_NAME" />
+        <result property="priorityLevel"  column="PRIORITY_LEVEL" />
+        <result property="basicFlag"  column="BASIC_FLAG" />
+        <result property="dipDiseCode"  column="DIP_DISE_CODE" />
+        <result property="dipDiseName"  column="DIP_DISE_NAME" />
+        <result property="payLevel"  column="PAY_LEVEL" />
+        <result property="diffRatio"  column="DIFF_RATIO" />
+        <result property="topRateLevel"  column="TOP_RATE_LEVEL" />
+        <result property="bottomRateLevel"  column="BOTTOM_RATE_LEVEL" />
+        <result property="hospDayAv"  column="HOSP_DAY_AV" />
+        <result property="riskLevel"  column="RISK_LEVEL" />
+        <result property="riskLevelName"  column="RISK_LEVEL_NAME" />
+        <result property="dataVersion"  column="DATA_VERSION" />
+        <result property="settCode"  column="SETT_CODE" />
+        <result property="settName"  column="SETT_NAME" />
+        <result property="payMethodCode"  column="PAY_METHOD_CODE" />
+        <result property="payMethodName"  column="PAY_METHOD_NAME" />
+        <result property="ctlgIdSt"  column="CTLG_ID_ST" />
+        <result property="ctlgCodeSt"  column="CTLG_CODE_ST" />
+        <result property="ctlgNameSt"  column="CTLG_NAME_ST" />
+        <result property="ctlgIdNd"  column="CTLG_ID_ND" />
+        <result property="ctlgCodeNd"  column="CTLG_CODE_ND" />
+        <result property="ctlgNameNd"  column="CTLG_NAME_ND" />
+        <result property="ctlgIdRd"  column="CTLG_ID_RD" />
+        <result property="ctlgCodeRd"  column="CTLG_CODE_RD" />
+        <result property="ctlgNameRd"  column="CTLG_NAME_RD" />
+        <result property="ctlgIdRdn"  column="CTLG_ID_RDN" />
+        <result property="ctlgCodeRdn"  column="CTLG_CODE_RDN" />
+        <result property="ctlgNameRdn"  column="CTLG_NAME_RDN" />
+        <result property="statusCd"  column="STATUS_CD" />
+        <result property="updateDate"  column="UPDATE_DATE" />
+        <result property="createDate"  column="CREATE_DATE" />
+        <result property="createStaff"  column="CREATE_STAFF" />
+        <result property="updateStaff"  column="UPDATE_STAFF" />
+    </resultMap>
+
+    <sql id="selectDipDiseaseDictVo">
+        select DIP_DISEASE_DICT_ID, SERIAL_NO, DIAG_CODE, DIAG_NAME, OPER_CODE, OPER_NAME, CALC_WEIGHT, DIAG_TYPE, DIAG_TYPE_NAME, PRIORITY_LEVEL, BASIC_FLAG, DIP_DISE_CODE, DIP_DISE_NAME, PAY_LEVEL, DIFF_RATIO, TOP_RATE_LEVEL, BOTTOM_RATE_LEVEL, HOSP_DAY_AV, RISK_LEVEL, RISK_LEVEL_NAME, DATA_VERSION, SETT_CODE, SETT_NAME, PAY_METHOD_CODE, PAY_METHOD_NAME, CTLG_ID_ST, CTLG_CODE_ST, CTLG_NAME_ST, CTLG_ID_ND, CTLG_CODE_ND, CTLG_NAME_ND, CTLG_ID_RD, CTLG_CODE_RD, CTLG_NAME_RD, CTLG_ID_RDN, CTLG_CODE_RDN, CTLG_NAME_RDN, STATUS_CD, UPDATE_DATE, CREATE_DATE, CREATE_STAFF, UPDATE_STAFF from dip_disease_dict
+    </sql>
+
+    <select id="selectDipDiseaseDictList" parameterType="DipDiseaseDict" resultMap="DipDiseaseDictResult">
+        <include refid="selectDipDiseaseDictVo"/>
+        <where>  
+            <if test="serialNo != null  and serialNo != ''"> and SERIAL_NO = #{serialNo}</if>
+            <if test="diagCode != null  and diagCode != ''"> and DIAG_CODE = #{diagCode}</if>
+            <if test="diagName != null  and diagName != ''"> and DIAG_NAME like concat('%', #{diagName}, '%')</if>
+            <if test="operCode != null  and operCode != ''"> and OPER_CODE = #{operCode}</if>
+            <if test="operName != null  and operName != ''"> and OPER_NAME like concat('%', #{operName}, '%')</if>
+            <if test="calcWeight != null  and calcWeight != ''"> and CALC_WEIGHT = #{calcWeight}</if>
+            <if test="diagType != null  and diagType != ''"> and DIAG_TYPE = #{diagType}</if>
+            <if test="diagTypeName != null  and diagTypeName != ''"> and DIAG_TYPE_NAME like concat('%', #{diagTypeName}, '%')</if>
+            <if test="priorityLevel != null  and priorityLevel != ''"> and PRIORITY_LEVEL = #{priorityLevel}</if>
+            <if test="basicFlag != null  and basicFlag != ''"> and BASIC_FLAG = #{basicFlag}</if>
+            <if test="dipDiseCode != null  and dipDiseCode != ''"> and DIP_DISE_CODE = #{dipDiseCode}</if>
+            <if test="dipDiseName != null  and dipDiseName != ''"> and DIP_DISE_NAME like concat('%', #{dipDiseName}, '%')</if>
+            <if test="payLevel != null "> and PAY_LEVEL = #{payLevel}</if>
+            <if test="diffRatio != null  and diffRatio != ''"> and DIFF_RATIO = #{diffRatio}</if>
+            <if test="topRateLevel != null "> and TOP_RATE_LEVEL = #{topRateLevel}</if>
+            <if test="bottomRateLevel != null "> and BOTTOM_RATE_LEVEL = #{bottomRateLevel}</if>
+            <if test="hospDayAv != null "> and HOSP_DAY_AV = #{hospDayAv}</if>
+            <if test="riskLevel != null  and riskLevel != ''"> and RISK_LEVEL = #{riskLevel}</if>
+            <if test="riskLevelName != null  and riskLevelName != ''"> and RISK_LEVEL_NAME like concat('%', #{riskLevelName}, '%')</if>
+            <if test="dataVersion != null  and dataVersion != ''"> and DATA_VERSION = #{dataVersion}</if>
+            <if test="settCode != null  and settCode != ''"> and SETT_CODE = #{settCode}</if>
+            <if test="settName != null  and settName != ''"> and SETT_NAME like concat('%', #{settName}, '%')</if>
+            <if test="payMethodCode != null  and payMethodCode != ''"> and PAY_METHOD_CODE = #{payMethodCode}</if>
+            <if test="payMethodName != null  and payMethodName != ''"> and PAY_METHOD_NAME like concat('%', #{payMethodName}, '%')</if>
+            <if test="ctlgIdSt != null  and ctlgIdSt != ''"> and CTLG_ID_ST = #{ctlgIdSt}</if>
+            <if test="ctlgCodeSt != null  and ctlgCodeSt != ''"> and CTLG_CODE_ST = #{ctlgCodeSt}</if>
+            <if test="ctlgNameSt != null  and ctlgNameSt != ''"> and CTLG_NAME_ST = #{ctlgNameSt}</if>
+            <if test="ctlgIdNd != null  and ctlgIdNd != ''"> and CTLG_ID_ND = #{ctlgIdNd}</if>
+            <if test="ctlgCodeNd != null  and ctlgCodeNd != ''"> and CTLG_CODE_ND = #{ctlgCodeNd}</if>
+            <if test="ctlgNameNd != null  and ctlgNameNd != ''"> and CTLG_NAME_ND = #{ctlgNameNd}</if>
+            <if test="ctlgIdRd != null  and ctlgIdRd != ''"> and CTLG_ID_RD = #{ctlgIdRd}</if>
+            <if test="ctlgCodeRd != null  and ctlgCodeRd != ''"> and CTLG_CODE_RD = #{ctlgCodeRd}</if>
+            <if test="ctlgNameRd != null  and ctlgNameRd != ''"> and CTLG_NAME_RD = #{ctlgNameRd}</if>
+            <if test="ctlgIdRdn != null  and ctlgIdRdn != ''"> and CTLG_ID_RDN = #{ctlgIdRdn}</if>
+            <if test="ctlgCodeRdn != null  and ctlgCodeRdn != ''"> and CTLG_CODE_RDN = #{ctlgCodeRdn}</if>
+            <if test="ctlgNameRdn != null  and ctlgNameRdn != ''"> and CTLG_NAME_RDN = #{ctlgNameRdn}</if>
+            <if test="statusCd != null  and statusCd != ''"> and STATUS_CD = #{statusCd}</if>
+            <if test="updateDate != null "> and UPDATE_DATE = #{updateDate}</if>
+            <if test="createDate != null "> and CREATE_DATE = #{createDate}</if>
+            <if test="createStaff != null "> and CREATE_STAFF = #{createStaff}</if>
+            <if test="updateStaff != null "> and UPDATE_STAFF = #{updateStaff}</if>
+        </where>
+    </select>
+    
+    <select id="selectDipDiseaseDictByDipDiseaseDictId" parameterType="Long" resultMap="DipDiseaseDictResult">
+        <include refid="selectDipDiseaseDictVo"/>
+        where DIP_DISEASE_DICT_ID = #{dipDiseaseDictId}
+    </select>
+        
+    <insert id="insertDipDiseaseDict" parameterType="DipDiseaseDict">
+        insert into dip_disease_dict
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="dipDiseaseDictId != null">DIP_DISEASE_DICT_ID,</if>
+            <if test="serialNo != null">SERIAL_NO,</if>
+            <if test="diagCode != null">DIAG_CODE,</if>
+            <if test="diagName != null">DIAG_NAME,</if>
+            <if test="operCode != null">OPER_CODE,</if>
+            <if test="operName != null">OPER_NAME,</if>
+            <if test="calcWeight != null">CALC_WEIGHT,</if>
+            <if test="diagType != null">DIAG_TYPE,</if>
+            <if test="diagTypeName != null">DIAG_TYPE_NAME,</if>
+            <if test="priorityLevel != null">PRIORITY_LEVEL,</if>
+            <if test="basicFlag != null">BASIC_FLAG,</if>
+            <if test="dipDiseCode != null">DIP_DISE_CODE,</if>
+            <if test="dipDiseName != null">DIP_DISE_NAME,</if>
+            <if test="payLevel != null">PAY_LEVEL,</if>
+            <if test="diffRatio != null">DIFF_RATIO,</if>
+            <if test="topRateLevel != null">TOP_RATE_LEVEL,</if>
+            <if test="bottomRateLevel != null">BOTTOM_RATE_LEVEL,</if>
+            <if test="hospDayAv != null">HOSP_DAY_AV,</if>
+            <if test="riskLevel != null">RISK_LEVEL,</if>
+            <if test="riskLevelName != null">RISK_LEVEL_NAME,</if>
+            <if test="dataVersion != null">DATA_VERSION,</if>
+            <if test="settCode != null">SETT_CODE,</if>
+            <if test="settName != null">SETT_NAME,</if>
+            <if test="payMethodCode != null">PAY_METHOD_CODE,</if>
+            <if test="payMethodName != null">PAY_METHOD_NAME,</if>
+            <if test="ctlgIdSt != null">CTLG_ID_ST,</if>
+            <if test="ctlgCodeSt != null">CTLG_CODE_ST,</if>
+            <if test="ctlgNameSt != null">CTLG_NAME_ST,</if>
+            <if test="ctlgIdNd != null">CTLG_ID_ND,</if>
+            <if test="ctlgCodeNd != null">CTLG_CODE_ND,</if>
+            <if test="ctlgNameNd != null">CTLG_NAME_ND,</if>
+            <if test="ctlgIdRd != null">CTLG_ID_RD,</if>
+            <if test="ctlgCodeRd != null">CTLG_CODE_RD,</if>
+            <if test="ctlgNameRd != null">CTLG_NAME_RD,</if>
+            <if test="ctlgIdRdn != null">CTLG_ID_RDN,</if>
+            <if test="ctlgCodeRdn != null">CTLG_CODE_RDN,</if>
+            <if test="ctlgNameRdn != null">CTLG_NAME_RDN,</if>
+            <if test="statusCd != null">STATUS_CD,</if>
+            <if test="updateDate != null">UPDATE_DATE,</if>
+            <if test="createDate != null">CREATE_DATE,</if>
+            <if test="createStaff != null">CREATE_STAFF,</if>
+            <if test="updateStaff != null">UPDATE_STAFF,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="dipDiseaseDictId != null">#{dipDiseaseDictId},</if>
+            <if test="serialNo != null">#{serialNo},</if>
+            <if test="diagCode != null">#{diagCode},</if>
+            <if test="diagName != null">#{diagName},</if>
+            <if test="operCode != null">#{operCode},</if>
+            <if test="operName != null">#{operName},</if>
+            <if test="calcWeight != null">#{calcWeight},</if>
+            <if test="diagType != null">#{diagType},</if>
+            <if test="diagTypeName != null">#{diagTypeName},</if>
+            <if test="priorityLevel != null">#{priorityLevel},</if>
+            <if test="basicFlag != null">#{basicFlag},</if>
+            <if test="dipDiseCode != null">#{dipDiseCode},</if>
+            <if test="dipDiseName != null">#{dipDiseName},</if>
+            <if test="payLevel != null">#{payLevel},</if>
+            <if test="diffRatio != null">#{diffRatio},</if>
+            <if test="topRateLevel != null">#{topRateLevel},</if>
+            <if test="bottomRateLevel != null">#{bottomRateLevel},</if>
+            <if test="hospDayAv != null">#{hospDayAv},</if>
+            <if test="riskLevel != null">#{riskLevel},</if>
+            <if test="riskLevelName != null">#{riskLevelName},</if>
+            <if test="dataVersion != null">#{dataVersion},</if>
+            <if test="settCode != null">#{settCode},</if>
+            <if test="settName != null">#{settName},</if>
+            <if test="payMethodCode != null">#{payMethodCode},</if>
+            <if test="payMethodName != null">#{payMethodName},</if>
+            <if test="ctlgIdSt != null">#{ctlgIdSt},</if>
+            <if test="ctlgCodeSt != null">#{ctlgCodeSt},</if>
+            <if test="ctlgNameSt != null">#{ctlgNameSt},</if>
+            <if test="ctlgIdNd != null">#{ctlgIdNd},</if>
+            <if test="ctlgCodeNd != null">#{ctlgCodeNd},</if>
+            <if test="ctlgNameNd != null">#{ctlgNameNd},</if>
+            <if test="ctlgIdRd != null">#{ctlgIdRd},</if>
+            <if test="ctlgCodeRd != null">#{ctlgCodeRd},</if>
+            <if test="ctlgNameRd != null">#{ctlgNameRd},</if>
+            <if test="ctlgIdRdn != null">#{ctlgIdRdn},</if>
+            <if test="ctlgCodeRdn != null">#{ctlgCodeRdn},</if>
+            <if test="ctlgNameRdn != null">#{ctlgNameRdn},</if>
+            <if test="statusCd != null">#{statusCd},</if>
+            <if test="updateDate != null">#{updateDate},</if>
+            <if test="createDate != null">#{createDate},</if>
+            <if test="createStaff != null">#{createStaff},</if>
+            <if test="updateStaff != null">#{updateStaff},</if>
+         </trim>
+    </insert>
+
+    <update id="updateDipDiseaseDict" parameterType="DipDiseaseDict">
+        update dip_disease_dict
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="serialNo != null">SERIAL_NO = #{serialNo},</if>
+            <if test="diagCode != null">DIAG_CODE = #{diagCode},</if>
+            <if test="diagName != null">DIAG_NAME = #{diagName},</if>
+            <if test="operCode != null">OPER_CODE = #{operCode},</if>
+            <if test="operName != null">OPER_NAME = #{operName},</if>
+            <if test="calcWeight != null">CALC_WEIGHT = #{calcWeight},</if>
+            <if test="diagType != null">DIAG_TYPE = #{diagType},</if>
+            <if test="diagTypeName != null">DIAG_TYPE_NAME = #{diagTypeName},</if>
+            <if test="priorityLevel != null">PRIORITY_LEVEL = #{priorityLevel},</if>
+            <if test="basicFlag != null">BASIC_FLAG = #{basicFlag},</if>
+            <if test="dipDiseCode != null">DIP_DISE_CODE = #{dipDiseCode},</if>
+            <if test="dipDiseName != null">DIP_DISE_NAME = #{dipDiseName},</if>
+            <if test="payLevel != null">PAY_LEVEL = #{payLevel},</if>
+            <if test="diffRatio != null">DIFF_RATIO = #{diffRatio},</if>
+            <if test="topRateLevel != null">TOP_RATE_LEVEL = #{topRateLevel},</if>
+            <if test="bottomRateLevel != null">BOTTOM_RATE_LEVEL = #{bottomRateLevel},</if>
+            <if test="hospDayAv != null">HOSP_DAY_AV = #{hospDayAv},</if>
+            <if test="riskLevel != null">RISK_LEVEL = #{riskLevel},</if>
+            <if test="riskLevelName != null">RISK_LEVEL_NAME = #{riskLevelName},</if>
+            <if test="dataVersion != null">DATA_VERSION = #{dataVersion},</if>
+            <if test="settCode != null">SETT_CODE = #{settCode},</if>
+            <if test="settName != null">SETT_NAME = #{settName},</if>
+            <if test="payMethodCode != null">PAY_METHOD_CODE = #{payMethodCode},</if>
+            <if test="payMethodName != null">PAY_METHOD_NAME = #{payMethodName},</if>
+            <if test="ctlgIdSt != null">CTLG_ID_ST = #{ctlgIdSt},</if>
+            <if test="ctlgCodeSt != null">CTLG_CODE_ST = #{ctlgCodeSt},</if>
+            <if test="ctlgNameSt != null">CTLG_NAME_ST = #{ctlgNameSt},</if>
+            <if test="ctlgIdNd != null">CTLG_ID_ND = #{ctlgIdNd},</if>
+            <if test="ctlgCodeNd != null">CTLG_CODE_ND = #{ctlgCodeNd},</if>
+            <if test="ctlgNameNd != null">CTLG_NAME_ND = #{ctlgNameNd},</if>
+            <if test="ctlgIdRd != null">CTLG_ID_RD = #{ctlgIdRd},</if>
+            <if test="ctlgCodeRd != null">CTLG_CODE_RD = #{ctlgCodeRd},</if>
+            <if test="ctlgNameRd != null">CTLG_NAME_RD = #{ctlgNameRd},</if>
+            <if test="ctlgIdRdn != null">CTLG_ID_RDN = #{ctlgIdRdn},</if>
+            <if test="ctlgCodeRdn != null">CTLG_CODE_RDN = #{ctlgCodeRdn},</if>
+            <if test="ctlgNameRdn != null">CTLG_NAME_RDN = #{ctlgNameRdn},</if>
+            <if test="statusCd != null">STATUS_CD = #{statusCd},</if>
+            <if test="updateDate != null">UPDATE_DATE = #{updateDate},</if>
+            <if test="createDate != null">CREATE_DATE = #{createDate},</if>
+            <if test="createStaff != null">CREATE_STAFF = #{createStaff},</if>
+            <if test="updateStaff != null">UPDATE_STAFF = #{updateStaff},</if>
+        </trim>
+        where DIP_DISEASE_DICT_ID = #{dipDiseaseDictId}
+    </update>
+
+    <delete id="deleteDipDiseaseDictByDipDiseaseDictId" parameterType="Long">
+        delete from dip_disease_dict where DIP_DISEASE_DICT_ID = #{dipDiseaseDictId}
+    </delete>
+
+    <delete id="deleteDipDiseaseDictByDipDiseaseDictIds" parameterType="String">
+        delete from dip_disease_dict where DIP_DISEASE_DICT_ID in 
+        <foreach item="dipDiseaseDictId" collection="array" open="(" separator="," close=")">
+            #{dipDiseaseDictId}
+        </foreach>
+    </delete>
+
+</mapper>

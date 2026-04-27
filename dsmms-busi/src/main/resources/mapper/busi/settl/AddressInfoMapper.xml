@@ -1,0 +1,185 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.org.dsmms.busi.settl.mapper.AddressInfoMapper">
+    
+    <resultMap type="AddressInfo" id="AddressInfoResult">
+        <result property="addressInfoId"  column="ADDRESS_INFO_ID" />
+        <result property="patientInfoId"  column="PATIENT_INFO_ID" />
+        <result property="patientId"  column="PATIENT_ID" />
+        <result property="addressType"  column="ADDRESS_TYPE" />
+        <result property="addressCode"  column="ADDRESS_CODE" />
+        <result property="address"  column="ADDRESS" />
+        <result property="fullAddress"  column="FULL_ADDRESS" />
+        <result property="abbrAddress"  column="ABBR_ADDRESS" />
+        <result property="nationName"  column="NATION_NAME" />
+        <result property="nationCode"  column="NATION_CODE" />
+        <result property="provinceName"  column="PROVINCE_NAME" />
+        <result property="provinceCode"  column="PROVINCE_CODE" />
+        <result property="cityName"  column="CITY_NAME" />
+        <result property="cityCode"  column="CITY_CODE" />
+        <result property="residenceName"  column="RESIDENCE_NAME" />
+        <result property="residenceCode"  column="RESIDENCE_CODE" />
+        <result property="townshipName"  column="TOWNSHIP_NAME" />
+        <result property="townshipCode"  column="TOWNSHIP_CODE" />
+        <result property="postCode"  column="POST_CODE" />
+        <result property="backCode"  column="BACK_CODE" />
+        <result property="backCodeSt"  column="BACK_CODE_ST" />
+        <result property="backCodeNd"  column="BACK_CODE_ND" />
+        <result property="statusCd"  column="STATUS_CD" />
+        <result property="updateTime"  column="UPDATE_TIME" />
+        <result property="createTime"  column="CREATE_TIME" />
+        <result property="statusDate"  column="STATUS_DATE" />
+        <result property="createStaff"  column="CREATE_STAFF" />
+        <result property="updateStaff"  column="UPDATE_STAFF" />
+    </resultMap>
+
+    <sql id="selectAddressInfoVo">
+        select ADDRESS_INFO_ID, PATIENT_INFO_ID, PATIENT_ID, ADDRESS_TYPE, ADDRESS_CODE, ADDRESS, FULL_ADDRESS, ABBR_ADDRESS, NATION_NAME, NATION_CODE, PROVINCE_NAME, PROVINCE_CODE, CITY_NAME, CITY_CODE, RESIDENCE_NAME, RESIDENCE_CODE, TOWNSHIP_NAME, TOWNSHIP_CODE, POST_CODE, BACK_CODE, BACK_CODE_ST, BACK_CODE_ND, STATUS_CD, UPDATE_TIME, CREATE_TIME, STATUS_DATE, CREATE_STAFF, UPDATE_STAFF from address_info
+    </sql>
+
+    <select id="selectAddressInfoList" parameterType="AddressInfo" resultMap="AddressInfoResult">
+        <include refid="selectAddressInfoVo"/>
+        <where>  
+            <if test="patientInfoId != null "> and PATIENT_INFO_ID = #{patientInfoId}</if>
+            <if test="patientId != null  and patientId != ''"> and PATIENT_ID = #{patientId}</if>
+            <if test="addressType != null  and addressType != ''"> and ADDRESS_TYPE = #{addressType}</if>
+            <if test="addressCode != null  and addressCode != ''"> and ADDRESS_CODE = #{addressCode}</if>
+            <if test="address != null  and address != ''"> and ADDRESS = #{address}</if>
+            <if test="fullAddress != null  and fullAddress != ''"> and FULL_ADDRESS = #{fullAddress}</if>
+            <if test="abbrAddress != null  and abbrAddress != ''"> and ABBR_ADDRESS = #{abbrAddress}</if>
+            <if test="nationName != null  and nationName != ''"> and NATION_NAME like concat('%', #{nationName}, '%')</if>
+            <if test="nationCode != null  and nationCode != ''"> and NATION_CODE = #{nationCode}</if>
+            <if test="provinceName != null  and provinceName != ''"> and PROVINCE_NAME like concat('%', #{provinceName}, '%')</if>
+            <if test="provinceCode != null  and provinceCode != ''"> and PROVINCE_CODE = #{provinceCode}</if>
+            <if test="cityName != null  and cityName != ''"> and CITY_NAME like concat('%', #{cityName}, '%')</if>
+            <if test="cityCode != null  and cityCode != ''"> and CITY_CODE = #{cityCode}</if>
+            <if test="residenceName != null  and residenceName != ''"> and RESIDENCE_NAME like concat('%', #{residenceName}, '%')</if>
+            <if test="residenceCode != null  and residenceCode != ''"> and RESIDENCE_CODE = #{residenceCode}</if>
+            <if test="townshipName != null  and townshipName != ''"> and TOWNSHIP_NAME like concat('%', #{townshipName}, '%')</if>
+            <if test="townshipCode != null  and townshipCode != ''"> and TOWNSHIP_CODE = #{townshipCode}</if>
+            <if test="postCode != null  and postCode != ''"> and POST_CODE = #{postCode}</if>
+            <if test="backCode != null  and backCode != ''"> and BACK_CODE = #{backCode}</if>
+            <if test="backCodeSt != null  and backCodeSt != ''"> and BACK_CODE_ST = #{backCodeSt}</if>
+            <if test="backCodeNd != null  and backCodeNd != ''"> and BACK_CODE_ND = #{backCodeNd}</if>
+            <if test="statusCd != null  and statusCd != ''"> and STATUS_CD = #{statusCd}</if>
+            <if test="updateTime != null "> and UPDATE_TIME = #{updateTime}</if>
+            <if test="createTime != null "> and CREATE_TIME = #{createTime}</if>
+            <if test="statusDate != null "> and STATUS_DATE = #{statusDate}</if>
+            <if test="createStaff != null  and createStaff != ''"> and CREATE_STAFF = #{createStaff}</if>
+            <if test="updateStaff != null  and updateStaff != ''"> and UPDATE_STAFF = #{updateStaff}</if>
+        </where>
+    </select>
+    
+    <select id="selectAddressInfoByAddressInfoId" parameterType="Long" resultMap="AddressInfoResult">
+        <include refid="selectAddressInfoVo"/>
+        where ADDRESS_INFO_ID = #{addressInfoId}
+    </select>
+        
+    <insert id="insertAddressInfo" parameterType="AddressInfo" useGeneratedKeys="true" keyProperty="addressInfoId">
+        insert into address_info
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="patientInfoId != null">PATIENT_INFO_ID,</if>
+            <if test="patientId != null">PATIENT_ID,</if>
+            <if test="addressType != null">ADDRESS_TYPE,</if>
+            <if test="addressCode != null">ADDRESS_CODE,</if>
+            <if test="address != null">ADDRESS,</if>
+            <if test="fullAddress != null">FULL_ADDRESS,</if>
+            <if test="abbrAddress != null">ABBR_ADDRESS,</if>
+            <if test="nationName != null">NATION_NAME,</if>
+            <if test="nationCode != null">NATION_CODE,</if>
+            <if test="provinceName != null">PROVINCE_NAME,</if>
+            <if test="provinceCode != null">PROVINCE_CODE,</if>
+            <if test="cityName != null">CITY_NAME,</if>
+            <if test="cityCode != null">CITY_CODE,</if>
+            <if test="residenceName != null">RESIDENCE_NAME,</if>
+            <if test="residenceCode != null">RESIDENCE_CODE,</if>
+            <if test="townshipName != null">TOWNSHIP_NAME,</if>
+            <if test="townshipCode != null">TOWNSHIP_CODE,</if>
+            <if test="postCode != null">POST_CODE,</if>
+            <if test="backCode != null">BACK_CODE,</if>
+            <if test="backCodeSt != null">BACK_CODE_ST,</if>
+            <if test="backCodeNd != null">BACK_CODE_ND,</if>
+            <if test="statusCd != null">STATUS_CD,</if>
+            <if test="updateTime != null">UPDATE_TIME,</if>
+            <if test="createTime != null">CREATE_TIME,</if>
+            <if test="statusDate != null">STATUS_DATE,</if>
+            <if test="createStaff != null">CREATE_STAFF,</if>
+            <if test="updateStaff != null">UPDATE_STAFF,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="patientInfoId != null">#{patientInfoId},</if>
+            <if test="patientId != null">#{patientId},</if>
+            <if test="addressType != null">#{addressType},</if>
+            <if test="addressCode != null">#{addressCode},</if>
+            <if test="address != null">#{address},</if>
+            <if test="fullAddress != null">#{fullAddress},</if>
+            <if test="abbrAddress != null">#{abbrAddress},</if>
+            <if test="nationName != null">#{nationName},</if>
+            <if test="nationCode != null">#{nationCode},</if>
+            <if test="provinceName != null">#{provinceName},</if>
+            <if test="provinceCode != null">#{provinceCode},</if>
+            <if test="cityName != null">#{cityName},</if>
+            <if test="cityCode != null">#{cityCode},</if>
+            <if test="residenceName != null">#{residenceName},</if>
+            <if test="residenceCode != null">#{residenceCode},</if>
+            <if test="townshipName != null">#{townshipName},</if>
+            <if test="townshipCode != null">#{townshipCode},</if>
+            <if test="postCode != null">#{postCode},</if>
+            <if test="backCode != null">#{backCode},</if>
+            <if test="backCodeSt != null">#{backCodeSt},</if>
+            <if test="backCodeNd != null">#{backCodeNd},</if>
+            <if test="statusCd != null">#{statusCd},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="statusDate != null">#{statusDate},</if>
+            <if test="createStaff != null">#{createStaff},</if>
+            <if test="updateStaff != null">#{updateStaff},</if>
+         </trim>
+    </insert>
+
+    <update id="updateAddressInfo" parameterType="AddressInfo">
+        update address_info
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="patientInfoId != null">PATIENT_INFO_ID = #{patientInfoId},</if>
+            <if test="patientId != null">PATIENT_ID = #{patientId},</if>
+            <if test="addressType != null">ADDRESS_TYPE = #{addressType},</if>
+            <if test="addressCode != null">ADDRESS_CODE = #{addressCode},</if>
+            <if test="address != null">ADDRESS = #{address},</if>
+            <if test="fullAddress != null">FULL_ADDRESS = #{fullAddress},</if>
+            <if test="abbrAddress != null">ABBR_ADDRESS = #{abbrAddress},</if>
+            <if test="nationName != null">NATION_NAME = #{nationName},</if>
+            <if test="nationCode != null">NATION_CODE = #{nationCode},</if>
+            <if test="provinceName != null">PROVINCE_NAME = #{provinceName},</if>
+            <if test="provinceCode != null">PROVINCE_CODE = #{provinceCode},</if>
+            <if test="cityName != null">CITY_NAME = #{cityName},</if>
+            <if test="cityCode != null">CITY_CODE = #{cityCode},</if>
+            <if test="residenceName != null">RESIDENCE_NAME = #{residenceName},</if>
+            <if test="residenceCode != null">RESIDENCE_CODE = #{residenceCode},</if>
+            <if test="townshipName != null">TOWNSHIP_NAME = #{townshipName},</if>
+            <if test="townshipCode != null">TOWNSHIP_CODE = #{townshipCode},</if>
+            <if test="postCode != null">POST_CODE = #{postCode},</if>
+            <if test="backCode != null">BACK_CODE = #{backCode},</if>
+            <if test="backCodeSt != null">BACK_CODE_ST = #{backCodeSt},</if>
+            <if test="backCodeNd != null">BACK_CODE_ND = #{backCodeNd},</if>
+            <if test="statusCd != null">STATUS_CD = #{statusCd},</if>
+            <if test="updateTime != null">UPDATE_TIME = #{updateTime},</if>
+            <if test="createTime != null">CREATE_TIME = #{createTime},</if>
+            <if test="statusDate != null">STATUS_DATE = #{statusDate},</if>
+            <if test="createStaff != null">CREATE_STAFF = #{createStaff},</if>
+            <if test="updateStaff != null">UPDATE_STAFF = #{updateStaff},</if>
+        </trim>
+        where ADDRESS_INFO_ID = #{addressInfoId}
+    </update>
+
+    <delete id="deleteAddressInfoByAddressInfoId" parameterType="Long">
+        delete from address_info where ADDRESS_INFO_ID = #{addressInfoId}
+    </delete>
+
+    <delete id="deleteAddressInfoByAddressInfoIds" parameterType="String">
+        delete from address_info where ADDRESS_INFO_ID in 
+        <foreach item="addressInfoId" collection="array" open="(" separator="," close=")">
+            #{addressInfoId}
+        </foreach>
+    </delete>
+
+</mapper>

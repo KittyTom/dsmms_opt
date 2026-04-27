@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.org.dsmms.busi.drg.mapper.DrgCcMapper">
+
+    <resultMap type="DrgCc" id="DrgCcResult">
+        <result property="drgCcId" column="DRG_CC_ID"/>
+        <result property="ccOperCode" column="CC_OPER_CODE"/>
+        <result property="ccOperName" column="CC_OPER_NAME"/>
+        <result property="ccExcludeTableId" column="CC_EXCLUDE_TABLE_ID"/>
+        <result property="statusCd" column="STATUS_CD"/>
+        <result property="createStaff" column="CREATE_STAFF"/>
+        <result property="createDate" column="CREATE_DATE"/>
+        <result property="updateDate" column="UPDATE_DATE"/>
+        <result property="updateStaff" column="UPDATE_STAFF"/>
+        <result property="remark" column="REMARK"/>
+    </resultMap>
+
+    <sql id="selectDrgCcVo">
+        select DRG_CC_ID,
+               CC_OPER_CODE,
+               CC_OPER_NAME,
+               CC_EXCLUDE_TABLE_ID,
+               STATUS_CD,
+               CREATE_STAFF,
+               CREATE_DATE,
+               UPDATE_DATE,
+               UPDATE_STAFF,
+               REMARK
+        from drg_cc
+    </sql>
+
+    <select id="selectDrgCcList" parameterType="DrgCc" resultMap="DrgCcResult">
+        <include refid="selectDrgCcVo"/>
+        <where>
+            <if test="ccOperCode != null  and ccOperCode != ''">and CC_OPER_CODE = #{ccOperCode}</if>
+            <if test="ccOperName != null  and ccOperName != ''">and CC_OPER_NAME like concat('%', #{ccOperName}, '%')
+            </if>
+            <if test="ccExcludeTableId != null  and ccExcludeTableId != ''">and CC_EXCLUDE_TABLE_ID =
+                #{ccExcludeTableId}
+            </if>
+            <if test="statusCd != null  and statusCd != ''">and STATUS_CD = #{statusCd}</if>
+            <if test="createStaff != null  and createStaff != ''">and CREATE_STAFF = #{createStaff}</if>
+            <if test="createDate != null ">and CREATE_DATE = #{createDate}</if>
+            <if test="updateDate != null ">and UPDATE_DATE = #{updateDate}</if>
+            <if test="updateStaff != null  and updateStaff != ''">and UPDATE_STAFF = #{updateStaff}</if>
+            <if test="remark != null  and remark != ''">and REMARK = #{remark}</if>
+        </where>
+    </select>
+
+    <select id="selectDrgCcByDrgCcId" parameterType="Long" resultMap="DrgCcResult">
+        <include refid="selectDrgCcVo"/>
+        where DRG_CC_ID = #{drgCcId}
+    </select>
+
+    <insert id="insertDrgCc" parameterType="DrgCc" useGeneratedKeys="true" keyProperty="drgCcId">
+        insert into drg_cc
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="ccOperCode != null">CC_OPER_CODE,</if>
+            <if test="ccOperName != null">CC_OPER_NAME,</if>
+            <if test="ccExcludeTableId != null">CC_EXCLUDE_TABLE_ID,</if>
+            <if test="statusCd != null and statusCd != ''">STATUS_CD,</if>
+            <if test="createStaff != null">CREATE_STAFF,</if>
+            <if test="createDate != null">CREATE_DATE,</if>
+            <if test="updateDate != null">UPDATE_DATE,</if>
+            <if test="updateStaff != null">UPDATE_STAFF,</if>
+            <if test="remark != null">REMARK,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="ccOperCode != null">#{ccOperCode},</if>
+            <if test="ccOperName != null">#{ccOperName},</if>
+            <if test="ccExcludeTableId != null">#{ccExcludeTableId},</if>
+            <if test="statusCd != null and statusCd != ''">#{statusCd},</if>
+            <if test="createStaff != null">#{createStaff},</if>
+            <if test="createDate != null">#{createDate},</if>
+            <if test="updateDate != null">#{updateDate},</if>
+            <if test="updateStaff != null">#{updateStaff},</if>
+            <if test="remark != null">#{REMARK},</if>
+        </trim>
+    </insert>
+    <insert id="insertDrgCcs">
+        insert into drg_cc(
+        CC_OPER_CODE,
+        CC_OPER_NAME,
+        CC_EXCLUDE_TABLE_ID,
+        STATUS_CD,
+        CREATE_STAFF,
+        CREATE_DATE,
+        UPDATE_DATE,
+        UPDATE_STAFF,
+        REMARK
+        )
+        values
+        <foreach collection="list" item="DRGCc" separator=",">
+            (
+            #{DRGCc.ccOperCode},
+            #{DRGCc.ccOperName},
+            #{DRGCc.ccExcludeTableId},
+            #{DRGCc.statusCd},
+            #{DRGCc.createStaff},
+            #{DRGCc.createDate},
+            #{DRGCc.updateDate},
+            #{DRGCc.updateStaff},
+            #{DRGCc.remark})
+        </foreach>
+    </insert>
+
+    <update id="updateDrgCc" parameterType="DrgCc">
+        update drg_cc
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="ccOperCode != null">CC_OPER_CODE = #{ccOperCode},</if>
+            <if test="ccOperName != null">CC_OPER_NAME = #{ccOperName},</if>
+            <if test="ccExcludeTableId != null">CC_EXCLUDE_TABLE_ID = #{ccExcludeTableId},</if>
+            <if test="statusCd != null and statusCd != ''">STATUS_CD = #{statusCd},</if>
+            <if test="createStaff != null">CREATE_STAFF = #{createStaff},</if>
+            <if test="createDate != null">CREATE_DATE = #{createDate},</if>
+            <if test="updateDate != null">UPDATE_DATE = #{updateDate},</if>
+            <if test="updateStaff != null">UPDATE_STAFF = #{updateStaff},</if>
+            <if test="remark != null">REMARK = #{REMARK},</if>
+        </trim>
+        where DRG_CC_ID = #{drgCcId}
+    </update>
+
+    <delete id="deleteDrgCcByDrgCcId" parameterType="Long">
+        delete
+        from drg_cc
+        where DRG_CC_ID = #{drgCcId}
+    </delete>
+
+    <delete id="deleteDrgCcByDrgCcIds" parameterType="String">
+        delete from drg_cc where DRG_CC_ID in
+        <foreach item="drgCcId" collection="array" open="(" separator="," close=")">
+            #{drgCcId}
+        </foreach>
+    </delete>
+
+</mapper>

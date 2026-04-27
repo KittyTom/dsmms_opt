@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.org.dsmms.busi.homepage.mapper.MedIaaaDxDictMapper">
+
+    <resultMap type="MedIaaaDxDict" id="MedIaaaDxDictResult">
+        <result property="medIaaaDxDictId"  column="MED_IAAA_DX_DICT_ID" />
+        <result property="dataVersion"  column="DATA_VERSION" />
+        <result property="dataYear"  column="DATA_YEAR" />
+        <result property="diagCode"  column="DIAG_CODE" />
+        <result property="diagName"  column="DIAG_NAME" />
+        <result property="codeType"  column="CODE_TYPE" />
+        <result property="diagCtlg"  column="DIAG_CTLG" />
+        <result property="diagCtlgName"  column="DIAG_CTLG_NAME" />
+        <result property="statusCd"  column="STATUS_CD" />
+        <result property="createStaff"  column="CREATE_STAFF" />
+        <result property="updateStaff"  column="UPDATE_STAFF" />
+        <result property="createDate"  column="CREATE_DATE" />
+        <result property="statusDate"  column="STATUS_DATE" />
+        <result property="updateDate"  column="UPDATE_DATE" />
+    </resultMap>
+
+    <sql id="selectMedIaaaDxDictVo">
+        select MED_IAAA_DX_DICT_ID, DATA_VERSION, DATA_YEAR, DIAG_CODE, DIAG_NAME, CODE_TYPE, DIAG_CTLG, DIAG_CTLG_NAME, STATUS_CD, CREATE_STAFF, UPDATE_STAFF, CREATE_DATE, STATUS_DATE, UPDATE_DATE from med_iaaa_dx_dict
+    </sql>
+
+    <select id="selectMedIaaaDxDictList" parameterType="MedIaaaDxDict" resultMap="MedIaaaDxDictResult">
+        <include refid="selectMedIaaaDxDictVo"/>
+        <where>
+            <if test="dataVersion != null  and dataVersion != ''"> and DATA_VERSION = #{dataVersion}</if>
+            <if test="dataYear != null  and dataYear != ''"> and DATA_YEAR = #{dataYear}</if>
+            <if test="diagCode != null  and diagCode != ''"> and DIAG_CODE = #{diagCode}</if>
+            <if test="diagName != null  and diagName != ''"> and DIAG_NAME like concat('%', #{diagName}, '%')</if>
+            <if test="codeType != null  and codeType != ''"> and CODE_TYPE = #{codeType}</if>
+            <if test="diagCtlg != null  and diagCtlg != ''"> and DIAG_CTLG = #{diagCtlg}</if>
+            <if test="diagCtlgName != null  and diagCtlgName != ''"> and DIAG_CTLG_NAME like concat('%', #{diagCtlgName}, '%')</if>
+            <if test="statusCd != null  and statusCd != ''"> and STATUS_CD = #{statusCd}</if>
+            <if test="createStaff != null  and createStaff != ''"> and CREATE_STAFF = #{createStaff}</if>
+            <if test="updateStaff != null  and updateStaff != ''"> and UPDATE_STAFF = #{updateStaff}</if>
+            <if test="createDate != null "> and CREATE_DATE = #{createDate}</if>
+            <if test="statusDate != null "> and STATUS_DATE = #{statusDate}</if>
+            <if test="updateDate != null "> and UPDATE_DATE = #{updateDate}</if>
+        </where>
+    </select>
+
+    <select id="selectMedIaaaDxDictByMedIaaaDxDictId" parameterType="Long" resultMap="MedIaaaDxDictResult">
+        <include refid="selectMedIaaaDxDictVo"/>
+        where MED_IAAA_DX_DICT_ID = #{medIaaaDxDictId}
+    </select>
+
+    <insert id="insertMedIaaaDxDict" parameterType="MedIaaaDxDict" useGeneratedKeys="true" keyProperty="medIaaaDxDictId">
+        insert into med_iaaa_dx_dict
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="dataVersion != null">DATA_VERSION,</if>
+            <if test="dataYear != null">DATA_YEAR,</if>
+            <if test="diagCode != null">DIAG_CODE,</if>
+            <if test="diagName != null">DIAG_NAME,</if>
+            <if test="codeType != null">CODE_TYPE,</if>
+            <if test="diagCtlg != null">DIAG_CTLG,</if>
+            <if test="diagCtlgName != null">DIAG_CTLG_NAME,</if>
+            <if test="statusCd != null and statusCd != ''">STATUS_CD,</if>
+            <if test="createStaff != null">CREATE_STAFF,</if>
+            <if test="updateStaff != null">UPDATE_STAFF,</if>
+            <if test="createDate != null">CREATE_DATE,</if>
+            <if test="statusDate != null">STATUS_DATE,</if>
+            <if test="updateDate != null">UPDATE_DATE,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="dataVersion != null">#{dataVersion},</if>
+            <if test="dataYear != null">#{dataYear},</if>
+            <if test="diagCode != null">#{diagCode},</if>
+            <if test="diagName != null">#{diagName},</if>
+            <if test="codeType != null">#{codeType},</if>
+            <if test="diagCtlg != null">#{diagCtlg},</if>
+            <if test="diagCtlgName != null">#{diagCtlgName},</if>
+            <if test="statusCd != null and statusCd != ''">#{statusCd},</if>
+            <if test="createStaff != null">#{createStaff},</if>
+            <if test="updateStaff != null">#{updateStaff},</if>
+            <if test="createDate != null">#{createDate},</if>
+            <if test="statusDate != null">#{statusDate},</if>
+            <if test="updateDate != null">#{updateDate},</if>
+        </trim>
+    </insert>
+
+    <update id="updateMedIaaaDxDict" parameterType="MedIaaaDxDict">
+        update med_iaaa_dx_dict
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="dataVersion != null">DATA_VERSION = #{dataVersion},</if>
+            <if test="dataYear != null">DATA_YEAR = #{dataYear},</if>
+            <if test="diagCode != null">DIAG_CODE = #{diagCode},</if>
+            <if test="diagName != null">DIAG_NAME = #{diagName},</if>
+            <if test="codeType != null">CODE_TYPE = #{codeType},</if>
+            <if test="diagCtlg != null">DIAG_CTLG = #{diagCtlg},</if>
+            <if test="diagCtlgName != null">DIAG_CTLG_NAME = #{diagCtlgName},</if>
+            <if test="statusCd != null and statusCd != ''">STATUS_CD = #{statusCd},</if>
+            <if test="createStaff != null">CREATE_STAFF = #{createStaff},</if>
+            <if test="updateStaff != null">UPDATE_STAFF = #{updateStaff},</if>
+            <if test="createDate != null">CREATE_DATE = #{createDate},</if>
+            <if test="statusDate != null">STATUS_DATE = #{statusDate},</if>
+            <if test="updateDate != null">UPDATE_DATE = #{updateDate},</if>
+        </trim>
+        where MED_IAAA_DX_DICT_ID = #{medIaaaDxDictId}
+    </update>
+
+    <delete id="deleteMedIaaaDxDictByMedIaaaDxDictId" parameterType="Long">
+        delete from med_iaaa_dx_dict where MED_IAAA_DX_DICT_ID = #{medIaaaDxDictId}
+    </delete>
+
+    <delete id="deleteMedIaaaDxDictByMedIaaaDxDictIds" parameterType="String">
+        delete from med_iaaa_dx_dict where MED_IAAA_DX_DICT_ID in
+        <foreach item="medIaaaDxDictId" collection="array" open="(" separator="," close=")">
+            #{medIaaaDxDictId}
+        </foreach>
+    </delete>
+
+
+    <select id="selectMedIaaaDxDictListByMap" parameterType="java.util.Map" resultMap="MedIaaaDxDictResult">
+        <include refid="selectMedIaaaDxDictVo"/>
+        <where>
+            <if test="dataVersion != null  and dataVersion != ''">and DATA_VERSION = #{dataVersion}</if>
+            <if test="dataYear != null  and dataYear != ''">and DATA_YEAR = #{dataYear}</if>
+            <if test="diagCode != null  and diagCode != ''">and DIAG_CODE = #{diagCode}</if>
+            <if test="diagName != null  and diagName != ''">and DIAG_NAME like concat('%', #{diagName}, '%')</if>
+            <if test="codeType != null  and codeType != ''">and CODE_TYPE = #{codeType}</if>
+            <if test="diagCtlg != null  and diagCtlg != ''">and DIAG_CTLG = #{diagCtlg}</if>
+            <if test="diagCtlgName != null  and diagCtlgName != ''">and DIAG_CTLG_NAME like concat('%', #{diagCtlgName},'%')</if>
+            <if test="statusCd != null  and statusCd != ''">and STATUS_CD = #{statusCd}</if>
+            <if test="createStaff != null  and createStaff != ''">and CREATE_STAFF = #{createStaff}</if>
+            <if test="updateStaff != null  and updateStaff != ''">and UPDATE_STAFF = #{updateStaff}</if>
+            <if test="createDate != null ">and CREATE_DATE = #{createDate}</if>
+            <if test="statusDate != null ">and STATUS_DATE = #{statusDate}</if>
+            <if test="updateDate != null ">and UPDATE_DATE = #{updateDate}</if>
+            <if test="diagCodes != null and diagCodes != ''">
+                and DIAG_CODE in
+                <foreach item="diagCodeItem" collection="diagCodes" open="(" separator="," close=")">
+                    #{diagCodeItem}
+                </foreach>
+            </if>
+            <if test="codeTypes != null and codeTypes != ''">
+                and CODE_TYPE in
+                <foreach item="codeTypeItem" collection="codeTypes" open="(" separator="," close=")">
+                    #{codeTypeItem}
+                </foreach>
+            </if>
+        </where>
+    </select>
+</mapper>

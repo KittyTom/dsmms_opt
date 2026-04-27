@@ -1,0 +1,313 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.org.dsmms.busi.homepage.mapper.QueryMedicalMapper">
+
+    <resultMap type="QueryMedical" id="QueryMedicalResult">
+        <result property="queryMedicalId"  column="QUERY_MEDICAL_ID" />
+        <result property="medicalHomePageId"  column="MEDICAL_HOME_PAGE_ID" />
+        <result property="admissionNo"  column="ADMISSION_NO" />
+        <result property="medicalRecordId"  column="MEDICAL_RECORD_ID" />
+        <result property="hospitalizedNo"  column="HOSPITALIZED_NO" />
+        <result property="pathologyCode"  column="PATHOLOGY_CODE" />
+        <result property="imdeptId"  column="IMDEPT_ID" />
+        <result property="imdeptCode"  column="IMDEPT_CODE" />
+        <result property="deptId"  column="DEPT_ID" />
+        <result property="deptCode"  column="DEPT_CODE" />
+        <result property="doctorCode"  column="DOCTOR_CODE" />
+        <result property="hospitalTime"  column="HOSPITAL_TIME" />
+        <result property="admissionDate"  column="ADMISSION_DATE" />
+        <result property="dischargeDate"  column="DISCHARGE_DATE" />
+        <result property="groupDiseCode"  column="GROUP_DISE_CODE" />
+        <result property="diagType"  column="DIAG_TYPE" />
+        <result property="staffCode"  column="STAFF_CODE" />
+        <result property="problemType"  column="PROBLEM_TYPE" />
+        <result property="billDate"  column="BILL_DATE" />
+        <result property="unusualFlag"  column="UNUSUAL_FLAG" />
+        <result property="poolOfIncomeChange"  column="POOL_OF_INCOME_CHANGE" />
+        <result property="backCode"  column="BACK_CODE" />
+        <result property="backCodeSt"  column="BACK_CODE_ST" />
+        <result property="backCodeNd"  column="BACK_CODE_ND" />
+        <result property="backCodeRd"  column="BACK_CODE_RD" />
+        <result property="backCond"  column="BACK_COND" />
+        <result property="backCondSt"  column="BACK_COND_ST" />
+        <result property="backCondNd"  column="BACK_COND_ND" />
+        <result property="backCondRd"  column="BACK_COND_RD" />
+        <result property="backDate"  column="BACK_DATE" />
+        <result property="backDateSt"  column="BACK_DATE_ST" />
+        <result property="backDateNd"  column="BACK_DATE_ND" />
+        <result property="backDateRd"  column="BACK_DATE_RD" />
+        <result property="backNumber"  column="BACK_NUMBER" />
+        <result property="backNumberSt"  column="BACK_NUMBER_ST" />
+        <result property="backNumberNd"  column="BACK_NUMBER_ND" />
+        <result property="backNumberRd"  column="BACK_NUMBER_RD" />
+        <result property="statusCd"  column="STATUS_CD" />
+        <result property="createDate"  column="CREATE_DATE" />
+        <result property="updateDate"  column="UPDATE_DATE" />
+        <result property="statusDate"  column="STATUS_DATE" />
+        <result property="createStaff"  column="CREATE_STAFF" />
+        <result property="tenantCode"  column="TENANT_CODE" />
+        <result property="updateStaff"  column="UPDATE_STAFF" />
+    </resultMap>
+
+    <sql id="selectQueryMedicalVo">
+        select QUERY_MEDICAL_ID, MEDICAL_HOME_PAGE_ID, ADMISSION_NO, MEDICAL_RECORD_ID, HOSPITALIZED_NO, PATHOLOGY_CODE, IMDEPT_ID, IMDEPT_CODE, DEPT_ID, DEPT_CODE, DOCTOR_CODE, HOSPITAL_TIME, ADMISSION_DATE, DISCHARGE_DATE, GROUP_DISE_CODE, DIAG_TYPE, STAFF_CODE, PROBLEM_TYPE, BILL_DATE, UNUSUAL_FLAG, POOL_OF_INCOME_CHANGE, BACK_CODE, BACK_CODE_ST, BACK_CODE_ND, BACK_CODE_RD, BACK_COND, BACK_COND_ST, BACK_COND_ND, BACK_COND_RD, BACK_DATE, BACK_DATE_ST, BACK_DATE_ND, BACK_DATE_RD, BACK_NUMBER, BACK_NUMBER_ST, BACK_NUMBER_ND, BACK_NUMBER_RD, STATUS_CD, CREATE_DATE, UPDATE_DATE, STATUS_DATE, CREATE_STAFF, TENANT_CODE, UPDATE_STAFF from query_medical
+    </sql>
+
+    <select id="selectQueryMedicalList" parameterType="QueryMedical" resultMap="QueryMedicalResult">
+        <include refid="selectQueryMedicalVo"/>
+        <where>
+            <if test="medicalHomePageId != null "> and MEDICAL_HOME_PAGE_ID = #{medicalHomePageId}</if>
+            <if test="admissionNo != null  and admissionNo != ''"> and ADMISSION_NO = #{admissionNo}</if>
+            <if test="medicalRecordId != null  and medicalRecordId != ''"> and MEDICAL_RECORD_ID = #{medicalRecordId}</if>
+            <if test="hospitalizedNo != null  and hospitalizedNo != ''"> and HOSPITALIZED_NO = #{hospitalizedNo}</if>
+            <if test="pathologyCode != null  and pathologyCode != ''"> and PATHOLOGY_CODE = #{pathologyCode}</if>
+            <if test="imdeptId != null  and imdeptId != ''"> and IMDEPT_ID = #{imdeptId}</if>
+            <if test="imdeptCode != null  and imdeptCode != ''"> and IMDEPT_CODE = #{imdeptCode}</if>
+            <if test="deptId != null  and deptId != ''"> and DEPT_ID = #{deptId}</if>
+            <if test="deptCode != null  and deptCode != ''"> and DEPT_CODE = #{deptCode}</if>
+            <if test="doctorCode != null  and doctorCode != ''"> and DOCTOR_CODE = #{doctorCode}</if>
+            <if test="hospitalTime != null  and hospitalTime != ''"> and HOSPITAL_TIME = #{hospitalTime}</if>
+            <if test="admissionDate != null "> and ADMISSION_DATE = #{admissionDate}</if>
+            <if test="dischargeDate != null "> and DISCHARGE_DATE = #{dischargeDate}</if>
+            <if test="groupDiseCode != null  and groupDiseCode != ''"> and GROUP_DISE_CODE = #{groupDiseCode}</if>
+            <if test="diagType != null  and diagType != ''"> and DIAG_TYPE = #{diagType}</if>
+            <if test="staffCode != null  and staffCode != ''"> and STAFF_CODE = #{staffCode}</if>
+            <if test="problemType != null  and problemType != ''"> and PROBLEM_TYPE = #{problemType}</if>
+            <if test="billDate != null "> and BILL_DATE = #{billDate}</if>
+            <if test="unusualFlag != null  and unusualFlag != ''"> and UNUSUAL_FLAG = #{unusualFlag}</if>
+            <if test="poolOfIncomeChange != null "> and POOL_OF_INCOME_CHANGE = #{poolOfIncomeChange}</if>
+            <if test="backCode != null  and backCode != ''"> and BACK_CODE = #{backCode}</if>
+            <if test="backCodeSt != null  and backCodeSt != ''"> and BACK_CODE_ST = #{backCodeSt}</if>
+            <if test="backCodeNd != null  and backCodeNd != ''"> and BACK_CODE_ND = #{backCodeNd}</if>
+            <if test="backCodeRd != null  and backCodeRd != ''"> and BACK_CODE_RD = #{backCodeRd}</if>
+            <if test="backCond != null  and backCond != ''"> and BACK_COND = #{backCond}</if>
+            <if test="backCondSt != null  and backCondSt != ''"> and BACK_COND_ST = #{backCondSt}</if>
+            <if test="backCondNd != null  and backCondNd != ''"> and BACK_COND_ND = #{backCondNd}</if>
+            <if test="backCondRd != null  and backCondRd != ''"> and BACK_COND_RD = #{backCondRd}</if>
+            <if test="backDate != null "> and BACK_DATE = #{backDate}</if>
+            <if test="backDateSt != null "> and BACK_DATE_ST = #{backDateSt}</if>
+            <if test="backDateNd != null "> and BACK_DATE_ND = #{backDateNd}</if>
+            <if test="backDateRd != null "> and BACK_DATE_RD = #{backDateRd}</if>
+            <if test="backNumber != null "> and BACK_NUMBER = #{backNumber}</if>
+            <if test="backNumberSt != null "> and BACK_NUMBER_ST = #{backNumberSt}</if>
+            <if test="backNumberNd != null "> and BACK_NUMBER_ND = #{backNumberNd}</if>
+            <if test="backNumberRd != null "> and BACK_NUMBER_RD = #{backNumberRd}</if>
+            <if test="statusCd != null  and statusCd != ''"> and STATUS_CD = #{statusCd}</if>
+            <if test="createDate != null "> and CREATE_DATE = #{createDate}</if>
+            <if test="updateDate != null "> and UPDATE_DATE = #{updateDate}</if>
+            <if test="statusDate != null "> and STATUS_DATE = #{statusDate}</if>
+            <if test="createStaff != null  and createStaff != ''"> and CREATE_STAFF = #{createStaff}</if>
+            <if test="tenantCode != null "> and TENANT_CODE = #{tenantCode}</if>
+            <if test="updateStaff != null  and updateStaff != ''"> and UPDATE_STAFF = #{updateStaff}</if>
+        </where>
+    </select>
+
+    <select id="selectQueryMedicalByQueryMedicalId" parameterType="Long" resultMap="QueryMedicalResult">
+        <include refid="selectQueryMedicalVo"/>
+        where QUERY_MEDICAL_ID = #{queryMedicalId}
+    </select>
+
+    <insert id="insertQueryMedical" parameterType="QueryMedical" useGeneratedKeys="true" keyProperty="queryMedicalId">
+        insert into query_medical
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="medicalHomePageId != null">MEDICAL_HOME_PAGE_ID,</if>
+            <if test="admissionNo != null">ADMISSION_NO,</if>
+            <if test="medicalRecordId != null">MEDICAL_RECORD_ID,</if>
+            <if test="hospitalizedNo != null">HOSPITALIZED_NO,</if>
+            <if test="pathologyCode != null">PATHOLOGY_CODE,</if>
+            <if test="imdeptId != null">IMDEPT_ID,</if>
+            <if test="imdeptCode != null">IMDEPT_CODE,</if>
+            <if test="deptId != null">DEPT_ID,</if>
+            <if test="deptCode != null">DEPT_CODE,</if>
+            <if test="doctorCode != null">DOCTOR_CODE,</if>
+            <if test="hospitalTime != null">HOSPITAL_TIME,</if>
+            <if test="admissionDate != null">ADMISSION_DATE,</if>
+            <if test="dischargeDate != null">DISCHARGE_DATE,</if>
+            <if test="groupDiseCode != null">GROUP_DISE_CODE,</if>
+            <if test="diagType != null">DIAG_TYPE,</if>
+            <if test="staffCode != null">STAFF_CODE,</if>
+            <if test="problemType != null">PROBLEM_TYPE,</if>
+            <if test="billDate != null">BILL_DATE,</if>
+            <if test="unusualFlag != null">UNUSUAL_FLAG,</if>
+            <if test="poolOfIncomeChange != null">POOL_OF_INCOME_CHANGE,</if>
+            <if test="backCode != null">BACK_CODE,</if>
+            <if test="backCodeSt != null">BACK_CODE_ST,</if>
+            <if test="backCodeNd != null">BACK_CODE_ND,</if>
+            <if test="backCodeRd != null">BACK_CODE_RD,</if>
+            <if test="backCond != null">BACK_COND,</if>
+            <if test="backCondSt != null">BACK_COND_ST,</if>
+            <if test="backCondNd != null">BACK_COND_ND,</if>
+            <if test="backCondRd != null">BACK_COND_RD,</if>
+            <if test="backDate != null">BACK_DATE,</if>
+            <if test="backDateSt != null">BACK_DATE_ST,</if>
+            <if test="backDateNd != null">BACK_DATE_ND,</if>
+            <if test="backDateRd != null">BACK_DATE_RD,</if>
+            <if test="backNumber != null">BACK_NUMBER,</if>
+            <if test="backNumberSt != null">BACK_NUMBER_ST,</if>
+            <if test="backNumberNd != null">BACK_NUMBER_ND,</if>
+            <if test="backNumberRd != null">BACK_NUMBER_RD,</if>
+            <if test="statusCd != null and statusCd != ''">STATUS_CD,</if>
+            <if test="createDate != null">CREATE_DATE,</if>
+            <if test="updateDate != null">UPDATE_DATE,</if>
+            <if test="statusDate != null">STATUS_DATE,</if>
+            <if test="createStaff != null">CREATE_STAFF,</if>
+            <if test="tenantCode != null">TENANT_CODE,</if>
+            <if test="updateStaff != null">UPDATE_STAFF,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="medicalHomePageId != null">#{medicalHomePageId},</if>
+            <if test="admissionNo != null">#{admissionNo},</if>
+            <if test="medicalRecordId != null">#{medicalRecordId},</if>
+            <if test="hospitalizedNo != null">#{hospitalizedNo},</if>
+            <if test="pathologyCode != null">#{pathologyCode},</if>
+            <if test="imdeptId != null">#{imdeptId},</if>
+            <if test="imdeptCode != null">#{imdeptCode},</if>
+            <if test="deptId != null">#{deptId},</if>
+            <if test="deptCode != null">#{deptCode},</if>
+            <if test="doctorCode != null">#{doctorCode},</if>
+            <if test="hospitalTime != null">#{hospitalTime},</if>
+            <if test="admissionDate != null">#{admissionDate},</if>
+            <if test="dischargeDate != null">#{dischargeDate},</if>
+            <if test="groupDiseCode != null">#{groupDiseCode},</if>
+            <if test="diagType != null">#{diagType},</if>
+            <if test="staffCode != null">#{staffCode},</if>
+            <if test="problemType != null">#{problemType},</if>
+            <if test="billDate != null">#{billDate},</if>
+            <if test="unusualFlag != null">#{unusualFlag},</if>
+            <if test="poolOfIncomeChange != null">#{poolOfIncomeChange},</if>
+            <if test="backCode != null">#{backCode},</if>
+            <if test="backCodeSt != null">#{backCodeSt},</if>
+            <if test="backCodeNd != null">#{backCodeNd},</if>
+            <if test="backCodeRd != null">#{backCodeRd},</if>
+            <if test="backCond != null">#{backCond},</if>
+            <if test="backCondSt != null">#{backCondSt},</if>
+            <if test="backCondNd != null">#{backCondNd},</if>
+            <if test="backCondRd != null">#{backCondRd},</if>
+            <if test="backDate != null">#{backDate},</if>
+            <if test="backDateSt != null">#{backDateSt},</if>
+            <if test="backDateNd != null">#{backDateNd},</if>
+            <if test="backDateRd != null">#{backDateRd},</if>
+            <if test="backNumber != null">#{backNumber},</if>
+            <if test="backNumberSt != null">#{backNumberSt},</if>
+            <if test="backNumberNd != null">#{backNumberNd},</if>
+            <if test="backNumberRd != null">#{backNumberRd},</if>
+            <if test="statusCd != null and statusCd != ''">#{statusCd},</if>
+            <if test="createDate != null">#{createDate},</if>
+            <if test="updateDate != null">#{updateDate},</if>
+            <if test="statusDate != null">#{statusDate},</if>
+            <if test="createStaff != null">#{createStaff},</if>
+            <if test="tenantCode != null">#{tenantCode},</if>
+            <if test="updateStaff != null">#{updateStaff},</if>
+         </trim>
+    </insert>
+
+    <update id="updateQueryMedical" parameterType="QueryMedical">
+        update query_medical
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="medicalHomePageId != null">MEDICAL_HOME_PAGE_ID = #{medicalHomePageId},</if>
+            <if test="admissionNo != null">ADMISSION_NO = #{admissionNo},</if>
+            <if test="medicalRecordId != null">MEDICAL_RECORD_ID = #{medicalRecordId},</if>
+            <if test="hospitalizedNo != null">HOSPITALIZED_NO = #{hospitalizedNo},</if>
+            <if test="pathologyCode != null">PATHOLOGY_CODE = #{pathologyCode},</if>
+            <if test="imdeptId != null">IMDEPT_ID = #{imdeptId},</if>
+            <if test="imdeptCode != null">IMDEPT_CODE = #{imdeptCode},</if>
+            <if test="deptId != null">DEPT_ID = #{deptId},</if>
+            <if test="deptCode != null">DEPT_CODE = #{deptCode},</if>
+            <if test="doctorCode != null">DOCTOR_CODE = #{doctorCode},</if>
+            <if test="hospitalTime != null">HOSPITAL_TIME = #{hospitalTime},</if>
+            <if test="admissionDate != null">ADMISSION_DATE = #{admissionDate},</if>
+            <if test="dischargeDate != null">DISCHARGE_DATE = #{dischargeDate},</if>
+            <if test="groupDiseCode != null">GROUP_DISE_CODE = #{groupDiseCode},</if>
+            <if test="diagType != null">DIAG_TYPE = #{diagType},</if>
+            <if test="staffCode != null">STAFF_CODE = #{staffCode},</if>
+            <if test="problemType != null">PROBLEM_TYPE = #{problemType},</if>
+            <if test="billDate != null">BILL_DATE = #{billDate},</if>
+            <if test="unusualFlag != null">UNUSUAL_FLAG = #{unusualFlag},</if>
+            <if test="poolOfIncomeChange != null">POOL_OF_INCOME_CHANGE = #{poolOfIncomeChange},</if>
+            <if test="backCode != null">BACK_CODE = #{backCode},</if>
+            <if test="backCodeSt != null">BACK_CODE_ST = #{backCodeSt},</if>
+            <if test="backCodeNd != null">BACK_CODE_ND = #{backCodeNd},</if>
+            <if test="backCodeRd != null">BACK_CODE_RD = #{backCodeRd},</if>
+            <if test="backCond != null">BACK_COND = #{backCond},</if>
+            <if test="backCondSt != null">BACK_COND_ST = #{backCondSt},</if>
+            <if test="backCondNd != null">BACK_COND_ND = #{backCondNd},</if>
+            <if test="backCondRd != null">BACK_COND_RD = #{backCondRd},</if>
+            <if test="backDate != null">BACK_DATE = #{backDate},</if>
+            <if test="backDateSt != null">BACK_DATE_ST = #{backDateSt},</if>
+            <if test="backDateNd != null">BACK_DATE_ND = #{backDateNd},</if>
+            <if test="backDateRd != null">BACK_DATE_RD = #{backDateRd},</if>
+            <if test="backNumber != null">BACK_NUMBER = #{backNumber},</if>
+            <if test="backNumberSt != null">BACK_NUMBER_ST = #{backNumberSt},</if>
+            <if test="backNumberNd != null">BACK_NUMBER_ND = #{backNumberNd},</if>
+            <if test="backNumberRd != null">BACK_NUMBER_RD = #{backNumberRd},</if>
+            <if test="statusCd != null and statusCd != ''">STATUS_CD = #{statusCd},</if>
+            <if test="createDate != null">CREATE_DATE = #{createDate},</if>
+            <if test="updateDate != null">UPDATE_DATE = #{updateDate},</if>
+            <if test="statusDate != null">STATUS_DATE = #{statusDate},</if>
+            <if test="createStaff != null">CREATE_STAFF = #{createStaff},</if>
+            <if test="tenantCode != null">TENANT_CODE = #{tenantCode},</if>
+            <if test="updateStaff != null">UPDATE_STAFF = #{updateStaff},</if>
+        </trim>
+        where QUERY_MEDICAL_ID = #{queryMedicalId}
+    </update>
+    <update id="updateQueryMedicalByAdmissionNo">
+        update query_medical
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="medicalHomePageId != null">MEDICAL_HOME_PAGE_ID = #{medicalHomePageId},</if>
+            <if test="medicalRecordId != null">MEDICAL_RECORD_ID = #{medicalRecordId},</if>
+            <if test="hospitalizedNo != null">HOSPITALIZED_NO = #{hospitalizedNo},</if>
+            <if test="pathologyCode != null">PATHOLOGY_CODE = #{pathologyCode},</if>
+            <if test="imdeptId != null">IMDEPT_ID = #{imdeptId},</if>
+            <if test="imdeptCode != null">IMDEPT_CODE = #{imdeptCode},</if>
+            <if test="deptId != null">DEPT_ID = #{deptId},</if>
+            <if test="deptCode != null">DEPT_CODE = #{deptCode},</if>
+            <if test="doctorCode != null">DOCTOR_CODE = #{doctorCode},</if>
+            <if test="hospitalTime != null">HOSPITAL_TIME = #{hospitalTime},</if>
+            <if test="admissionDate != null">ADMISSION_DATE = #{admissionDate},</if>
+            <if test="dischargeDate != null">DISCHARGE_DATE = #{dischargeDate},</if>
+            <if test="groupDiseCode != null">GROUP_DISE_CODE = #{groupDiseCode},</if>
+            <if test="diagType != null">DIAG_TYPE = #{diagType},</if>
+            <if test="staffCode != null">STAFF_CODE = #{staffCode},</if>
+            <if test="problemType != null">PROBLEM_TYPE = #{problemType},</if>
+            <if test="billDate != null">BILL_DATE = #{billDate},</if>
+            <if test="unusualFlag != null">UNUSUAL_FLAG = #{unusualFlag},</if>
+            <if test="poolOfIncomeChange != null">POOL_OF_INCOME_CHANGE = #{poolOfIncomeChange},</if>
+            <if test="backCode != null">BACK_CODE = #{backCode},</if>
+            <if test="backCodeSt != null">BACK_CODE_ST = #{backCodeSt},</if>
+            <if test="backCodeNd != null">BACK_CODE_ND = #{backCodeNd},</if>
+            <if test="backCodeRd != null">BACK_CODE_RD = #{backCodeRd},</if>
+            <if test="backCond != null">BACK_COND = #{backCond},</if>
+            <if test="backCondSt != null">BACK_COND_ST = #{backCondSt},</if>
+            <if test="backCondNd != null">BACK_COND_ND = #{backCondNd},</if>
+            <if test="backCondRd != null">BACK_COND_RD = #{backCondRd},</if>
+            <if test="backDate != null">BACK_DATE = #{backDate},</if>
+            <if test="backDateSt != null">BACK_DATE_ST = #{backDateSt},</if>
+            <if test="backDateNd != null">BACK_DATE_ND = #{backDateNd},</if>
+            <if test="backDateRd != null">BACK_DATE_RD = #{backDateRd},</if>
+            <if test="backNumber != null">BACK_NUMBER = #{backNumber},</if>
+            <if test="backNumberSt != null">BACK_NUMBER_ST = #{backNumberSt},</if>
+            <if test="backNumberNd != null">BACK_NUMBER_ND = #{backNumberNd},</if>
+            <if test="backNumberRd != null">BACK_NUMBER_RD = #{backNumberRd},</if>
+            <if test="statusCd != null and statusCd != ''">STATUS_CD = #{statusCd},</if>
+            <if test="createDate != null">CREATE_DATE = #{createDate},</if>
+            <if test="updateDate != null">UPDATE_DATE = #{updateDate},</if>
+            <if test="statusDate != null">STATUS_DATE = #{statusDate},</if>
+            <if test="createStaff != null">CREATE_STAFF = #{createStaff},</if>
+            <if test="tenantCode != null">TENANT_CODE = #{tenantCode},</if>
+            <if test="updateStaff != null">UPDATE_STAFF = #{updateStaff},</if>
+        </trim>
+        where ADMISSION_NO = #{admissionNo}
+    </update>
+
+    <delete id="deleteQueryMedicalByQueryMedicalId" parameterType="Long">
+        delete from query_medical where QUERY_MEDICAL_ID = #{queryMedicalId}
+    </delete>
+
+    <delete id="deleteQueryMedicalByQueryMedicalIds" parameterType="String">
+        delete from query_medical where QUERY_MEDICAL_ID in
+        <foreach item="queryMedicalId" collection="array" open="(" separator="," close=")">
+            #{queryMedicalId}
+        </foreach>
+    </delete>
+
+</mapper>

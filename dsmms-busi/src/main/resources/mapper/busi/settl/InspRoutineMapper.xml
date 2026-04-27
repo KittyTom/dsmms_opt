@@ -1,0 +1,282 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.org.dsmms.busi.settl.mapper.InspRoutineMapper">
+    
+    <resultMap type="InspRoutine" id="InspRoutineResult">
+        <result property="inspRoutineId"  column="INSP_ROUTINE_ID" />
+        <result property="patientId"  column="PATIENT_ID" />
+        <result property="visitSn"  column="VISIT_SN" />
+        <result property="visitType"  column="VISIT_TYPE" />
+        <result property="visitCardNo"  column="VISIT_CARD_NO" />
+        <result property="outpatientNo"  column="OUTPATIENT_NO" />
+        <result property="visitTimes"  column="VISIT_TIMES" />
+        <result property="medicalRecordNo"  column="MEDICAL_RECORD_NO" />
+        <result property="inpatientNo"  column="INPATIENT_NO" />
+        <result property="hospitalizationTimes"  column="HOSPITALIZATION_TIMES" />
+        <result property="NAME"  column="NAME" />
+        <result property="applyNo"  column="APPLY_NO" />
+        <result property="orderSn"  column="ORDER_SN" />
+        <result property="applyDatetime"  column="APPLY_DATETIME" />
+        <result property="applyDeptCode"  column="APPLY_DEPT_CODE" />
+        <result property="applyDeptName"  column="APPLY_DEPT_NAME" />
+        <result property="examSn"  column="EXAM_SN" />
+        <result property="examDatetime"  column="EXAM_DATETIME" />
+        <result property="examType"  column="EXAM_TYPE" />
+        <result property="examItemType"  column="EXAM_ITEM_TYPE" />
+        <result property="examItemCode"  column="EXAM_ITEM_CODE" />
+        <result property="examItemName"  column="EXAM_ITEM_NAME" />
+        <result property="examSites"  column="EXAM_SITES" />
+        <result property="reportNo"  column="REPORT_NO" />
+        <result property="reportDatetime"  column="REPORT_DATETIME" />
+        <result property="reportDeptCode"  column="REPORT_DEPT_CODE" />
+        <result property="reportDeptName"  column="REPORT_DEPT_NAME" />
+        <result property="examDiagDescription"  column="EXAM_DIAG_DESCRIPTION" />
+        <result property="examDiagConclusion"  column="EXAM_DIAG_CONCLUSION" />
+        <result property="extendData1"  column="EXTEND_DATA1" />
+        <result property="extendData2"  column="EXTEND_DATA2" />
+        <result property="statusCd"  column="STATUS_CD" />
+        <result property="standardApplyDeptName"  column="STANDARD_APPLY_DEPT_NAME" />
+        <result property="standardExamItemName"  column="STANDARD_EXAM_ITEM_NAME" />
+        <result property="standardExamSites"  column="STANDARD_EXAM_SITES" />
+        <result property="standardReportDeptName"  column="STANDARD_REPORT_DEPT_NAME" />
+        <result property="standardVisitType"  column="STANDARD_VISIT_TYPE" />
+        <result property="jsonApplyDeptName"  column="JSON_APPLY_DEPT_NAME" />
+        <result property="jsonExamItemName"  column="JSON_EXAM_ITEM_NAME" />
+        <result property="jsonExamSites"  column="JSON_EXAM_SITES" />
+        <result property="jsonReportDeptName"  column="JSON_REPORT_DEPT_NAME" />
+        <result property="jsonVisitType"  column="JSON_VISIT_TYPE" />
+        <result property="yyId"  column="YY_ID" />
+        <result property="updateTime"  column="UPDATE_TIME" />
+        <result property="createTime"  column="CREATE_TIME" />
+        <result property="createStaff"  column="CREATE_STAFF" />
+        <result property="updateStaff"  column="UPDATE_STAFF" />
+    </resultMap>
+
+    <sql id="selectInspRoutineVo">
+        select INSP_ROUTINE_ID, PATIENT_ID, VISIT_SN, VISIT_TYPE, VISIT_CARD_NO, OUTPATIENT_NO, VISIT_TIMES, MEDICAL_RECORD_NO, INPATIENT_NO, HOSPITALIZATION_TIMES, NAME, APPLY_NO, ORDER_SN, APPLY_DATETIME, APPLY_DEPT_CODE, APPLY_DEPT_NAME, EXAM_SN, EXAM_DATETIME, EXAM_TYPE, EXAM_ITEM_TYPE, EXAM_ITEM_CODE, EXAM_ITEM_NAME, EXAM_SITES, REPORT_NO, REPORT_DATETIME, REPORT_DEPT_CODE, REPORT_DEPT_NAME, EXAM_DIAG_DESCRIPTION, EXAM_DIAG_CONCLUSION, EXTEND_DATA1, EXTEND_DATA2, STATUS_CD, STANDARD_APPLY_DEPT_NAME, STANDARD_EXAM_ITEM_NAME, STANDARD_EXAM_SITES, STANDARD_REPORT_DEPT_NAME, STANDARD_VISIT_TYPE, JSON_APPLY_DEPT_NAME, JSON_EXAM_ITEM_NAME, JSON_EXAM_SITES, JSON_REPORT_DEPT_NAME, JSON_VISIT_TYPE, YY_ID, UPDATE_TIME, CREATE_TIME, CREATE_STAFF, UPDATE_STAFF from insp_routine
+    </sql>
+
+    <select id="selectInspRoutineList" parameterType="InspRoutine" resultMap="InspRoutineResult">
+        <include refid="selectInspRoutineVo"/>
+        <where>  
+            <if test="patientId != null  and patientId != ''"> and PATIENT_ID = #{patientId}</if>
+            <if test="visitSn != null  and visitSn != ''"> and VISIT_SN = #{visitSn}</if>
+            <if test="visitType != null  and visitType != ''"> and VISIT_TYPE = #{visitType}</if>
+            <if test="visitCardNo != null  and visitCardNo != ''"> and VISIT_CARD_NO = #{visitCardNo}</if>
+            <if test="outpatientNo != null  and outpatientNo != ''"> and OUTPATIENT_NO = #{outpatientNo}</if>
+            <if test="visitTimes != null "> and VISIT_TIMES = #{visitTimes}</if>
+            <if test="medicalRecordNo != null  and medicalRecordNo != ''"> and MEDICAL_RECORD_NO = #{medicalRecordNo}</if>
+            <if test="inpatientNo != null  and inpatientNo != ''"> and INPATIENT_NO = #{inpatientNo}</if>
+            <if test="hospitalizationTimes != null  and hospitalizationTimes != ''"> and HOSPITALIZATION_TIMES = #{hospitalizationTimes}</if>
+            <if test="NAME != null  and NAME != ''"> and NAME like concat('%', #{NAME}, '%')</if>
+            <if test="applyNo != null  and applyNo != ''"> and APPLY_NO = #{applyNo}</if>
+            <if test="orderSn != null  and orderSn != ''"> and ORDER_SN = #{orderSn}</if>
+            <if test="applyDatetime != null "> and APPLY_DATETIME = #{applyDatetime}</if>
+            <if test="applyDeptCode != null  and applyDeptCode != ''"> and APPLY_DEPT_CODE = #{applyDeptCode}</if>
+            <if test="applyDeptName != null  and applyDeptName != ''"> and APPLY_DEPT_NAME like concat('%', #{applyDeptName}, '%')</if>
+            <if test="examSn != null  and examSn != ''"> and EXAM_SN = #{examSn}</if>
+            <if test="examDatetime != null "> and EXAM_DATETIME = #{examDatetime}</if>
+            <if test="examType != null  and examType != ''"> and EXAM_TYPE = #{examType}</if>
+            <if test="examItemType != null  and examItemType != ''"> and EXAM_ITEM_TYPE = #{examItemType}</if>
+            <if test="examItemCode != null  and examItemCode != ''"> and EXAM_ITEM_CODE = #{examItemCode}</if>
+            <if test="examItemName != null  and examItemName != ''"> and EXAM_ITEM_NAME like concat('%', #{examItemName}, '%')</if>
+            <if test="examSites != null  and examSites != ''"> and EXAM_SITES = #{examSites}</if>
+            <if test="reportNo != null  and reportNo != ''"> and REPORT_NO = #{reportNo}</if>
+            <if test="reportDatetime != null "> and REPORT_DATETIME = #{reportDatetime}</if>
+            <if test="reportDeptCode != null  and reportDeptCode != ''"> and REPORT_DEPT_CODE = #{reportDeptCode}</if>
+            <if test="reportDeptName != null  and reportDeptName != ''"> and REPORT_DEPT_NAME like concat('%', #{reportDeptName}, '%')</if>
+            <if test="examDiagDescription != null  and examDiagDescription != ''"> and EXAM_DIAG_DESCRIPTION = #{examDiagDescription}</if>
+            <if test="examDiagConclusion != null  and examDiagConclusion != ''"> and EXAM_DIAG_CONCLUSION = #{examDiagConclusion}</if>
+            <if test="extendData1 != null  and extendData1 != ''"> and EXTEND_DATA1 = #{extendData1}</if>
+            <if test="extendData2 != null  and extendData2 != ''"> and EXTEND_DATA2 = #{extendData2}</if>
+            <if test="statusCd != null "> and STATUS_CD = #{statusCd}</if>
+            <if test="standardApplyDeptName != null  and standardApplyDeptName != ''"> and STANDARD_APPLY_DEPT_NAME like concat('%', #{standardApplyDeptName}, '%')</if>
+            <if test="standardExamItemName != null  and standardExamItemName != ''"> and STANDARD_EXAM_ITEM_NAME like concat('%', #{standardExamItemName}, '%')</if>
+            <if test="standardExamSites != null  and standardExamSites != ''"> and STANDARD_EXAM_SITES = #{standardExamSites}</if>
+            <if test="standardReportDeptName != null  and standardReportDeptName != ''"> and STANDARD_REPORT_DEPT_NAME like concat('%', #{standardReportDeptName}, '%')</if>
+            <if test="standardVisitType != null  and standardVisitType != ''"> and STANDARD_VISIT_TYPE = #{standardVisitType}</if>
+            <if test="jsonApplyDeptName != null  and jsonApplyDeptName != ''"> and JSON_APPLY_DEPT_NAME like concat('%', #{jsonApplyDeptName}, '%')</if>
+            <if test="jsonExamItemName != null  and jsonExamItemName != ''"> and JSON_EXAM_ITEM_NAME like concat('%', #{jsonExamItemName}, '%')</if>
+            <if test="jsonExamSites != null  and jsonExamSites != ''"> and JSON_EXAM_SITES = #{jsonExamSites}</if>
+            <if test="jsonReportDeptName != null  and jsonReportDeptName != ''"> and JSON_REPORT_DEPT_NAME like concat('%', #{jsonReportDeptName}, '%')</if>
+            <if test="jsonVisitType != null  and jsonVisitType != ''"> and JSON_VISIT_TYPE = #{jsonVisitType}</if>
+            <if test="yyId != null  and yyId != ''"> and YY_ID = #{yyId}</if>
+            <if test="updateTime != null "> and UPDATE_TIME = #{updateTime}</if>
+            <if test="createTime != null "> and CREATE_TIME = #{createTime}</if>
+            <if test="createStaff != null "> and CREATE_STAFF = #{createStaff}</if>
+            <if test="updateStaff != null "> and UPDATE_STAFF = #{updateStaff}</if>
+        </where>
+    </select>
+    
+    <select id="selectInspRoutineByInspRoutineId" parameterType="Long" resultMap="InspRoutineResult">
+        <include refid="selectInspRoutineVo"/>
+        where INSP_ROUTINE_ID = #{inspRoutineId}
+    </select>
+        
+    <insert id="insertInspRoutine" parameterType="InspRoutine">
+        insert into insp_routine
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="inspRoutineId != null">INSP_ROUTINE_ID,</if>
+            <if test="patientId != null">PATIENT_ID,</if>
+            <if test="visitSn != null">VISIT_SN,</if>
+            <if test="visitType != null">VISIT_TYPE,</if>
+            <if test="visitCardNo != null">VISIT_CARD_NO,</if>
+            <if test="outpatientNo != null">OUTPATIENT_NO,</if>
+            <if test="visitTimes != null">VISIT_TIMES,</if>
+            <if test="medicalRecordNo != null">MEDICAL_RECORD_NO,</if>
+            <if test="inpatientNo != null">INPATIENT_NO,</if>
+            <if test="hospitalizationTimes != null">HOSPITALIZATION_TIMES,</if>
+            <if test="NAME != null">NAME,</if>
+            <if test="applyNo != null">APPLY_NO,</if>
+            <if test="orderSn != null">ORDER_SN,</if>
+            <if test="applyDatetime != null">APPLY_DATETIME,</if>
+            <if test="applyDeptCode != null">APPLY_DEPT_CODE,</if>
+            <if test="applyDeptName != null">APPLY_DEPT_NAME,</if>
+            <if test="examSn != null">EXAM_SN,</if>
+            <if test="examDatetime != null">EXAM_DATETIME,</if>
+            <if test="examType != null">EXAM_TYPE,</if>
+            <if test="examItemType != null">EXAM_ITEM_TYPE,</if>
+            <if test="examItemCode != null">EXAM_ITEM_CODE,</if>
+            <if test="examItemName != null">EXAM_ITEM_NAME,</if>
+            <if test="examSites != null">EXAM_SITES,</if>
+            <if test="reportNo != null">REPORT_NO,</if>
+            <if test="reportDatetime != null">REPORT_DATETIME,</if>
+            <if test="reportDeptCode != null">REPORT_DEPT_CODE,</if>
+            <if test="reportDeptName != null">REPORT_DEPT_NAME,</if>
+            <if test="examDiagDescription != null">EXAM_DIAG_DESCRIPTION,</if>
+            <if test="examDiagConclusion != null">EXAM_DIAG_CONCLUSION,</if>
+            <if test="extendData1 != null">EXTEND_DATA1,</if>
+            <if test="extendData2 != null">EXTEND_DATA2,</if>
+            <if test="statusCd != null">STATUS_CD,</if>
+            <if test="standardApplyDeptName != null">STANDARD_APPLY_DEPT_NAME,</if>
+            <if test="standardExamItemName != null">STANDARD_EXAM_ITEM_NAME,</if>
+            <if test="standardExamSites != null">STANDARD_EXAM_SITES,</if>
+            <if test="standardReportDeptName != null">STANDARD_REPORT_DEPT_NAME,</if>
+            <if test="standardVisitType != null">STANDARD_VISIT_TYPE,</if>
+            <if test="jsonApplyDeptName != null">JSON_APPLY_DEPT_NAME,</if>
+            <if test="jsonExamItemName != null">JSON_EXAM_ITEM_NAME,</if>
+            <if test="jsonExamSites != null">JSON_EXAM_SITES,</if>
+            <if test="jsonReportDeptName != null">JSON_REPORT_DEPT_NAME,</if>
+            <if test="jsonVisitType != null">JSON_VISIT_TYPE,</if>
+            <if test="yyId != null">YY_ID,</if>
+            <if test="updateTime != null">UPDATE_TIME,</if>
+            <if test="createTime != null">CREATE_TIME,</if>
+            <if test="createStaff != null">CREATE_STAFF,</if>
+            <if test="updateStaff != null">UPDATE_STAFF,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="inspRoutineId != null">#{inspRoutineId},</if>
+            <if test="patientId != null">#{patientId},</if>
+            <if test="visitSn != null">#{visitSn},</if>
+            <if test="visitType != null">#{visitType},</if>
+            <if test="visitCardNo != null">#{visitCardNo},</if>
+            <if test="outpatientNo != null">#{outpatientNo},</if>
+            <if test="visitTimes != null">#{visitTimes},</if>
+            <if test="medicalRecordNo != null">#{medicalRecordNo},</if>
+            <if test="inpatientNo != null">#{inpatientNo},</if>
+            <if test="hospitalizationTimes != null">#{hospitalizationTimes},</if>
+            <if test="NAME != null">#{NAME},</if>
+            <if test="applyNo != null">#{applyNo},</if>
+            <if test="orderSn != null">#{orderSn},</if>
+            <if test="applyDatetime != null">#{applyDatetime},</if>
+            <if test="applyDeptCode != null">#{applyDeptCode},</if>
+            <if test="applyDeptName != null">#{applyDeptName},</if>
+            <if test="examSn != null">#{examSn},</if>
+            <if test="examDatetime != null">#{examDatetime},</if>
+            <if test="examType != null">#{examType},</if>
+            <if test="examItemType != null">#{examItemType},</if>
+            <if test="examItemCode != null">#{examItemCode},</if>
+            <if test="examItemName != null">#{examItemName},</if>
+            <if test="examSites != null">#{examSites},</if>
+            <if test="reportNo != null">#{reportNo},</if>
+            <if test="reportDatetime != null">#{reportDatetime},</if>
+            <if test="reportDeptCode != null">#{reportDeptCode},</if>
+            <if test="reportDeptName != null">#{reportDeptName},</if>
+            <if test="examDiagDescription != null">#{examDiagDescription},</if>
+            <if test="examDiagConclusion != null">#{examDiagConclusion},</if>
+            <if test="extendData1 != null">#{extendData1},</if>
+            <if test="extendData2 != null">#{extendData2},</if>
+            <if test="statusCd != null">#{statusCd},</if>
+            <if test="standardApplyDeptName != null">#{standardApplyDeptName},</if>
+            <if test="standardExamItemName != null">#{standardExamItemName},</if>
+            <if test="standardExamSites != null">#{standardExamSites},</if>
+            <if test="standardReportDeptName != null">#{standardReportDeptName},</if>
+            <if test="standardVisitType != null">#{standardVisitType},</if>
+            <if test="jsonApplyDeptName != null">#{jsonApplyDeptName},</if>
+            <if test="jsonExamItemName != null">#{jsonExamItemName},</if>
+            <if test="jsonExamSites != null">#{jsonExamSites},</if>
+            <if test="jsonReportDeptName != null">#{jsonReportDeptName},</if>
+            <if test="jsonVisitType != null">#{jsonVisitType},</if>
+            <if test="yyId != null">#{yyId},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="createStaff != null">#{createStaff},</if>
+            <if test="updateStaff != null">#{updateStaff},</if>
+         </trim>
+    </insert>
+
+    <update id="updateInspRoutine" parameterType="InspRoutine">
+        update insp_routine
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="patientId != null">PATIENT_ID = #{patientId},</if>
+            <if test="visitSn != null">VISIT_SN = #{visitSn},</if>
+            <if test="visitType != null">VISIT_TYPE = #{visitType},</if>
+            <if test="visitCardNo != null">VISIT_CARD_NO = #{visitCardNo},</if>
+            <if test="outpatientNo != null">OUTPATIENT_NO = #{outpatientNo},</if>
+            <if test="visitTimes != null">VISIT_TIMES = #{visitTimes},</if>
+            <if test="medicalRecordNo != null">MEDICAL_RECORD_NO = #{medicalRecordNo},</if>
+            <if test="inpatientNo != null">INPATIENT_NO = #{inpatientNo},</if>
+            <if test="hospitalizationTimes != null">HOSPITALIZATION_TIMES = #{hospitalizationTimes},</if>
+            <if test="NAME != null">NAME = #{NAME},</if>
+            <if test="applyNo != null">APPLY_NO = #{applyNo},</if>
+            <if test="orderSn != null">ORDER_SN = #{orderSn},</if>
+            <if test="applyDatetime != null">APPLY_DATETIME = #{applyDatetime},</if>
+            <if test="applyDeptCode != null">APPLY_DEPT_CODE = #{applyDeptCode},</if>
+            <if test="applyDeptName != null">APPLY_DEPT_NAME = #{applyDeptName},</if>
+            <if test="examSn != null">EXAM_SN = #{examSn},</if>
+            <if test="examDatetime != null">EXAM_DATETIME = #{examDatetime},</if>
+            <if test="examType != null">EXAM_TYPE = #{examType},</if>
+            <if test="examItemType != null">EXAM_ITEM_TYPE = #{examItemType},</if>
+            <if test="examItemCode != null">EXAM_ITEM_CODE = #{examItemCode},</if>
+            <if test="examItemName != null">EXAM_ITEM_NAME = #{examItemName},</if>
+            <if test="examSites != null">EXAM_SITES = #{examSites},</if>
+            <if test="reportNo != null">REPORT_NO = #{reportNo},</if>
+            <if test="reportDatetime != null">REPORT_DATETIME = #{reportDatetime},</if>
+            <if test="reportDeptCode != null">REPORT_DEPT_CODE = #{reportDeptCode},</if>
+            <if test="reportDeptName != null">REPORT_DEPT_NAME = #{reportDeptName},</if>
+            <if test="examDiagDescription != null">EXAM_DIAG_DESCRIPTION = #{examDiagDescription},</if>
+            <if test="examDiagConclusion != null">EXAM_DIAG_CONCLUSION = #{examDiagConclusion},</if>
+            <if test="extendData1 != null">EXTEND_DATA1 = #{extendData1},</if>
+            <if test="extendData2 != null">EXTEND_DATA2 = #{extendData2},</if>
+            <if test="statusCd != null">STATUS_CD = #{statusCd},</if>
+            <if test="standardApplyDeptName != null">STANDARD_APPLY_DEPT_NAME = #{standardApplyDeptName},</if>
+            <if test="standardExamItemName != null">STANDARD_EXAM_ITEM_NAME = #{standardExamItemName},</if>
+            <if test="standardExamSites != null">STANDARD_EXAM_SITES = #{standardExamSites},</if>
+            <if test="standardReportDeptName != null">STANDARD_REPORT_DEPT_NAME = #{standardReportDeptName},</if>
+            <if test="standardVisitType != null">STANDARD_VISIT_TYPE = #{standardVisitType},</if>
+            <if test="jsonApplyDeptName != null">JSON_APPLY_DEPT_NAME = #{jsonApplyDeptName},</if>
+            <if test="jsonExamItemName != null">JSON_EXAM_ITEM_NAME = #{jsonExamItemName},</if>
+            <if test="jsonExamSites != null">JSON_EXAM_SITES = #{jsonExamSites},</if>
+            <if test="jsonReportDeptName != null">JSON_REPORT_DEPT_NAME = #{jsonReportDeptName},</if>
+            <if test="jsonVisitType != null">JSON_VISIT_TYPE = #{jsonVisitType},</if>
+            <if test="yyId != null">YY_ID = #{yyId},</if>
+            <if test="updateTime != null">UPDATE_TIME = #{updateTime},</if>
+            <if test="createTime != null">CREATE_TIME = #{createTime},</if>
+            <if test="createStaff != null">CREATE_STAFF = #{createStaff},</if>
+            <if test="updateStaff != null">UPDATE_STAFF = #{updateStaff},</if>
+        </trim>
+        where INSP_ROUTINE_ID = #{inspRoutineId}
+    </update>
+
+    <delete id="deleteInspRoutineByInspRoutineId" parameterType="Long">
+        delete from insp_routine where INSP_ROUTINE_ID = #{inspRoutineId}
+    </delete>
+
+    <delete id="deleteInspRoutineByInspRoutineIds" parameterType="String">
+        delete from insp_routine where INSP_ROUTINE_ID in 
+        <foreach item="inspRoutineId" collection="array" open="(" separator="," close=")">
+            #{inspRoutineId}
+        </foreach>
+    </delete>
+
+</mapper>

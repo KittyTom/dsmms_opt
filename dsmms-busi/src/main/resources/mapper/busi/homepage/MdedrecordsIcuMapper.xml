@@ -1,0 +1,178 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.org.dsmms.busi.homepage.mapper.MdedrecordsIcuMapper">
+
+    <resultMap type="MdedrecordsIcu" id="MdedrecordsIcuResult">
+        <result property="mdedrecordsIcuId" column="MDEDRECORDS_ICU_ID"/>
+        <result property="mdedrecordsInfoId" column="MDEDRECORDS_INFO_ID"/>
+        <result property="medicalHomePageId" column="MEDICAL_HOME_PAGE_ID"/>
+        <result property="admissionNo" column="ADMISSION_NO"/>
+        <result property="AAZ217" column="AAZ217"/>
+        <result property="icuType" column="ICU_TYPE"/>
+        <result property="icuJrsj" column="ICU_JRSJ"/>
+        <result property="icuZcsj" column="ICU_ZCSJ"/>
+        <result property="icuHjxs" column="ICU_HJXS"/>
+        <result property="icuHjHour" column="ICU_HJ_HOUR"/>
+        <result property="icuHjMinu" column="ICU_HJ_MINU"/>
+        <result property="icuSort" column="ICU_SORT"/>
+        <result property="mislId" column="MISL_ID"/>
+        <result property="statusCd" column="STATUS_CD"/>
+        <result property="createDate" column="CREATE_DATE"/>
+        <result property="statusDate" column="STATUS_DATE"/>
+        <result property="updateDate" column="UPDATE_DATE"/>
+        <result property="createStaff" column="CREATE_STAFF"/>
+        <result property="updateStaff" column="UPDATE_STAFF"/>
+        <result property="remark" column="REMARK"/>
+    </resultMap>
+
+    <sql id="selectMdedrecordsIcuVo">
+        select MDEDRECORDS_ICU_ID,
+               MDEDRECORDS_INFO_ID,
+               MEDICAL_HOME_PAGE_ID,
+               ADMISSION_NO,
+               AAZ217,
+               ICU_TYPE,
+               ICU_JRSJ,
+               ICU_ZCSJ,
+               ICU_HJXS,
+               ICU_HJ_HOUR,
+               ICU_HJ_MINU,
+               ICU_SORT,
+               MISL_ID,
+               STATUS_CD,
+               CREATE_DATE,
+               STATUS_DATE,
+               UPDATE_DATE,
+               CREATE_STAFF,
+               UPDATE_STAFF,
+               REMARK
+        from mdedrecords_icu
+    </sql>
+
+    <select id="selectMdedrecordsIcuList" parameterType="MdedrecordsIcu" resultMap="MdedrecordsIcuResult">
+        <include refid="selectMdedrecordsIcuVo"/>
+        <where>
+            <if test="mdedrecordsInfoId != null ">and MDEDRECORDS_INFO_ID = #{mdedrecordsInfoId}</if>
+            <if test="medicalHomePageId != null ">and MEDICAL_HOME_PAGE_ID = #{medicalHomePageId}</if>
+            <if test="admissionNo != null  and admissionNo != ''">and ADMISSION_NO = #{admissionNo}</if>
+            <if test="AAZ217 != null  and AAZ217 != ''">and AAZ217 = #{AAZ217}</if>
+            <if test="icuType != null  and icuType != ''">and ICU_TYPE = #{icuType}</if>
+            <if test="icuJrsj != null ">and ICU_JRSJ = #{icuJrsj}</if>
+            <if test="icuZcsj != null ">and ICU_ZCSJ = #{icuZcsj}</if>
+            <if test="icuHjxs != null ">and ICU_HJXS = #{icuHjxs}</if>
+            <if test="icuHjHour != null ">and ICU_HJ_HOUR = #{icuHjHour}</if>
+            <if test="icuHjMinu != null ">and ICU_HJ_MINU = #{icuHjMinu}</if>
+            <if test="icuSort != null  and icuSort != ''">and ICU_SORT = #{icuSort}</if>
+            <if test="mislId != null ">and MISL_ID = #{mislId}</if>
+            <if test="statusCd != null  and statusCd != ''">and STATUS_CD = #{statusCd}</if>
+            <if test="createDate != null ">and CREATE_DATE = #{createDate}</if>
+            <if test="statusDate != null ">and STATUS_DATE = #{statusDate}</if>
+            <if test="updateDate != null ">and UPDATE_DATE = #{updateDate}</if>
+            <if test="createStaff != null  and createStaff != ''">and CREATE_STAFF = #{createStaff}</if>
+            <if test="updateStaff != null  and updateStaff != ''">and UPDATE_STAFF = #{updateStaff}</if>
+            <if test="remark != null  and remark != ''">and REMARK = #{remark}</if>
+        </where>
+    </select>
+
+    <select id="selectMdedrecordsIcuByMdedrecordsIcuId" parameterType="Long" resultMap="MdedrecordsIcuResult">
+        <include refid="selectMdedrecordsIcuVo"/>
+        where MDEDRECORDS_ICU_ID = #{mdedrecordsIcuId}
+    </select>
+
+    <insert id="insertMdedrecordsIcu" parameterType="MdedrecordsIcu" useGeneratedKeys="true"
+            keyProperty="mdedrecordsIcuId">
+        insert into mdedrecords_icu
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="mdedrecordsInfoId != null">MDEDRECORDS_INFO_ID,</if>
+            <if test="medicalHomePageId != null">MEDICAL_HOME_PAGE_ID,</if>
+            <if test="admissionNo != null">ADMISSION_NO,</if>
+            <if test="AAZ217 != null">AAZ217,</if>
+            <if test="icuType != null">ICU_TYPE,</if>
+            <if test="icuJrsj != null">ICU_JRSJ,</if>
+            <if test="icuZcsj != null">ICU_ZCSJ,</if>
+            <if test="icuHjxs != null">ICU_HJXS,</if>
+            <if test="icuHjHour != null">ICU_HJ_HOUR,</if>
+            <if test="icuHjMinu != null">ICU_HJ_MINU,</if>
+            <if test="icuSort != null and icuSort != ''">ICU_SORT,</if>
+            <if test="mislId != null">MISL_ID,</if>
+            <if test="statusCd != null and statusCd != ''">STATUS_CD,</if>
+            <if test="createDate != null">CREATE_DATE,</if>
+            <if test="statusDate != null">STATUS_DATE,</if>
+            <if test="updateDate != null">UPDATE_DATE,</if>
+            <if test="createStaff != null">CREATE_STAFF,</if>
+            <if test="updateStaff != null">UPDATE_STAFF,</if>
+            <if test="remark != null">REMARK,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="mdedrecordsInfoId != null">#{mdedrecordsInfoId},</if>
+            <if test="medicalHomePageId != null">#{medicalHomePageId},</if>
+            <if test="admissionNo != null">#{admissionNo},</if>
+            <if test="AAZ217 != null">#{AAZ217},</if>
+            <if test="icuType != null">#{icuType},</if>
+            <if test="icuJrsj != null">#{icuJrsj},</if>
+            <if test="icuZcsj != null">#{icuZcsj},</if>
+            <if test="icuHjxs != null">#{icuHjxs},</if>
+            <if test="icuHjHour != null">#{icuHjHour},</if>
+            <if test="icuHjMinu != null">#{icuHjMinu},</if>
+            <if test="icuSort != null and icuSort != ''">#{icuSort},</if>
+            <if test="mislId != null">#{mislId},</if>
+            <if test="statusCd != null and statusCd != ''">#{statusCd},</if>
+            <if test="createDate != null">#{createDate},</if>
+            <if test="statusDate != null">#{statusDate},</if>
+            <if test="updateDate != null">#{updateDate},</if>
+            <if test="createStaff != null">#{createStaff},</if>
+            <if test="updateStaff != null">#{updateStaff},</if>
+            <if test="remark != null">#{remark},</if>
+        </trim>
+    </insert>
+
+    <update id="updateMdedrecordsIcu" parameterType="MdedrecordsIcu">
+        update mdedrecords_icu
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="mdedrecordsInfoId != null">MDEDRECORDS_INFO_ID = #{mdedrecordsInfoId},</if>
+            <if test="medicalHomePageId != null">MEDICAL_HOME_PAGE_ID = #{medicalHomePageId},</if>
+            <if test="admissionNo != null">ADMISSION_NO = #{admissionNo},</if>
+            <if test="AAZ217 != null">AAZ217 = #{AAZ217},</if>
+            <if test="icuType != null">ICU_TYPE = #{icuType},</if>
+            <if test="icuJrsj != null">ICU_JRSJ = #{icuJrsj},</if>
+            <if test="icuZcsj != null">ICU_ZCSJ = #{icuZcsj},</if>
+            <if test="icuHjxs != null">ICU_HJXS = #{icuHjxs},</if>
+            <if test="icuHjHour != null">ICU_HJ_HOUR = #{icuHjHour},</if>
+            <if test="icuHjMinu != null">ICU_HJ_MINU = #{icuHjMinu},</if>
+            <if test="icuSort != null and icuSort != ''">ICU_SORT = #{icuSort},</if>
+            <if test="mislId != null">MISL_ID = #{mislId},</if>
+            <if test="statusCd != null and statusCd != ''">STATUS_CD = #{statusCd},</if>
+            <if test="createDate != null">CREATE_DATE = #{createDate},</if>
+            <if test="statusDate != null">STATUS_DATE = #{statusDate},</if>
+            <if test="updateDate != null">UPDATE_DATE = #{updateDate},</if>
+            <if test="createStaff != null">CREATE_STAFF = #{createStaff},</if>
+            <if test="updateStaff != null">UPDATE_STAFF = #{updateStaff},</if>
+            <if test="remark != null">REMARK = #{remark},</if>
+        </trim>
+        where MDEDRECORDS_ICU_ID = #{mdedrecordsIcuId}
+    </update>
+
+    <delete id="deleteMdedrecordsIcuByMdedrecordsIcuId" parameterType="Long">
+        delete
+        from mdedrecords_icu
+        where MDEDRECORDS_ICU_ID = #{mdedrecordsIcuId}
+    </delete>
+
+    <delete id="deleteMdedrecordsIcuByMdedrecordsIcuIds" parameterType="String">
+        delete from mdedrecords_icu where MDEDRECORDS_ICU_ID in
+        <foreach item="mdedrecordsIcuId" collection="array" open="(" separator="," close=")">
+            #{mdedrecordsIcuId}
+        </foreach>
+    </delete>
+    <delete id="deleteMdedrecordsIcuByMedicalHomePageId">
+        delete
+        from mdedrecords_icu
+        where MEDICAL_HOME_PAGE_ID = #{medicalHomePageId}
+    </delete>
+    <delete id="deleteMdedrecordsIcuByAdmissionNo">
+        delete
+        from mdedrecords_icu
+        where ADMISSION_NO = #{admissionNo}
+    </delete>
+
+</mapper>

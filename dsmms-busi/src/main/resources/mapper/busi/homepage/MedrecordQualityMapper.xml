@@ -1,0 +1,256 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.org.dsmms.busi.homepage.mapper.MedrecordQualityMapper">
+
+    <resultMap type="MedrecordQuality" id="MedrecordQualityResult">
+        <result property="medrecordQualityId" column="MEDRECORD_QUALITY_ID"/>
+        <result property="medicalHomePageId" column="MEDICAL_HOME_PAGE_ID"/>
+        <result property="admissionNo" column="ADMISSION_NO"/>
+        <result property="medicalRecordId" column="MEDICAL_RECORD_ID"/>
+        <result property="mdedrecordsQualCode" column="MDEDRECORDS_QUAL_CODE"/>
+        <result property="mdedrecordsQualName" column="MDEDRECORDS_QUAL_NAME"/>
+        <result property="qualDoctor" column="QUAL_DOCTOR"/>
+        <result property="qualDoctorCode" column="QUAL_DOCTOR_CODE"/>
+        <result property="qualDoctorName" column="QUAL_DOCTOR_NAME"/>
+        <result property="qualDoctorDeptCode" column="QUAL_DOCTOR_DEPT_CODE"/>
+        <result property="qualDoctorDeptId" column="QUAL_DOCTOR_DEPT_ID"/>
+        <result property="qualDoctorDeptName" column="QUAL_DOCTOR_DEPT_NAME"/>
+        <result property="qualDoctorTime" column="QUAL_DOCTOR_TIME"/>
+        <result property="qualNurse" column="QUAL_NURSE"/>
+        <result property="qualNurseCode" column="QUAL_NURSE_CODE"/>
+        <result property="qualNurseName" column="QUAL_NURSE_NAME"/>
+        <result property="qualNurseDeptCode" column="QUAL_NURSE_DEPT_CODE"/>
+        <result property="qualNurseDeptId" column="QUAL_NURSE_DEPT_ID"/>
+        <result property="qualNurseDeptName" column="QUAL_NURSE_DEPT_NAME"/>
+        <result property="qualNurseTime" column="QUAL_NURSE_TIME"/>
+        <result property="statusCd" column="STATUS_CD"/>
+        <result property="createDate" column="CREATE_DATE"/>
+        <result property="updateDate" column="UPDATE_DATE"/>
+        <result property="createStaff" column="CREATE_STAFF"/>
+        <result property="updateStaff" column="UPDATE_STAFF"/>
+    </resultMap>
+
+    <sql id="selectMedrecordQualityVo">
+        select MEDRECORD_QUALITY_ID,
+               MEDICAL_HOME_PAGE_ID,
+               ADMISSION_NO,
+               MEDICAL_RECORD_ID,
+               MDEDRECORDS_QUAL_CODE,
+               MDEDRECORDS_QUAL_NAME,
+               QUAL_DOCTOR,
+               QUAL_DOCTOR_CODE,
+               QUAL_DOCTOR_NAME,
+               QUAL_DOCTOR_DEPT_CODE,
+               QUAL_DOCTOR_DEPT_ID,
+               QUAL_DOCTOR_DEPT_NAME,
+               QUAL_DOCTOR_TIME,
+               QUAL_NURSE,
+               QUAL_NURSE_CODE,
+               QUAL_NURSE_NAME,
+               QUAL_NURSE_DEPT_CODE,
+               QUAL_NURSE_DEPT_ID,
+               QUAL_NURSE_DEPT_NAME,
+               QUAL_NURSE_TIME,
+               STATUS_CD,
+               CREATE_DATE,
+               UPDATE_DATE,
+               CREATE_STAFF,
+               UPDATE_STAFF
+        from medrecord_quality
+    </sql>
+
+    <select id="selectMedrecordQualityList" parameterType="MedrecordQuality" resultMap="MedrecordQualityResult">
+        <include refid="selectMedrecordQualityVo"/>
+        <where>
+            <if test="medicalHomePageId != null ">and MEDICAL_HOME_PAGE_ID = #{medicalHomePageId}</if>
+            <if test="admissionNo != null  and admissionNo != ''">and ADMISSION_NO = #{admissionNo}</if>
+            <if test="medicalRecordId != null  and medicalRecordId != ''">and MEDICAL_RECORD_ID = #{medicalRecordId}
+            </if>
+            <if test="mdedrecordsQualCode != null  and mdedrecordsQualCode != ''">and MDEDRECORDS_QUAL_CODE
+                =#{mdedrecordsQualCode}
+            </if>
+            <if test="mdedrecordsQualName != null  and mdedrecordsQualName != ''">and MDEDRECORDS_QUAL_NAME like
+                concat('%', #{mdedrecordsQualName}, '%')
+            </if>
+            <if test="qualDoctor != null  and qualDoctor != ''">and QUAL_DOCTOR = #{qualDoctor}</if>
+            <if test="qualDoctorCode != null  and qualDoctorCode != ''">and QUAL_DOCTOR_CODE = #{qualDoctorCode}</if>
+            <if test="qualDoctorName != null  and qualDoctorName != ''">and QUAL_DOCTOR_NAME like concat('%',
+                #{qualDoctorName}, '%')
+            </if>
+            <if test="qualDoctorDeptCode != null  and qualDoctorDeptCode != ''">and QUAL_DOCTOR_DEPT_CODE =
+                #{qualDoctorDeptCode}
+            </if>
+            <if test="qualDoctorDeptId != null  and qualDoctorDeptId != ''">and QUAL_DOCTOR_DEPT_ID =
+                #{qualDoctorDeptId}
+            </if>
+            <if test="qualDoctorDeptName != null  and qualDoctorDeptName != ''">and QUAL_DOCTOR_DEPT_NAME like
+                concat('%', #{qualDoctorDeptName}, '%')
+            </if>
+            <if test="qualDoctorTime != null ">and QUAL_DOCTOR_TIME = #{qualDoctorTime}</if>
+            <if test="qualNurse != null  and qualNurse != ''">and QUAL_NURSE = #{qualNurse}</if>
+            <if test="qualNurseCode != null  and qualNurseCode != ''">and QUAL_NURSE_CODE = #{qualNurseCode}</if>
+            <if test="qualNurseName != null  and qualNurseName != ''">and QUAL_NURSE_NAME like concat('%',
+                #{qualNurseName}, '%')
+            </if>
+            <if test="qualNurseDeptCode != null  and qualNurseDeptCode != ''">and QUAL_NURSE_DEPT_CODE =
+                #{qualNurseDeptCode}
+            </if>
+            <if test="qualNurseDeptId != null  and qualNurseDeptId != ''">and QUAL_NURSE_DEPT_ID = #{qualNurseDeptId}
+            </if>
+            <if test="qualNurseDeptName != null  and qualNurseDeptName != ''">and QUAL_NURSE_DEPT_NAME like concat('%',
+                #{qualNurseDeptName}, '%')
+            </if>
+            <if test="qualNurseTime != null ">and QUAL_NURSE_TIME = #{qualNurseTime}</if>
+            <if test="statusCd != null  and statusCd != ''">and STATUS_CD = #{statusCd}</if>
+            <if test="createDate != null ">and CREATE_DATE = #{createDate}</if>
+            <if test="updateDate != null ">and UPDATE_DATE = #{updateDate}</if>
+            <if test="createStaff != null  and createStaff != ''">and CREATE_STAFF = #{createStaff}</if>
+            <if test="updateStaff != null  and updateStaff != ''">and UPDATE_STAFF = #{updateStaff}</if>
+        </where>
+    </select>
+
+    <select id="selectMedrecordQualityByMedrecordQualityId" parameterType="Long" resultMap="MedrecordQualityResult">
+        <include refid="selectMedrecordQualityVo"/>
+        where MEDRECORD_QUALITY_ID = #{medrecordQualityId}
+    </select>
+
+    <insert id="insertMedrecordQuality" parameterType="MedrecordQuality" useGeneratedKeys="true"
+            keyProperty="medrecordQualityId">
+        insert into medrecord_quality
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="medicalHomePageId != null">MEDICAL_HOME_PAGE_ID,</if>
+            <if test="admissionNo != null">ADMISSION_NO,</if>
+            <if test="medicalRecordId != null">MEDICAL_RECORD_ID,</if>
+            <if test="mdedrecordsQualCode != null and mdedrecordsQualCode != ''">MDEDRECORDS_QUAL_CODE,</if>
+            <if test="mdedrecordsQualName != null">MDEDRECORDS_QUAL_NAME,</if>
+            <if test="qualDoctor != null">QUAL_DOCTOR,</if>
+            <if test="qualDoctorCode != null">QUAL_DOCTOR_CODE,</if>
+            <if test="qualDoctorName != null">QUAL_DOCTOR_NAME,</if>
+            <if test="qualDoctorDeptCode != null">QUAL_DOCTOR_DEPT_CODE,</if>
+            <if test="qualDoctorDeptId != null">QUAL_DOCTOR_DEPT_ID,</if>
+            <if test="qualDoctorDeptName != null">QUAL_DOCTOR_DEPT_NAME,</if>
+            <if test="qualDoctorTime != null">QUAL_DOCTOR_TIME,</if>
+            <if test="qualNurse != null">QUAL_NURSE,</if>
+            <if test="qualNurseCode != null">QUAL_NURSE_CODE,</if>
+            <if test="qualNurseName != null">QUAL_NURSE_NAME,</if>
+            <if test="qualNurseDeptCode != null">QUAL_NURSE_DEPT_CODE,</if>
+            <if test="qualNurseDeptId != null">QUAL_NURSE_DEPT_ID,</if>
+            <if test="qualNurseDeptName != null">QUAL_NURSE_DEPT_NAME,</if>
+            <if test="qualNurseTime != null">QUAL_NURSE_TIME,</if>
+            <if test="statusCd != null">STATUS_CD,</if>
+            <if test="createDate != null">CREATE_DATE,</if>
+            <if test="updateDate != null">UPDATE_DATE,</if>
+            <if test="createStaff != null">CREATE_STAFF,</if>
+            <if test="updateStaff != null">UPDATE_STAFF,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="medicalHomePageId != null">#{medicalHomePageId},</if>
+            <if test="admissionNo != null">#{admissionNo},</if>
+            <if test="medicalRecordId != null">#{medicalRecordId},</if>
+            <if test="mdedrecordsQualCode != null and mdedrecordsQualCode != ''">#{mdedrecordsQualCode},</if>
+            <if test="mdedrecordsQualName != null">#{mdedrecordsQualName},</if>
+            <if test="qualDoctor != null">#{qualDoctor},</if>
+            <if test="qualDoctorCode != null">#{qualDoctorCode},</if>
+            <if test="qualDoctorName != null">#{qualDoctorName},</if>
+            <if test="qualDoctorDeptCode != null">#{qualDoctorDeptCode},</if>
+            <if test="qualDoctorDeptId != null">#{qualDoctorDeptId},</if>
+            <if test="qualDoctorDeptName != null">#{qualDoctorDeptName},</if>
+            <if test="qualDoctorTime != null">#{qualDoctorTime},</if>
+            <if test="qualNurse != null">#{qualNurse},</if>
+            <if test="qualNurseCode != null">#{qualNurseCode},</if>
+            <if test="qualNurseName != null">#{qualNurseName},</if>
+            <if test="qualNurseDeptCode != null">#{qualNurseDeptCode},</if>
+            <if test="qualNurseDeptId != null">#{qualNurseDeptId},</if>
+            <if test="qualNurseDeptName != null">#{qualNurseDeptName},</if>
+            <if test="qualNurseTime != null">#{qualNurseTime},</if>
+            <if test="statusCd != null">#{statusCd},</if>
+            <if test="createDate != null">#{createDate},</if>
+            <if test="updateDate != null">#{updateDate},</if>
+            <if test="createStaff != null">#{createStaff},</if>
+            <if test="updateStaff != null">#{updateStaff},</if>
+        </trim>
+    </insert>
+
+    <update id="updateMedrecordQuality" parameterType="MedrecordQuality">
+        update medrecord_quality
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="medicalHomePageId != null">MEDICAL_HOME_PAGE_ID = #{medicalHomePageId},</if>
+            <if test="admissionNo != null">ADMISSION_NO = #{admissionNo},</if>
+            <if test="medicalRecordId != null">MEDICAL_RECORD_ID = #{medicalRecordId},</if>
+            <if test="mdedrecordsQualCode != null and mdedrecordsQualCode != ''">MDEDRECORDS_QUAL_CODE =
+                #{mdedrecordsQualCode},
+            </if>
+            <if test="mdedrecordsQualName != null">MDEDRECORDS_QUAL_NAME = #{mdedrecordsQualName},</if>
+            <if test="qualDoctor != null">QUAL_DOCTOR = #{qualDoctor},</if>
+            <if test="qualDoctorCode != null">QUAL_DOCTOR_CODE = #{qualDoctorCode},</if>
+            <if test="qualDoctorName != null">QUAL_DOCTOR_NAME = #{qualDoctorName},</if>
+            <if test="qualDoctorDeptCode != null">QUAL_DOCTOR_DEPT_CODE = #{qualDoctorDeptCode},</if>
+            <if test="qualDoctorDeptId != null">QUAL_DOCTOR_DEPT_ID = #{qualDoctorDeptId},</if>
+            <if test="qualDoctorDeptName != null">QUAL_DOCTOR_DEPT_NAME = #{qualDoctorDeptName},</if>
+            <if test="qualDoctorTime != null">QUAL_DOCTOR_TIME = #{qualDoctorTime},</if>
+            <if test="qualNurse != null">QUAL_NURSE = #{qualNurse},</if>
+            <if test="qualNurseCode != null">QUAL_NURSE_CODE = #{qualNurseCode},</if>
+            <if test="qualNurseName != null">QUAL_NURSE_NAME = #{qualNurseName},</if>
+            <if test="qualNurseDeptCode != null">QUAL_NURSE_DEPT_CODE = #{qualNurseDeptCode},</if>
+            <if test="qualNurseDeptId != null">QUAL_NURSE_DEPT_ID = #{qualNurseDeptId},</if>
+            <if test="qualNurseDeptName != null">QUAL_NURSE_DEPT_NAME = #{qualNurseDeptName},</if>
+            <if test="qualNurseTime != null">QUAL_NURSE_TIME = #{qualNurseTime},</if>
+            <if test="statusCd != null">STATUS_CD = #{statusCd},</if>
+            <if test="createDate != null">CREATE_DATE = #{createDate},</if>
+            <if test="updateDate != null">UPDATE_DATE = #{updateDate},</if>
+            <if test="createStaff != null">CREATE_STAFF = #{createStaff},</if>
+            <if test="updateStaff != null">UPDATE_STAFF = #{updateStaff},</if>
+        </trim>
+        where MEDRECORD_QUALITY_ID = #{medrecordQualityId}
+    </update>
+    <update id="updatemedrecordQualityByHomepageId">
+        update medrecord_quality
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="admissionNo != null">ADMISSION_NO = #{admissionNo},</if>
+            <if test="medicalRecordId != null">MEDICAL_RECORD_ID = #{medicalRecordId},</if>
+            <if test="mdedrecordsQualCode != null and mdedrecordsQualCode != ''">MDEDRECORDS_QUAL_CODE =
+                #{mdedrecordsQualCode},
+            </if>
+            <if test="mdedrecordsQualName != null">MDEDRECORDS_QUAL_NAME = #{mdedrecordsQualName},</if>
+            <if test="qualDoctor != null">QUAL_DOCTOR = #{qualDoctor},</if>
+            <if test="qualDoctorCode != null">QUAL_DOCTOR_CODE = #{qualDoctorCode},</if>
+            <if test="qualDoctorName != null">QUAL_DOCTOR_NAME = #{qualDoctorName},</if>
+            <if test="qualDoctorDeptCode != null">QUAL_DOCTOR_DEPT_CODE = #{qualDoctorDeptCode},</if>
+            <if test="qualDoctorDeptId != null">QUAL_DOCTOR_DEPT_ID = #{qualDoctorDeptId},</if>
+            <if test="qualDoctorDeptName != null">QUAL_DOCTOR_DEPT_NAME = #{qualDoctorDeptName},</if>
+            <if test="qualDoctorTime != null">QUAL_DOCTOR_TIME = #{qualDoctorTime},</if>
+            <if test="qualNurse != null">QUAL_NURSE = #{qualNurse},</if>
+            <if test="qualNurseCode != null">QUAL_NURSE_CODE = #{qualNurseCode},</if>
+            <if test="qualNurseName != null">QUAL_NURSE_NAME = #{qualNurseName},</if>
+            <if test="qualNurseDeptCode != null">QUAL_NURSE_DEPT_CODE = #{qualNurseDeptCode},</if>
+            <if test="qualNurseDeptId != null">QUAL_NURSE_DEPT_ID = #{qualNurseDeptId},</if>
+            <if test="qualNurseDeptName != null">QUAL_NURSE_DEPT_NAME = #{qualNurseDeptName},</if>
+            <if test="qualNurseTime != null">QUAL_NURSE_TIME = #{qualNurseTime},</if>
+            <if test="statusCd != null">STATUS_CD = #{statusCd},</if>
+            <if test="createDate != null">CREATE_DATE = #{createDate},</if>
+            <if test="updateDate != null">UPDATE_DATE = #{updateDate},</if>
+            <if test="createStaff != null">CREATE_STAFF = #{createStaff},</if>
+            <if test="updateStaff != null">UPDATE_STAFF = #{updateStaff},</if>
+        </trim>
+        where MEDICAL_HOME_PAGE_ID = #{medicalHomePageId}
+    </update>
+
+    <delete id="deleteMedrecordQualityByMedrecordQualityId" parameterType="Long">
+        delete
+        from medrecord_quality
+        where MEDRECORD_QUALITY_ID = #{medrecordQualityId}
+    </delete>
+
+    <delete id="deleteMedrecordQualityByMedrecordQualityIds" parameterType="String">
+        delete from medrecord_quality where MEDRECORD_QUALITY_ID in
+        <foreach item="medrecordQualityId" collection="array" open="(" separator="," close=")">
+            #{medrecordQualityId}
+        </foreach>
+    </delete>
+    <delete id="deleteMedrecordQualityByAdmissionNo">
+        delete
+        from medrecord_quality
+        where ADMISSION_NO = #{admissionNo}
+    </delete>
+
+</mapper>

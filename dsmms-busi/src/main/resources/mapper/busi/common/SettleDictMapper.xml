@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.org.dsmms.busi.common.mapper.SettleDictMapper">
+
+    <resultMap type="SettleDict" id="SettleDictResult">
+        <result property="settleDictId" column="SETTLE_DICT_ID"/>
+        <result property="settleCode" column="SETTLE_CODE"/>
+        <result property="settleName" column="SETTLE_NAME"/>
+        <result property="settleTypeCode" column="SETTLE_TYPE_CODE"/>
+        <result property="settleTypeName" column="SETTLE_TYPE_NAME"/>
+        <result property="settleLevelCode" column="SETTLE_LEVEL_CODE"/>
+        <result property="settleLevelName" column="SETTLE_LEVEL_NAME"/>
+        <result property="rwSettleFormula" column="RW_SETTLE_FORMULA"/>
+        <result property="stSettleFormula" column="ST_SETTLE_FORMULA"/>
+        <result property="statusCd" column="STATUS_CD"/>
+        <result property="createStaff" column="CREATE_STAFF"/>
+        <result property="createDate" column="CREATE_DATE"/>
+        <result property="updateDate" column="UPDATE_DATE"/>
+        <result property="updateStaff" column="UPDATE_STAFF"/>
+        <result property="remark" column="remark"/>
+    </resultMap>
+
+    <sql id="selectSettleDictVo">
+        select SETTLE_DICT_ID,
+               SETTLE_CODE,
+               SETTLE_NAME,
+               SETTLE_TYPE_CODE,
+               SETTLE_TYPE_NAME,
+               SETTLE_LEVEL_CODE,
+               SETTLE_LEVEL_NAME,
+               RW_SETTLE_FORMULA,
+               ST_SETTLE_FORMULA,
+               STATUS_CD,
+               CREATE_STAFF,
+               CREATE_DATE,
+               UPDATE_DATE,
+               UPDATE_STAFF,
+               REMARK
+        from settle_dict
+    </sql>
+
+    <select id="selectSettleDictList" parameterType="SettleDict" resultMap="SettleDictResult">
+        <include refid="selectSettleDictVo"/>
+        <where>
+            <if test="settleCode != null  and settleCode != ''">and SETTLE_CODE = #{settleCode}</if>
+            <if test="settleName != null  and settleName != ''">and SETTLE_NAME like concat('%', #{settleName}, '%')
+            </if>
+            <if test="settleTypeCode != null  and settleTypeCode != ''">and SETTLE_TYPE_CODE = #{settleTypeCode}</if>
+            <if test="settleTypeName != null  and settleTypeName != ''">and SETTLE_TYPE_NAME like concat('%',
+                #{settleTypeName}, '%')
+            </if>
+            <if test="settleLevelCode != null  and settleLevelCode != ''">and SETTLE_LEVEL_CODE = #{settleLevelCode}
+            </if>
+            <if test="settleLevelName != null  and settleLevelName != ''">and SETTLE_LEVEL_NAME like concat('%',
+                #{settleLevelName}, '%')
+            </if>
+            <if test="rwSettleFormula != null  and rwSettleFormula != ''">and RW_SETTLE_FORMULA = #{rwSettleFormula}
+            </if>
+            <if test="stSettleFormula != null  and stSettleFormula != ''">and ST_SETTLE_FORMULA = #{stSettleFormula}
+            </if>
+            <if test="statusCd != null  and statusCd != ''">and STATUS_CD = #{statusCd}</if>
+            <if test="createStaff != null  and createStaff != ''">and CREATE_STAFF = #{createStaff}</if>
+            <if test="createDate != null ">and CREATE_DATE = #{createDate}</if>
+            <if test="updateDate != null ">and UPDATE_DATE = #{updateDate}</if>
+            <if test="updateStaff != null  and updateStaff != ''">and UPDATE_STAFF = #{updateStaff}</if>
+            <if test="remark != null  and remark != ''">and REMARK = #{remark}</if>
+        </where>
+    </select>
+
+    <select id="selectSettleDictBySettleDictId" parameterType="Long" resultMap="SettleDictResult">
+        <include refid="selectSettleDictVo"/>
+        where SETTLE_DICT_ID = #{settleDictId}
+    </select>
+
+    <insert id="insertSettleDict" parameterType="SettleDict" useGeneratedKeys="true" keyProperty="settleDictId">
+        insert into settle_dict
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="settleCode != null">SETTLE_CODE,</if>
+            <if test="settleName != null">SETTLE_NAME,</if>
+            <if test="settleTypeCode != null">SETTLE_TYPE_CODE,</if>
+            <if test="settleTypeName != null">SETTLE_TYPE_NAME,</if>
+            <if test="settleLevelCode != null">SETTLE_LEVEL_CODE,</if>
+            <if test="settleLevelName != null">SETTLE_LEVEL_NAME,</if>
+            <if test="rwSettleFormula != null">RW_SETTLE_FORMULA,</if>
+            <if test="stSettleFormula != null">ST_SETTLE_FORMULA,</if>
+            <if test="statusCd != null">STATUS_CD,</if>
+            <if test="createStaff != null">CREATE_STAFF,</if>
+            <if test="createDate != null">CREATE_DATE,</if>
+            <if test="updateDate != null">UPDATE_DATE,</if>
+            <if test="updateStaff != null">UPDATE_STAFF,</if>
+            <if test="remark != null">REMARK,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="settleCode != null">#{settleCode},</if>
+            <if test="settleName != null">#{settleName},</if>
+            <if test="settleTypeCode != null">#{settleTypeCode},</if>
+            <if test="settleTypeName != null">#{settleTypeName},</if>
+            <if test="settleLevelCode != null">#{settleLevelCode},</if>
+            <if test="settleLevelName != null">#{settleLevelName},</if>
+            <if test="rwSettleFormula != null">#{rwSettleFormula},</if>
+            <if test="stSettleFormula != null">#{stSettleFormula},</if>
+            <if test="statusCd != null">#{statusCd},</if>
+            <if test="createStaff != null">#{createStaff},</if>
+            <if test="createDate != null">#{createDate},</if>
+            <if test="updateDate != null">#{updateDate},</if>
+            <if test="updateStaff != null">#{updateStaff},</if>
+            <if test="remark != null">#{REMARK},</if>
+        </trim>
+    </insert>
+
+    <update id="updateSettleDict" parameterType="SettleDict">
+        update settle_dict
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="settleCode != null">SETTLE_CODE = #{settleCode},</if>
+            <if test="settleName != null">SETTLE_NAME = #{settleName},</if>
+            <if test="settleTypeCode != null">SETTLE_TYPE_CODE = #{settleTypeCode},</if>
+            <if test="settleTypeName != null">SETTLE_TYPE_NAME = #{settleTypeName},</if>
+            <if test="settleLevelCode != null">SETTLE_LEVEL_CODE = #{settleLevelCode},</if>
+            <if test="settleLevelName != null">SETTLE_LEVEL_NAME = #{settleLevelName},</if>
+            <if test="rwSettleFormula != null">RW_SETTLE_FORMULA = #{rwSettleFormula},</if>
+            <if test="stSettleFormula != null">ST_SETTLE_FORMULA = #{stSettleFormula},</if>
+            <if test="statusCd != null">STATUS_CD = #{statusCd},</if>
+            <if test="createStaff != null">CREATE_STAFF = #{createStaff},</if>
+            <if test="createDate != null">CREATE_DATE = #{createDate},</if>
+            <if test="updateDate != null">UPDATE_DATE = #{updateDate},</if>
+            <if test="updateStaff != null">UPDATE_STAFF = #{updateStaff},</if>
+            <if test="remark != null">REMARK = #{REMARK},</if>
+        </trim>
+        where SETTLE_DICT_ID = #{settleDictId}
+    </update>
+    <update id="updateSettleDictStatus">
+        update settle_dict
+        set STATUS_CD= #{statusCd}
+        where SETTLE_DICT_ID = #{settleDictId}
+    </update>
+
+    <delete id="deleteSettleDictBySettleDictId" parameterType="Long">
+        delete
+        from settle_dict
+        where SETTLE_DICT_ID = #{settleDictId}
+    </delete>
+
+    <delete id="deleteSettleDictBySettleDictIds" parameterType="String">
+        delete from settle_dict where SETTLE_DICT_ID in
+        <foreach item="settleDictId" collection="array" open="(" separator="," close=")">
+            #{settleDictId}
+        </foreach>
+    </delete>
+
+</mapper>

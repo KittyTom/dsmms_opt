@@ -1,0 +1,227 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.org.dsmms.busi.homepage.mapper.VerifCodeRuleDictMapper">
+
+    <resultMap type="VerifCodeRuleDict" id="VerifCodeRuleDictResult">
+        <result property="verifCodeRuleDictId" column="VERIF_CODE_RULE_DICT_ID"/>
+        <result property="codeRuleNbr" column="CODE_RULE_NBR"/>
+        <result property="majorSubCodeItem" column="MAJOR_SUB_CODE_ITEM"/>
+        <result property="majorSubCodeItemType" column="MAJOR_SUB_CODE_ITEM_TYPE"/>
+        <result property="majorSubCodeItemRel" column="MAJOR_SUB_CODE_ITEM_REL"/>
+        <result property="verifOtherDiag" column="VERIF_OTHER_DIAG"/>
+        <result property="verifOtherDiagType" column="VERIF_OTHER_DIAG_TYPE"/>
+        <result property="verifOtherDiagRel" column="VERIF_OTHER_DIAG_REL"/>
+        <result property="verifOperCode" column="VERIF_OPER_CODE"/>
+        <result property="verifOperCodeType" column="VERIF_OPER_CODE_TYPE"/>
+        <result property="verifOperCodeRel" column="VERIF_OPER_CODE_REL"/>
+        <result property="verifOperName" column="VERIF_OPER_NAME"/>
+        <result property="verifCondition" column="VERIF_CONDITION"/>
+        <result property="verifConditionType" column="VERIF_CONDITION_TYPE"/>
+        <result property="verifConditionRel" column="VERIF_CONDITION_REL"/>
+        <result property="verifConditionNd" column="VERIF_CONDITION_ND"/>
+        <result property="verifConditionRd" column="VERIF_CONDITION_RD"/>
+        <result property="majorDiagFalg" column="MAJOR_DIAG_FALG"/>
+        <result property="verifWrongType" column="VERIF_WRONG_TYPE"/>
+        <result property="verifWrongName" column="VERIF_WRONG_NAME"/>
+        <result property="tipsMsg" column="TIPS_MSG"/>
+        <result property="backCondit" column="BACK_CONDIT"/>
+        <result property="showSort" column="SHOW_SORT"/>
+        <result property="statusCd" column="STATUS_CD"/>
+        <result property="createStaff" column="CREATE_STAFF"/>
+        <result property="updateStaff" column="UPDATE_STAFF"/>
+        <result property="createDate" column="CREATE_DATE"/>
+        <result property="statusDate" column="STATUS_DATE"/>
+        <result property="updateDate" column="UPDATE_DATE"/>
+        <result property="remark" column="REMARK"/>
+    </resultMap>
+
+    <sql id="selectVerifCodeRuleDictVo">
+        select VERIF_CODE_RULE_DICT_ID,
+               CODE_RULE_NBR,
+               MAJOR_SUB_CODE_ITEM,
+               MAJOR_SUB_CODE_ITEM_TYPE,
+               MAJOR_SUB_CODE_ITEM_REL,
+               VERIF_OTHER_DIAG,
+               VERIF_OTHER_DIAG_TYPE,
+               VERIF_OTHER_DIAG_REL,
+               VERIF_OPER_CODE,
+               VERIF_OPER_CODE_TYPE,
+               VERIF_OPER_CODE_REL,
+               VERIF_OPER_NAME,
+               VERIF_CONDITION,
+               VERIF_CONDITION_TYPE,
+               VERIF_CONDITION_REL,
+               VERIF_CONDITION_ND,
+               VERIF_CONDITION_RD,
+               MAJOR_DIAG_FALG,
+               VERIF_WRONG_TYPE,
+               VERIF_WRONG_NAME,
+               TIPS_MSG,
+               BACK_CONDIT,
+               SHOW_SORT,
+               STATUS_CD,
+               CREATE_STAFF,
+               UPDATE_STAFF,
+               CREATE_DATE,
+               STATUS_DATE,
+               UPDATE_DATE,
+               REMARK
+        from verif_code_rule_dict
+    </sql>
+
+    <select id="selectVerifCodeRuleDictList" parameterType="VerifCodeRuleDict" resultMap="VerifCodeRuleDictResult">
+        <include refid="selectVerifCodeRuleDictVo"/>
+        <where>
+            <if test="codeRuleNbr != null  and codeRuleNbr != ''">and CODE_RULE_NBR = #{codeRuleNbr}</if>
+            <if test="majorSubCodeItem != null  and majorSubCodeItem != ''">and MAJOR_SUB_CODE_ITEM = #{majorSubCodeItem} </if>
+            <if test="majorSubCodeItemType != null  and majorSubCodeItemType != ''">and MAJOR_SUB_CODE_ITEM_TYPE = #{majorSubCodeItemType}</if>
+            <if test="majorSubCodeItemRel != null  and majorSubCodeItemRel != ''">and MAJOR_SUB_CODE_ITEM_REL =  #{majorSubCodeItemRel}</if>
+            <if test="verifOtherDiag != null  and verifOtherDiag != ''">and VERIF_OTHER_DIAG = #{verifOtherDiag}</if>
+            <if test="verifOtherDiagType != null  and verifOtherDiagType != ''">and VERIF_OTHER_DIAG_TYPE = #{verifOtherDiagType}</if>
+            <if test="verifOtherDiagRel != null  and verifOtherDiagRel != ''">and VERIF_OTHER_DIAG_REL = #{verifOtherDiagRel}</if>
+            <if test="verifOperCode != null  and verifOperCode != ''">and VERIF_OPER_CODE = #{verifOperCode}</if>
+            <if test="verifOperCodeType != null  and verifOperCodeType != ''">and VERIF_OPER_CODE_TYPE = #{verifOperCodeType}</if>
+            <if test="verifOperCodeRel != null  and verifOperCodeRel != ''">and VERIF_OPER_CODE_REL = #{verifOperCodeRel}</if>
+            <if test="verifOperName != null  and verifOperName != ''">and VERIF_OPER_NAME like concat('%', #{verifOperName}, '%')</if>
+            <if test="verifCondition != null  and verifCondition != ''">and VERIF_CONDITION = #{verifCondition}</if>
+            <if test="verifConditionType != null  and verifConditionType != ''">and VERIF_CONDITION_TYPE = #{verifConditionType}</if>
+            <if test="verifConditionRel != null  and verifConditionRel != ''">and VERIF_CONDITION_REL = #{verifConditionRel}</if>
+            <if test="verifConditionNd != null  and verifConditionNd != ''">and VERIF_CONDITION_ND = #{verifConditionNd}</if>
+            <if test="verifConditionRd != null  and verifConditionRd != ''">and VERIF_CONDITION_RD =  #{verifConditionRd}</if>
+            <if test="majorDiagFalg != null  and majorDiagFalg != ''">and MAJOR_DIAG_FALG = #{majorDiagFalg}</if>
+            <if test="verifWrongType != null  and verifWrongType != ''">and VERIF_WRONG_TYPE = #{verifWrongType}</if>
+            <if test="verifWrongName != null  and verifWrongName != ''">and VERIF_WRONG_NAME like concat('%', #{verifWrongName}, '%')</if>
+            <if test="tipsMsg != null  and tipsMsg != ''">and TIPS_MSG = #{tipsMsg}</if>
+            <if test="backCondit != null  and backCondit != ''">and BACK_CONDIT = #{backCondit}</if>
+            <if test="showSort != null ">and SHOW_SORT = #{showSort}</if>
+            <if test="statusCd != null  and statusCd != ''">and STATUS_CD = #{statusCd}</if>
+            <if test="createStaff != null  and createStaff != ''">and CREATE_STAFF = #{createStaff}</if>
+            <if test="updateStaff != null  and updateStaff != ''">and UPDATE_STAFF = #{updateStaff}</if>
+            <if test="createDate != null ">and CREATE_DATE = #{createDate}</if>
+            <if test="statusDate != null ">and STATUS_DATE = #{statusDate}</if>
+            <if test="updateDate != null ">and UPDATE_DATE = #{updateDate}</if>
+            <if test="remark != null  and remark != ''">and REMARK = #{remark}</if>
+        </where>
+    </select>
+
+    <select id="selectVerifCodeRuleDictByVerifCodeRuleDictId" parameterType="Long" resultMap="VerifCodeRuleDictResult">
+        <include refid="selectVerifCodeRuleDictVo"/>
+        where VERIF_CODE_RULE_DICT_ID = #{verifCodeRuleDictId}
+    </select>
+
+    <insert id="insertVerifCodeRuleDict" parameterType="VerifCodeRuleDict" useGeneratedKeys="true" keyProperty="verifCodeRuleDictId">
+        insert into verif_code_rule_dict
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="codeRuleNbr != null">CODE_RULE_NBR,</if>
+            <if test="majorSubCodeItem != null">MAJOR_SUB_CODE_ITEM,</if>
+            <if test="majorSubCodeItemType != null">MAJOR_SUB_CODE_ITEM_TYPE,</if>
+            <if test="majorSubCodeItemRel != null">MAJOR_SUB_CODE_ITEM_REL,</if>
+            <if test="verifOtherDiag != null">VERIF_OTHER_DIAG,</if>
+            <if test="verifOtherDiagType != null">VERIF_OTHER_DIAG_TYPE,</if>
+            <if test="verifOtherDiagRel != null">VERIF_OTHER_DIAG_REL,</if>
+            <if test="verifOperCode != null">VERIF_OPER_CODE,</if>
+            <if test="verifOperCodeType != null">VERIF_OPER_CODE_TYPE,</if>
+            <if test="verifOperCodeRel != null">VERIF_OPER_CODE_REL,</if>
+            <if test="verifOperName != null">VERIF_OPER_NAME,</if>
+            <if test="verifCondition != null">VERIF_CONDITION,</if>
+            <if test="verifConditionType != null">VERIF_CONDITION_TYPE,</if>
+            <if test="verifConditionRel != null">VERIF_CONDITION_REL,</if>
+            <if test="verifConditionNd != null">VERIF_CONDITION_ND,</if>
+            <if test="verifConditionRd != null">VERIF_CONDITION_RD,</if>
+            <if test="majorDiagFalg != null">MAJOR_DIAG_FALG,</if>
+            <if test="verifWrongType != null">VERIF_WRONG_TYPE,</if>
+            <if test="verifWrongName != null">VERIF_WRONG_NAME,</if>
+            <if test="tipsMsg != null">TIPS_MSG,</if>
+            <if test="backCondit != null">BACK_CONDIT,</if>
+            <if test="showSort != null">SHOW_SORT,</if>
+            <if test="statusCd != null and statusCd != ''">STATUS_CD,</if>
+            <if test="createStaff != null">CREATE_STAFF,</if>
+            <if test="updateStaff != null">UPDATE_STAFF,</if>
+            <if test="createDate != null">CREATE_DATE,</if>
+            <if test="statusDate != null">STATUS_DATE,</if>
+            <if test="updateDate != null">UPDATE_DATE,</if>
+            <if test="remark != null">REMARK,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="codeRuleNbr != null">#{codeRuleNbr},</if>
+            <if test="majorSubCodeItem != null">#{majorSubCodeItem},</if>
+            <if test="majorSubCodeItemType != null">#{majorSubCodeItemType},</if>
+            <if test="majorSubCodeItemRel != null">#{majorSubCodeItemRel},</if>
+            <if test="verifOtherDiag != null">#{verifOtherDiag},</if>
+            <if test="verifOtherDiagType != null">#{verifOtherDiagType},</if>
+            <if test="verifOtherDiagRel != null">#{verifOtherDiagRel},</if>
+            <if test="verifOperCode != null">#{verifOperCode},</if>
+            <if test="verifOperCodeType != null">#{verifOperCodeType},</if>
+            <if test="verifOperCodeRel != null">#{verifOperCodeRel},</if>
+            <if test="verifOperName != null">#{verifOperName},</if>
+            <if test="verifCondition != null">#{verifCondition},</if>
+            <if test="verifConditionType != null">#{verifConditionType},</if>
+            <if test="verifConditionRel != null">#{verifConditionRel},</if>
+            <if test="verifConditionNd != null">#{verifConditionNd},</if>
+            <if test="verifConditionRd != null">#{verifConditionRd},</if>
+            <if test="majorDiagFalg != null">#{majorDiagFalg},</if>
+            <if test="verifWrongType != null">#{verifWrongType},</if>
+            <if test="verifWrongName != null">#{verifWrongName},</if>
+            <if test="tipsMsg != null">#{tipsMsg},</if>
+            <if test="backCondit != null">#{backCondit},</if>
+            <if test="showSort != null">#{showSort},</if>
+            <if test="statusCd != null and statusCd != ''">#{statusCd},</if>
+            <if test="createStaff != null">#{createStaff},</if>
+            <if test="updateStaff != null">#{updateStaff},</if>
+            <if test="createDate != null">#{createDate},</if>
+            <if test="statusDate != null">#{statusDate},</if>
+            <if test="updateDate != null">#{updateDate},</if>
+            <if test="remark != null">#{remark},</if>
+        </trim>
+    </insert>
+
+    <update id="updateVerifCodeRuleDict" parameterType="VerifCodeRuleDict">
+        update verif_code_rule_dict
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="codeRuleNbr != null">CODE_RULE_NBR = #{codeRuleNbr},</if>
+            <if test="majorSubCodeItem != null">MAJOR_SUB_CODE_ITEM = #{majorSubCodeItem},</if>
+            <if test="majorSubCodeItemType != null">MAJOR_SUB_CODE_ITEM_TYPE = #{majorSubCodeItemType},</if>
+            <if test="majorSubCodeItemRel != null">MAJOR_SUB_CODE_ITEM_REL = #{majorSubCodeItemRel},</if>
+            <if test="verifOtherDiag != null">VERIF_OTHER_DIAG = #{verifOtherDiag},</if>
+            <if test="verifOtherDiagType != null">VERIF_OTHER_DIAG_TYPE = #{verifOtherDiagType},</if>
+            <if test="verifOtherDiagRel != null">VERIF_OTHER_DIAG_REL = #{verifOtherDiagRel},</if>
+            <if test="verifOperCode != null">VERIF_OPER_CODE = #{verifOperCode},</if>
+            <if test="verifOperCodeType != null">VERIF_OPER_CODE_TYPE = #{verifOperCodeType},</if>
+            <if test="verifOperCodeRel != null">VERIF_OPER_CODE_REL = #{verifOperCodeRel},</if>
+            <if test="verifOperName != null">VERIF_OPER_NAME = #{verifOperName},</if>
+            <if test="verifCondition != null">VERIF_CONDITION = #{verifCondition},</if>
+            <if test="verifConditionType != null">VERIF_CONDITION_TYPE = #{verifConditionType},</if>
+            <if test="verifConditionRel != null">VERIF_CONDITION_REL = #{verifConditionRel},</if>
+            <if test="verifConditionNd != null">VERIF_CONDITION_ND = #{verifConditionNd},</if>
+            <if test="verifConditionRd != null">VERIF_CONDITION_RD = #{verifConditionRd},</if>
+            <if test="majorDiagFalg != null">MAJOR_DIAG_FALG = #{majorDiagFalg},</if>
+            <if test="verifWrongType != null">VERIF_WRONG_TYPE = #{verifWrongType},</if>
+            <if test="verifWrongName != null">VERIF_WRONG_NAME = #{verifWrongName},</if>
+            <if test="tipsMsg != null">TIPS_MSG = #{tipsMsg},</if>
+            <if test="backCondit != null">BACK_CONDIT = #{backCondit},</if>
+            <if test="showSort != null">SHOW_SORT = #{showSort},</if>
+            <if test="statusCd != null and statusCd != ''">STATUS_CD = #{statusCd},</if>
+            <if test="createStaff != null">CREATE_STAFF = #{createStaff},</if>
+            <if test="updateStaff != null">UPDATE_STAFF = #{updateStaff},</if>
+            <if test="createDate != null">CREATE_DATE = #{createDate},</if>
+            <if test="statusDate != null">STATUS_DATE = #{statusDate},</if>
+            <if test="updateDate != null">UPDATE_DATE = #{updateDate},</if>
+            <if test="remark != null">REMARK = #{remark},</if>
+        </trim>
+        where VERIF_CODE_RULE_DICT_ID = #{verifCodeRuleDictId}
+    </update>
+
+    <delete id="deleteVerifCodeRuleDictByVerifCodeRuleDictId" parameterType="Long">
+        delete
+        from verif_code_rule_dict
+        where VERIF_CODE_RULE_DICT_ID = #{verifCodeRuleDictId}
+    </delete>
+
+    <delete id="deleteVerifCodeRuleDictByVerifCodeRuleDictIds" parameterType="String">
+        delete from verif_code_rule_dict where VERIF_CODE_RULE_DICT_ID in
+        <foreach item="verifCodeRuleDictId" collection="array" open="(" separator="," close=")">
+            #{verifCodeRuleDictId}
+        </foreach>
+    </delete>
+
+</mapper>

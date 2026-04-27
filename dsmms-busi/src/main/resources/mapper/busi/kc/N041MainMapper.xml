@@ -1,0 +1,914 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.org.dsmms.busi.kc.mapper.N041MainMapper">
+
+    <resultMap type="N041Main" id="N041MainResult">
+        <result property="n041MainId" column="n041_main_id"/>
+        <result property="nid" column="nid"/>
+        <result property="aaz217" column="aaz217"/>
+        <result property="username" column="username"/>
+        <result property="ylfkfs" column="ylfkfs"/>
+        <result property="jkkh" column="jkkh"/>
+        <result property="zycs" column="zycs"/>
+        <result property="bah" column="bah"/>
+        <result property="xm" column="xm"/>
+        <result property="xb" column="xb"/>
+        <result property="csrq" column="csrq"/>
+        <result property="nl" column="nl"/>
+        <result property="gj" column="gj"/>
+        <result property="bzyzsnl" column="bzyzsnl"/>
+        <result property="xsecstz" column="xsecstz"/>
+        <result property="xserytz" column="xserytz"/>
+        <result property="csd" column="csd"/>
+        <result property="gg" column="gg"/>
+        <result property="mz" column="mz"/>
+        <result property="sfzh" column="sfzh"/>
+        <result property="zy" column="zy"/>
+        <result property="hy" column="hy"/>
+        <result property="xzz" column="xzz"/>
+        <result property="dh" column="dh"/>
+        <result property="yb1" column="yb1"/>
+        <result property="hkdz" column="hkdz"/>
+        <result property="yb2" column="yb2"/>
+        <result property="gzdwjdz" column="gzdwjdz"/>
+        <result property="dwdh" column="dwdh"/>
+        <result property="yb3" column="yb3"/>
+        <result property="lxrxm" column="lxrxm"/>
+        <result property="gx" column="gx"/>
+        <result property="dz" column="dz"/>
+        <result property="dh2" column="dh2"/>
+        <result property="rytj" column="rytj"/>
+        <result property="rysj" column="rysj"/>
+        <result property="rysjs" column="rysjs"/>
+        <result property="rykb" column="rykb"/>
+        <result property="rybf" column="rybf"/>
+        <result property="zkkb" column="zkkb"/>
+        <result property="cysj" column="cysj"/>
+        <result property="cysjs" column="cysjs"/>
+        <result property="cykb" column="cykb"/>
+        <result property="cybf" column="cybf"/>
+        <result property="sjzyts" column="sjzyts"/>
+        <result property="mzzd" column="mzzd"/>
+        <result property="jbbm" column="jbbm"/>
+        <result property="wbyy" column="wbyy"/>
+        <result property="h23" column="h23"/>
+        <result property="blzd" column="blzd"/>
+        <result property="jbmm" column="jbmm"/>
+        <result property="blh" column="blh"/>
+        <result property="ywgm" column="ywgm"/>
+        <result property="gmyw" column="gmyw"/>
+        <result property="swhzsj" column="swhzsj"/>
+        <result property="xx" column="xx"/>
+        <result property="rh" column="rh"/>
+        <result property="kzr" column="kzr"/>
+        <result property="zrys" column="zrys"/>
+        <result property="zzys" column="zzys"/>
+        <result property="zyys" column="zyys"/>
+        <result property="zrhs" column="zrhs"/>
+        <result property="jxys" column="jxys"/>
+        <result property="sxys" column="sxys"/>
+        <result property="bmy" column="bmy"/>
+        <result property="bazl" column="bazl"/>
+        <result property="zkys" column="zkys"/>
+        <result property="zkhs" column="zkhs"/>
+        <result property="zkrq" column="zkrq"/>
+        <result property="lyfs" column="lyfs"/>
+        <result property="yzzyYljg" column="yzzy_yljg"/>
+        <result property="wsyYljg" column="wsy_yljg"/>
+        <result property="sfzzyjh" column="sfzzyjh"/>
+        <result property="md" column="md"/>
+        <result property="ryqT" column="ryq_t"/>
+        <result property="ryqXs" column="ryq_xs"/>
+        <result property="ryqF" column="ryq_f"/>
+        <result property="ryhT" column="ryh_t"/>
+        <result property="ryhXs" column="ryh_xs"/>
+        <result property="ryhF" column="ryh_f"/>
+        <result property="shfyqzss" column="shfyqzss"/>
+        <result property="blfx" column="blfx"/>
+        <result property="dbzgl" column="dbzgl"/>
+        <result property="sslcljgl" column="sslcljgl"/>
+        <result property="ssdrgsgl" column="ssdrgsgl"/>
+        <result property="ksssy" column="ksssy"/>
+        <result property="xjpybbsj" column="xjpybbsj"/>
+        <result property="fdcrb" column="fdcrb"/>
+        <result property="zlfqT" column="zlfq_t"/>
+        <result property="zlfqN" column="zlfq_n"/>
+        <result property="zlfqM" column="zlfq_m"/>
+        <result property="apgar" column="apgar"/>
+        <result property="yngr" column="yngr"/>
+        <result property="ygmc" column="ygmc"/>
+        <result property="yzzdzg" column="yzzdzg"/>
+        <result property="qj" column="qj"/>
+        <result property="ryrcsspddf" column="ryrcsspddf"/>
+        <result property="cyrcsspddf" column="cyrcsspddf"/>
+        <result property="sxpz" column="sxpz"/>
+        <result property="sxl" column="sxl"/>
+        <result property="sxldw" column="sxldw"/>
+        <result property="sserylx" column="sserylx"/>
+        <result property="ybjsdj" column="ybjsdj"/>
+        <result property="zyyllx" column="zyyllx"/>
+        <result property="zllx" column="zllx"/>
+        <result property="tjhlts" column="tjhlts"/>
+        <result property="yjhlts" column="yjhlts"/>
+        <result property="ejhlts" column="ejhlts"/>
+        <result property="sjhlts" column="sjhlts"/>
+        <result property="ybzffs" column="ybzffs"/>
+        <result property="patSn" column="pat_sn"/>
+        <result property="visSn" column="vis_sn"/>
+        <result property="batnumer" column="batnumer"/>
+        <result property="ddyljgdm" column="ddyljgdm"/>
+        <result property="akb020" column="akb020"/>
+        <result property="fileDate" column="file_date"/>
+        <result property="mainDiagGroupCode" column="main_diag_group_code"/>
+        <result property="mainDiagGroupName" column="main_diag_group_name"/>
+        <result property="updateTime" column="update_time"/>
+        <result property="zzysdm" column="zzysdm"/>
+        <result property="rybfdm" column="rybfdm"/>
+        <result property="hxjsyTs" column="hxjsy_ts"/>
+        <result property="hxjsyXs" column="hxjsy_xs"/>
+        <result property="hxjsyFz" column="hxjsy_fz"/>
+        <result property="zyh" column="zyh"/>
+        <result property="ake039" column="ake039"/>
+        <result property="ake029" column="ake029"/>
+        <result property="checkStatus" column="check_status"/>
+        <result property="taskId" column="task_id"/>
+        <result property="taskLogId" column="task_log_id"/>
+        <result property="sbmtStatus" column="sbmt_status"/>
+        <result property="dataStatus" column="data_status"/>
+        <result property="aae100" column="aae100"/>
+        <result property="sbmtTmstmp" column="sbmt_tmstmp"/>
+        <result property="createBy" column="CREATE_BY"/>
+        <result property="createStaff" column="CREATE_STAFF"/>
+        <result property="createDate" column="CREATE_DATE"/>
+        <result property="isUpload" column="IS_UPLOAD"/>
+        <result property="isValid" column="IS_VALID"/>
+        <result property="operator" column="OPERATOR"/>
+        <result property="operatingDate" column="OPERATING_DATE"/>
+        <result property="yyId" column="YY_ID"/>
+        <result property="updateDate" column="UPDATE_DATE"/>
+        <result property="updateStaff" column="UPDATE_STAFF"/>
+    </resultMap>
+
+    <sql id="selectN041MainVo">
+        select n041_main_id,
+               nid,
+               aaz217,
+               username,
+               ylfkfs,
+               jkkh,
+               zycs,
+               bah,
+               xm,
+               xb,
+               csrq,
+               nl,
+               gj,
+               bzyzsnl,
+               xsecstz,
+               xserytz,
+               csd,
+               gg,
+               mz,
+               sfzh,
+               zy,
+               hy,
+               xzz,
+               dh,
+               yb1,
+               hkdz,
+               yb2,
+               gzdwjdz,
+               dwdh,
+               yb3,
+               lxrxm,
+               gx,
+               dz,
+               dh2,
+               rytj,
+               rysj,
+               rysjs,
+               rykb,
+               rybf,
+               zkkb,
+               cysj,
+               cysjs,
+               cykb,
+               cybf,
+               sjzyts,
+               mzzd,
+               jbbm,
+               wbyy,
+               h23,
+               blzd,
+               jbmm,
+               blh,
+               ywgm,
+               gmyw,
+               swhzsj,
+               xx,
+               rh,
+               kzr,
+               zrys,
+               zzys,
+               zyys,
+               zrhs,
+               jxys,
+               sxys,
+               bmy,
+               bazl,
+               zkys,
+               zkhs,
+               zkrq,
+               lyfs,
+               yzzy_yljg,
+               wsy_yljg,
+               sfzzyjh,
+               md,
+               ryq_t,
+               ryq_xs,
+               ryq_f,
+               ryh_t,
+               ryh_xs,
+               ryh_f,
+               shfyqzss,
+               blfx,
+               dbzgl,
+               sslcljgl,
+               ssdrgsgl,
+               ksssy,
+               xjpybbsj,
+               fdcrb,
+               zlfq_t,
+               zlfq_n,
+               zlfq_m,
+               apgar,
+               yngr,
+               ygmc,
+               yzzdzg,
+               qj,
+               ryrcsspddf,
+               cyrcsspddf,
+               sxpz,
+               sxl,
+               sxldw,
+               sserylx,
+               ybjsdj,
+               zyyllx,
+               zllx,
+               tjhlts,
+               yjhlts,
+               ejhlts,
+               sjhlts,
+               ybzffs,
+               pat_sn,
+               vis_sn,
+               batnumer,
+               ddyljgdm,
+               akb020,
+               file_date,
+               main_diag_group_code,
+               main_diag_group_name,
+               update_time,
+               zzysdm,
+               rybfdm,
+               hxjsy_ts,
+               hxjsy_xs,
+               hxjsy_fz,
+               zyh,
+               ake039,
+               ake029,
+               check_status,
+               task_id,
+               task_log_id,
+               sbmt_status,
+               data_status,
+               aae100,
+               sbmt_tmstmp,
+               CREATE_BY,
+               CREATE_STAFF,
+               CREATE_DATE,
+               IS_UPLOAD,
+               IS_VALID,
+               OPERATOR,
+               OPERATING_DATE,
+               YY_ID,
+               UPDATE_DATE,
+               UPDATE_STAFF
+        from n041_main
+    </sql>
+
+    <select id="selectN041MainList" parameterType="N041Main" resultMap="N041MainResult">
+        <include refid="selectN041MainVo"/>
+        <where>
+            <if test="nid != null ">and nid = #{nid}</if>
+            <if test="aaz217 != null  and aaz217 != ''">and aaz217 = #{aaz217}</if>
+            <if test="username != null  and username != ''">and username like concat('%', #{username}, '%')</if>
+            <if test="ylfkfs != null  and ylfkfs != ''">and ylfkfs = #{ylfkfs}</if>
+            <if test="jkkh != null  and jkkh != ''">and jkkh = #{jkkh}</if>
+            <if test="zycs != null  and zycs != ''">and zycs = #{zycs}</if>
+            <if test="bah != null  and bah != ''">and bah = #{bah}</if>
+            <if test="xm != null  and xm != ''">and xm = #{xm}</if>
+            <if test="xb != null  and xb != ''">and xb = #{xb}</if>
+            <if test="csrq != null ">and csrq = #{csrq}</if>
+            <if test="nl != null ">and nl = #{nl}</if>
+            <if test="gj != null  and gj != ''">and gj = #{gj}</if>
+            <if test="bzyzsnl != null ">and bzyzsnl = #{bzyzsnl}</if>
+            <if test="xsecstz != null  and xsecstz != ''">and xsecstz = #{xsecstz}</if>
+            <if test="xserytz != null ">and xserytz = #{xserytz}</if>
+            <if test="csd != null  and csd != ''">and csd = #{csd}</if>
+            <if test="gg != null  and gg != ''">and gg = #{gg}</if>
+            <if test="mz != null  and mz != ''">and mz = #{mz}</if>
+            <if test="sfzh != null  and sfzh != ''">and sfzh = #{sfzh}</if>
+            <if test="zy != null  and zy != ''">and zy = #{zy}</if>
+            <if test="hy != null  and hy != ''">and hy = #{hy}</if>
+            <if test="xzz != null  and xzz != ''">and xzz = #{xzz}</if>
+            <if test="dh != null  and dh != ''">and dh = #{dh}</if>
+            <if test="yb1 != null  and yb1 != ''">and yb1 = #{yb1}</if>
+            <if test="hkdz != null  and hkdz != ''">and hkdz = #{hkdz}</if>
+            <if test="yb2 != null  and yb2 != ''">and yb2 = #{yb2}</if>
+            <if test="gzdwjdz != null  and gzdwjdz != ''">and gzdwjdz = #{gzdwjdz}</if>
+            <if test="dwdh != null  and dwdh != ''">and dwdh = #{dwdh}</if>
+            <if test="yb3 != null  and yb3 != ''">and yb3 = #{yb3}</if>
+            <if test="lxrxm != null  and lxrxm != ''">and lxrxm = #{lxrxm}</if>
+            <if test="gx != null  and gx != ''">and gx = #{gx}</if>
+            <if test="dz != null  and dz != ''">and dz = #{dz}</if>
+            <if test="dh2 != null  and dh2 != ''">and dh2 = #{dh2}</if>
+            <if test="rytj != null  and rytj != ''">and rytj = #{rytj}</if>
+            <if test="rysj != null ">and rysj = #{rysj}</if>
+            <if test="rysjs != null ">and rysjs = #{rysjs}</if>
+            <if test="rykb != null  and rykb != ''">and rykb = #{rykb}</if>
+            <if test="rybf != null  and rybf != ''">and rybf = #{rybf}</if>
+            <if test="zkkb != null  and zkkb != ''">and zkkb = #{zkkb}</if>
+            <if test="cysj != null ">and cysj = #{cysj}</if>
+            <if test="cysjs != null ">and cysjs = #{cysjs}</if>
+            <if test="cykb != null  and cykb != ''">and cykb = #{cykb}</if>
+            <if test="cybf != null  and cybf != ''">and cybf = #{cybf}</if>
+            <if test="sjzyts != null ">and sjzyts = #{sjzyts}</if>
+            <if test="mzzd != null  and mzzd != ''">and mzzd = #{mzzd}</if>
+            <if test="jbbm != null  and jbbm != ''">and jbbm = #{jbbm}</if>
+            <if test="wbyy != null  and wbyy != ''">and wbyy = #{wbyy}</if>
+            <if test="h23 != null  and h23 != ''">and h23 = #{h23}</if>
+            <if test="blzd != null  and blzd != ''">and blzd = #{blzd}</if>
+            <if test="jbmm != null  and jbmm != ''">and jbmm = #{jbmm}</if>
+            <if test="blh != null  and blh != ''">and blh = #{blh}</if>
+            <if test="ywgm != null  and ywgm != ''">and ywgm = #{ywgm}</if>
+            <if test="gmyw != null  and gmyw != ''">and gmyw = #{gmyw}</if>
+            <if test="swhzsj != null  and swhzsj != ''">and swhzsj = #{swhzsj}</if>
+            <if test="xx != null  and xx != ''">and xx = #{xx}</if>
+            <if test="rh != null  and rh != ''">and rh = #{rh}</if>
+            <if test="kzr != null  and kzr != ''">and kzr = #{kzr}</if>
+            <if test="zrys != null  and zrys != ''">and zrys = #{zrys}</if>
+            <if test="zzys != null  and zzys != ''">and zzys = #{zzys}</if>
+            <if test="zyys != null  and zyys != ''">and zyys = #{zyys}</if>
+            <if test="zrhs != null  and zrhs != ''">and zrhs = #{zrhs}</if>
+            <if test="jxys != null  and jxys != ''">and jxys = #{jxys}</if>
+            <if test="sxys != null  and sxys != ''">and sxys = #{sxys}</if>
+            <if test="bmy != null  and bmy != ''">and bmy = #{bmy}</if>
+            <if test="bazl != null  and bazl != ''">and bazl = #{bazl}</if>
+            <if test="zkys != null  and zkys != ''">and zkys = #{zkys}</if>
+            <if test="zkhs != null  and zkhs != ''">and zkhs = #{zkhs}</if>
+            <if test="zkrq != null ">and zkrq = #{zkrq}</if>
+            <if test="lyfs != null  and lyfs != ''">and lyfs = #{lyfs}</if>
+            <if test="yzzyYljg != null  and yzzyYljg != ''">and yzzy_yljg = #{yzzyYljg}</if>
+            <if test="wsyYljg != null  and wsyYljg != ''">and wsy_yljg = #{wsyYljg}</if>
+            <if test="sfzzyjh != null  and sfzzyjh != ''">and sfzzyjh = #{sfzzyjh}</if>
+            <if test="md != null  and md != ''">and md = #{md}</if>
+            <if test="ryqT != null ">and ryq_t = #{ryqT}</if>
+            <if test="ryqXs != null ">and ryq_xs = #{ryqXs}</if>
+            <if test="ryqF != null ">and ryq_f = #{ryqF}</if>
+            <if test="ryhT != null ">and ryh_t = #{ryhT}</if>
+            <if test="ryhXs != null ">and ryh_xs = #{ryhXs}</if>
+            <if test="ryhF != null ">and ryh_f = #{ryhF}</if>
+            <if test="shfyqzss != null  and shfyqzss != ''">and shfyqzss = #{shfyqzss}</if>
+            <if test="blfx != null  and blfx != ''">and blfx = #{blfx}</if>
+            <if test="dbzgl != null  and dbzgl != ''">and dbzgl = #{dbzgl}</if>
+            <if test="sslcljgl != null  and sslcljgl != ''">and sslcljgl = #{sslcljgl}</if>
+            <if test="ssdrgsgl != null  and ssdrgsgl != ''">and ssdrgsgl = #{ssdrgsgl}</if>
+            <if test="ksssy != null  and ksssy != ''">and ksssy = #{ksssy}</if>
+            <if test="xjpybbsj != null  and xjpybbsj != ''">and xjpybbsj = #{xjpybbsj}</if>
+            <if test="fdcrb != null  and fdcrb != ''">and fdcrb = #{fdcrb}</if>
+            <if test="zlfqT != null  and zlfqT != ''">and zlfq_t = #{zlfqT}</if>
+            <if test="zlfqN != null  and zlfqN != ''">and zlfq_n = #{zlfqN}</if>
+            <if test="zlfqM != null  and zlfqM != ''">and zlfq_m = #{zlfqM}</if>
+            <if test="apgar != null ">and apgar = #{apgar}</if>
+            <if test="yngr != null  and yngr != ''">and yngr = #{yngr}</if>
+            <if test="ygmc != null  and ygmc != ''">and ygmc = #{ygmc}</if>
+            <if test="yzzdzg != null  and yzzdzg != ''">and yzzdzg = #{yzzdzg}</if>
+            <if test="qj != null  and qj != ''">and qj = #{qj}</if>
+            <if test="ryrcsspddf != null ">and ryrcsspddf = #{ryrcsspddf}</if>
+            <if test="cyrcsspddf != null ">and cyrcsspddf = #{cyrcsspddf}</if>
+            <if test="sxpz != null  and sxpz != ''">and sxpz = #{sxpz}</if>
+            <if test="sxl != null ">and sxl = #{sxl}</if>
+            <if test="sxldw != null  and sxldw != ''">and sxldw = #{sxldw}</if>
+            <if test="sserylx != null  and sserylx != ''">and sserylx = #{sserylx}</if>
+            <if test="ybjsdj != null ">and ybjsdj = #{ybjsdj}</if>
+            <if test="zyyllx != null  and zyyllx != ''">and zyyllx = #{zyyllx}</if>
+            <if test="zllx != null  and zllx != ''">and zllx = #{zllx}</if>
+            <if test="tjhlts != null ">and tjhlts = #{tjhlts}</if>
+            <if test="yjhlts != null ">and yjhlts = #{yjhlts}</if>
+            <if test="ejhlts != null ">and ejhlts = #{ejhlts}</if>
+            <if test="sjhlts != null ">and sjhlts = #{sjhlts}</if>
+            <if test="ybzffs != null  and ybzffs != ''">and ybzffs = #{ybzffs}</if>
+            <if test="patSn != null  and patSn != ''">and pat_sn = #{patSn}</if>
+            <if test="visSn != null  and visSn != ''">and vis_sn = #{visSn}</if>
+            <if test="batnumer != null  and batnumer != ''">and batnumer = #{batnumer}</if>
+            <if test="ddyljgdm != null  and ddyljgdm != ''">and ddyljgdm = #{ddyljgdm}</if>
+            <if test="akb020 != null  and akb020 != ''">and akb020 = #{akb020}</if>
+            <if test="fileDate != null ">and file_date = #{fileDate}</if>
+            <if test="mainDiagGroupCode != null  and mainDiagGroupCode != ''">and main_diag_group_code =
+                #{mainDiagGroupCode}
+            </if>
+            <if test="mainDiagGroupName != null  and mainDiagGroupName != ''">and main_diag_group_name like concat('%',
+                #{mainDiagGroupName}, '%')
+            </if>
+            <if test="zzysdm != null  and zzysdm != ''">and zzysdm = #{zzysdm}</if>
+            <if test="rybfdm != null  and rybfdm != ''">and rybfdm = #{rybfdm}</if>
+            <if test="hxjsyTs != null  and hxjsyTs != ''">and hxjsy_ts = #{hxjsyTs}</if>
+            <if test="hxjsyXs != null  and hxjsyXs != ''">and hxjsy_xs = #{hxjsyXs}</if>
+            <if test="hxjsyFz != null  and hxjsyFz != ''">and hxjsy_fz = #{hxjsyFz}</if>
+            <if test="zyh != null  and zyh != ''">and zyh = #{zyh}</if>
+            <if test="ake039 != null ">and ake039 = #{ake039}</if>
+            <if test="ake029 != null ">and ake029 = #{ake029}</if>
+            <if test="checkStatus != null ">and check_status = #{checkStatus}</if>
+            <if test="taskId != null ">and task_id = #{taskId}</if>
+            <if test="taskLogId != null ">and task_log_id = #{taskLogId}</if>
+            <if test="sbmtStatus != null  and sbmtStatus != ''">and sbmt_status = #{sbmtStatus}</if>
+            <if test="dataStatus != null ">and data_status = #{dataStatus}</if>
+            <if test="aae100 != null ">and aae100 = #{aae100}</if>
+            <if test="sbmtTmstmp != null ">and sbmt_tmstmp = #{sbmtTmstmp}</if>
+            <if test="createBy != null  and createBy != ''">and CREATE_BY = #{createBy}</if>
+            <if test="createStaff != null  and createStaff != ''">and CREATE_STAFF = #{createStaff}</if>
+            <if test="createDate != null ">and CREATE_DATE = #{createDate}</if>
+            <if test="isUpload != null  and isUpload != ''">and IS_UPLOAD = #{isUpload}</if>
+            <if test="isValid != null  and isValid != ''">and IS_VALID = #{isValid}</if>
+            <if test="operator != null  and operator != ''">and OPERATOR = #{operator}</if>
+            <if test="operatingDate != null ">and OPERATING_DATE = #{operatingDate}</if>
+            <if test="yyId != null  and yyId != ''">and YY_ID = #{yyId}</if>
+            <if test="updateDate != null ">and UPDATE_DATE = #{updateDate}</if>
+            <if test="updateStaff != null  and updateStaff != ''">and UPDATE_STAFF = #{updateStaff}</if>
+        </where>
+    </select>
+
+    <select id="selectN041MainByN041MainId" parameterType="Long" resultMap="N041MainResult">
+        <include refid="selectN041MainVo"/>
+        where n041_main_id = #{n041MainId}
+    </select>
+
+    <insert id="insertN041Main" parameterType="N041Main" useGeneratedKeys="true" keyProperty="n041MainId">
+        insert into n041_main
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="nid != null">nid,</if>
+            <if test="aaz217 != null">aaz217,</if>
+            <if test="username != null">username,</if>
+            <if test="ylfkfs != null">ylfkfs,</if>
+            <if test="jkkh != null">jkkh,</if>
+            <if test="zycs != null">zycs,</if>
+            <if test="bah != null">bah,</if>
+            <if test="xm != null">xm,</if>
+            <if test="xb != null">xb,</if>
+            <if test="csrq != null">csrq,</if>
+            <if test="nl != null">nl,</if>
+            <if test="gj != null">gj,</if>
+            <if test="bzyzsnl != null">bzyzsnl,</if>
+            <if test="xsecstz != null">xsecstz,</if>
+            <if test="xserytz != null">xserytz,</if>
+            <if test="csd != null">csd,</if>
+            <if test="gg != null">gg,</if>
+            <if test="mz != null">mz,</if>
+            <if test="sfzh != null">sfzh,</if>
+            <if test="zy != null">zy,</if>
+            <if test="hy != null">hy,</if>
+            <if test="xzz != null">xzz,</if>
+            <if test="dh != null">dh,</if>
+            <if test="yb1 != null">yb1,</if>
+            <if test="hkdz != null">hkdz,</if>
+            <if test="yb2 != null">yb2,</if>
+            <if test="gzdwjdz != null">gzdwjdz,</if>
+            <if test="dwdh != null">dwdh,</if>
+            <if test="yb3 != null">yb3,</if>
+            <if test="lxrxm != null">lxrxm,</if>
+            <if test="gx != null">gx,</if>
+            <if test="dz != null">dz,</if>
+            <if test="dh2 != null">dh2,</if>
+            <if test="rytj != null">rytj,</if>
+            <if test="rysj != null">rysj,</if>
+            <if test="rysjs != null">rysjs,</if>
+            <if test="rykb != null">rykb,</if>
+            <if test="rybf != null">rybf,</if>
+            <if test="zkkb != null">zkkb,</if>
+            <if test="cysj != null">cysj,</if>
+            <if test="cysjs != null">cysjs,</if>
+            <if test="cykb != null">cykb,</if>
+            <if test="cybf != null">cybf,</if>
+            <if test="sjzyts != null">sjzyts,</if>
+            <if test="mzzd != null">mzzd,</if>
+            <if test="jbbm != null">jbbm,</if>
+            <if test="wbyy != null">wbyy,</if>
+            <if test="h23 != null">h23,</if>
+            <if test="blzd != null">blzd,</if>
+            <if test="jbmm != null">jbmm,</if>
+            <if test="blh != null">blh,</if>
+            <if test="ywgm != null">ywgm,</if>
+            <if test="gmyw != null">gmyw,</if>
+            <if test="swhzsj != null">swhzsj,</if>
+            <if test="xx != null">xx,</if>
+            <if test="rh != null">rh,</if>
+            <if test="kzr != null">kzr,</if>
+            <if test="zrys != null">zrys,</if>
+            <if test="zzys != null">zzys,</if>
+            <if test="zyys != null">zyys,</if>
+            <if test="zrhs != null">zrhs,</if>
+            <if test="jxys != null">jxys,</if>
+            <if test="sxys != null">sxys,</if>
+            <if test="bmy != null">bmy,</if>
+            <if test="bazl != null">bazl,</if>
+            <if test="zkys != null">zkys,</if>
+            <if test="zkhs != null">zkhs,</if>
+            <if test="zkrq != null">zkrq,</if>
+            <if test="lyfs != null">lyfs,</if>
+            <if test="yzzyYljg != null">yzzy_yljg,</if>
+            <if test="wsyYljg != null">wsy_yljg,</if>
+            <if test="sfzzyjh != null">sfzzyjh,</if>
+            <if test="md != null">md,</if>
+            <if test="ryqT != null">ryq_t,</if>
+            <if test="ryqXs != null">ryq_xs,</if>
+            <if test="ryqF != null">ryq_f,</if>
+            <if test="ryhT != null">ryh_t,</if>
+            <if test="ryhXs != null">ryh_xs,</if>
+            <if test="ryhF != null">ryh_f,</if>
+            <if test="shfyqzss != null">shfyqzss,</if>
+            <if test="blfx != null">blfx,</if>
+            <if test="dbzgl != null">dbzgl,</if>
+            <if test="sslcljgl != null">sslcljgl,</if>
+            <if test="ssdrgsgl != null">ssdrgsgl,</if>
+            <if test="ksssy != null">ksssy,</if>
+            <if test="xjpybbsj != null">xjpybbsj,</if>
+            <if test="fdcrb != null">fdcrb,</if>
+            <if test="zlfqT != null">zlfq_t,</if>
+            <if test="zlfqN != null">zlfq_n,</if>
+            <if test="zlfqM != null">zlfq_m,</if>
+            <if test="apgar != null">apgar,</if>
+            <if test="yngr != null">yngr,</if>
+            <if test="ygmc != null">ygmc,</if>
+            <if test="yzzdzg != null">yzzdzg,</if>
+            <if test="qj != null">qj,</if>
+            <if test="ryrcsspddf != null">ryrcsspddf,</if>
+            <if test="cyrcsspddf != null">cyrcsspddf,</if>
+            <if test="sxpz != null">sxpz,</if>
+            <if test="sxl != null">sxl,</if>
+            <if test="sxldw != null">sxldw,</if>
+            <if test="sserylx != null">sserylx,</if>
+            <if test="ybjsdj != null">ybjsdj,</if>
+            <if test="zyyllx != null">zyyllx,</if>
+            <if test="zllx != null">zllx,</if>
+            <if test="tjhlts != null">tjhlts,</if>
+            <if test="yjhlts != null">yjhlts,</if>
+            <if test="ejhlts != null">ejhlts,</if>
+            <if test="sjhlts != null">sjhlts,</if>
+            <if test="ybzffs != null">ybzffs,</if>
+            <if test="patSn != null">pat_sn,</if>
+            <if test="visSn != null">vis_sn,</if>
+            <if test="batnumer != null">batnumer,</if>
+            <if test="ddyljgdm != null">ddyljgdm,</if>
+            <if test="akb020 != null">akb020,</if>
+            <if test="fileDate != null">file_date,</if>
+            <if test="mainDiagGroupCode != null">main_diag_group_code,</if>
+            <if test="mainDiagGroupName != null">main_diag_group_name,</if>
+            <if test="updateTime != null">update_time,</if>
+            <if test="zzysdm != null">zzysdm,</if>
+            <if test="rybfdm != null">rybfdm,</if>
+            <if test="hxjsyTs != null">hxjsy_ts,</if>
+            <if test="hxjsyXs != null">hxjsy_xs,</if>
+            <if test="hxjsyFz != null">hxjsy_fz,</if>
+            <if test="zyh != null">zyh,</if>
+            <if test="ake039 != null">ake039,</if>
+            <if test="ake029 != null">ake029,</if>
+            <if test="checkStatus != null">check_status,</if>
+            <if test="taskId != null">task_id,</if>
+            <if test="taskLogId != null">task_log_id,</if>
+            <if test="sbmtStatus != null">sbmt_status,</if>
+            <if test="dataStatus != null">data_status,</if>
+            <if test="aae100 != null">aae100,</if>
+            <if test="sbmtTmstmp != null">sbmt_tmstmp,</if>
+            <if test="createBy != null">CREATE_BY,</if>
+            <if test="createStaff != null">CREATE_STAFF,</if>
+            <if test="createDate != null">CREATE_DATE,</if>
+            <if test="isUpload != null">IS_UPLOAD,</if>
+            <if test="isValid != null">IS_VALID,</if>
+            <if test="operator != null">OPERATOR,</if>
+            <if test="operatingDate != null">OPERATING_DATE,</if>
+            <if test="yyId != null">YY_ID,</if>
+            <if test="updateDate != null">UPDATE_DATE,</if>
+            <if test="updateStaff != null">UPDATE_STAFF,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="nid != null">#{nid},</if>
+            <if test="aaz217 != null">#{aaz217},</if>
+            <if test="username != null">#{username},</if>
+            <if test="ylfkfs != null">#{ylfkfs},</if>
+            <if test="jkkh != null">#{jkkh},</if>
+            <if test="zycs != null">#{zycs},</if>
+            <if test="bah != null">#{bah},</if>
+            <if test="xm != null">#{xm},</if>
+            <if test="xb != null">#{xb},</if>
+            <if test="csrq != null">#{csrq},</if>
+            <if test="nl != null">#{nl},</if>
+            <if test="gj != null">#{gj},</if>
+            <if test="bzyzsnl != null">#{bzyzsnl},</if>
+            <if test="xsecstz != null">#{xsecstz},</if>
+            <if test="xserytz != null">#{xserytz},</if>
+            <if test="csd != null">#{csd},</if>
+            <if test="gg != null">#{gg},</if>
+            <if test="mz != null">#{mz},</if>
+            <if test="sfzh != null">#{sfzh},</if>
+            <if test="zy != null">#{zy},</if>
+            <if test="hy != null">#{hy},</if>
+            <if test="xzz != null">#{xzz},</if>
+            <if test="dh != null">#{dh},</if>
+            <if test="yb1 != null">#{yb1},</if>
+            <if test="hkdz != null">#{hkdz},</if>
+            <if test="yb2 != null">#{yb2},</if>
+            <if test="gzdwjdz != null">#{gzdwjdz},</if>
+            <if test="dwdh != null">#{dwdh},</if>
+            <if test="yb3 != null">#{yb3},</if>
+            <if test="lxrxm != null">#{lxrxm},</if>
+            <if test="gx != null">#{gx},</if>
+            <if test="dz != null">#{dz},</if>
+            <if test="dh2 != null">#{dh2},</if>
+            <if test="rytj != null">#{rytj},</if>
+            <if test="rysj != null">#{rysj},</if>
+            <if test="rysjs != null">#{rysjs},</if>
+            <if test="rykb != null">#{rykb},</if>
+            <if test="rybf != null">#{rybf},</if>
+            <if test="zkkb != null">#{zkkb},</if>
+            <if test="cysj != null">#{cysj},</if>
+            <if test="cysjs != null">#{cysjs},</if>
+            <if test="cykb != null">#{cykb},</if>
+            <if test="cybf != null">#{cybf},</if>
+            <if test="sjzyts != null">#{sjzyts},</if>
+            <if test="mzzd != null">#{mzzd},</if>
+            <if test="jbbm != null">#{jbbm},</if>
+            <if test="wbyy != null">#{wbyy},</if>
+            <if test="h23 != null">#{h23},</if>
+            <if test="blzd != null">#{blzd},</if>
+            <if test="jbmm != null">#{jbmm},</if>
+            <if test="blh != null">#{blh},</if>
+            <if test="ywgm != null">#{ywgm},</if>
+            <if test="gmyw != null">#{gmyw},</if>
+            <if test="swhzsj != null">#{swhzsj},</if>
+            <if test="xx != null">#{xx},</if>
+            <if test="rh != null">#{rh},</if>
+            <if test="kzr != null">#{kzr},</if>
+            <if test="zrys != null">#{zrys},</if>
+            <if test="zzys != null">#{zzys},</if>
+            <if test="zyys != null">#{zyys},</if>
+            <if test="zrhs != null">#{zrhs},</if>
+            <if test="jxys != null">#{jxys},</if>
+            <if test="sxys != null">#{sxys},</if>
+            <if test="bmy != null">#{bmy},</if>
+            <if test="bazl != null">#{bazl},</if>
+            <if test="zkys != null">#{zkys},</if>
+            <if test="zkhs != null">#{zkhs},</if>
+            <if test="zkrq != null">#{zkrq},</if>
+            <if test="lyfs != null">#{lyfs},</if>
+            <if test="yzzyYljg != null">#{yzzyYljg},</if>
+            <if test="wsyYljg != null">#{wsyYljg},</if>
+            <if test="sfzzyjh != null">#{sfzzyjh},</if>
+            <if test="md != null">#{md},</if>
+            <if test="ryqT != null">#{ryqT},</if>
+            <if test="ryqXs != null">#{ryqXs},</if>
+            <if test="ryqF != null">#{ryqF},</if>
+            <if test="ryhT != null">#{ryhT},</if>
+            <if test="ryhXs != null">#{ryhXs},</if>
+            <if test="ryhF != null">#{ryhF},</if>
+            <if test="shfyqzss != null">#{shfyqzss},</if>
+            <if test="blfx != null">#{blfx},</if>
+            <if test="dbzgl != null">#{dbzgl},</if>
+            <if test="sslcljgl != null">#{sslcljgl},</if>
+            <if test="ssdrgsgl != null">#{ssdrgsgl},</if>
+            <if test="ksssy != null">#{ksssy},</if>
+            <if test="xjpybbsj != null">#{xjpybbsj},</if>
+            <if test="fdcrb != null">#{fdcrb},</if>
+            <if test="zlfqT != null">#{zlfqT},</if>
+            <if test="zlfqN != null">#{zlfqN},</if>
+            <if test="zlfqM != null">#{zlfqM},</if>
+            <if test="apgar != null">#{apgar},</if>
+            <if test="yngr != null">#{yngr},</if>
+            <if test="ygmc != null">#{ygmc},</if>
+            <if test="yzzdzg != null">#{yzzdzg},</if>
+            <if test="qj != null">#{qj},</if>
+            <if test="ryrcsspddf != null">#{ryrcsspddf},</if>
+            <if test="cyrcsspddf != null">#{cyrcsspddf},</if>
+            <if test="sxpz != null">#{sxpz},</if>
+            <if test="sxl != null">#{sxl},</if>
+            <if test="sxldw != null">#{sxldw},</if>
+            <if test="sserylx != null">#{sserylx},</if>
+            <if test="ybjsdj != null">#{ybjsdj},</if>
+            <if test="zyyllx != null">#{zyyllx},</if>
+            <if test="zllx != null">#{zllx},</if>
+            <if test="tjhlts != null">#{tjhlts},</if>
+            <if test="yjhlts != null">#{yjhlts},</if>
+            <if test="ejhlts != null">#{ejhlts},</if>
+            <if test="sjhlts != null">#{sjhlts},</if>
+            <if test="ybzffs != null">#{ybzffs},</if>
+            <if test="patSn != null">#{patSn},</if>
+            <if test="visSn != null">#{visSn},</if>
+            <if test="batnumer != null">#{batnumer},</if>
+            <if test="ddyljgdm != null">#{ddyljgdm},</if>
+            <if test="akb020 != null">#{akb020},</if>
+            <if test="fileDate != null">#{fileDate},</if>
+            <if test="mainDiagGroupCode != null">#{mainDiagGroupCode},</if>
+            <if test="mainDiagGroupName != null">#{mainDiagGroupName},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+            <if test="zzysdm != null">#{zzysdm},</if>
+            <if test="rybfdm != null">#{rybfdm},</if>
+            <if test="hxjsyTs != null">#{hxjsyTs},</if>
+            <if test="hxjsyXs != null">#{hxjsyXs},</if>
+            <if test="hxjsyFz != null">#{hxjsyFz},</if>
+            <if test="zyh != null">#{zyh},</if>
+            <if test="ake039 != null">#{ake039},</if>
+            <if test="ake029 != null">#{ake029},</if>
+            <if test="checkStatus != null">#{checkStatus},</if>
+            <if test="taskId != null">#{taskId},</if>
+            <if test="taskLogId != null">#{taskLogId},</if>
+            <if test="sbmtStatus != null">#{sbmtStatus},</if>
+            <if test="dataStatus != null">#{dataStatus},</if>
+            <if test="aae100 != null">#{aae100},</if>
+            <if test="sbmtTmstmp != null">#{sbmtTmstmp},</if>
+            <if test="createBy != null">#{createBy},</if>
+            <if test="createStaff != null">#{createStaff},</if>
+            <if test="createDate != null">#{createDate},</if>
+            <if test="isUpload != null">#{isUpload},</if>
+            <if test="isValid != null">#{isValid},</if>
+            <if test="operator != null">#{operator},</if>
+            <if test="operatingDate != null">#{operatingDate},</if>
+            <if test="yyId != null">#{yyId},</if>
+            <if test="updateDate != null">#{updateDate},</if>
+            <if test="updateStaff != null">#{updateStaff},</if>
+        </trim>
+    </insert>
+
+    <update id="updateN041Main" parameterType="N041Main">
+        update n041_main
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="nid != null">nid = #{nid},</if>
+            <if test="aaz217 != null">aaz217 = #{aaz217},</if>
+            <if test="username != null">username = #{username},</if>
+            <if test="ylfkfs != null">ylfkfs = #{ylfkfs},</if>
+            <if test="jkkh != null">jkkh = #{jkkh},</if>
+            <if test="zycs != null">zycs = #{zycs},</if>
+            <if test="bah != null">bah = #{bah},</if>
+            <if test="xm != null">xm = #{xm},</if>
+            <if test="xb != null">xb = #{xb},</if>
+            <if test="csrq != null">csrq = #{csrq},</if>
+            <if test="nl != null">nl = #{nl},</if>
+            <if test="gj != null">gj = #{gj},</if>
+            <if test="bzyzsnl != null">bzyzsnl = #{bzyzsnl},</if>
+            <if test="xsecstz != null">xsecstz = #{xsecstz},</if>
+            <if test="xserytz != null">xserytz = #{xserytz},</if>
+            <if test="csd != null">csd = #{csd},</if>
+            <if test="gg != null">gg = #{gg},</if>
+            <if test="mz != null">mz = #{mz},</if>
+            <if test="sfzh != null">sfzh = #{sfzh},</if>
+            <if test="zy != null">zy = #{zy},</if>
+            <if test="hy != null">hy = #{hy},</if>
+            <if test="xzz != null">xzz = #{xzz},</if>
+            <if test="dh != null">dh = #{dh},</if>
+            <if test="yb1 != null">yb1 = #{yb1},</if>
+            <if test="hkdz != null">hkdz = #{hkdz},</if>
+            <if test="yb2 != null">yb2 = #{yb2},</if>
+            <if test="gzdwjdz != null">gzdwjdz = #{gzdwjdz},</if>
+            <if test="dwdh != null">dwdh = #{dwdh},</if>
+            <if test="yb3 != null">yb3 = #{yb3},</if>
+            <if test="lxrxm != null">lxrxm = #{lxrxm},</if>
+            <if test="gx != null">gx = #{gx},</if>
+            <if test="dz != null">dz = #{dz},</if>
+            <if test="dh2 != null">dh2 = #{dh2},</if>
+            <if test="rytj != null">rytj = #{rytj},</if>
+            <if test="rysj != null">rysj = #{rysj},</if>
+            <if test="rysjs != null">rysjs = #{rysjs},</if>
+            <if test="rykb != null">rykb = #{rykb},</if>
+            <if test="rybf != null">rybf = #{rybf},</if>
+            <if test="zkkb != null">zkkb = #{zkkb},</if>
+            <if test="cysj != null">cysj = #{cysj},</if>
+            <if test="cysjs != null">cysjs = #{cysjs},</if>
+            <if test="cykb != null">cykb = #{cykb},</if>
+            <if test="cybf != null">cybf = #{cybf},</if>
+            <if test="sjzyts != null">sjzyts = #{sjzyts},</if>
+            <if test="mzzd != null">mzzd = #{mzzd},</if>
+            <if test="jbbm != null">jbbm = #{jbbm},</if>
+            <if test="wbyy != null">wbyy = #{wbyy},</if>
+            <if test="h23 != null">h23 = #{h23},</if>
+            <if test="blzd != null">blzd = #{blzd},</if>
+            <if test="jbmm != null">jbmm = #{jbmm},</if>
+            <if test="blh != null">blh = #{blh},</if>
+            <if test="ywgm != null">ywgm = #{ywgm},</if>
+            <if test="gmyw != null">gmyw = #{gmyw},</if>
+            <if test="swhzsj != null">swhzsj = #{swhzsj},</if>
+            <if test="xx != null">xx = #{xx},</if>
+            <if test="rh != null">rh = #{rh},</if>
+            <if test="kzr != null">kzr = #{kzr},</if>
+            <if test="zrys != null">zrys = #{zrys},</if>
+            <if test="zzys != null">zzys = #{zzys},</if>
+            <if test="zyys != null">zyys = #{zyys},</if>
+            <if test="zrhs != null">zrhs = #{zrhs},</if>
+            <if test="jxys != null">jxys = #{jxys},</if>
+            <if test="sxys != null">sxys = #{sxys},</if>
+            <if test="bmy != null">bmy = #{bmy},</if>
+            <if test="bazl != null">bazl = #{bazl},</if>
+            <if test="zkys != null">zkys = #{zkys},</if>
+            <if test="zkhs != null">zkhs = #{zkhs},</if>
+            <if test="zkrq != null">zkrq = #{zkrq},</if>
+            <if test="lyfs != null">lyfs = #{lyfs},</if>
+            <if test="yzzyYljg != null">yzzy_yljg = #{yzzyYljg},</if>
+            <if test="wsyYljg != null">wsy_yljg = #{wsyYljg},</if>
+            <if test="sfzzyjh != null">sfzzyjh = #{sfzzyjh},</if>
+            <if test="md != null">md = #{md},</if>
+            <if test="ryqT != null">ryq_t = #{ryqT},</if>
+            <if test="ryqXs != null">ryq_xs = #{ryqXs},</if>
+            <if test="ryqF != null">ryq_f = #{ryqF},</if>
+            <if test="ryhT != null">ryh_t = #{ryhT},</if>
+            <if test="ryhXs != null">ryh_xs = #{ryhXs},</if>
+            <if test="ryhF != null">ryh_f = #{ryhF},</if>
+            <if test="shfyqzss != null">shfyqzss = #{shfyqzss},</if>
+            <if test="blfx != null">blfx = #{blfx},</if>
+            <if test="dbzgl != null">dbzgl = #{dbzgl},</if>
+            <if test="sslcljgl != null">sslcljgl = #{sslcljgl},</if>
+            <if test="ssdrgsgl != null">ssdrgsgl = #{ssdrgsgl},</if>
+            <if test="ksssy != null">ksssy = #{ksssy},</if>
+            <if test="xjpybbsj != null">xjpybbsj = #{xjpybbsj},</if>
+            <if test="fdcrb != null">fdcrb = #{fdcrb},</if>
+            <if test="zlfqT != null">zlfq_t = #{zlfqT},</if>
+            <if test="zlfqN != null">zlfq_n = #{zlfqN},</if>
+            <if test="zlfqM != null">zlfq_m = #{zlfqM},</if>
+            <if test="apgar != null">apgar = #{apgar},</if>
+            <if test="yngr != null">yngr = #{yngr},</if>
+            <if test="ygmc != null">ygmc = #{ygmc},</if>
+            <if test="yzzdzg != null">yzzdzg = #{yzzdzg},</if>
+            <if test="qj != null">qj = #{qj},</if>
+            <if test="ryrcsspddf != null">ryrcsspddf = #{ryrcsspddf},</if>
+            <if test="cyrcsspddf != null">cyrcsspddf = #{cyrcsspddf},</if>
+            <if test="sxpz != null">sxpz = #{sxpz},</if>
+            <if test="sxl != null">sxl = #{sxl},</if>
+            <if test="sxldw != null">sxldw = #{sxldw},</if>
+            <if test="sserylx != null">sserylx = #{sserylx},</if>
+            <if test="ybjsdj != null">ybjsdj = #{ybjsdj},</if>
+            <if test="zyyllx != null">zyyllx = #{zyyllx},</if>
+            <if test="zllx != null">zllx = #{zllx},</if>
+            <if test="tjhlts != null">tjhlts = #{tjhlts},</if>
+            <if test="yjhlts != null">yjhlts = #{yjhlts},</if>
+            <if test="ejhlts != null">ejhlts = #{ejhlts},</if>
+            <if test="sjhlts != null">sjhlts = #{sjhlts},</if>
+            <if test="ybzffs != null">ybzffs = #{ybzffs},</if>
+            <if test="patSn != null">pat_sn = #{patSn},</if>
+            <if test="visSn != null">vis_sn = #{visSn},</if>
+            <if test="batnumer != null">batnumer = #{batnumer},</if>
+            <if test="ddyljgdm != null">ddyljgdm = #{ddyljgdm},</if>
+            <if test="akb020 != null">akb020 = #{akb020},</if>
+            <if test="fileDate != null">file_date = #{fileDate},</if>
+            <if test="mainDiagGroupCode != null">main_diag_group_code = #{mainDiagGroupCode},</if>
+            <if test="mainDiagGroupName != null">main_diag_group_name = #{mainDiagGroupName},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+            <if test="zzysdm != null">zzysdm = #{zzysdm},</if>
+            <if test="rybfdm != null">rybfdm = #{rybfdm},</if>
+            <if test="hxjsyTs != null">hxjsy_ts = #{hxjsyTs},</if>
+            <if test="hxjsyXs != null">hxjsy_xs = #{hxjsyXs},</if>
+            <if test="hxjsyFz != null">hxjsy_fz = #{hxjsyFz},</if>
+            <if test="zyh != null">zyh = #{zyh},</if>
+            <if test="ake039 != null">ake039 = #{ake039},</if>
+            <if test="ake029 != null">ake029 = #{ake029},</if>
+            <if test="checkStatus != null">check_status = #{checkStatus},</if>
+            <if test="taskId != null">task_id = #{taskId},</if>
+            <if test="taskLogId != null">task_log_id = #{taskLogId},</if>
+            <if test="sbmtStatus != null">sbmt_status = #{sbmtStatus},</if>
+            <if test="dataStatus != null">data_status = #{dataStatus},</if>
+            <if test="aae100 != null">aae100 = #{aae100},</if>
+            <if test="sbmtTmstmp != null">sbmt_tmstmp = #{sbmtTmstmp},</if>
+            <if test="createBy != null">CREATE_BY = #{createBy},</if>
+            <if test="createStaff != null">CREATE_STAFF = #{createStaff},</if>
+            <if test="createDate != null">CREATE_DATE = #{createDate},</if>
+            <if test="isUpload != null">IS_UPLOAD = #{isUpload},</if>
+            <if test="isValid != null">IS_VALID = #{isValid},</if>
+            <if test="operator != null">OPERATOR = #{operator},</if>
+            <if test="operatingDate != null">OPERATING_DATE = #{operatingDate},</if>
+            <if test="yyId != null">YY_ID = #{yyId},</if>
+            <if test="updateDate != null">UPDATE_DATE = #{updateDate},</if>
+            <if test="updateStaff != null">UPDATE_STAFF = #{updateStaff},</if>
+        </trim>
+        where n041_main_id = #{n041MainId}
+    </update>
+
+    <delete id="deleteN041MainByN041MainId" parameterType="Long">
+        delete
+        from n041_main
+        where n041_main_id = #{n041MainId}
+    </delete>
+
+    <delete id="deleteN041MainByN041MainIds" parameterType="String">
+        delete from n041_main where n041_main_id in
+        <foreach item="n041MainId" collection="array" open="(" separator="," close=")">
+            #{n041MainId}
+        </foreach>
+    </delete>
+
+</mapper>

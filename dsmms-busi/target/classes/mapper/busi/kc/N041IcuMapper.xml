@@ -1,0 +1,172 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.org.dsmms.busi.kc.mapper.N041IcuMapper">
+
+    <resultMap type="N041Icu" id="N041IcuResult">
+        <result property="n041IcuId" column="n041_icu_id"/>
+        <result property="aaz217" column="aaz217"/>
+        <result property="icuWordType" column="icu_word_type"/>
+        <result property="icuName" column="icu_name"/>
+        <result property="icuJrsj" column="icu_jrsj"/>
+        <result property="icuZcsj" column="icu_zcsj"/>
+        <result property="id" column="id"/>
+        <result property="aae100" column="aae100"/>
+        <result property="nid" column="nid"/>
+        <result property="hxjsyTs" column="hxjsy_ts"/>
+        <result property="hxjsyXs" column="hxjsy_xs"/>
+        <result property="createBy" column="CREATE_BY"/>
+        <result property="createStaff" column="CREATE_STAFF"/>
+        <result property="createDate" column="CREATE_DATE"/>
+        <result property="isUpload" column="IS_UPLOAD"/>
+        <result property="isValid" column="IS_VALID"/>
+        <result property="operator" column="OPERATOR"/>
+        <result property="operatingDate" column="OPERATING_DATE"/>
+        <result property="yyId" column="YY_ID"/>
+        <result property="updateDate" column="UPDATE_DATE"/>
+        <result property="updateStaff" column="UPDATE_STAFF"/>
+    </resultMap>
+
+    <sql id="selectN041IcuVo">
+        select n041_icu_id,
+               aaz217,
+               icu_word_type,
+               icu_name,
+               icu_jrsj,
+               icu_zcsj,
+               id,
+               aae100,
+               nid,
+               hxjsy_ts,
+               hxjsy_xs,
+               CREATE_BY,
+               CREATE_STAFF,
+               CREATE_DATE,
+               IS_UPLOAD,
+               IS_VALID,
+               OPERATOR,
+               OPERATING_DATE,
+               YY_ID,
+               UPDATE_DATE,
+               UPDATE_STAFF
+        from n041_icu
+    </sql>
+
+    <select id="selectN041IcuList" parameterType="N041Icu" resultMap="N041IcuResult">
+        <include refid="selectN041IcuVo"/>
+        <where>
+            <if test="aaz217 != null  and aaz217 != ''">and aaz217 = #{aaz217}</if>
+            <if test="icuWordType != null  and icuWordType != ''">and icu_word_type = #{icuWordType}</if>
+            <if test="icuName != null  and icuName != ''">and icu_name like concat('%', #{icuName}, '%')</if>
+            <if test="icuJrsj != null ">and icu_jrsj = #{icuJrsj}</if>
+            <if test="icuZcsj != null ">and icu_zcsj = #{icuZcsj}</if>
+            <if test="aae100 != null ">and aae100 = #{aae100}</if>
+            <if test="nid != null ">and nid = #{nid}</if>
+            <if test="hxjsyTs != null  and hxjsyTs != ''">and hxjsy_ts = #{hxjsyTs}</if>
+            <if test="hxjsyXs != null  and hxjsyXs != ''">and hxjsy_xs = #{hxjsyXs}</if>
+            <if test="createBy != null  and createBy != ''">and CREATE_BY = #{createBy}</if>
+            <if test="createStaff != null  and createStaff != ''">and CREATE_STAFF = #{createStaff}</if>
+            <if test="createDate != null ">and CREATE_DATE = #{createDate}</if>
+            <if test="isUpload != null  and isUpload != ''">and IS_UPLOAD = #{isUpload}</if>
+            <if test="isValid != null  and isValid != ''">and IS_VALID = #{isValid}</if>
+            <if test="operator != null  and operator != ''">and OPERATOR = #{operator}</if>
+            <if test="operatingDate != null ">and OPERATING_DATE = #{operatingDate}</if>
+            <if test="yyId != null  and yyId != ''">and YY_ID = #{yyId}</if>
+            <if test="updateDate != null ">and UPDATE_DATE = #{updateDate}</if>
+            <if test="updateStaff != null  and updateStaff != ''">and UPDATE_STAFF = #{updateStaff}</if>
+        </where>
+    </select>
+
+    <select id="selectN041IcuByN041IcuId" parameterType="Long" resultMap="N041IcuResult">
+        <include refid="selectN041IcuVo"/>
+        where n041_icu_id = #{n041IcuId}
+    </select>
+
+    <insert id="insertN041Icu" parameterType="N041Icu" useGeneratedKeys="true" keyProperty="n041IcuId">
+        insert into n041_icu
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="aaz217 != null">aaz217,</if>
+            <if test="icuWordType != null">icu_word_type,</if>
+            <if test="icuName != null">icu_name,</if>
+            <if test="icuJrsj != null">icu_jrsj,</if>
+            <if test="icuZcsj != null">icu_zcsj,</if>
+            <if test="id != null">id,</if>
+            <if test="aae100 != null">aae100,</if>
+            <if test="nid != null">nid,</if>
+            <if test="hxjsyTs != null">hxjsy_ts,</if>
+            <if test="hxjsyXs != null">hxjsy_xs,</if>
+            <if test="createBy != null">CREATE_BY,</if>
+            <if test="createStaff != null">CREATE_STAFF,</if>
+            <if test="createDate != null">CREATE_DATE,</if>
+            <if test="isUpload != null">IS_UPLOAD,</if>
+            <if test="isValid != null">IS_VALID,</if>
+            <if test="operator != null">OPERATOR,</if>
+            <if test="operatingDate != null">OPERATING_DATE,</if>
+            <if test="yyId != null">YY_ID,</if>
+            <if test="updateDate != null">UPDATE_DATE,</if>
+            <if test="updateStaff != null">UPDATE_STAFF,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="aaz217 != null">#{aaz217},</if>
+            <if test="icuWordType != null">#{icuWordType},</if>
+            <if test="icuName != null">#{icuName},</if>
+            <if test="icuJrsj != null">#{icuJrsj},</if>
+            <if test="icuZcsj != null">#{icuZcsj},</if>
+            <if test="id != null">#{id},</if>
+            <if test="aae100 != null">#{aae100},</if>
+            <if test="nid != null">#{nid},</if>
+            <if test="hxjsyTs != null">#{hxjsyTs},</if>
+            <if test="hxjsyXs != null">#{hxjsyXs},</if>
+            <if test="createBy != null">#{createBy},</if>
+            <if test="createStaff != null">#{createStaff},</if>
+            <if test="createDate != null">#{createDate},</if>
+            <if test="isUpload != null">#{isUpload},</if>
+            <if test="isValid != null">#{isValid},</if>
+            <if test="operator != null">#{operator},</if>
+            <if test="operatingDate != null">#{operatingDate},</if>
+            <if test="yyId != null">#{yyId},</if>
+            <if test="updateDate != null">#{updateDate},</if>
+            <if test="updateStaff != null">#{updateStaff},</if>
+        </trim>
+    </insert>
+
+    <update id="updateN041Icu" parameterType="N041Icu">
+        update n041_icu
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="aaz217 != null">aaz217 = #{aaz217},</if>
+            <if test="icuWordType != null">icu_word_type = #{icuWordType},</if>
+            <if test="icuName != null">icu_name = #{icuName},</if>
+            <if test="icuJrsj != null">icu_jrsj = #{icuJrsj},</if>
+            <if test="icuZcsj != null">icu_zcsj = #{icuZcsj},</if>
+            <if test="id != null">id = #{id},</if>
+            <if test="aae100 != null">aae100 = #{aae100},</if>
+            <if test="nid != null">nid = #{nid},</if>
+            <if test="hxjsyTs != null">hxjsy_ts = #{hxjsyTs},</if>
+            <if test="hxjsyXs != null">hxjsy_xs = #{hxjsyXs},</if>
+            <if test="createBy != null">CREATE_BY = #{createBy},</if>
+            <if test="createStaff != null">CREATE_STAFF = #{createStaff},</if>
+            <if test="createDate != null">CREATE_DATE = #{createDate},</if>
+            <if test="isUpload != null">IS_UPLOAD = #{isUpload},</if>
+            <if test="isValid != null">IS_VALID = #{isValid},</if>
+            <if test="operator != null">OPERATOR = #{operator},</if>
+            <if test="operatingDate != null">OPERATING_DATE = #{operatingDate},</if>
+            <if test="yyId != null">YY_ID = #{yyId},</if>
+            <if test="updateDate != null">UPDATE_DATE = #{updateDate},</if>
+            <if test="updateStaff != null">UPDATE_STAFF = #{updateStaff},</if>
+        </trim>
+        where n041_icu_id = #{n041IcuId}
+    </update>
+
+    <delete id="deleteN041IcuByN041IcuId" parameterType="Long">
+        delete
+        from n041_icu
+        where n041_icu_id = #{n041IcuId}
+    </delete>
+
+    <delete id="deleteN041IcuByN041IcuIds" parameterType="String">
+        delete from n041_icu where n041_icu_id in
+        <foreach item="n041IcuId" collection="array" open="(" separator="," close=")">
+            #{n041IcuId}
+        </foreach>
+    </delete>
+
+</mapper>

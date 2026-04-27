@@ -1,0 +1,232 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.org.dsmms.busi.settl.mapper.BehospRecordsMapper">
+    
+    <resultMap type="BehospRecords" id="BehospRecordsResult">
+        <result property="behospRecordsId"  column="BEHOSP_RECORDS_ID" />
+        <result property="patientId"  column="PATIENT_ID" />
+        <result property="visitSn"  column="VISIT_SN" />
+        <result property="medicalRecordNo"  column="MEDICAL_RECORD_NO" />
+        <result property="inpatientNo"  column="INPATIENT_NO" />
+        <result property="hospitalizationTimes"  column="HOSPITALIZATION_TIMES" />
+        <result property="recordSn"  column="RECORD_SN" />
+        <result property="recordDatetime"  column="RECORD_DATETIME" />
+        <result property="kpsScore"  column="KPS_SCORE" />
+        <result property="ecogScore"  column="ECOG_SCORE" />
+        <result property="recordText"  column="RECORD_TEXT" />
+        <result property="chiefComplaint"  column="CHIEF_COMPLAINT" />
+        <result property="currentMedhistory"  column="CURRENT_MEDHISTORY" />
+        <result property="pastMedhistory"  column="PAST_MEDHISTORY" />
+        <result property="personalMedhistory"  column="PERSONAL_MEDHISTORY" />
+        <result property="familyHistory"  column="FAMILY_HISTORY" />
+        <result property="marriageBirthHistory"  column="MARRIAGE_BIRTH_HISTORY" />
+        <result property="menstrualHistory"  column="MENSTRUAL_HISTORY" />
+        <result property="systolicPressure"  column="SYSTOLIC_PRESSURE" />
+        <result property="diastolicPressure"  column="DIASTOLIC_PRESSURE" />
+        <result property="respiratoryRate"  column="RESPIRATORY_RATE" />
+        <result property="bodyTemperature"  column="BODY_TEMPERATURE" />
+        <result property="heartRate"  column="HEART_RATE" />
+        <result property="HEIGHT"  column="HEIGHT" />
+        <result property="WEIGHT"  column="WEIGHT" />
+        <result property="bodySurfaceArea"  column="BODY_SURFACE_AREA" />
+        <result property="physicalExam"  column="PHYSICAL_EXAM" />
+        <result property="specialExam"  column="SPECIAL_EXAM" />
+        <result property="auxiliaryExam"  column="AUXILIARY_EXAM" />
+        <result property="extendData1"  column="EXTEND_DATA1" />
+        <result property="extendData2"  column="EXTEND_DATA2" />
+        <result property="statusCd"  column="STATUS_CD" />
+        <result property="yyId"  column="YY_ID" />
+        <result property="updateTime"  column="UPDATE_TIME" />
+        <result property="createTime"  column="CREATE_TIME" />
+        <result property="createStaff"  column="CREATE_STAFF" />
+        <result property="updateStaff"  column="UPDATE_STAFF" />
+    </resultMap>
+
+    <sql id="selectBehospRecordsVo">
+        select BEHOSP_RECORDS_ID, PATIENT_ID, VISIT_SN, MEDICAL_RECORD_NO, INPATIENT_NO, HOSPITALIZATION_TIMES, RECORD_SN, RECORD_DATETIME, KPS_SCORE, ECOG_SCORE, RECORD_TEXT, CHIEF_COMPLAINT, CURRENT_MEDHISTORY, PAST_MEDHISTORY, PERSONAL_MEDHISTORY, FAMILY_HISTORY, MARRIAGE_BIRTH_HISTORY, MENSTRUAL_HISTORY, SYSTOLIC_PRESSURE, DIASTOLIC_PRESSURE, RESPIRATORY_RATE, BODY_TEMPERATURE, HEART_RATE, HEIGHT, WEIGHT, BODY_SURFACE_AREA, PHYSICAL_EXAM, SPECIAL_EXAM, AUXILIARY_EXAM, EXTEND_DATA1, EXTEND_DATA2, STATUS_CD, YY_ID, UPDATE_TIME, CREATE_TIME, CREATE_STAFF, UPDATE_STAFF from behosp_records
+    </sql>
+
+    <select id="selectBehospRecordsList" parameterType="BehospRecords" resultMap="BehospRecordsResult">
+        <include refid="selectBehospRecordsVo"/>
+        <where>  
+            <if test="patientId != null  and patientId != ''"> and PATIENT_ID = #{patientId}</if>
+            <if test="visitSn != null  and visitSn != ''"> and VISIT_SN = #{visitSn}</if>
+            <if test="medicalRecordNo != null  and medicalRecordNo != ''"> and MEDICAL_RECORD_NO = #{medicalRecordNo}</if>
+            <if test="inpatientNo != null  and inpatientNo != ''"> and INPATIENT_NO = #{inpatientNo}</if>
+            <if test="hospitalizationTimes != null  and hospitalizationTimes != ''"> and HOSPITALIZATION_TIMES = #{hospitalizationTimes}</if>
+            <if test="recordSn != null  and recordSn != ''"> and RECORD_SN = #{recordSn}</if>
+            <if test="recordDatetime != null "> and RECORD_DATETIME = #{recordDatetime}</if>
+            <if test="kpsScore != null  and kpsScore != ''"> and KPS_SCORE = #{kpsScore}</if>
+            <if test="ecogScore != null  and ecogScore != ''"> and ECOG_SCORE = #{ecogScore}</if>
+            <if test="recordText != null  and recordText != ''"> and RECORD_TEXT = #{recordText}</if>
+            <if test="chiefComplaint != null  and chiefComplaint != ''"> and CHIEF_COMPLAINT = #{chiefComplaint}</if>
+            <if test="currentMedhistory != null  and currentMedhistory != ''"> and CURRENT_MEDHISTORY = #{currentMedhistory}</if>
+            <if test="pastMedhistory != null  and pastMedhistory != ''"> and PAST_MEDHISTORY = #{pastMedhistory}</if>
+            <if test="personalMedhistory != null  and personalMedhistory != ''"> and PERSONAL_MEDHISTORY = #{personalMedhistory}</if>
+            <if test="familyHistory != null  and familyHistory != ''"> and FAMILY_HISTORY = #{familyHistory}</if>
+            <if test="marriageBirthHistory != null  and marriageBirthHistory != ''"> and MARRIAGE_BIRTH_HISTORY = #{marriageBirthHistory}</if>
+            <if test="menstrualHistory != null  and menstrualHistory != ''"> and MENSTRUAL_HISTORY = #{menstrualHistory}</if>
+            <if test="systolicPressure != null  and systolicPressure != ''"> and SYSTOLIC_PRESSURE = #{systolicPressure}</if>
+            <if test="diastolicPressure != null  and diastolicPressure != ''"> and DIASTOLIC_PRESSURE = #{diastolicPressure}</if>
+            <if test="respiratoryRate != null  and respiratoryRate != ''"> and RESPIRATORY_RATE = #{respiratoryRate}</if>
+            <if test="bodyTemperature != null  and bodyTemperature != ''"> and BODY_TEMPERATURE = #{bodyTemperature}</if>
+            <if test="heartRate != null  and heartRate != ''"> and HEART_RATE = #{heartRate}</if>
+            <if test="HEIGHT != null  and HEIGHT != ''"> and HEIGHT = #{HEIGHT}</if>
+            <if test="WEIGHT != null  and WEIGHT != ''"> and WEIGHT = #{WEIGHT}</if>
+            <if test="bodySurfaceArea != null  and bodySurfaceArea != ''"> and BODY_SURFACE_AREA = #{bodySurfaceArea}</if>
+            <if test="physicalExam != null  and physicalExam != ''"> and PHYSICAL_EXAM = #{physicalExam}</if>
+            <if test="specialExam != null  and specialExam != ''"> and SPECIAL_EXAM = #{specialExam}</if>
+            <if test="auxiliaryExam != null  and auxiliaryExam != ''"> and AUXILIARY_EXAM = #{auxiliaryExam}</if>
+            <if test="extendData1 != null  and extendData1 != ''"> and EXTEND_DATA1 = #{extendData1}</if>
+            <if test="extendData2 != null  and extendData2 != ''"> and EXTEND_DATA2 = #{extendData2}</if>
+            <if test="statusCd != null "> and STATUS_CD = #{statusCd}</if>
+            <if test="yyId != null  and yyId != ''"> and YY_ID = #{yyId}</if>
+            <if test="updateTime != null "> and UPDATE_TIME = #{updateTime}</if>
+            <if test="createTime != null "> and CREATE_TIME = #{createTime}</if>
+            <if test="createStaff != null "> and CREATE_STAFF = #{createStaff}</if>
+            <if test="updateStaff != null "> and UPDATE_STAFF = #{updateStaff}</if>
+        </where>
+    </select>
+    
+    <select id="selectBehospRecordsByBehospRecordsId" parameterType="Long" resultMap="BehospRecordsResult">
+        <include refid="selectBehospRecordsVo"/>
+        where BEHOSP_RECORDS_ID = #{behospRecordsId}
+    </select>
+        
+    <insert id="insertBehospRecords" parameterType="BehospRecords">
+        insert into behosp_records
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="behospRecordsId != null">BEHOSP_RECORDS_ID,</if>
+            <if test="patientId != null">PATIENT_ID,</if>
+            <if test="visitSn != null">VISIT_SN,</if>
+            <if test="medicalRecordNo != null">MEDICAL_RECORD_NO,</if>
+            <if test="inpatientNo != null">INPATIENT_NO,</if>
+            <if test="hospitalizationTimes != null">HOSPITALIZATION_TIMES,</if>
+            <if test="recordSn != null">RECORD_SN,</if>
+            <if test="recordDatetime != null">RECORD_DATETIME,</if>
+            <if test="kpsScore != null">KPS_SCORE,</if>
+            <if test="ecogScore != null">ECOG_SCORE,</if>
+            <if test="recordText != null">RECORD_TEXT,</if>
+            <if test="chiefComplaint != null">CHIEF_COMPLAINT,</if>
+            <if test="currentMedhistory != null">CURRENT_MEDHISTORY,</if>
+            <if test="pastMedhistory != null">PAST_MEDHISTORY,</if>
+            <if test="personalMedhistory != null">PERSONAL_MEDHISTORY,</if>
+            <if test="familyHistory != null">FAMILY_HISTORY,</if>
+            <if test="marriageBirthHistory != null">MARRIAGE_BIRTH_HISTORY,</if>
+            <if test="menstrualHistory != null">MENSTRUAL_HISTORY,</if>
+            <if test="systolicPressure != null">SYSTOLIC_PRESSURE,</if>
+            <if test="diastolicPressure != null">DIASTOLIC_PRESSURE,</if>
+            <if test="respiratoryRate != null">RESPIRATORY_RATE,</if>
+            <if test="bodyTemperature != null">BODY_TEMPERATURE,</if>
+            <if test="heartRate != null">HEART_RATE,</if>
+            <if test="HEIGHT != null">HEIGHT,</if>
+            <if test="WEIGHT != null">WEIGHT,</if>
+            <if test="bodySurfaceArea != null">BODY_SURFACE_AREA,</if>
+            <if test="physicalExam != null">PHYSICAL_EXAM,</if>
+            <if test="specialExam != null">SPECIAL_EXAM,</if>
+            <if test="auxiliaryExam != null">AUXILIARY_EXAM,</if>
+            <if test="extendData1 != null">EXTEND_DATA1,</if>
+            <if test="extendData2 != null">EXTEND_DATA2,</if>
+            <if test="statusCd != null">STATUS_CD,</if>
+            <if test="yyId != null">YY_ID,</if>
+            <if test="updateTime != null">UPDATE_TIME,</if>
+            <if test="createTime != null">CREATE_TIME,</if>
+            <if test="createStaff != null">CREATE_STAFF,</if>
+            <if test="updateStaff != null">UPDATE_STAFF,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="behospRecordsId != null">#{behospRecordsId},</if>
+            <if test="patientId != null">#{patientId},</if>
+            <if test="visitSn != null">#{visitSn},</if>
+            <if test="medicalRecordNo != null">#{medicalRecordNo},</if>
+            <if test="inpatientNo != null">#{inpatientNo},</if>
+            <if test="hospitalizationTimes != null">#{hospitalizationTimes},</if>
+            <if test="recordSn != null">#{recordSn},</if>
+            <if test="recordDatetime != null">#{recordDatetime},</if>
+            <if test="kpsScore != null">#{kpsScore},</if>
+            <if test="ecogScore != null">#{ecogScore},</if>
+            <if test="recordText != null">#{recordText},</if>
+            <if test="chiefComplaint != null">#{chiefComplaint},</if>
+            <if test="currentMedhistory != null">#{currentMedhistory},</if>
+            <if test="pastMedhistory != null">#{pastMedhistory},</if>
+            <if test="personalMedhistory != null">#{personalMedhistory},</if>
+            <if test="familyHistory != null">#{familyHistory},</if>
+            <if test="marriageBirthHistory != null">#{marriageBirthHistory},</if>
+            <if test="menstrualHistory != null">#{menstrualHistory},</if>
+            <if test="systolicPressure != null">#{systolicPressure},</if>
+            <if test="diastolicPressure != null">#{diastolicPressure},</if>
+            <if test="respiratoryRate != null">#{respiratoryRate},</if>
+            <if test="bodyTemperature != null">#{bodyTemperature},</if>
+            <if test="heartRate != null">#{heartRate},</if>
+            <if test="HEIGHT != null">#{HEIGHT},</if>
+            <if test="WEIGHT != null">#{WEIGHT},</if>
+            <if test="bodySurfaceArea != null">#{bodySurfaceArea},</if>
+            <if test="physicalExam != null">#{physicalExam},</if>
+            <if test="specialExam != null">#{specialExam},</if>
+            <if test="auxiliaryExam != null">#{auxiliaryExam},</if>
+            <if test="extendData1 != null">#{extendData1},</if>
+            <if test="extendData2 != null">#{extendData2},</if>
+            <if test="statusCd != null">#{statusCd},</if>
+            <if test="yyId != null">#{yyId},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="createStaff != null">#{createStaff},</if>
+            <if test="updateStaff != null">#{updateStaff},</if>
+         </trim>
+    </insert>
+
+    <update id="updateBehospRecords" parameterType="BehospRecords">
+        update behosp_records
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="patientId != null">PATIENT_ID = #{patientId},</if>
+            <if test="visitSn != null">VISIT_SN = #{visitSn},</if>
+            <if test="medicalRecordNo != null">MEDICAL_RECORD_NO = #{medicalRecordNo},</if>
+            <if test="inpatientNo != null">INPATIENT_NO = #{inpatientNo},</if>
+            <if test="hospitalizationTimes != null">HOSPITALIZATION_TIMES = #{hospitalizationTimes},</if>
+            <if test="recordSn != null">RECORD_SN = #{recordSn},</if>
+            <if test="recordDatetime != null">RECORD_DATETIME = #{recordDatetime},</if>
+            <if test="kpsScore != null">KPS_SCORE = #{kpsScore},</if>
+            <if test="ecogScore != null">ECOG_SCORE = #{ecogScore},</if>
+            <if test="recordText != null">RECORD_TEXT = #{recordText},</if>
+            <if test="chiefComplaint != null">CHIEF_COMPLAINT = #{chiefComplaint},</if>
+            <if test="currentMedhistory != null">CURRENT_MEDHISTORY = #{currentMedhistory},</if>
+            <if test="pastMedhistory != null">PAST_MEDHISTORY = #{pastMedhistory},</if>
+            <if test="personalMedhistory != null">PERSONAL_MEDHISTORY = #{personalMedhistory},</if>
+            <if test="familyHistory != null">FAMILY_HISTORY = #{familyHistory},</if>
+            <if test="marriageBirthHistory != null">MARRIAGE_BIRTH_HISTORY = #{marriageBirthHistory},</if>
+            <if test="menstrualHistory != null">MENSTRUAL_HISTORY = #{menstrualHistory},</if>
+            <if test="systolicPressure != null">SYSTOLIC_PRESSURE = #{systolicPressure},</if>
+            <if test="diastolicPressure != null">DIASTOLIC_PRESSURE = #{diastolicPressure},</if>
+            <if test="respiratoryRate != null">RESPIRATORY_RATE = #{respiratoryRate},</if>
+            <if test="bodyTemperature != null">BODY_TEMPERATURE = #{bodyTemperature},</if>
+            <if test="heartRate != null">HEART_RATE = #{heartRate},</if>
+            <if test="HEIGHT != null">HEIGHT = #{HEIGHT},</if>
+            <if test="WEIGHT != null">WEIGHT = #{WEIGHT},</if>
+            <if test="bodySurfaceArea != null">BODY_SURFACE_AREA = #{bodySurfaceArea},</if>
+            <if test="physicalExam != null">PHYSICAL_EXAM = #{physicalExam},</if>
+            <if test="specialExam != null">SPECIAL_EXAM = #{specialExam},</if>
+            <if test="auxiliaryExam != null">AUXILIARY_EXAM = #{auxiliaryExam},</if>
+            <if test="extendData1 != null">EXTEND_DATA1 = #{extendData1},</if>
+            <if test="extendData2 != null">EXTEND_DATA2 = #{extendData2},</if>
+            <if test="statusCd != null">STATUS_CD = #{statusCd},</if>
+            <if test="yyId != null">YY_ID = #{yyId},</if>
+            <if test="updateTime != null">UPDATE_TIME = #{updateTime},</if>
+            <if test="createTime != null">CREATE_TIME = #{createTime},</if>
+            <if test="createStaff != null">CREATE_STAFF = #{createStaff},</if>
+            <if test="updateStaff != null">UPDATE_STAFF = #{updateStaff},</if>
+        </trim>
+        where BEHOSP_RECORDS_ID = #{behospRecordsId}
+    </update>
+
+    <delete id="deleteBehospRecordsByBehospRecordsId" parameterType="Long">
+        delete from behosp_records where BEHOSP_RECORDS_ID = #{behospRecordsId}
+    </delete>
+
+    <delete id="deleteBehospRecordsByBehospRecordsIds" parameterType="String">
+        delete from behosp_records where BEHOSP_RECORDS_ID in 
+        <foreach item="behospRecordsId" collection="array" open="(" separator="," close=")">
+            #{behospRecordsId}
+        </foreach>
+    </delete>
+
+</mapper>

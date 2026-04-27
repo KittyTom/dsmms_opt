@@ -1,0 +1,271 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.org.dsmms.busi.settl.mapper.MdedrecordsJsonInfoMapper">
+
+    <resultMap type="MdedrecordsJsonInfo" id="MdedrecordsJsonInfoResult">
+        <result property="mdedrecordsJsonInfoId"  column="MDEDRECORDS_JSON_INFO_ID" />
+        <result property="mdedrecordsInfoId"  column="MDEDRECORDS_INFO_ID" />
+        <result property="jsonA46c"  column="JSON_A46C" />
+        <result property="jsonA12c"  column="JSON_A12C" />
+        <result property="jsonA15c"  column="JSON_A15C" />
+        <result property="jsonA21c"  column="JSON_A21C" />
+        <result property="jsonA38c"  column="JSON_A38C" />
+        <result property="jsonA19c"  column="JSON_A19C" />
+        <result property="jsonA20n"  column="JSON_A20N" />
+        <result property="jsonA20"  column="JSON_A20" />
+        <result property="jsonA22Province"  column="JSON_A22_PROVINCE" />
+        <result property="jsonA22City"  column="JSON_A22_CITY" />
+        <result property="jsonA22Area"  column="JSON_A22_AREA" />
+        <result property="jsonA22Detail"  column="JSON_A22_DETAIL" />
+        <result property="jsonA23cProvince"  column="JSON_A23C_PROVINCE" />
+        <result property="jsonA23cCity"  column="JSON_A23C_CITY" />
+        <result property="jsonA23cArea"  column="JSON_A23C_AREA" />
+        <result property="jsonA23cDetail"  column="JSON_A23C_DETAIL" />
+        <result property="jsonA24Province"  column="JSON_A24_PROVINCE" />
+        <result property="jsonA24City"  column="JSON_A24_CITY" />
+        <result property="jsonA24Area"  column="JSON_A24_AREA" />
+        <result property="jsonA24Detail"  column="JSON_A24_DETAIL" />
+        <result property="jsonA26Province"  column="JSON_A26_PROVINCE" />
+        <result property="jsonA26City"  column="JSON_A26_CITY" />
+        <result property="jsonA26Area"  column="JSON_A26_AREA" />
+        <result property="jsonA26Detail"  column="JSON_A26_DETAIL" />
+        <result property="jsonA29Province"  column="JSON_A29_PROVINCE" />
+        <result property="jsonA29City"  column="JSON_A29_CITY" />
+        <result property="jsonA29Area"  column="JSON_A29_AREA" />
+        <result property="jsonA29Detail"  column="JSON_A29_DETAIL" />
+        <result property="jsonA33c"  column="JSON_A33C" />
+        <result property="jsonA34Province"  column="JSON_A34_PROVINCE" />
+        <result property="jsonA34City"  column="JSON_A34_CITY" />
+        <result property="jsonA34Area"  column="JSON_A34_AREA" />
+        <result property="jsonA34Detail"  column="JSON_A34_DETAIL" />
+        <result property="jsonB11c"  column="JSON_B11C" />
+        <result property="jsonB13c"  column="JSON_B13C" />
+        <result property="jsonB21c"  column="JSON_B21C" />
+        <result property="jsonCykb"  column="JSON_CYKB" />
+        <result property="createDate"  column="CREATE_DATE" />
+        <result property="statusDate"  column="STATUS_DATE" />
+        <result property="updateDate"  column="UPDATE_DATE" />
+        <result property="createStaff"  column="CREATE_STAFF" />
+        <result property="updateStaff"  column="UPDATE_STAFF" />
+    </resultMap>
+
+    <sql id="selectMdedrecordsJsonInfoVo">
+        select MDEDRECORDS_JSON_INFO_ID, MDEDRECORDS_INFO_ID, JSON_A46C, JSON_A12C, JSON_A15C, JSON_A21C, JSON_A38C, JSON_A19C, JSON_A20N, JSON_A20, JSON_A22_PROVINCE, JSON_A22_CITY, JSON_A22_AREA, JSON_A22_DETAIL, JSON_A23C_PROVINCE, JSON_A23C_CITY, JSON_A23C_AREA, JSON_A23C_DETAIL, JSON_A24_PROVINCE, JSON_A24_CITY, JSON_A24_AREA, JSON_A24_DETAIL, JSON_A26_PROVINCE, JSON_A26_CITY, JSON_A26_AREA, JSON_A26_DETAIL, JSON_A29_PROVINCE, JSON_A29_CITY, JSON_A29_AREA, JSON_A29_DETAIL, JSON_A33C, JSON_A34_PROVINCE, JSON_A34_CITY, JSON_A34_AREA, JSON_A34_DETAIL, JSON_B11C, JSON_B13C, JSON_B21C, JSON_CYKB, CREATE_DATE, STATUS_DATE, UPDATE_DATE, CREATE_STAFF, UPDATE_STAFF, REMARK from mdedrecords_json_info
+    </sql>
+
+    <select id="selectMdedrecordsJsonInfoList" parameterType="MdedrecordsJsonInfo" resultMap="MdedrecordsJsonInfoResult">
+        <include refid="selectMdedrecordsJsonInfoVo"/>
+        <where>
+            <if test="mdedrecordsInfoId != null "> and MDEDRECORDS_INFO_ID = #{mdedrecordsInfoId}</if>
+            <if test="jsonA46c != null  and jsonA46c != ''"> and JSON_A46C = #{jsonA46c}</if>
+            <if test="jsonA12c != null  and jsonA12c != ''"> and JSON_A12C = #{jsonA12c}</if>
+            <if test="jsonA15c != null  and jsonA15c != ''"> and JSON_A15C = #{jsonA15c}</if>
+            <if test="jsonA21c != null  and jsonA21c != ''"> and JSON_A21C = #{jsonA21c}</if>
+            <if test="jsonA38c != null  and jsonA38c != ''"> and JSON_A38C = #{jsonA38c}</if>
+            <if test="jsonA19c != null  and jsonA19c != ''"> and JSON_A19C = #{jsonA19c}</if>
+            <if test="jsonA20n != null  and jsonA20n != ''"> and JSON_A20N = #{jsonA20n}</if>
+            <if test="jsonA20 != null  and jsonA20 != ''"> and JSON_A20 = #{jsonA20}</if>
+            <if test="jsonA22Province != null  and jsonA22Province != ''"> and JSON_A22_PROVINCE = #{jsonA22Province}</if>
+            <if test="jsonA22City != null  and jsonA22City != ''"> and JSON_A22_CITY = #{jsonA22City}</if>
+            <if test="jsonA22Area != null  and jsonA22Area != ''"> and JSON_A22_AREA = #{jsonA22Area}</if>
+            <if test="jsonA22Detail != null  and jsonA22Detail != ''"> and JSON_A22_DETAIL = #{jsonA22Detail}</if>
+            <if test="jsonA23cProvince != null  and jsonA23cProvince != ''"> and JSON_A23C_PROVINCE = #{jsonA23cProvince}</if>
+            <if test="jsonA23cCity != null  and jsonA23cCity != ''"> and JSON_A23C_CITY = #{jsonA23cCity}</if>
+            <if test="jsonA23cArea != null  and jsonA23cArea != ''"> and JSON_A23C_AREA = #{jsonA23cArea}</if>
+            <if test="jsonA23cDetail != null  and jsonA23cDetail != ''"> and JSON_A23C_DETAIL = #{jsonA23cDetail}</if>
+            <if test="jsonA24Province != null  and jsonA24Province != ''"> and JSON_A24_PROVINCE = #{jsonA24Province}</if>
+            <if test="jsonA24City != null  and jsonA24City != ''"> and JSON_A24_CITY = #{jsonA24City}</if>
+            <if test="jsonA24Area != null  and jsonA24Area != ''"> and JSON_A24_AREA = #{jsonA24Area}</if>
+            <if test="jsonA24Detail != null  and jsonA24Detail != ''"> and JSON_A24_DETAIL = #{jsonA24Detail}</if>
+            <if test="jsonA26Province != null  and jsonA26Province != ''"> and JSON_A26_PROVINCE = #{jsonA26Province}</if>
+            <if test="jsonA26City != null  and jsonA26City != ''"> and JSON_A26_CITY = #{jsonA26City}</if>
+            <if test="jsonA26Area != null  and jsonA26Area != ''"> and JSON_A26_AREA = #{jsonA26Area}</if>
+            <if test="jsonA26Detail != null  and jsonA26Detail != ''"> and JSON_A26_DETAIL = #{jsonA26Detail}</if>
+            <if test="jsonA29Province != null  and jsonA29Province != ''"> and JSON_A29_PROVINCE = #{jsonA29Province}</if>
+            <if test="jsonA29City != null  and jsonA29City != ''"> and JSON_A29_CITY = #{jsonA29City}</if>
+            <if test="jsonA29Area != null  and jsonA29Area != ''"> and JSON_A29_AREA = #{jsonA29Area}</if>
+            <if test="jsonA29Detail != null  and jsonA29Detail != ''"> and JSON_A29_DETAIL = #{jsonA29Detail}</if>
+            <if test="jsonA33c != null  and jsonA33c != ''"> and JSON_A33C = #{jsonA33c}</if>
+            <if test="jsonA34Province != null  and jsonA34Province != ''"> and JSON_A34_PROVINCE = #{jsonA34Province}</if>
+            <if test="jsonA34City != null  and jsonA34City != ''"> and JSON_A34_CITY = #{jsonA34City}</if>
+            <if test="jsonA34Area != null  and jsonA34Area != ''"> and JSON_A34_AREA = #{jsonA34Area}</if>
+            <if test="jsonA34Detail != null  and jsonA34Detail != ''"> and JSON_A34_DETAIL = #{jsonA34Detail}</if>
+            <if test="jsonB11c != null  and jsonB11c != ''"> and JSON_B11C = #{jsonB11c}</if>
+            <if test="jsonB13c != null  and jsonB13c != ''"> and JSON_B13C = #{jsonB13c}</if>
+            <if test="jsonB21c != null  and jsonB21c != ''"> and JSON_B21C = #{jsonB21c}</if>
+            <if test="jsonCykb != null  and jsonCykb != ''"> and JSON_CYKB = #{jsonCykb}</if>
+            <if test="createDate != null "> and CREATE_DATE = #{createDate}</if>
+            <if test="statusDate != null "> and STATUS_DATE = #{statusDate}</if>
+            <if test="updateDate != null "> and UPDATE_DATE = #{updateDate}</if>
+            <if test="createStaff != null "> and CREATE_STAFF = #{createStaff}</if>
+            <if test="updateStaff != null "> and UPDATE_STAFF = #{updateStaff}</if>
+            <if test="remark != null  and remark != ''"> and REMARK = #{remark}</if>
+        </where>
+    </select>
+
+    <select id="selectMdedrecordsJsonInfoByMdedrecordsJsonInfoId" parameterType="Long" resultMap="MdedrecordsJsonInfoResult">
+        <include refid="selectMdedrecordsJsonInfoVo"/>
+        where MDEDRECORDS_JSON_INFO_ID = #{mdedrecordsJsonInfoId}
+    </select>
+
+    <insert id="insertMdedrecordsJsonInfo" parameterType="MdedrecordsJsonInfo">
+        insert into mdedrecords_json_info
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="mdedrecordsJsonInfoId != null">MDEDRECORDS_JSON_INFO_ID,</if>
+            <if test="mdedrecordsInfoId != null">MDEDRECORDS_INFO_ID,</if>
+            <if test="jsonA46c != null">JSON_A46C,</if>
+            <if test="jsonA12c != null">JSON_A12C,</if>
+            <if test="jsonA15c != null">JSON_A15C,</if>
+            <if test="jsonA21c != null">JSON_A21C,</if>
+            <if test="jsonA38c != null">JSON_A38C,</if>
+            <if test="jsonA19c != null">JSON_A19C,</if>
+            <if test="jsonA20n != null">JSON_A20N,</if>
+            <if test="jsonA20 != null">JSON_A20,</if>
+            <if test="jsonA22Province != null">JSON_A22_PROVINCE,</if>
+            <if test="jsonA22City != null">JSON_A22_CITY,</if>
+            <if test="jsonA22Area != null">JSON_A22_AREA,</if>
+            <if test="jsonA22Detail != null">JSON_A22_DETAIL,</if>
+            <if test="jsonA23cProvince != null">JSON_A23C_PROVINCE,</if>
+            <if test="jsonA23cCity != null">JSON_A23C_CITY,</if>
+            <if test="jsonA23cArea != null">JSON_A23C_AREA,</if>
+            <if test="jsonA23cDetail != null">JSON_A23C_DETAIL,</if>
+            <if test="jsonA24Province != null">JSON_A24_PROVINCE,</if>
+            <if test="jsonA24City != null">JSON_A24_CITY,</if>
+            <if test="jsonA24Area != null">JSON_A24_AREA,</if>
+            <if test="jsonA24Detail != null">JSON_A24_DETAIL,</if>
+            <if test="jsonA26Province != null">JSON_A26_PROVINCE,</if>
+            <if test="jsonA26City != null">JSON_A26_CITY,</if>
+            <if test="jsonA26Area != null">JSON_A26_AREA,</if>
+            <if test="jsonA26Detail != null">JSON_A26_DETAIL,</if>
+            <if test="jsonA29Province != null">JSON_A29_PROVINCE,</if>
+            <if test="jsonA29City != null">JSON_A29_CITY,</if>
+            <if test="jsonA29Area != null">JSON_A29_AREA,</if>
+            <if test="jsonA29Detail != null">JSON_A29_DETAIL,</if>
+            <if test="jsonA33c != null">JSON_A33C,</if>
+            <if test="jsonA34Province != null">JSON_A34_PROVINCE,</if>
+            <if test="jsonA34City != null">JSON_A34_CITY,</if>
+            <if test="jsonA34Area != null">JSON_A34_AREA,</if>
+            <if test="jsonA34Detail != null">JSON_A34_DETAIL,</if>
+            <if test="jsonB11c != null">JSON_B11C,</if>
+            <if test="jsonB13c != null">JSON_B13C,</if>
+            <if test="jsonB21c != null">JSON_B21C,</if>
+            <if test="jsonCykb != null">JSON_CYKB,</if>
+            <if test="createDate != null">CREATE_DATE,</if>
+            <if test="statusDate != null">STATUS_DATE,</if>
+            <if test="updateDate != null">UPDATE_DATE,</if>
+            <if test="createStaff != null">CREATE_STAFF,</if>
+            <if test="updateStaff != null">UPDATE_STAFF,</if>
+            <if test="remark != null">REMARK,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="mdedrecordsJsonInfoId != null">#{mdedrecordsJsonInfoId},</if>
+            <if test="mdedrecordsInfoId != null">#{mdedrecordsInfoId},</if>
+            <if test="jsonA46c != null">#{jsonA46c},</if>
+            <if test="jsonA12c != null">#{jsonA12c},</if>
+            <if test="jsonA15c != null">#{jsonA15c},</if>
+            <if test="jsonA21c != null">#{jsonA21c},</if>
+            <if test="jsonA38c != null">#{jsonA38c},</if>
+            <if test="jsonA19c != null">#{jsonA19c},</if>
+            <if test="jsonA20n != null">#{jsonA20n},</if>
+            <if test="jsonA20 != null">#{jsonA20},</if>
+            <if test="jsonA22Province != null">#{jsonA22Province},</if>
+            <if test="jsonA22City != null">#{jsonA22City},</if>
+            <if test="jsonA22Area != null">#{jsonA22Area},</if>
+            <if test="jsonA22Detail != null">#{jsonA22Detail},</if>
+            <if test="jsonA23cProvince != null">#{jsonA23cProvince},</if>
+            <if test="jsonA23cCity != null">#{jsonA23cCity},</if>
+            <if test="jsonA23cArea != null">#{jsonA23cArea},</if>
+            <if test="jsonA23cDetail != null">#{jsonA23cDetail},</if>
+            <if test="jsonA24Province != null">#{jsonA24Province},</if>
+            <if test="jsonA24City != null">#{jsonA24City},</if>
+            <if test="jsonA24Area != null">#{jsonA24Area},</if>
+            <if test="jsonA24Detail != null">#{jsonA24Detail},</if>
+            <if test="jsonA26Province != null">#{jsonA26Province},</if>
+            <if test="jsonA26City != null">#{jsonA26City},</if>
+            <if test="jsonA26Area != null">#{jsonA26Area},</if>
+            <if test="jsonA26Detail != null">#{jsonA26Detail},</if>
+            <if test="jsonA29Province != null">#{jsonA29Province},</if>
+            <if test="jsonA29City != null">#{jsonA29City},</if>
+            <if test="jsonA29Area != null">#{jsonA29Area},</if>
+            <if test="jsonA29Detail != null">#{jsonA29Detail},</if>
+            <if test="jsonA33c != null">#{jsonA33c},</if>
+            <if test="jsonA34Province != null">#{jsonA34Province},</if>
+            <if test="jsonA34City != null">#{jsonA34City},</if>
+            <if test="jsonA34Area != null">#{jsonA34Area},</if>
+            <if test="jsonA34Detail != null">#{jsonA34Detail},</if>
+            <if test="jsonB11c != null">#{jsonB11c},</if>
+            <if test="jsonB13c != null">#{jsonB13c},</if>
+            <if test="jsonB21c != null">#{jsonB21c},</if>
+            <if test="jsonCykb != null">#{jsonCykb},</if>
+            <if test="createDate != null">#{createDate},</if>
+            <if test="statusDate != null">#{statusDate},</if>
+            <if test="updateDate != null">#{updateDate},</if>
+            <if test="createStaff != null">#{createStaff},</if>
+            <if test="updateStaff != null">#{updateStaff},</if>
+            <if test="remark != null">#{REMARK},</if>
+         </trim>
+    </insert>
+
+    <update id="updateMdedrecordsJsonInfo" parameterType="MdedrecordsJsonInfo">
+        update mdedrecords_json_info
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="mdedrecordsInfoId != null">MDEDRECORDS_INFO_ID = #{mdedrecordsInfoId},</if>
+            <if test="jsonA46c != null">JSON_A46C = #{jsonA46c},</if>
+            <if test="jsonA12c != null">JSON_A12C = #{jsonA12c},</if>
+            <if test="jsonA15c != null">JSON_A15C = #{jsonA15c},</if>
+            <if test="jsonA21c != null">JSON_A21C = #{jsonA21c},</if>
+            <if test="jsonA38c != null">JSON_A38C = #{jsonA38c},</if>
+            <if test="jsonA19c != null">JSON_A19C = #{jsonA19c},</if>
+            <if test="jsonA20n != null">JSON_A20N = #{jsonA20n},</if>
+            <if test="jsonA20 != null">JSON_A20 = #{jsonA20},</if>
+            <if test="jsonA22Province != null">JSON_A22_PROVINCE = #{jsonA22Province},</if>
+            <if test="jsonA22City != null">JSON_A22_CITY = #{jsonA22City},</if>
+            <if test="jsonA22Area != null">JSON_A22_AREA = #{jsonA22Area},</if>
+            <if test="jsonA22Detail != null">JSON_A22_DETAIL = #{jsonA22Detail},</if>
+            <if test="jsonA23cProvince != null">JSON_A23C_PROVINCE = #{jsonA23cProvince},</if>
+            <if test="jsonA23cCity != null">JSON_A23C_CITY = #{jsonA23cCity},</if>
+            <if test="jsonA23cArea != null">JSON_A23C_AREA = #{jsonA23cArea},</if>
+            <if test="jsonA23cDetail != null">JSON_A23C_DETAIL = #{jsonA23cDetail},</if>
+            <if test="jsonA24Province != null">JSON_A24_PROVINCE = #{jsonA24Province},</if>
+            <if test="jsonA24City != null">JSON_A24_CITY = #{jsonA24City},</if>
+            <if test="jsonA24Area != null">JSON_A24_AREA = #{jsonA24Area},</if>
+            <if test="jsonA24Detail != null">JSON_A24_DETAIL = #{jsonA24Detail},</if>
+            <if test="jsonA26Province != null">JSON_A26_PROVINCE = #{jsonA26Province},</if>
+            <if test="jsonA26City != null">JSON_A26_CITY = #{jsonA26City},</if>
+            <if test="jsonA26Area != null">JSON_A26_AREA = #{jsonA26Area},</if>
+            <if test="jsonA26Detail != null">JSON_A26_DETAIL = #{jsonA26Detail},</if>
+            <if test="jsonA29Province != null">JSON_A29_PROVINCE = #{jsonA29Province},</if>
+            <if test="jsonA29City != null">JSON_A29_CITY = #{jsonA29City},</if>
+            <if test="jsonA29Area != null">JSON_A29_AREA = #{jsonA29Area},</if>
+            <if test="jsonA29Detail != null">JSON_A29_DETAIL = #{jsonA29Detail},</if>
+            <if test="jsonA33c != null">JSON_A33C = #{jsonA33c},</if>
+            <if test="jsonA34Province != null">JSON_A34_PROVINCE = #{jsonA34Province},</if>
+            <if test="jsonA34City != null">JSON_A34_CITY = #{jsonA34City},</if>
+            <if test="jsonA34Area != null">JSON_A34_AREA = #{jsonA34Area},</if>
+            <if test="jsonA34Detail != null">JSON_A34_DETAIL = #{jsonA34Detail},</if>
+            <if test="jsonB11c != null">JSON_B11C = #{jsonB11c},</if>
+            <if test="jsonB13c != null">JSON_B13C = #{jsonB13c},</if>
+            <if test="jsonB21c != null">JSON_B21C = #{jsonB21c},</if>
+            <if test="jsonCykb != null">JSON_CYKB = #{jsonCykb},</if>
+            <if test="createDate != null">CREATE_DATE = #{createDate},</if>
+            <if test="statusDate != null">STATUS_DATE = #{statusDate},</if>
+            <if test="updateDate != null">UPDATE_DATE = #{updateDate},</if>
+            <if test="createStaff != null">CREATE_STAFF = #{createStaff},</if>
+            <if test="updateStaff != null">UPDATE_STAFF = #{updateStaff},</if>
+            <if test="remark != null">REMARK = #{REMARK},</if>
+        </trim>
+        where MDEDRECORDS_JSON_INFO_ID = #{mdedrecordsJsonInfoId}
+    </update>
+
+    <delete id="deleteMdedrecordsJsonInfoByMdedrecordsJsonInfoId" parameterType="Long">
+        delete from mdedrecords_json_info where MDEDRECORDS_JSON_INFO_ID = #{mdedrecordsJsonInfoId}
+    </delete>
+
+    <delete id="deleteMdedrecordsJsonInfoByMdedrecordsJsonInfoIds" parameterType="String">
+        delete from mdedrecords_json_info where MDEDRECORDS_JSON_INFO_ID in
+        <foreach item="mdedrecordsJsonInfoId" collection="array" open="(" separator="," close=")">
+            #{mdedrecordsJsonInfoId}
+        </foreach>
+    </delete>
+
+</mapper>

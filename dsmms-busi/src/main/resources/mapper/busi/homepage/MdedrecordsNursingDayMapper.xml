@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.org.dsmms.busi.homepage.mapper.MdedrecordsNursingDayMapper">
+
+    <resultMap type="MdedrecordsNursingDay" id="MdedrecordsNursingDayResult">
+        <result property="mdedrecordsNursingDayId" column="MDEDRECORDS_NURSING_DAY_ID"/>
+        <result property="mdedrecordsInfoId" column="MDEDRECORDS_INFO_ID"/>
+        <result property="medicalHomePageId" column="MEDICAL_HOME_PAGE_ID"/>
+        <result property="admissionNo" column="ADMISSION_NO"/>
+        <result property="gradeSDay" column="GRADE_S_DAY"/>
+        <result property="gradeADay" column="GRADE_A_DAY"/>
+        <result property="gradeBDay" column="GRADE_B_DAY"/>
+        <result property="gradeCDay" column="GRADE_C_DAY"/>
+        <result property="gradeDDay" column="GRADE_D_DAY"/>
+        <result property="gradeEDay" column="GRADE_E_DAY"/>
+        <result property="statusCd" column="STATUS_CD"/>
+        <result property="createDate" column="CREATE_DATE"/>
+        <result property="statusDate" column="STATUS_DATE"/>
+        <result property="updateDate" column="UPDATE_DATE"/>
+        <result property="createStaff" column="CREATE_STAFF"/>
+        <result property="updateStaff" column="UPDATE_STAFF"/>
+        <result property="remark" column="REMARK"/>
+    </resultMap>
+
+    <sql id="selectMdedrecordsNursingDayVo">
+        select MDEDRECORDS_NURSING_DAY_ID,
+               MDEDRECORDS_INFO_ID,
+               MEDICAL_HOME_PAGE_ID,
+               ADMISSION_NO,
+               GRADE_S_DAY,
+               GRADE_A_DAY,
+               GRADE_B_DAY,
+               GRADE_C_DAY,
+               GRADE_D_DAY,
+               GRADE_E_DAY,
+               STATUS_CD,
+               CREATE_DATE,
+               STATUS_DATE,
+               UPDATE_DATE,
+               CREATE_STAFF,
+               UPDATE_STAFF,
+               REMARK
+        from mdedrecords_nursing_day
+    </sql>
+
+    <select id="selectMdedrecordsNursingDayList" parameterType="MdedrecordsNursingDay"
+            resultMap="MdedrecordsNursingDayResult">
+        <include refid="selectMdedrecordsNursingDayVo"/>
+        <where>
+            <if test="mdedrecordsInfoId != null ">and MDEDRECORDS_INFO_ID = #{mdedrecordsInfoId}</if>
+            <if test="medicalHomePageId != null ">and MEDICAL_HOME_PAGE_ID = #{medicalHomePageId}</if>
+            <if test="admissionNo != null  and admissionNo != ''">and ADMISSION_NO = #{admissionNo}</if>
+            <if test="gradeSDay != null  and gradeSDay != ''">and GRADE_S_DAY = #{gradeSDay}</if>
+            <if test="gradeADay != null  and gradeADay != ''">and GRADE_A_DAY = #{gradeADay}</if>
+            <if test="gradeBDay != null  and gradeBDay != ''">and GRADE_B_DAY = #{gradeBDay}</if>
+            <if test="gradeCDay != null  and gradeCDay != ''">and GRADE_C_DAY = #{gradeCDay}</if>
+            <if test="gradeDDay != null  and gradeDDay != ''">and GRADE_D_DAY = #{gradeDDay}</if>
+            <if test="gradeEDay != null  and gradeEDay != ''">and GRADE_E_DAY = #{gradeEDay}</if>
+            <if test="statusCd != null  and statusCd != ''">and STATUS_CD = #{statusCd}</if>
+            <if test="createDate != null ">and CREATE_DATE = #{createDate}</if>
+            <if test="statusDate != null ">and STATUS_DATE = #{statusDate}</if>
+            <if test="updateDate != null ">and UPDATE_DATE = #{updateDate}</if>
+            <if test="createStaff != null  and createStaff != ''">and CREATE_STAFF = #{createStaff}</if>
+            <if test="updateStaff != null  and updateStaff != ''">and UPDATE_STAFF = #{updateStaff}</if>
+            <if test="remark != null  and remark != ''">and REMARK = #{remark}</if>
+        </where>
+    </select>
+
+    <select id="selectMdedrecordsNursingDayByMdedrecordsNursingDayId" parameterType="Long"
+            resultMap="MdedrecordsNursingDayResult">
+        <include refid="selectMdedrecordsNursingDayVo"/>
+        where MDEDRECORDS_NURSING_DAY_ID = #{mdedrecordsNursingDayId}
+    </select>
+
+    <insert id="insertMdedrecordsNursingDay" parameterType="MdedrecordsNursingDay" useGeneratedKeys="true"
+            keyProperty="mdedrecordsNursingDayId">
+        insert into mdedrecords_nursing_day
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="mdedrecordsInfoId != null">MDEDRECORDS_INFO_ID,</if>
+            <if test="medicalHomePageId != null">MEDICAL_HOME_PAGE_ID,</if>
+            <if test="admissionNo != null">ADMISSION_NO,</if>
+            <if test="gradeSDay != null">GRADE_S_DAY,</if>
+            <if test="gradeADay != null">GRADE_A_DAY,</if>
+            <if test="gradeBDay != null">GRADE_B_DAY,</if>
+            <if test="gradeCDay != null">GRADE_C_DAY,</if>
+            <if test="gradeDDay != null">GRADE_D_DAY,</if>
+            <if test="gradeEDay != null">GRADE_E_DAY,</if>
+            <if test="statusCd != null">STATUS_CD,</if>
+            <if test="createDate != null">CREATE_DATE,</if>
+            <if test="statusDate != null">STATUS_DATE,</if>
+            <if test="updateDate != null">UPDATE_DATE,</if>
+            <if test="createStaff != null">CREATE_STAFF,</if>
+            <if test="updateStaff != null">UPDATE_STAFF,</if>
+            <if test="remark != null">REMARK,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="mdedrecordsInfoId != null">#{mdedrecordsInfoId},</if>
+            <if test="medicalHomePageId != null">#{medicalHomePageId},</if>
+            <if test="admissionNo != null">#{admissionNo},</if>
+            <if test="gradeSDay != null">#{gradeSDay},</if>
+            <if test="gradeADay != null">#{gradeADay},</if>
+            <if test="gradeBDay != null">#{gradeBDay},</if>
+            <if test="gradeCDay != null">#{gradeCDay},</if>
+            <if test="gradeDDay != null">#{gradeDDay},</if>
+            <if test="gradeEDay != null">#{gradeEDay},</if>
+            <if test="statusCd != null">#{statusCd},</if>
+            <if test="createDate != null">#{createDate},</if>
+            <if test="statusDate != null">#{statusDate},</if>
+            <if test="updateDate != null">#{updateDate},</if>
+            <if test="createStaff != null">#{createStaff},</if>
+            <if test="updateStaff != null">#{updateStaff},</if>
+            <if test="remark != null">#{remark},</if>
+        </trim>
+    </insert>
+
+    <update id="updateMdedrecordsNursingDay" parameterType="MdedrecordsNursingDay">
+        update mdedrecords_nursing_day
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="mdedrecordsInfoId != null">MDEDRECORDS_INFO_ID = #{mdedrecordsInfoId},</if>
+            <if test="medicalHomePageId != null">MEDICAL_HOME_PAGE_ID = #{medicalHomePageId},</if>
+            <if test="admissionNo != null">ADMISSION_NO = #{admissionNo},</if>
+            <if test="gradeSDay != null">GRADE_S_DAY = #{gradeSDay},</if>
+            <if test="gradeADay != null">GRADE_A_DAY = #{gradeADay},</if>
+            <if test="gradeBDay != null">GRADE_B_DAY = #{gradeBDay},</if>
+            <if test="gradeCDay != null">GRADE_C_DAY = #{gradeCDay},</if>
+            <if test="gradeDDay != null">GRADE_D_DAY = #{gradeDDay},</if>
+            <if test="gradeEDay != null">GRADE_E_DAY = #{gradeEDay},</if>
+            <if test="statusCd != null">STATUS_CD = #{statusCd},</if>
+            <if test="createDate != null">CREATE_DATE = #{createDate},</if>
+            <if test="statusDate != null">STATUS_DATE = #{statusDate},</if>
+            <if test="updateDate != null">UPDATE_DATE = #{updateDate},</if>
+            <if test="createStaff != null">CREATE_STAFF = #{createStaff},</if>
+            <if test="updateStaff != null">UPDATE_STAFF = #{updateStaff},</if>
+            <if test="remark != null">REMARK = #{remark},</if>
+        </trim>
+        where MDEDRECORDS_NURSING_DAY_ID = #{mdedrecordsNursingDayId}
+    </update>
+
+    <delete id="deleteMdedrecordsNursingDayByMdedrecordsNursingDayId" parameterType="Long">
+        delete
+        from mdedrecords_nursing_day
+        where MDEDRECORDS_NURSING_DAY_ID = #{mdedrecordsNursingDayId}
+    </delete>
+
+    <delete id="deleteMdedrecordsNursingDayByMdedrecordsNursingDayIds" parameterType="String">
+        delete from mdedrecords_nursing_day where MDEDRECORDS_NURSING_DAY_ID in
+        <foreach item="mdedrecordsNursingDayId" collection="array" open="(" separator="," close=")">
+            #{mdedrecordsNursingDayId}
+        </foreach>
+    </delete>
+    <delete id="deleteMdedrecordsNursingDayByAdmissionNo">
+        delete
+        from mdedrecords_nursing_day
+        where ADMISSION_NO = #{admissionNo}
+    </delete>
+
+</mapper>

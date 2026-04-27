@@ -1,0 +1,245 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.org.dsmms.busi.homepage.mapper.ListFeeExtHisMapper">
+
+    <resultMap type="ListFeeExtHis" id="ListFeeExtHisResult">
+        <result property="listFeeExtHisId" column="LIST_FEE_EXT_HIS_ID"/>
+        <result property="listFeeExtId" column="LIST_FEE_EXT_ID"/>
+        <result property="listFeeId" column="LIST_FEE_ID"/>
+        <result property="admissionNo" column="ADMISSION_NO"/>
+        <result property="itemClaaSumfee" column="ITEM_CLAA_SUMFEE"/>
+        <result property="itemClabAmt" column="ITEM_CLAB_AMT"/>
+        <result property="itemFulamtOwnpayAmt" column="ITEM_FULAMT_OWNPAY_AMT"/>
+        <result property="itemOwnpayAmt" column="ITEM_OWNPAY_AMT"/>
+        <result property="sindiseCodeCode" column="SINDISE_CODE_CODE"/>
+        <result property="sindiseCodeName" column="SINDISE_CODE_NAME"/>
+        <result property="daysrgCodeCode" column="DAYSRG_CODE_CODE"/>
+        <result property="daysrgCodeName" column="DAYSRG_CODE_NAME"/>
+        <result property="itemClaaAmt" column="ITEM_CLAA_AMT"/>
+        <result property="itemOthAmt" column="ITEM_OTH_AMT"/>
+        <result property="backAmount" column="BACK_AMOUNT"/>
+        <result property="backAmountSt" column="BACK_AMOUNT_ST"/>
+        <result property="backAmountNd" column="BACK_AMOUNT_ND"/>
+        <result property="backAmountRd" column="BACK_AMOUNT_RD"/>
+        <result property="backCode" column="BACK_CODE"/>
+        <result property="backCodeSt" column="BACK_CODE_ST"/>
+        <result property="backCodeNd" column="BACK_CODE_ND"/>
+        <result property="backCodeRd" column="BACK_CODE_RD"/>
+        <result property="backDate" column="BACK_DATE"/>
+        <result property="backDateSt" column="BACK_DATE_ST"/>
+        <result property="backDateNd" column="BACK_DATE_ND"/>
+        <result property="backDateRd" column="BACK_DATE_RD"/>
+        <result property="createDate" column="CREATE_DATE"/>
+        <result property="updateDate" column="UPDATE_DATE"/>
+        <result property="createStaff" column="CREATE_STAFF"/>
+        <result property="updateStaff" column="UPDATE_STAFF"/>
+        <result property="dumpDate" column="DUMP_DATE"/>
+        <result property="dumpStaff" column="DUMP_STAFF"/>
+    </resultMap>
+
+    <sql id="selectListFeeExtHisVo">
+        select LIST_FEE_EXT_HIS_ID,
+               LIST_FEE_EXT_ID,
+               LIST_FEE_ID,
+               ADMISSION_NO,
+               ITEM_CLAA_SUMFEE,
+               ITEM_CLAB_AMT,
+               ITEM_FULAMT_OWNPAY_AMT,
+               ITEM_OWNPAY_AMT,
+               SINDISE_CODE_CODE,
+               SINDISE_CODE_NAME,
+               DAYSRG_CODE_CODE,
+               DAYSRG_CODE_NAME,
+               ITEM_CLAA_AMT,
+               ITEM_OTH_AMT,
+               BACK_AMOUNT,
+               BACK_AMOUNT_ST,
+               BACK_AMOUNT_ND,
+               BACK_AMOUNT_RD,
+               BACK_CODE,
+               BACK_CODE_ST,
+               BACK_CODE_ND,
+               BACK_CODE_RD,
+               BACK_DATE,
+               BACK_DATE_ST,
+               BACK_DATE_ND,
+               BACK_DATE_RD,
+               CREATE_DATE,
+               UPDATE_DATE,
+               CREATE_STAFF,
+               UPDATE_STAFF,
+               DUMP_DATE,
+               DUMP_STAFF
+        from list_fee_ext_his
+    </sql>
+
+    <select id="selectListFeeExtHisList" parameterType="ListFeeExtHis" resultMap="ListFeeExtHisResult">
+        <include refid="selectListFeeExtHisVo"/>
+        <where>
+            <if test="listFeeExtId != null ">and LIST_FEE_EXT_ID = #{listFeeExtId}</if>
+            <if test="listFeeId != null ">and LIST_FEE_ID = #{listFeeId}</if>
+            <if test="admissionNo != null  and admissionNo != ''">and ADMISSION_NO = #{admissionNo}</if>
+            <if test="itemClaaSumfee != null ">and ITEM_CLAA_SUMFEE = #{itemClaaSumfee}</if>
+            <if test="itemClabAmt != null ">and ITEM_CLAB_AMT = #{itemClabAmt}</if>
+            <if test="itemFulamtOwnpayAmt != null ">and ITEM_FULAMT_OWNPAY_AMT = #{itemFulamtOwnpayAmt}</if>
+            <if test="itemOwnpayAmt != null ">and ITEM_OWNPAY_AMT = #{itemOwnpayAmt}</if>
+            <if test="sindiseCodeCode != null  and sindiseCodeCode != ''">and SINDISE_CODE_CODE = #{sindiseCodeCode}
+            </if>
+            <if test="sindiseCodeName != null  and sindiseCodeName != ''">and SINDISE_CODE_NAME like concat('%',
+                #{sindiseCodeName}, '%')
+            </if>
+            <if test="daysrgCodeCode != null  and daysrgCodeCode != ''">and DAYSRG_CODE_CODE = #{daysrgCodeCode}</if>
+            <if test="daysrgCodeName != null  and daysrgCodeName != ''">and DAYSRG_CODE_NAME like concat('%',
+                #{daysrgCodeName}, '%')
+            </if>
+            <if test="itemClaaAmt != null ">and ITEM_CLAA_AMT = #{itemClaaAmt}</if>
+            <if test="itemOthAmt != null ">and ITEM_OTH_AMT = #{itemOthAmt}</if>
+            <if test="backAmount != null ">and BACK_AMOUNT = #{backAmount}</if>
+            <if test="backAmountSt != null ">and BACK_AMOUNT_ST = #{backAmountSt}</if>
+            <if test="backAmountNd != null ">and BACK_AMOUNT_ND = #{backAmountNd}</if>
+            <if test="backAmountRd != null ">and BACK_AMOUNT_RD = #{backAmountRd}</if>
+            <if test="backCode != null  and backCode != ''">and BACK_CODE = #{backCode}</if>
+            <if test="backCodeSt != null  and backCodeSt != ''">and BACK_CODE_ST = #{backCodeSt}</if>
+            <if test="backCodeNd != null  and backCodeNd != ''">and BACK_CODE_ND = #{backCodeNd}</if>
+            <if test="backCodeRd != null  and backCodeRd != ''">and BACK_CODE_RD = #{backCodeRd}</if>
+            <if test="backDate != null ">and BACK_DATE = #{backDate}</if>
+            <if test="backDateSt != null ">and BACK_DATE_ST = #{backDateSt}</if>
+            <if test="backDateNd != null ">and BACK_DATE_ND = #{backDateNd}</if>
+            <if test="backDateRd != null ">and BACK_DATE_RD = #{backDateRd}</if>
+            <if test="createDate != null ">and CREATE_DATE = #{createDate}</if>
+            <if test="updateDate != null ">and UPDATE_DATE = #{updateDate}</if>
+            <if test="createStaff != null  and createStaff != ''">and CREATE_STAFF = #{createStaff}</if>
+            <if test="updateStaff != null  and updateStaff != ''">and UPDATE_STAFF = #{updateStaff}</if>
+            <if test="dumpDate != null ">and DUMP_DATE = #{dumpDate}</if>
+            <if test="dumpStaff != null  and dumpStaff != ''">and DUMP_STAFF = #{dumpStaff}</if>
+        </where>
+    </select>
+
+    <select id="selectListFeeExtHisByListFeeExtHisId" parameterType="Long" resultMap="ListFeeExtHisResult">
+        <include refid="selectListFeeExtHisVo"/>
+        where LIST_FEE_EXT_HIS_ID = #{listFeeExtHisId}
+    </select>
+
+    <insert id="insertListFeeExtHis" parameterType="ListFeeExtHis" useGeneratedKeys="true"
+            keyProperty="listFeeExtHisId">
+        insert into list_fee_ext_his
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="listFeeExtId != null">LIST_FEE_EXT_ID,</if>
+            <if test="listFeeId != null">LIST_FEE_ID,</if>
+            <if test="admissionNo != null">ADMISSION_NO,</if>
+            <if test="itemClaaSumfee != null">ITEM_CLAA_SUMFEE,</if>
+            <if test="itemClabAmt != null">ITEM_CLAB_AMT,</if>
+            <if test="itemFulamtOwnpayAmt != null">ITEM_FULAMT_OWNPAY_AMT,</if>
+            <if test="itemOwnpayAmt != null">ITEM_OWNPAY_AMT,</if>
+            <if test="sindiseCodeCode != null">SINDISE_CODE_CODE,</if>
+            <if test="sindiseCodeName != null">SINDISE_CODE_NAME,</if>
+            <if test="daysrgCodeCode != null">DAYSRG_CODE_CODE,</if>
+            <if test="daysrgCodeName != null">DAYSRG_CODE_NAME,</if>
+            <if test="itemClaaAmt != null">ITEM_CLAA_AMT,</if>
+            <if test="itemOthAmt != null">ITEM_OTH_AMT,</if>
+            <if test="backAmount != null">BACK_AMOUNT,</if>
+            <if test="backAmountSt != null">BACK_AMOUNT_ST,</if>
+            <if test="backAmountNd != null">BACK_AMOUNT_ND,</if>
+            <if test="backAmountRd != null">BACK_AMOUNT_RD,</if>
+            <if test="backCode != null">BACK_CODE,</if>
+            <if test="backCodeSt != null">BACK_CODE_ST,</if>
+            <if test="backCodeNd != null">BACK_CODE_ND,</if>
+            <if test="backCodeRd != null">BACK_CODE_RD,</if>
+            <if test="backDate != null">BACK_DATE,</if>
+            <if test="backDateSt != null">BACK_DATE_ST,</if>
+            <if test="backDateNd != null">BACK_DATE_ND,</if>
+            <if test="backDateRd != null">BACK_DATE_RD,</if>
+            <if test="createDate != null">CREATE_DATE,</if>
+            <if test="updateDate != null">UPDATE_DATE,</if>
+            <if test="createStaff != null">CREATE_STAFF,</if>
+            <if test="updateStaff != null">UPDATE_STAFF,</if>
+            <if test="dumpDate != null">DUMP_DATE,</if>
+            <if test="dumpStaff != null">DUMP_STAFF,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="listFeeExtId != null">#{listFeeExtId},</if>
+            <if test="listFeeId != null">#{listFeeId},</if>
+            <if test="admissionNo != null">#{admissionNo},</if>
+            <if test="itemClaaSumfee != null">#{itemClaaSumfee},</if>
+            <if test="itemClabAmt != null">#{itemClabAmt},</if>
+            <if test="itemFulamtOwnpayAmt != null">#{itemFulamtOwnpayAmt},</if>
+            <if test="itemOwnpayAmt != null">#{itemOwnpayAmt},</if>
+            <if test="sindiseCodeCode != null">#{sindiseCodeCode},</if>
+            <if test="sindiseCodeName != null">#{sindiseCodeName},</if>
+            <if test="daysrgCodeCode != null">#{daysrgCodeCode},</if>
+            <if test="daysrgCodeName != null">#{daysrgCodeName},</if>
+            <if test="itemClaaAmt != null">#{itemClaaAmt},</if>
+            <if test="itemOthAmt != null">#{itemOthAmt},</if>
+            <if test="backAmount != null">#{backAmount},</if>
+            <if test="backAmountSt != null">#{backAmountSt},</if>
+            <if test="backAmountNd != null">#{backAmountNd},</if>
+            <if test="backAmountRd != null">#{backAmountRd},</if>
+            <if test="backCode != null">#{backCode},</if>
+            <if test="backCodeSt != null">#{backCodeSt},</if>
+            <if test="backCodeNd != null">#{backCodeNd},</if>
+            <if test="backCodeRd != null">#{backCodeRd},</if>
+            <if test="backDate != null">#{backDate},</if>
+            <if test="backDateSt != null">#{backDateSt},</if>
+            <if test="backDateNd != null">#{backDateNd},</if>
+            <if test="backDateRd != null">#{backDateRd},</if>
+            <if test="createDate != null">#{createDate},</if>
+            <if test="updateDate != null">#{updateDate},</if>
+            <if test="createStaff != null">#{createStaff},</if>
+            <if test="updateStaff != null">#{updateStaff},</if>
+            <if test="dumpDate != null">#{dumpDate},</if>
+            <if test="dumpStaff != null">#{dumpStaff},</if>
+        </trim>
+    </insert>
+
+    <update id="updateListFeeExtHis" parameterType="ListFeeExtHis">
+        update list_fee_ext_his
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="listFeeExtId != null">LIST_FEE_EXT_ID = #{listFeeExtId},</if>
+            <if test="listFeeId != null">LIST_FEE_ID = #{listFeeId},</if>
+            <if test="admissionNo != null">ADMISSION_NO = #{admissionNo},</if>
+            <if test="itemClaaSumfee != null">ITEM_CLAA_SUMFEE = #{itemClaaSumfee},</if>
+            <if test="itemClabAmt != null">ITEM_CLAB_AMT = #{itemClabAmt},</if>
+            <if test="itemFulamtOwnpayAmt != null">ITEM_FULAMT_OWNPAY_AMT = #{itemFulamtOwnpayAmt},</if>
+            <if test="itemOwnpayAmt != null">ITEM_OWNPAY_AMT = #{itemOwnpayAmt},</if>
+            <if test="sindiseCodeCode != null">SINDISE_CODE_CODE = #{sindiseCodeCode},</if>
+            <if test="sindiseCodeName != null">SINDISE_CODE_NAME = #{sindiseCodeName},</if>
+            <if test="daysrgCodeCode != null">DAYSRG_CODE_CODE = #{daysrgCodeCode},</if>
+            <if test="daysrgCodeName != null">DAYSRG_CODE_NAME = #{daysrgCodeName},</if>
+            <if test="itemClaaAmt != null">ITEM_CLAA_AMT = #{itemClaaAmt},</if>
+            <if test="itemOthAmt != null">ITEM_OTH_AMT = #{itemOthAmt},</if>
+            <if test="backAmount != null">BACK_AMOUNT = #{backAmount},</if>
+            <if test="backAmountSt != null">BACK_AMOUNT_ST = #{backAmountSt},</if>
+            <if test="backAmountNd != null">BACK_AMOUNT_ND = #{backAmountNd},</if>
+            <if test="backAmountRd != null">BACK_AMOUNT_RD = #{backAmountRd},</if>
+            <if test="backCode != null">BACK_CODE = #{backCode},</if>
+            <if test="backCodeSt != null">BACK_CODE_ST = #{backCodeSt},</if>
+            <if test="backCodeNd != null">BACK_CODE_ND = #{backCodeNd},</if>
+            <if test="backCodeRd != null">BACK_CODE_RD = #{backCodeRd},</if>
+            <if test="backDate != null">BACK_DATE = #{backDate},</if>
+            <if test="backDateSt != null">BACK_DATE_ST = #{backDateSt},</if>
+            <if test="backDateNd != null">BACK_DATE_ND = #{backDateNd},</if>
+            <if test="backDateRd != null">BACK_DATE_RD = #{backDateRd},</if>
+            <if test="createDate != null">CREATE_DATE = #{createDate},</if>
+            <if test="updateDate != null">UPDATE_DATE = #{updateDate},</if>
+            <if test="createStaff != null">CREATE_STAFF = #{createStaff},</if>
+            <if test="updateStaff != null">UPDATE_STAFF = #{updateStaff},</if>
+            <if test="dumpDate != null">DUMP_DATE = #{dumpDate},</if>
+            <if test="dumpStaff != null">DUMP_STAFF = #{dumpStaff},</if>
+        </trim>
+        where LIST_FEE_EXT_HIS_ID = #{listFeeExtHisId}
+    </update>
+
+    <delete id="deleteListFeeExtHisByListFeeExtHisId" parameterType="Long">
+        delete
+        from list_fee_ext_his
+        where LIST_FEE_EXT_HIS_ID = #{listFeeExtHisId}
+    </delete>
+
+    <delete id="deleteListFeeExtHisByListFeeExtHisIds" parameterType="String">
+        delete from list_fee_ext_his where LIST_FEE_EXT_HIS_ID in
+        <foreach item="listFeeExtHisId" collection="array" open="(" separator="," close=")">
+            #{listFeeExtHisId}
+        </foreach>
+    </delete>
+
+</mapper>

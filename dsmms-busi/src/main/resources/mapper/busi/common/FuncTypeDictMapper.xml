@@ -1,0 +1,436 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.org.dsmms.busi.common.mapper.FuncTypeDictMapper">
+
+    <resultMap type="FuncTypeDict" id="FuncTypeDictResult">
+        <result property="funcTypeDictId" column="FUNC_TYPE_DICT_ID"/>
+        <result property="fundTypeCode" column="FUND_TYPE_CODE"/>
+        <result property="fundTypeName" column="FUND_TYPE_NAME"/>
+        <result property="settleCode" column="SETTLE_CODE"/>
+        <result property="settleName" column="SETTLE_NAME"/>
+        <result property="fundTypeStatus" column="FUND_TYPE_STATUS"/>
+        <result property="opaPrId" column="OPA_PR_ID"/>
+        <result property="opaPrCode" column="OPA_PR_CODE"/>
+        <result property="opaPrName" column="OPA_PR_NAME"/>
+        <result property="opaCityId" column="OPA_CITY_ID"/>
+        <result property="opaCityCode" column="OPA_CITY_CODE"/>
+        <result property="opaCityName" column="OPA_CITY_NAME"/>
+        <result property="opaCountyId" column="OPA_COUNTY_ID"/>
+        <result property="opaCountyCode" column="OPA_COUNTY_CODE"/>
+        <result property="opaCountyName" column="OPA_COUNTY_NAME"/>
+        <result property="opaTownId" column="OPA_TOWN_ID"/>
+        <result property="opaTownCode" column="OPA_TOWN_CODE"/>
+        <result property="opaTownName" column="OPA_TOWN_NAME"/>
+        <result property="grouperSort" column="GROUPER_SORT"/>
+        <result property="statusCd" column="STATUS_CD"/>
+        <result property="insuredCd" column="INSURED_CD"/>
+        <result property="insuredCdName" column="INSURED_CD_NAME"/>
+        <result property="insuredPrId" column="INSURED_PR_ID"/>
+        <result property="insuredPrCode" column="INSURED_PR_CODE"/>
+        <result property="insuredPrName" column="INSURED_PR_NAME"/>
+        <result property="insuredCityId" column="INSURED_CITY_ID"/>
+        <result property="insuredCityCode" column="INSURED_CITY_CODE"/>
+        <result property="insuredCityName" column="INSURED_CITY_NAME"/>
+        <result property="insuredCountyId" column="INSURED_COUNTY_ID"/>
+        <result property="insuredCountyCode" column="INSURED_COUNTY_CODE"/>
+        <result property="insuredCountyName" column="INSURED_COUNTY_NAME"/>
+        <result property="createStaff" column="CREATE_STAFF"/>
+        <result property="createDate" column="CREATE_DATE"/>
+        <result property="updateDate" column="UPDATE_DATE"/>
+        <result property="updateStaff" column="UPDATE_STAFF"/>
+        <result property="remark" column="REMARK"/>
+    </resultMap>
+    <resultMap type="funcTypeDictVo" id="FuncTypeDictResult2">
+        <result property="funcTypeDictId" column="FUNC_TYPE_DICT_ID"/>
+        <result property="fundTypeCode" column="FUND_TYPE_CODE"/>
+        <result property="fundTypeName" column="FUND_TYPE_NAME"/>
+        <result property="settleCode" column="SETTLE_CODE"/>
+        <result property="settleName" column="SETTLE_NAME"/>
+        <result property="fundTypeStatus" column="FUND_TYPE_STATUS"/>
+        <result property="opaPrId" column="OPA_PR_ID"/>
+        <result property="opaPrCode" column="OPA_PR_CODE"/>
+        <result property="opaPrName" column="OPA_PR_NAME"/>
+        <result property="opaCityId" column="OPA_CITY_ID"/>
+        <result property="opaCityCode" column="OPA_CITY_CODE"/>
+        <result property="opaCityName" column="OPA_CITY_NAME"/>
+        <result property="opaCountyId" column="OPA_COUNTY_ID"/>
+        <result property="opaCountyCode" column="OPA_COUNTY_CODE"/>
+        <result property="opaCountyName" column="OPA_COUNTY_NAME"/>
+        <result property="opaTownId" column="OPA_TOWN_ID"/>
+        <result property="opaTownCode" column="OPA_TOWN_CODE"/>
+        <result property="opaTownName" column="OPA_TOWN_NAME"/>
+        <result property="grouperSort" column="GROUPER_SORT"/>
+        <result property="statusCd" column="STATUS_CD"/>
+        <result property="insuredCd" column="INSURED_CD"/>
+        <result property="insuredCdName" column="INSURED_CD_NAME"/>
+        <result property="insuredPrId" column="INSURED_PR_ID"/>
+        <result property="insuredPrCode" column="INSURED_PR_CODE"/>
+        <result property="insuredPrName" column="INSURED_PR_NAME"/>
+        <result property="insuredCityId" column="INSURED_CITY_ID"/>
+        <result property="insuredCityCode" column="INSURED_CITY_CODE"/>
+        <result property="insuredCityName" column="INSURED_CITY_NAME"/>
+        <result property="insuredCountyId" column="INSURED_COUNTY_ID"/>
+        <result property="insuredCountyCode" column="INSURED_COUNTY_CODE"/>
+        <result property="insuredCountyName" column="INSURED_COUNTY_NAME"/>
+        <result property="createStaff" column="CREATE_STAFF"/>
+        <result property="createDate" column="CREATE_DATE"/>
+        <result property="updateDate" column="UPDATE_DATE"/>
+        <result property="updateStaff" column="UPDATE_STAFF"/>
+        <result property="remark" column="REMARK"/>
+        <collection property="insuranceTypeDicts"
+                    ofType="insuranceTypeDict">
+            <id property="insuranceTypeDictId" column="INSURANCE_TYPE_DICT_ID2"/>
+            <result property="insuranceTypeCode" column="INSURANCE_TYPE_CODE2"/>
+            <result property="insuranceTypeName" column="INSURANCE_TYPE_NAME2"/>
+            <result property="insuranceSort" column="INSURANCE_SORT2"/>
+            <result property="rangeSt" column="RANGE_ST2"/>
+            <result property="rangeStName" column="RANGE_ST_NAME2"/>
+            <result property="rangeNd" column="RANGE_ND2"/>
+            <result property="rangeNdName" column="RANGE_ND_NAME2"/>
+            <result property="rangeRd" column="RANGE_RD2"/>
+            <result property="rangeRdName" column="RANGE_RD_NAME2"/>
+            <result property="rangeTh" column="RANGE_TH2"/>
+            <result property="rangeThName" column="RANGE_TH_NAME2"/>
+            <result property="rangeFth" column="RANGE_FTH2"/>
+            <result property="rangeFthName" column="RANGE_FTH_NAME2"/>
+            <result property="statusCd" column="STATUS_CD2"/>
+            <result property="createStaff" column="CREATE_STAFF2"/>
+            <result property="createDate" column="CREATE_DATE2"/>
+            <result property="updateDate" column="UPDATE_DATE2"/>
+            <result property="updateStaff" column="UPDATE_STAFF2"/>
+            <result property="remark" column="REMARK2"/>
+        </collection>
+    </resultMap>
+
+    <sql id="selectFuncTypeDictVo">
+        select FUNC_TYPE_DICT_ID,
+               FUND_TYPE_CODE,
+               FUND_TYPE_NAME,
+               SETTLE_CODE,
+               SETTLE_NAME,
+               FUND_TYPE_STATUS,
+               OPA_PR_ID,
+               OPA_PR_CODE,
+               OPA_PR_NAME,
+               OPA_CITY_ID,
+               OPA_CITY_CODE,
+               OPA_CITY_NAME,
+               OPA_COUNTY_ID,
+               OPA_COUNTY_CODE,
+               OPA_COUNTY_NAME,
+               OPA_TOWN_ID,
+               OPA_TOWN_CODE,
+               OPA_TOWN_NAME,
+               GROUPER_SORT,
+               STATUS_CD,
+               INSURED_CD,
+               INSURED_CD_NAME,
+               INSURED_PR_ID,
+               INSURED_PR_CODE,
+               INSURED_PR_NAME,
+               INSURED_CITY_ID,
+               INSURED_CITY_CODE,
+               INSURED_CITY_NAME,
+               INSURED_COUNTY_ID,
+               INSURED_COUNTY_CODE,
+               INSURED_COUNTY_NAME,
+               CREATE_STAFF,
+               CREATE_DATE,
+               UPDATE_DATE,
+               UPDATE_STAFF,
+               REMARK
+        from func_type_dict
+    </sql>
+
+    <select id="selectFuncTypeDictList" parameterType="FuncTypeDictVo" resultMap="FuncTypeDictResult2">
+        SELECT f.FUNC_TYPE_DICT_ID,
+               f.FUND_TYPE_CODE,
+               f.FUND_TYPE_NAME,
+               f.SETTLE_CODE,
+               f.SETTLE_NAME,
+               f.FUND_TYPE_STATUS,
+               f.OPA_PR_ID,
+               f.OPA_PR_CODE,
+               f.OPA_PR_NAME,
+               f.OPA_CITY_ID,
+               f.OPA_CITY_CODE,
+               f.OPA_CITY_NAME,
+               f.OPA_COUNTY_ID,
+               f.OPA_COUNTY_CODE,
+               f.OPA_COUNTY_NAME,
+               f.OPA_TOWN_ID,
+               f.OPA_TOWN_CODE,
+               f.OPA_TOWN_NAME,
+               f.GROUPER_SORT,
+               f.STATUS_CD,
+               f.INSURED_CD,
+               f.INSURED_CD_NAME,
+               f.INSURED_PR_ID,
+               f.INSURED_PR_CODE,
+               f.INSURED_PR_NAME,
+               f.INSURED_CITY_ID,
+               f.INSURED_CITY_CODE,
+               f.INSURED_CITY_NAME,
+               f.INSURED_COUNTY_ID,
+               f.INSURED_COUNTY_CODE,
+               f.INSURED_COUNTY_NAME,
+               f.CREATE_STAFF,
+               f.CREATE_DATE,
+               f.UPDATE_DATE,
+               f.UPDATE_STAFF,
+               f.REMARK,
+               insur.INSURANCE_TYPE_DICT_ID INSURANCE_TYPE_DICT_ID2,
+               insur.INSURANCE_TYPE_CODE    INSURANCE_TYPE_CODE2,
+               insur.INSURANCE_TYPE_NAME    INSURANCE_TYPE_NAME2,
+               insur.INSURANCE_SORT         INSURANCE_SORT2,
+               insur.RANGE_ST               RANGE_ST2,
+               insur.RANGE_ST_NAME          RANGE_ST_NAME2,
+               insur.RANGE_ND               RANGE_ND2,
+               insur.RANGE_ND_NAME          RANGE_ND_NAME2,
+               insur.RANGE_RD               RANGE_RD2,
+               insur.RANGE_RD_NAME          RANGE_RD_NAME2,
+               insur.RANGE_TH               RANGE_TH2,
+               insur.RANGE_TH_NAME          RANGE_TH_NAME2,
+               insur.RANGE_FTH              RANGE_FTH2,
+               insur.RANGE_FTH_NAME         RANGE_FTH_NAME2,
+               insur.STATUS_CD              STATUS_CD2,
+               insur.CREATE_STAFF           CREATE_STAFF2,
+               insur.CREATE_DATE            CREATE_DATE2,
+               insur.UPDATE_DATE            UPDATE_DATE2,
+               insur.UPDATE_STAFF           UPDATE_STAFF2,
+               insur.REMARK                 REMARK2
+        FROM `func_type_dict` f
+                 LEFT JOIN `fund_insurance_rel` rel
+                           ON f.`FUNC_TYPE_DICT_ID` = rel.`FUNC_TYPE_DICT_ID`
+                 LEFT JOIN `insurance_type_dict` insur
+                           ON rel.`INSURANCE_TYPE_DICT_ID` = insur.`INSURANCE_TYPE_DICT_ID`
+        order by CREATE_DATE
+    </select>
+    <select id="selectFuncTypeDictList2" parameterType="FuncTypeDictVo" resultMap="FuncTypeDictResult2">
+        SELECT f.FUNC_TYPE_DICT_ID,
+               f.FUND_TYPE_CODE,
+               f.FUND_TYPE_NAME,
+               f.SETTLE_CODE,
+               f.SETTLE_NAME,
+               f.FUND_TYPE_STATUS,
+               f.OPA_PR_ID,
+               f.OPA_PR_CODE,
+               f.OPA_PR_NAME,
+               f.OPA_CITY_ID,
+               f.OPA_CITY_CODE,
+               f.OPA_CITY_NAME,
+               f.OPA_COUNTY_ID,
+               f.OPA_COUNTY_CODE,
+               f.OPA_COUNTY_NAME,
+               f.OPA_TOWN_ID,
+               f.OPA_TOWN_CODE,
+               f.OPA_TOWN_NAME,
+               f.GROUPER_SORT,
+               f.STATUS_CD,
+               f.INSURED_CD,
+               f.INSURED_CD_NAME,
+               f.INSURED_PR_ID,
+               f.INSURED_PR_CODE,
+               f.INSURED_PR_NAME,
+               f.INSURED_CITY_ID,
+               f.INSURED_CITY_CODE,
+               f.INSURED_CITY_NAME,
+               f.INSURED_COUNTY_ID,
+               f.INSURED_COUNTY_CODE,
+               f.INSURED_COUNTY_NAME,
+               f.CREATE_STAFF,
+               f.CREATE_DATE,
+               f.UPDATE_DATE,
+               f.UPDATE_STAFF,
+               f.REMARK
+        FROM `func_type_dict` f
+    </select>
+
+    <select id="findInsuranceType2" parameterType="insuranceTypeDict"
+            resultMap="com.org.dsmms.busi.common.mapper.InsuranceTypeDictMapper.InsuranceTypeDictResult">
+        SELECT insur.INSURANCE_TYPE_DICT_ID,
+               insur.INSURANCE_TYPE_CODE,
+               insur.INSURANCE_TYPE_NAME,
+               insur.INSURANCE_SORT,
+               insur.RANGE_ST,
+               insur.RANGE_ST_NAME,
+               insur.RANGE_ND,
+               insur.RANGE_ND_NAME,
+               insur.RANGE_RD,
+               insur.RANGE_RD_NAME,
+               insur.RANGE_TH,
+               insur.RANGE_TH_NAME,
+               insur.RANGE_FTH,
+               insur.RANGE_FTH_NAME,
+               insur.STATUS_CD,
+               insur.CREATE_STAFF,
+               insur.CREATE_DATE,
+               insur.UPDATE_DATE,
+               insur.UPDATE_STAFF,
+               insur.REMARK
+        from `fund_insurance_rel` rel
+                 LEFT JOIN `insurance_type_dict` insur
+                           ON rel.`INSURANCE_TYPE_DICT_ID` = insur.`INSURANCE_TYPE_DICT_ID`
+        where rel.`FUNC_TYPE_DICT_ID` = #{funcTypeDictId}
+    </select>
+
+    <select id="selectFuncTypeDictByFuncTypeDictId" parameterType="Long" resultMap="FuncTypeDictResult">
+        <include refid="selectFuncTypeDictVo"/>
+        where FUNC_TYPE_DICT_ID = #{funcTypeDictId}
+    </select>
+
+    <select id="selectFuncTypeDictById" parameterType="FuncTypeDictVo" resultMap="FuncTypeDictResult2">
+        SELECT *
+        FROM `func_type_dict` f
+                 LEFT JOIN `fund_insurance_rel` rel
+                           ON f.`FUNC_TYPE_DICT_ID` = rel.`FUNC_TYPE_DICT_ID`
+                 LEFT JOIN `insurance_type_dict` insur
+                           ON rel.`INSURANCE_TYPE_DICT_ID` = insur.`INSURANCE_TYPE_DICT_ID`
+        where f.FUNC_TYPE_DICT_ID = #{funcTypeDictId}
+    </select>
+
+    <select id="selectFuncTypeDictByFuncTypeCode" resultMap="FuncTypeDictResult">
+        <include refid="selectFuncTypeDictVo"/>
+        where FUND_TYPE_CODE=#{fundTypeCode}
+    </select>
+
+    <insert id="insertFuncTypeDict" parameterType="FuncTypeDict" useGeneratedKeys="true" keyProperty="funcTypeDictId">
+        insert into func_type_dict
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="fundTypeCode != null">FUND_TYPE_CODE,</if>
+            <if test="fundTypeName != null">FUND_TYPE_NAME,</if>
+            <if test="settleCode != null">SETTLE_CODE,</if>
+            <if test="settleName != null">SETTLE_NAME,</if>
+            <if test="fundTypeStatus != null">FUND_TYPE_STATUS,</if>
+            <if test="opaPrId != null">OPA_PR_ID,</if>
+            <if test="opaPrCode != null">OPA_PR_CODE,</if>
+            <if test="opaPrName != null">OPA_PR_NAME,</if>
+            <if test="opaCityId != null">OPA_CITY_ID,</if>
+            <if test="opaCityCode != null">OPA_CITY_CODE,</if>
+            <if test="opaCityName != null">OPA_CITY_NAME,</if>
+            <if test="opaCountyId != null">OPA_COUNTY_ID,</if>
+            <if test="opaCountyCode != null">OPA_COUNTY_CODE,</if>
+            <if test="opaCountyName != null">OPA_COUNTY_NAME,</if>
+            <if test="opaTownId != null">OPA_TOWN_ID,</if>
+            <if test="opaTownCode != null">OPA_TOWN_CODE,</if>
+            <if test="opaTownName != null">OPA_TOWN_NAME,</if>
+            <if test="grouperSort != null">GROUPER_SORT,</if>
+            <if test="statusCd != null">STATUS_CD,</if>
+            <if test="insuredCd != null">INSURED_CD,</if>
+            <if test="insuredCdName != null">INSURED_CD_NAME,</if>
+            <if test="insuredPrId != null">INSURED_PR_ID,</if>
+            <if test="insuredPrCode != null">INSURED_PR_CODE,</if>
+            <if test="insuredPrName != null">INSURED_PR_NAME,</if>
+            <if test="insuredCityId != null">INSURED_CITY_ID,</if>
+            <if test="insuredCityCode != null">INSURED_CITY_CODE,</if>
+            <if test="insuredCityName != null">INSURED_CITY_NAME,</if>
+            <if test="insuredCountyId != null">INSURED_COUNTY_ID,</if>
+            <if test="insuredCountyCode != null">INSURED_COUNTY_CODE,</if>
+            <if test="insuredCountyName != null">INSURED_COUNTY_NAME,</if>
+            <if test="createStaff != null">CREATE_STAFF,</if>
+            <if test="createDate != null">CREATE_DATE,</if>
+            <if test="updateDate != null">UPDATE_DATE,</if>
+            <if test="updateStaff != null">UPDATE_STAFF,</if>
+            <if test="remark != null">REMARK,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="fundTypeCode != null">#{fundTypeCode},</if>
+            <if test="fundTypeName != null">#{fundTypeName},</if>
+            <if test="settleCode != null">#{settleCode},</if>
+            <if test="settleName != null">#{settleName},</if>
+            <if test="fundTypeStatus != null">#{fundTypeStatus},</if>
+            <if test="opaPrId != null">#{opaPrId},</if>
+            <if test="opaPrCode != null">#{opaPrCode},</if>
+            <if test="opaPrName != null">#{opaPrName},</if>
+            <if test="opaCityId != null">#{opaCityId},</if>
+            <if test="opaCityCode != null">#{opaCityCode},</if>
+            <if test="opaCityName != null">#{opaCityName},</if>
+            <if test="opaCountyId != null">#{opaCountyId},</if>
+            <if test="opaCountyCode != null">#{opaCountyCode},</if>
+            <if test="opaCountyName != null">#{opaCountyName},</if>
+            <if test="opaTownId != null">#{opaTownId},</if>
+            <if test="opaTownCode != null">#{opaTownCode},</if>
+            <if test="opaTownName != null">#{opaTownName},</if>
+            <if test="grouperSort != null">#{grouperSort},</if>
+            <if test="statusCd != null">#{statusCd},</if>
+            <if test="insuredCd != null">#{insuredCd},</if>
+            <if test="insuredCdName != null">#{insuredCdName},</if>
+            <if test="insuredPrId != null">#{insuredPrId},</if>
+            <if test="insuredPrCode != null">#{insuredPrCode},</if>
+            <if test="insuredPrName != null">#{insuredPrName},</if>
+            <if test="insuredCityId != null">#{insuredCityId},</if>
+            <if test="insuredCityCode != null">#{insuredCityCode},</if>
+            <if test="insuredCityName != null">#{insuredCityName},</if>
+            <if test="insuredCountyId != null">#{insuredCountyId},</if>
+            <if test="insuredCountyCode != null">#{insuredCountyCode},</if>
+            <if test="insuredCountyName != null">#{insuredCountyName},</if>
+            <if test="createStaff != null">#{createStaff},</if>
+            <if test="createDate != null">#{createDate},</if>
+            <if test="updateDate != null">#{updateDate},</if>
+            <if test="updateStaff != null">#{updateStaff},</if>
+            <if test="remark != null">#{remark},</if>
+        </trim>
+    </insert>
+
+    <update id="updateFuncTypeDict" parameterType="FuncTypeDict">
+        update func_type_dict
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="fundTypeCode != null">FUND_TYPE_CODE = #{fundTypeCode},</if>
+            <if test="fundTypeName != null">FUND_TYPE_NAME = #{fundTypeName},</if>
+            <if test="settleCode != null">SETTLE_CODE = #{settleCode},</if>
+            <if test="settleName != null">SETTLE_NAME = #{settleName},</if>
+            <if test="fundTypeStatus != null">FUND_TYPE_STATUS = #{fundTypeStatus},</if>
+            <if test="opaPrId != null">OPA_PR_ID = #{opaPrId},</if>
+            <if test="opaPrCode != null">OPA_PR_CODE = #{opaPrCode},</if>
+            <if test="opaPrName != null">OPA_PR_NAME = #{opaPrName},</if>
+            <if test="opaCityId != null">OPA_CITY_ID = #{opaCityId},</if>
+            <if test="opaCityCode != null">OPA_CITY_CODE = #{opaCityCode},</if>
+            <if test="opaCityName != null">OPA_CITY_NAME = #{opaCityName},</if>
+            <if test="opaCountyId != null">OPA_COUNTY_ID = #{opaCountyId},</if>
+            <if test="opaCountyCode != null">OPA_COUNTY_CODE = #{opaCountyCode},</if>
+            <if test="opaCountyName != null">OPA_COUNTY_NAME = #{opaCountyName},</if>
+            <if test="opaTownId != null">OPA_TOWN_ID = #{opaTownId},</if>
+            <if test="opaTownCode != null">OPA_TOWN_CODE = #{opaTownCode},</if>
+            <if test="opaTownName != null">OPA_TOWN_NAME = #{opaTownName},</if>
+            <if test="grouperSort != null">GROUPER_SORT = #{grouperSort},</if>
+            <if test="statusCd != null">STATUS_CD = #{statusCd},</if>
+            <if test="insuredCd != null">INSURED_CD = #{insuredCd},</if>
+            <if test="insuredCdName != null">INSURED_CD_NAME = #{insuredCdName},</if>
+            <if test="insuredPrId != null">INSURED_PR_ID = #{insuredPrId},</if>
+            <if test="insuredPrCode != null">INSURED_PR_CODE = #{insuredPrCode},</if>
+            <if test="insuredPrName != null">INSURED_PR_NAME = #{insuredPrName},</if>
+            <if test="insuredCityId != null">INSURED_CITY_ID = #{insuredCityId},</if>
+            <if test="insuredCityCode != null">INSURED_CITY_CODE = #{insuredCityCode},</if>
+            <if test="insuredCityName != null">INSURED_CITY_NAME = #{insuredCityName},</if>
+            <if test="insuredCountyId != null">INSURED_COUNTY_ID = #{insuredCountyId},</if>
+            <if test="insuredCountyCode != null">INSURED_COUNTY_CODE = #{insuredCountyCode},</if>
+            <if test="insuredCountyName != null">INSURED_COUNTY_NAME = #{insuredCountyName},</if>
+            <if test="createStaff != null">CREATE_STAFF = #{createStaff},</if>
+            <if test="createDate != null">CREATE_DATE = #{createDate},</if>
+            <if test="updateDate != null">UPDATE_DATE = #{updateDate},</if>
+            <if test="updateStaff != null">UPDATE_STAFF = #{updateStaff},</if>
+            <if test="remark != null">REMARK = #{remark},</if>
+        </trim>
+        where FUNC_TYPE_DICT_ID = #{funcTypeDictId}
+    </update>
+
+    <update id="updateFuncTypeDictStatus">
+        update func_type_dict
+        set FUND_TYPE_STATUS=#{fundTypeStatus}
+        where FUNC_TYPE_DICT_ID = #{funcTypeDictId}
+    </update>
+
+    <delete id="deleteFuncTypeDictByFuncTypeDictId" parameterType="Long">
+        delete
+        from func_type_dict
+        where FUNC_TYPE_DICT_ID = #{funcTypeDictId}
+    </delete>
+
+    <delete id="deleteFuncTypeDictByFuncTypeDictIds" parameterType="String">
+        delete from func_type_dict where FUNC_TYPE_DICT_ID in
+        <foreach item="funcTypeDictId" collection="array" open="(" separator="," close=")">
+            #{funcTypeDictId}
+        </foreach>
+    </delete>
+
+</mapper>

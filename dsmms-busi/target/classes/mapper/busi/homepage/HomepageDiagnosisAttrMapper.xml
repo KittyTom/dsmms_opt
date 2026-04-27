@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.org.dsmms.busi.homepage.mapper.HomepageDiagnosisAttrMapper">
+    
+    <resultMap type="HomepageDiagnosisAttr" id="HomepageDiagnosisAttrResult">
+        <result property="homepageDiagnosisAttrId"  column="HOMEPAGE_DIAGNOSIS_ATTR_ID" />
+        <result property="homepageDiagnosisId"  column="HOMEPAGE_DIAGNOSIS_ID" />
+        <result property="admissionNo"  column="ADMISSION_NO" />
+        <result property="attrId"  column="ATTR_ID" />
+        <result property="attrValueId"  column="ATTR_VALUE_ID" />
+        <result property="attrValue"  column="ATTR_VALUE" />
+        <result property="attrValueName"  column="ATTR_VALUE_NAME" />
+        <result property="attrDesc"  column="ATTR_DESC" />
+        <result property="statusCd"  column="STATUS_CD" />
+        <result property="createDate"  column="CREATE_DATE" />
+        <result property="updateDate"  column="UPDATE_DATE" />
+        <result property="statusDate"  column="STATUS_DATE" />
+        <result property="createStaff"  column="CREATE_STAFF" />
+        <result property="tenantCode"  column="TENANT_CODE" />
+        <result property="updateStaff"  column="UPDATE_STAFF" />
+        <result property="remark"  column="REMARK" />
+    </resultMap>
+
+    <sql id="selectHomepageDiagnosisAttrVo">
+        select HOMEPAGE_DIAGNOSIS_ATTR_ID, HOMEPAGE_DIAGNOSIS_ID, ADMISSION_NO, ATTR_ID, ATTR_VALUE_ID, ATTR_VALUE, ATTR_VALUE_NAME, ATTR_DESC, STATUS_CD, CREATE_DATE, UPDATE_DATE, STATUS_DATE, CREATE_STAFF, TENANT_CODE, UPDATE_STAFF, REMARK from homepage_diagnosis_attr
+    </sql>
+
+    <select id="selectHomepageDiagnosisAttrList" parameterType="HomepageDiagnosisAttr" resultMap="HomepageDiagnosisAttrResult">
+        <include refid="selectHomepageDiagnosisAttrVo"/>
+        <where>  
+            <if test="homepageDiagnosisId != null "> and HOMEPAGE_DIAGNOSIS_ID = #{homepageDiagnosisId}</if>
+            <if test="admissionNo != null  and admissionNo != ''"> and ADMISSION_NO = #{admissionNo}</if>
+            <if test="attrId != null "> and ATTR_ID = #{attrId}</if>
+            <if test="attrValueId != null "> and ATTR_VALUE_ID = #{attrValueId}</if>
+            <if test="attrValue != null  and attrValue != ''"> and ATTR_VALUE = #{attrValue}</if>
+            <if test="attrValueName != null  and attrValueName != ''"> and ATTR_VALUE_NAME like concat('%', #{attrValueName}, '%')</if>
+            <if test="attrDesc != null  and attrDesc != ''"> and ATTR_DESC = #{attrDesc}</if>
+            <if test="statusCd != null  and statusCd != ''"> and STATUS_CD = #{statusCd}</if>
+            <if test="createDate != null "> and CREATE_DATE = #{createDate}</if>
+            <if test="updateDate != null "> and UPDATE_DATE = #{updateDate}</if>
+            <if test="statusDate != null "> and STATUS_DATE = #{statusDate}</if>
+            <if test="createStaff != null  and createStaff != ''"> and CREATE_STAFF = #{createStaff}</if>
+            <if test="tenantCode != null "> and TENANT_CODE = #{tenantCode}</if>
+            <if test="updateStaff != null  and updateStaff != ''"> and UPDATE_STAFF = #{updateStaff}</if>
+            <if test="remark != null  and remark != ''"> and REMARK = #{remark}</if>
+        </where>
+    </select>
+    
+    <select id="selectHomepageDiagnosisAttrByHomepageDiagnosisAttrId" parameterType="Long" resultMap="HomepageDiagnosisAttrResult">
+        <include refid="selectHomepageDiagnosisAttrVo"/>
+        where HOMEPAGE_DIAGNOSIS_ATTR_ID = #{homepageDiagnosisAttrId}
+    </select>
+        
+    <insert id="insertHomepageDiagnosisAttr" parameterType="HomepageDiagnosisAttr" useGeneratedKeys="true" keyProperty="homepageDiagnosisAttrId">
+        insert into homepage_diagnosis_attr
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="homepageDiagnosisId != null">HOMEPAGE_DIAGNOSIS_ID,</if>
+            <if test="admissionNo != null">ADMISSION_NO,</if>
+            <if test="attrId != null">ATTR_ID,</if>
+            <if test="attrValueId != null">ATTR_VALUE_ID,</if>
+            <if test="attrValue != null">ATTR_VALUE,</if>
+            <if test="attrValueName != null">ATTR_VALUE_NAME,</if>
+            <if test="attrDesc != null">ATTR_DESC,</if>
+            <if test="statusCd != null and statusCd != ''">STATUS_CD,</if>
+            <if test="createDate != null">CREATE_DATE,</if>
+            <if test="updateDate != null">UPDATE_DATE,</if>
+            <if test="statusDate != null">STATUS_DATE,</if>
+            <if test="createStaff != null">CREATE_STAFF,</if>
+            <if test="tenantCode != null">TENANT_CODE,</if>
+            <if test="updateStaff != null">UPDATE_STAFF,</if>
+            <if test="remark != null">REMARK,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="homepageDiagnosisId != null">#{homepageDiagnosisId},</if>
+            <if test="admissionNo != null">#{admissionNo},</if>
+            <if test="attrId != null">#{attrId},</if>
+            <if test="attrValueId != null">#{attrValueId},</if>
+            <if test="attrValue != null">#{attrValue},</if>
+            <if test="attrValueName != null">#{attrValueName},</if>
+            <if test="attrDesc != null">#{attrDesc},</if>
+            <if test="statusCd != null and statusCd != ''">#{statusCd},</if>
+            <if test="createDate != null">#{createDate},</if>
+            <if test="updateDate != null">#{updateDate},</if>
+            <if test="statusDate != null">#{statusDate},</if>
+            <if test="createStaff != null">#{createStaff},</if>
+            <if test="tenantCode != null">#{tenantCode},</if>
+            <if test="updateStaff != null">#{updateStaff},</if>
+            <if test="remark != null">#{remark},</if>
+         </trim>
+    </insert>
+
+    <update id="updateHomepageDiagnosisAttr" parameterType="HomepageDiagnosisAttr">
+        update homepage_diagnosis_attr
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="homepageDiagnosisId != null">HOMEPAGE_DIAGNOSIS_ID = #{homepageDiagnosisId},</if>
+            <if test="admissionNo != null">ADMISSION_NO = #{admissionNo},</if>
+            <if test="attrId != null">ATTR_ID = #{attrId},</if>
+            <if test="attrValueId != null">ATTR_VALUE_ID = #{attrValueId},</if>
+            <if test="attrValue != null">ATTR_VALUE = #{attrValue},</if>
+            <if test="attrValueName != null">ATTR_VALUE_NAME = #{attrValueName},</if>
+            <if test="attrDesc != null">ATTR_DESC = #{attrDesc},</if>
+            <if test="statusCd != null and statusCd != ''">STATUS_CD = #{statusCd},</if>
+            <if test="createDate != null">CREATE_DATE = #{createDate},</if>
+            <if test="updateDate != null">UPDATE_DATE = #{updateDate},</if>
+            <if test="statusDate != null">STATUS_DATE = #{statusDate},</if>
+            <if test="createStaff != null">CREATE_STAFF = #{createStaff},</if>
+            <if test="tenantCode != null">TENANT_CODE = #{tenantCode},</if>
+            <if test="updateStaff != null">UPDATE_STAFF = #{updateStaff},</if>
+            <if test="remark != null">REMARK = #{remark},</if>
+        </trim>
+        where HOMEPAGE_DIAGNOSIS_ATTR_ID = #{homepageDiagnosisAttrId}
+    </update>
+
+    <delete id="deleteHomepageDiagnosisAttrByHomepageDiagnosisAttrId" parameterType="Long">
+        delete from homepage_diagnosis_attr where HOMEPAGE_DIAGNOSIS_ATTR_ID = #{homepageDiagnosisAttrId}
+    </delete>
+
+    <delete id="deleteHomepageDiagnosisAttrByHomepageDiagnosisAttrIds" parameterType="String">
+        delete from homepage_diagnosis_attr where HOMEPAGE_DIAGNOSIS_ATTR_ID in 
+        <foreach item="homepageDiagnosisAttrId" collection="array" open="(" separator="," close=")">
+            #{homepageDiagnosisAttrId}
+        </foreach>
+    </delete>
+
+</mapper>

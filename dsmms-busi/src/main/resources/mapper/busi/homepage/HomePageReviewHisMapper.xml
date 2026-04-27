@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.org.dsmms.busi.homepage.mapper.HomePageReviewHisMapper">
+    
+    <resultMap type="HomePageReviewHis" id="HomePageReviewHisResult">
+        <result property="homePageReviewHisId"  column="HOME_PAGE_REVIEW_HIS_ID" />
+        <result property="homePageReviewId"  column="HOME_PAGE_REVIEW_ID" />
+        <result property="medicalHomePageId"  column="MEDICAL_HOME_PAGE_ID" />
+        <result property="admissionNo"  column="ADMISSION_NO" />
+        <result property="medicalRecordId"  column="MEDICAL_RECORD_ID" />
+        <result property="reviewCode"  column="REVIEW_CODE" />
+        <result property="reviewName"  column="REVIEW_NAME" />
+        <result property="reviewReason"  column="REVIEW_REASON" />
+        <result property="reviewStatus"  column="REVIEW_STATUS" />
+        <result property="reviewChangeNum"  column="REVIEW_CHANGE_NUM" />
+        <result property="flowCode"  column="FLOW_CODE" />
+        <result property="flowLink"  column="FLOW_LINK" />
+        <result property="flowApproveStaff"  column="FLOW_APPROVE_STAFF" />
+        <result property="flowApplyStaff"  column="FLOW_APPLY_STAFF" />
+        <result property="statusCd"  column="STATUS_CD" />
+        <result property="updateDate"  column="UPDATE_DATE" />
+        <result property="createDate"  column="CREATE_DATE" />
+        <result property="createStaff"  column="CREATE_STAFF" />
+        <result property="updateStaff"  column="UPDATE_STAFF" />
+        <result property="dumpDate"  column="DUMP_DATE" />
+        <result property="dumpStaff"  column="DUMP_STAFF" />
+    </resultMap>
+
+    <sql id="selectHomePageReviewHisVo">
+        select HOME_PAGE_REVIEW_HIS_ID, HOME_PAGE_REVIEW_ID, MEDICAL_HOME_PAGE_ID, ADMISSION_NO, MEDICAL_RECORD_ID, REVIEW_CODE, REVIEW_NAME, REVIEW_REASON, REVIEW_STATUS, REVIEW_CHANGE_NUM, FLOW_CODE, FLOW_LINK, FLOW_APPROVE_STAFF, FLOW_APPLY_STAFF, STATUS_CD, UPDATE_DATE, CREATE_DATE, CREATE_STAFF, UPDATE_STAFF, DUMP_DATE, DUMP_STAFF from home_page_review_his
+    </sql>
+
+    <select id="selectHomePageReviewHisList" parameterType="HomePageReviewHis" resultMap="HomePageReviewHisResult">
+        <include refid="selectHomePageReviewHisVo"/>
+        <where>  
+            <if test="homePageReviewId != null "> and HOME_PAGE_REVIEW_ID = #{homePageReviewId}</if>
+            <if test="medicalHomePageId != null "> and MEDICAL_HOME_PAGE_ID = #{medicalHomePageId}</if>
+            <if test="admissionNo != null  and admissionNo != ''"> and ADMISSION_NO = #{admissionNo}</if>
+            <if test="medicalRecordId != null  and medicalRecordId != ''"> and MEDICAL_RECORD_ID = #{medicalRecordId}</if>
+            <if test="reviewCode != null  and reviewCode != ''"> and REVIEW_CODE = #{reviewCode}</if>
+            <if test="reviewName != null  and reviewName != ''"> and REVIEW_NAME like concat('%', #{reviewName}, '%')</if>
+            <if test="reviewReason != null  and reviewReason != ''"> and REVIEW_REASON = #{reviewReason}</if>
+            <if test="reviewStatus != null  and reviewStatus != ''"> and REVIEW_STATUS = #{reviewStatus}</if>
+            <if test="reviewChangeNum != null  and reviewChangeNum != ''"> and REVIEW_CHANGE_NUM = #{reviewChangeNum}</if>
+            <if test="flowCode != null  and flowCode != ''"> and FLOW_CODE = #{flowCode}</if>
+            <if test="flowLink != null  and flowLink != ''"> and FLOW_LINK = #{flowLink}</if>
+            <if test="flowApproveStaff != null  and flowApproveStaff != ''"> and FLOW_APPROVE_STAFF = #{flowApproveStaff}</if>
+            <if test="flowApplyStaff != null  and flowApplyStaff != ''"> and FLOW_APPLY_STAFF = #{flowApplyStaff}</if>
+            <if test="statusCd != null  and statusCd != ''"> and STATUS_CD = #{statusCd}</if>
+            <if test="updateDate != null "> and UPDATE_DATE = #{updateDate}</if>
+            <if test="createDate != null "> and CREATE_DATE = #{createDate}</if>
+            <if test="createStaff != null  and createStaff != ''"> and CREATE_STAFF = #{createStaff}</if>
+            <if test="updateStaff != null  and updateStaff != ''"> and UPDATE_STAFF = #{updateStaff}</if>
+            <if test="dumpDate != null "> and DUMP_DATE = #{dumpDate}</if>
+            <if test="dumpStaff != null  and dumpStaff != ''"> and DUMP_STAFF = #{dumpStaff}</if>
+        </where>
+    </select>
+    
+    <select id="selectHomePageReviewHisByHomePageReviewHisId" parameterType="Long" resultMap="HomePageReviewHisResult">
+        <include refid="selectHomePageReviewHisVo"/>
+        where HOME_PAGE_REVIEW_HIS_ID = #{homePageReviewHisId}
+    </select>
+        
+    <insert id="insertHomePageReviewHis" parameterType="HomePageReviewHis" useGeneratedKeys="true" keyProperty="homePageReviewHisId">
+        insert into home_page_review_his
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="homePageReviewId != null">HOME_PAGE_REVIEW_ID,</if>
+            <if test="medicalHomePageId != null">MEDICAL_HOME_PAGE_ID,</if>
+            <if test="admissionNo != null">ADMISSION_NO,</if>
+            <if test="medicalRecordId != null">MEDICAL_RECORD_ID,</if>
+            <if test="reviewCode != null">REVIEW_CODE,</if>
+            <if test="reviewName != null">REVIEW_NAME,</if>
+            <if test="reviewReason != null">REVIEW_REASON,</if>
+            <if test="reviewStatus != null">REVIEW_STATUS,</if>
+            <if test="reviewChangeNum != null">REVIEW_CHANGE_NUM,</if>
+            <if test="flowCode != null">FLOW_CODE,</if>
+            <if test="flowLink != null">FLOW_LINK,</if>
+            <if test="flowApproveStaff != null">FLOW_APPROVE_STAFF,</if>
+            <if test="flowApplyStaff != null">FLOW_APPLY_STAFF,</if>
+            <if test="statusCd != null">STATUS_CD,</if>
+            <if test="updateDate != null">UPDATE_DATE,</if>
+            <if test="createDate != null">CREATE_DATE,</if>
+            <if test="createStaff != null">CREATE_STAFF,</if>
+            <if test="updateStaff != null">UPDATE_STAFF,</if>
+            <if test="dumpDate != null">DUMP_DATE,</if>
+            <if test="dumpStaff != null">DUMP_STAFF,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="homePageReviewId != null">#{homePageReviewId},</if>
+            <if test="medicalHomePageId != null">#{medicalHomePageId},</if>
+            <if test="admissionNo != null">#{admissionNo},</if>
+            <if test="medicalRecordId != null">#{medicalRecordId},</if>
+            <if test="reviewCode != null">#{reviewCode},</if>
+            <if test="reviewName != null">#{reviewName},</if>
+            <if test="reviewReason != null">#{reviewReason},</if>
+            <if test="reviewStatus != null">#{reviewStatus},</if>
+            <if test="reviewChangeNum != null">#{reviewChangeNum},</if>
+            <if test="flowCode != null">#{flowCode},</if>
+            <if test="flowLink != null">#{flowLink},</if>
+            <if test="flowApproveStaff != null">#{flowApproveStaff},</if>
+            <if test="flowApplyStaff != null">#{flowApplyStaff},</if>
+            <if test="statusCd != null">#{statusCd},</if>
+            <if test="updateDate != null">#{updateDate},</if>
+            <if test="createDate != null">#{createDate},</if>
+            <if test="createStaff != null">#{createStaff},</if>
+            <if test="updateStaff != null">#{updateStaff},</if>
+            <if test="dumpDate != null">#{dumpDate},</if>
+            <if test="dumpStaff != null">#{dumpStaff},</if>
+         </trim>
+    </insert>
+
+    <update id="updateHomePageReviewHis" parameterType="HomePageReviewHis">
+        update home_page_review_his
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="homePageReviewId != null">HOME_PAGE_REVIEW_ID = #{homePageReviewId},</if>
+            <if test="medicalHomePageId != null">MEDICAL_HOME_PAGE_ID = #{medicalHomePageId},</if>
+            <if test="admissionNo != null">ADMISSION_NO = #{admissionNo},</if>
+            <if test="medicalRecordId != null">MEDICAL_RECORD_ID = #{medicalRecordId},</if>
+            <if test="reviewCode != null">REVIEW_CODE = #{reviewCode},</if>
+            <if test="reviewName != null">REVIEW_NAME = #{reviewName},</if>
+            <if test="reviewReason != null">REVIEW_REASON = #{reviewReason},</if>
+            <if test="reviewStatus != null">REVIEW_STATUS = #{reviewStatus},</if>
+            <if test="reviewChangeNum != null">REVIEW_CHANGE_NUM = #{reviewChangeNum},</if>
+            <if test="flowCode != null">FLOW_CODE = #{flowCode},</if>
+            <if test="flowLink != null">FLOW_LINK = #{flowLink},</if>
+            <if test="flowApproveStaff != null">FLOW_APPROVE_STAFF = #{flowApproveStaff},</if>
+            <if test="flowApplyStaff != null">FLOW_APPLY_STAFF = #{flowApplyStaff},</if>
+            <if test="statusCd != null">STATUS_CD = #{statusCd},</if>
+            <if test="updateDate != null">UPDATE_DATE = #{updateDate},</if>
+            <if test="createDate != null">CREATE_DATE = #{createDate},</if>
+            <if test="createStaff != null">CREATE_STAFF = #{createStaff},</if>
+            <if test="updateStaff != null">UPDATE_STAFF = #{updateStaff},</if>
+            <if test="dumpDate != null">DUMP_DATE = #{dumpDate},</if>
+            <if test="dumpStaff != null">DUMP_STAFF = #{dumpStaff},</if>
+        </trim>
+        where HOME_PAGE_REVIEW_HIS_ID = #{homePageReviewHisId}
+    </update>
+
+    <delete id="deleteHomePageReviewHisByHomePageReviewHisId" parameterType="Long">
+        delete from home_page_review_his where HOME_PAGE_REVIEW_HIS_ID = #{homePageReviewHisId}
+    </delete>
+
+    <delete id="deleteHomePageReviewHisByHomePageReviewHisIds" parameterType="String">
+        delete from home_page_review_his where HOME_PAGE_REVIEW_HIS_ID in 
+        <foreach item="homePageReviewHisId" collection="array" open="(" separator="," close=")">
+            #{homePageReviewHisId}
+        </foreach>
+    </delete>
+
+</mapper>

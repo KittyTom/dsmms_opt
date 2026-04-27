@@ -1,0 +1,242 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.org.dsmms.busi.settl.mapper.ClFeeDetailMapper">
+    
+    <resultMap type="ClFeeDetail" id="ClFeeDetailResult">
+        <result property="clFeeDetailId"  column="CL_FEE_DETAIL_ID" />
+        <result property="patientId"  column="PATIENT_ID" />
+        <result property="visitSn"  column="VISIT_SN" />
+        <result property="visitType"  column="VISIT_TYPE" />
+        <result property="visitCardNo"  column="VISIT_CARD_NO" />
+        <result property="outpatientNo"  column="OUTPATIENT_NO" />
+        <result property="visitTimes"  column="VISIT_TIMES" />
+        <result property="expenseSn"  column="EXPENSE_SN" />
+        <result property="receiptNo"  column="RECEIPT_NO" />
+        <result property="orderSn"  column="ORDER_SN" />
+        <result property="expenseDatetime"  column="EXPENSE_DATETIME" />
+        <result property="transactionTypeCode"  column="TRANSACTION_TYPE_CODE" />
+        <result property="transactionTypeName"  column="TRANSACTION_TYPE_NAME" />
+        <result property="itemTypeCode"  column="ITEM_TYPE_CODE" />
+        <result property="itemTypeName"  column="ITEM_TYPE_NAME" />
+        <result property="itemCode"  column="ITEM_CODE" />
+        <result property="itemName"  column="ITEM_NAME" />
+        <result property="itemUnit"  column="ITEM_UNIT" />
+        <result property="itemUnitPrice"  column="ITEM_UNIT_PRICE" />
+        <result property="itemAmount"  column="ITEM_AMOUNT" />
+        <result property="itemTotalPrice"  column="ITEM_TOTAL_PRICE" />
+        <result property="extendData1"  column="EXTEND_DATA1" />
+        <result property="extendData2"  column="EXTEND_DATA2" />
+        <result property="statusCd"  column="STATUS_CD" />
+        <result property="standardTransactionTypeName"  column="STANDARD_TRANSACTION_TYPE_NAME" />
+        <result property="standardItemTypeName"  column="STANDARD_ITEM_TYPE_NAME" />
+        <result property="standardItemName"  column="STANDARD_ITEM_NAME" />
+        <result property="standardItemUnit"  column="STANDARD_ITEM_UNIT" />
+        <result property="standardVisitType"  column="STANDARD_VISIT_TYPE" />
+        <result property="jsonTransactionTypeName"  column="JSON_TRANSACTION_TYPE_NAME" />
+        <result property="jsonItemTypeName"  column="JSON_ITEM_TYPE_NAME" />
+        <result property="jsonItemName"  column="JSON_ITEM_NAME" />
+        <result property="jsonItemUnit"  column="JSON_ITEM_UNIT" />
+        <result property="jsonVisitType"  column="JSON_VISIT_TYPE" />
+        <result property="yyId"  column="YY_ID" />
+        <result property="updateTime"  column="UPDATE_TIME" />
+        <result property="createTime"  column="CREATE_TIME" />
+        <result property="createStaff"  column="CREATE_STAFF" />
+        <result property="updateStaff"  column="UPDATE_STAFF" />
+    </resultMap>
+
+    <sql id="selectClFeeDetailVo">
+        select CL_FEE_DETAIL_ID, PATIENT_ID, VISIT_SN, VISIT_TYPE, VISIT_CARD_NO, OUTPATIENT_NO, VISIT_TIMES, EXPENSE_SN, RECEIPT_NO, ORDER_SN, EXPENSE_DATETIME, TRANSACTION_TYPE_CODE, TRANSACTION_TYPE_NAME, ITEM_TYPE_CODE, ITEM_TYPE_NAME, ITEM_CODE, ITEM_NAME, ITEM_UNIT, ITEM_UNIT_PRICE, ITEM_AMOUNT, ITEM_TOTAL_PRICE, EXTEND_DATA1, EXTEND_DATA2, STATUS_CD, STANDARD_TRANSACTION_TYPE_NAME, STANDARD_ITEM_TYPE_NAME, STANDARD_ITEM_NAME, STANDARD_ITEM_UNIT, STANDARD_VISIT_TYPE, JSON_TRANSACTION_TYPE_NAME, JSON_ITEM_TYPE_NAME, JSON_ITEM_NAME, JSON_ITEM_UNIT, JSON_VISIT_TYPE, YY_ID, UPDATE_TIME, CREATE_TIME, CREATE_STAFF, UPDATE_STAFF from cl_fee_detail
+    </sql>
+
+    <select id="selectClFeeDetailList" parameterType="ClFeeDetail" resultMap="ClFeeDetailResult">
+        <include refid="selectClFeeDetailVo"/>
+        <where>  
+            <if test="patientId != null  and patientId != ''"> and PATIENT_ID = #{patientId}</if>
+            <if test="visitSn != null  and visitSn != ''"> and VISIT_SN = #{visitSn}</if>
+            <if test="visitType != null  and visitType != ''"> and VISIT_TYPE = #{visitType}</if>
+            <if test="visitCardNo != null  and visitCardNo != ''"> and VISIT_CARD_NO = #{visitCardNo}</if>
+            <if test="outpatientNo != null  and outpatientNo != ''"> and OUTPATIENT_NO = #{outpatientNo}</if>
+            <if test="visitTimes != null "> and VISIT_TIMES = #{visitTimes}</if>
+            <if test="expenseSn != null  and expenseSn != ''"> and EXPENSE_SN = #{expenseSn}</if>
+            <if test="receiptNo != null  and receiptNo != ''"> and RECEIPT_NO = #{receiptNo}</if>
+            <if test="orderSn != null  and orderSn != ''"> and ORDER_SN = #{orderSn}</if>
+            <if test="expenseDatetime != null "> and EXPENSE_DATETIME = #{expenseDatetime}</if>
+            <if test="transactionTypeCode != null  and transactionTypeCode != ''"> and TRANSACTION_TYPE_CODE = #{transactionTypeCode}</if>
+            <if test="transactionTypeName != null  and transactionTypeName != ''"> and TRANSACTION_TYPE_NAME like concat('%', #{transactionTypeName}, '%')</if>
+            <if test="itemTypeCode != null  and itemTypeCode != ''"> and ITEM_TYPE_CODE = #{itemTypeCode}</if>
+            <if test="itemTypeName != null  and itemTypeName != ''"> and ITEM_TYPE_NAME like concat('%', #{itemTypeName}, '%')</if>
+            <if test="itemCode != null  and itemCode != ''"> and ITEM_CODE = #{itemCode}</if>
+            <if test="itemName != null  and itemName != ''"> and ITEM_NAME like concat('%', #{itemName}, '%')</if>
+            <if test="itemUnit != null  and itemUnit != ''"> and ITEM_UNIT = #{itemUnit}</if>
+            <if test="itemUnitPrice != null "> and ITEM_UNIT_PRICE = #{itemUnitPrice}</if>
+            <if test="itemAmount != null "> and ITEM_AMOUNT = #{itemAmount}</if>
+            <if test="itemTotalPrice != null "> and ITEM_TOTAL_PRICE = #{itemTotalPrice}</if>
+            <if test="extendData1 != null  and extendData1 != ''"> and EXTEND_DATA1 = #{extendData1}</if>
+            <if test="extendData2 != null  and extendData2 != ''"> and EXTEND_DATA2 = #{extendData2}</if>
+            <if test="statusCd != null "> and STATUS_CD = #{statusCd}</if>
+            <if test="standardTransactionTypeName != null  and standardTransactionTypeName != ''"> and STANDARD_TRANSACTION_TYPE_NAME like concat('%', #{standardTransactionTypeName}, '%')</if>
+            <if test="standardItemTypeName != null  and standardItemTypeName != ''"> and STANDARD_ITEM_TYPE_NAME like concat('%', #{standardItemTypeName}, '%')</if>
+            <if test="standardItemName != null  and standardItemName != ''"> and STANDARD_ITEM_NAME like concat('%', #{standardItemName}, '%')</if>
+            <if test="standardItemUnit != null  and standardItemUnit != ''"> and STANDARD_ITEM_UNIT = #{standardItemUnit}</if>
+            <if test="standardVisitType != null  and standardVisitType != ''"> and STANDARD_VISIT_TYPE = #{standardVisitType}</if>
+            <if test="jsonTransactionTypeName != null  and jsonTransactionTypeName != ''"> and JSON_TRANSACTION_TYPE_NAME like concat('%', #{jsonTransactionTypeName}, '%')</if>
+            <if test="jsonItemTypeName != null  and jsonItemTypeName != ''"> and JSON_ITEM_TYPE_NAME like concat('%', #{jsonItemTypeName}, '%')</if>
+            <if test="jsonItemName != null  and jsonItemName != ''"> and JSON_ITEM_NAME like concat('%', #{jsonItemName}, '%')</if>
+            <if test="jsonItemUnit != null  and jsonItemUnit != ''"> and JSON_ITEM_UNIT = #{jsonItemUnit}</if>
+            <if test="jsonVisitType != null  and jsonVisitType != ''"> and JSON_VISIT_TYPE = #{jsonVisitType}</if>
+            <if test="yyId != null  and yyId != ''"> and YY_ID = #{yyId}</if>
+            <if test="updateTime != null "> and UPDATE_TIME = #{updateTime}</if>
+            <if test="createTime != null "> and CREATE_TIME = #{createTime}</if>
+            <if test="createStaff != null "> and CREATE_STAFF = #{createStaff}</if>
+            <if test="updateStaff != null "> and UPDATE_STAFF = #{updateStaff}</if>
+        </where>
+    </select>
+    
+    <select id="selectClFeeDetailByClFeeDetailId" parameterType="Long" resultMap="ClFeeDetailResult">
+        <include refid="selectClFeeDetailVo"/>
+        where CL_FEE_DETAIL_ID = #{clFeeDetailId}
+    </select>
+        
+    <insert id="insertClFeeDetail" parameterType="ClFeeDetail">
+        insert into cl_fee_detail
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="clFeeDetailId != null">CL_FEE_DETAIL_ID,</if>
+            <if test="patientId != null">PATIENT_ID,</if>
+            <if test="visitSn != null">VISIT_SN,</if>
+            <if test="visitType != null">VISIT_TYPE,</if>
+            <if test="visitCardNo != null">VISIT_CARD_NO,</if>
+            <if test="outpatientNo != null">OUTPATIENT_NO,</if>
+            <if test="visitTimes != null">VISIT_TIMES,</if>
+            <if test="expenseSn != null">EXPENSE_SN,</if>
+            <if test="receiptNo != null">RECEIPT_NO,</if>
+            <if test="orderSn != null">ORDER_SN,</if>
+            <if test="expenseDatetime != null">EXPENSE_DATETIME,</if>
+            <if test="transactionTypeCode != null">TRANSACTION_TYPE_CODE,</if>
+            <if test="transactionTypeName != null">TRANSACTION_TYPE_NAME,</if>
+            <if test="itemTypeCode != null">ITEM_TYPE_CODE,</if>
+            <if test="itemTypeName != null">ITEM_TYPE_NAME,</if>
+            <if test="itemCode != null">ITEM_CODE,</if>
+            <if test="itemName != null">ITEM_NAME,</if>
+            <if test="itemUnit != null">ITEM_UNIT,</if>
+            <if test="itemUnitPrice != null">ITEM_UNIT_PRICE,</if>
+            <if test="itemAmount != null">ITEM_AMOUNT,</if>
+            <if test="itemTotalPrice != null">ITEM_TOTAL_PRICE,</if>
+            <if test="extendData1 != null">EXTEND_DATA1,</if>
+            <if test="extendData2 != null">EXTEND_DATA2,</if>
+            <if test="statusCd != null">STATUS_CD,</if>
+            <if test="standardTransactionTypeName != null">STANDARD_TRANSACTION_TYPE_NAME,</if>
+            <if test="standardItemTypeName != null">STANDARD_ITEM_TYPE_NAME,</if>
+            <if test="standardItemName != null">STANDARD_ITEM_NAME,</if>
+            <if test="standardItemUnit != null">STANDARD_ITEM_UNIT,</if>
+            <if test="standardVisitType != null">STANDARD_VISIT_TYPE,</if>
+            <if test="jsonTransactionTypeName != null">JSON_TRANSACTION_TYPE_NAME,</if>
+            <if test="jsonItemTypeName != null">JSON_ITEM_TYPE_NAME,</if>
+            <if test="jsonItemName != null">JSON_ITEM_NAME,</if>
+            <if test="jsonItemUnit != null">JSON_ITEM_UNIT,</if>
+            <if test="jsonVisitType != null">JSON_VISIT_TYPE,</if>
+            <if test="yyId != null">YY_ID,</if>
+            <if test="updateTime != null">UPDATE_TIME,</if>
+            <if test="createTime != null">CREATE_TIME,</if>
+            <if test="createStaff != null">CREATE_STAFF,</if>
+            <if test="updateStaff != null">UPDATE_STAFF,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="clFeeDetailId != null">#{clFeeDetailId},</if>
+            <if test="patientId != null">#{patientId},</if>
+            <if test="visitSn != null">#{visitSn},</if>
+            <if test="visitType != null">#{visitType},</if>
+            <if test="visitCardNo != null">#{visitCardNo},</if>
+            <if test="outpatientNo != null">#{outpatientNo},</if>
+            <if test="visitTimes != null">#{visitTimes},</if>
+            <if test="expenseSn != null">#{expenseSn},</if>
+            <if test="receiptNo != null">#{receiptNo},</if>
+            <if test="orderSn != null">#{orderSn},</if>
+            <if test="expenseDatetime != null">#{expenseDatetime},</if>
+            <if test="transactionTypeCode != null">#{transactionTypeCode},</if>
+            <if test="transactionTypeName != null">#{transactionTypeName},</if>
+            <if test="itemTypeCode != null">#{itemTypeCode},</if>
+            <if test="itemTypeName != null">#{itemTypeName},</if>
+            <if test="itemCode != null">#{itemCode},</if>
+            <if test="itemName != null">#{itemName},</if>
+            <if test="itemUnit != null">#{itemUnit},</if>
+            <if test="itemUnitPrice != null">#{itemUnitPrice},</if>
+            <if test="itemAmount != null">#{itemAmount},</if>
+            <if test="itemTotalPrice != null">#{itemTotalPrice},</if>
+            <if test="extendData1 != null">#{extendData1},</if>
+            <if test="extendData2 != null">#{extendData2},</if>
+            <if test="statusCd != null">#{statusCd},</if>
+            <if test="standardTransactionTypeName != null">#{standardTransactionTypeName},</if>
+            <if test="standardItemTypeName != null">#{standardItemTypeName},</if>
+            <if test="standardItemName != null">#{standardItemName},</if>
+            <if test="standardItemUnit != null">#{standardItemUnit},</if>
+            <if test="standardVisitType != null">#{standardVisitType},</if>
+            <if test="jsonTransactionTypeName != null">#{jsonTransactionTypeName},</if>
+            <if test="jsonItemTypeName != null">#{jsonItemTypeName},</if>
+            <if test="jsonItemName != null">#{jsonItemName},</if>
+            <if test="jsonItemUnit != null">#{jsonItemUnit},</if>
+            <if test="jsonVisitType != null">#{jsonVisitType},</if>
+            <if test="yyId != null">#{yyId},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="createStaff != null">#{createStaff},</if>
+            <if test="updateStaff != null">#{updateStaff},</if>
+         </trim>
+    </insert>
+
+    <update id="updateClFeeDetail" parameterType="ClFeeDetail">
+        update cl_fee_detail
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="patientId != null">PATIENT_ID = #{patientId},</if>
+            <if test="visitSn != null">VISIT_SN = #{visitSn},</if>
+            <if test="visitType != null">VISIT_TYPE = #{visitType},</if>
+            <if test="visitCardNo != null">VISIT_CARD_NO = #{visitCardNo},</if>
+            <if test="outpatientNo != null">OUTPATIENT_NO = #{outpatientNo},</if>
+            <if test="visitTimes != null">VISIT_TIMES = #{visitTimes},</if>
+            <if test="expenseSn != null">EXPENSE_SN = #{expenseSn},</if>
+            <if test="receiptNo != null">RECEIPT_NO = #{receiptNo},</if>
+            <if test="orderSn != null">ORDER_SN = #{orderSn},</if>
+            <if test="expenseDatetime != null">EXPENSE_DATETIME = #{expenseDatetime},</if>
+            <if test="transactionTypeCode != null">TRANSACTION_TYPE_CODE = #{transactionTypeCode},</if>
+            <if test="transactionTypeName != null">TRANSACTION_TYPE_NAME = #{transactionTypeName},</if>
+            <if test="itemTypeCode != null">ITEM_TYPE_CODE = #{itemTypeCode},</if>
+            <if test="itemTypeName != null">ITEM_TYPE_NAME = #{itemTypeName},</if>
+            <if test="itemCode != null">ITEM_CODE = #{itemCode},</if>
+            <if test="itemName != null">ITEM_NAME = #{itemName},</if>
+            <if test="itemUnit != null">ITEM_UNIT = #{itemUnit},</if>
+            <if test="itemUnitPrice != null">ITEM_UNIT_PRICE = #{itemUnitPrice},</if>
+            <if test="itemAmount != null">ITEM_AMOUNT = #{itemAmount},</if>
+            <if test="itemTotalPrice != null">ITEM_TOTAL_PRICE = #{itemTotalPrice},</if>
+            <if test="extendData1 != null">EXTEND_DATA1 = #{extendData1},</if>
+            <if test="extendData2 != null">EXTEND_DATA2 = #{extendData2},</if>
+            <if test="statusCd != null">STATUS_CD = #{statusCd},</if>
+            <if test="standardTransactionTypeName != null">STANDARD_TRANSACTION_TYPE_NAME = #{standardTransactionTypeName},</if>
+            <if test="standardItemTypeName != null">STANDARD_ITEM_TYPE_NAME = #{standardItemTypeName},</if>
+            <if test="standardItemName != null">STANDARD_ITEM_NAME = #{standardItemName},</if>
+            <if test="standardItemUnit != null">STANDARD_ITEM_UNIT = #{standardItemUnit},</if>
+            <if test="standardVisitType != null">STANDARD_VISIT_TYPE = #{standardVisitType},</if>
+            <if test="jsonTransactionTypeName != null">JSON_TRANSACTION_TYPE_NAME = #{jsonTransactionTypeName},</if>
+            <if test="jsonItemTypeName != null">JSON_ITEM_TYPE_NAME = #{jsonItemTypeName},</if>
+            <if test="jsonItemName != null">JSON_ITEM_NAME = #{jsonItemName},</if>
+            <if test="jsonItemUnit != null">JSON_ITEM_UNIT = #{jsonItemUnit},</if>
+            <if test="jsonVisitType != null">JSON_VISIT_TYPE = #{jsonVisitType},</if>
+            <if test="yyId != null">YY_ID = #{yyId},</if>
+            <if test="updateTime != null">UPDATE_TIME = #{updateTime},</if>
+            <if test="createTime != null">CREATE_TIME = #{createTime},</if>
+            <if test="createStaff != null">CREATE_STAFF = #{createStaff},</if>
+            <if test="updateStaff != null">UPDATE_STAFF = #{updateStaff},</if>
+        </trim>
+        where CL_FEE_DETAIL_ID = #{clFeeDetailId}
+    </update>
+
+    <delete id="deleteClFeeDetailByClFeeDetailId" parameterType="Long">
+        delete from cl_fee_detail where CL_FEE_DETAIL_ID = #{clFeeDetailId}
+    </delete>
+
+    <delete id="deleteClFeeDetailByClFeeDetailIds" parameterType="String">
+        delete from cl_fee_detail where CL_FEE_DETAIL_ID in 
+        <foreach item="clFeeDetailId" collection="array" open="(" separator="," close=")">
+            #{clFeeDetailId}
+        </foreach>
+    </delete>
+
+</mapper>

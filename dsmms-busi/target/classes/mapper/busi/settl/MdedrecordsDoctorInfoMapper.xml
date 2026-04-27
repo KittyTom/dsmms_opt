@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.org.dsmms.busi.settl.mapper.MdedrecordsDoctorInfoMapper">
+    
+    <resultMap type="MdedrecordsDoctorInfo" id="MdedrecordsDoctorInfoResult">
+        <result property="mdedrecordsDoctorInfoId"  column="MDEDRECORDS_DOCTOR_INFO_ID" />
+        <result property="mdedrecordsInfoId"  column="MDEDRECORDS_INFO_ID" />
+        <result property="SORT"  column="SORT" />
+        <result property="doctorType"  column="DOCTOR_TYPE" />
+        <result property="doctorName"  column="DOCTOR_NAME" />
+        <result property="doctorCode"  column="DOCTOR_CODE" />
+        <result property="doctorId"  column="DOCTOR_ID" />
+        <result property="deptId"  column="DEPT_ID" />
+        <result property="deptCode"  column="DEPT_CODE" />
+        <result property="statusCd"  column="STATUS_CD" />
+        <result property="createDate"  column="CREATE_DATE" />
+        <result property="updateDate"  column="UPDATE_DATE" />
+        <result property="createStaff"  column="CREATE_STAFF" />
+        <result property="updateStaff"  column="UPDATE_STAFF" />
+    </resultMap>
+
+    <sql id="selectMdedrecordsDoctorInfoVo">
+        select MDEDRECORDS_DOCTOR_INFO_ID, MDEDRECORDS_INFO_ID, SORT, DOCTOR_TYPE, DOCTOR_NAME, DOCTOR_CODE, DOCTOR_ID, DEPT_ID, DEPT_CODE, STATUS_CD, CREATE_DATE, UPDATE_DATE, CREATE_STAFF, UPDATE_STAFF from mdedrecords_doctor_info
+    </sql>
+
+    <select id="selectMdedrecordsDoctorInfoList" parameterType="MdedrecordsDoctorInfo" resultMap="MdedrecordsDoctorInfoResult">
+        <include refid="selectMdedrecordsDoctorInfoVo"/>
+        <where>  
+            <if test="mdedrecordsInfoId != null "> and MDEDRECORDS_INFO_ID = #{mdedrecordsInfoId}</if>
+            <if test="SORT != null "> and SORT = #{SORT}</if>
+            <if test="doctorType != null  and doctorType != ''"> and DOCTOR_TYPE = #{doctorType}</if>
+            <if test="doctorName != null  and doctorName != ''"> and DOCTOR_NAME like concat('%', #{doctorName}, '%')</if>
+            <if test="doctorCode != null  and doctorCode != ''"> and DOCTOR_CODE = #{doctorCode}</if>
+            <if test="doctorId != null  and doctorId != ''"> and DOCTOR_ID = #{doctorId}</if>
+            <if test="deptId != null  and deptId != ''"> and DEPT_ID = #{deptId}</if>
+            <if test="deptCode != null  and deptCode != ''"> and DEPT_CODE = #{deptCode}</if>
+            <if test="statusCd != null  and statusCd != ''"> and STATUS_CD = #{statusCd}</if>
+            <if test="createDate != null "> and CREATE_DATE = #{createDate}</if>
+            <if test="updateDate != null "> and UPDATE_DATE = #{updateDate}</if>
+            <if test="createStaff != null "> and CREATE_STAFF = #{createStaff}</if>
+            <if test="updateStaff != null "> and UPDATE_STAFF = #{updateStaff}</if>
+        </where>
+    </select>
+    
+    <select id="selectMdedrecordsDoctorInfoByMdedrecordsDoctorInfoId" parameterType="Long" resultMap="MdedrecordsDoctorInfoResult">
+        <include refid="selectMdedrecordsDoctorInfoVo"/>
+        where MDEDRECORDS_DOCTOR_INFO_ID = #{mdedrecordsDoctorInfoId}
+    </select>
+        
+    <insert id="insertMdedrecordsDoctorInfo" parameterType="MdedrecordsDoctorInfo">
+        insert into mdedrecords_doctor_info
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="mdedrecordsDoctorInfoId != null">MDEDRECORDS_DOCTOR_INFO_ID,</if>
+            <if test="mdedrecordsInfoId != null">MDEDRECORDS_INFO_ID,</if>
+            <if test="SORT != null">SORT,</if>
+            <if test="doctorType != null">DOCTOR_TYPE,</if>
+            <if test="doctorName != null">DOCTOR_NAME,</if>
+            <if test="doctorCode != null">DOCTOR_CODE,</if>
+            <if test="doctorId != null">DOCTOR_ID,</if>
+            <if test="deptId != null">DEPT_ID,</if>
+            <if test="deptCode != null">DEPT_CODE,</if>
+            <if test="statusCd != null">STATUS_CD,</if>
+            <if test="createDate != null">CREATE_DATE,</if>
+            <if test="updateDate != null">UPDATE_DATE,</if>
+            <if test="createStaff != null">CREATE_STAFF,</if>
+            <if test="updateStaff != null">UPDATE_STAFF,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="mdedrecordsDoctorInfoId != null">#{mdedrecordsDoctorInfoId},</if>
+            <if test="mdedrecordsInfoId != null">#{mdedrecordsInfoId},</if>
+            <if test="SORT != null">#{SORT},</if>
+            <if test="doctorType != null">#{doctorType},</if>
+            <if test="doctorName != null">#{doctorName},</if>
+            <if test="doctorCode != null">#{doctorCode},</if>
+            <if test="doctorId != null">#{doctorId},</if>
+            <if test="deptId != null">#{deptId},</if>
+            <if test="deptCode != null">#{deptCode},</if>
+            <if test="statusCd != null">#{statusCd},</if>
+            <if test="createDate != null">#{createDate},</if>
+            <if test="updateDate != null">#{updateDate},</if>
+            <if test="createStaff != null">#{createStaff},</if>
+            <if test="updateStaff != null">#{updateStaff},</if>
+         </trim>
+    </insert>
+
+    <update id="updateMdedrecordsDoctorInfo" parameterType="MdedrecordsDoctorInfo">
+        update mdedrecords_doctor_info
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="mdedrecordsInfoId != null">MDEDRECORDS_INFO_ID = #{mdedrecordsInfoId},</if>
+            <if test="SORT != null">SORT = #{SORT},</if>
+            <if test="doctorType != null">DOCTOR_TYPE = #{doctorType},</if>
+            <if test="doctorName != null">DOCTOR_NAME = #{doctorName},</if>
+            <if test="doctorCode != null">DOCTOR_CODE = #{doctorCode},</if>
+            <if test="doctorId != null">DOCTOR_ID = #{doctorId},</if>
+            <if test="deptId != null">DEPT_ID = #{deptId},</if>
+            <if test="deptCode != null">DEPT_CODE = #{deptCode},</if>
+            <if test="statusCd != null">STATUS_CD = #{statusCd},</if>
+            <if test="createDate != null">CREATE_DATE = #{createDate},</if>
+            <if test="updateDate != null">UPDATE_DATE = #{updateDate},</if>
+            <if test="createStaff != null">CREATE_STAFF = #{createStaff},</if>
+            <if test="updateStaff != null">UPDATE_STAFF = #{updateStaff},</if>
+        </trim>
+        where MDEDRECORDS_DOCTOR_INFO_ID = #{mdedrecordsDoctorInfoId}
+    </update>
+
+    <delete id="deleteMdedrecordsDoctorInfoByMdedrecordsDoctorInfoId" parameterType="Long">
+        delete from mdedrecords_doctor_info where MDEDRECORDS_DOCTOR_INFO_ID = #{mdedrecordsDoctorInfoId}
+    </delete>
+
+    <delete id="deleteMdedrecordsDoctorInfoByMdedrecordsDoctorInfoIds" parameterType="String">
+        delete from mdedrecords_doctor_info where MDEDRECORDS_DOCTOR_INFO_ID in 
+        <foreach item="mdedrecordsDoctorInfoId" collection="array" open="(" separator="," close=")">
+            #{mdedrecordsDoctorInfoId}
+        </foreach>
+    </delete>
+
+</mapper>

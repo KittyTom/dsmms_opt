@@ -1,0 +1,777 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.org.dsmms.busi.settl.mapper.VisitInfoMapper">
+    
+    <resultMap type="VisitInfo" id="VisitInfoResult">
+        <result property="visitInfoId"  column="VISIT_INFO_ID" />
+        <result property="patientId"  column="PATIENT_ID" />
+        <result property="visitSn"  column="VISIT_SN" />
+        <result property="visitType"  column="VISIT_TYPE" />
+        <result property="visitCardNo"  column="VISIT_CARD_NO" />
+        <result property="outpatientNo"  column="OUTPATIENT_NO" />
+        <result property="visitTimes"  column="VISIT_TIMES" />
+        <result property="visitDatetime"  column="VISIT_DATETIME" />
+        <result property="medicalRecordNo"  column="MEDICAL_RECORD_NO" />
+        <result property="inpatientNo"  column="INPATIENT_NO" />
+        <result property="hospitalizationTimes"  column="HOSPITALIZATION_TIMES" />
+        <result property="admissionDatetime"  column="ADMISSION_DATETIME" />
+        <result property="dischargeDatetime"  column="DISCHARGE_DATETIME" />
+        <result property="visitDoctorNo"  column="VISIT_DOCTOR_NO" />
+        <result property="NAME"  column="NAME" />
+        <result property="GENDER"  column="GENDER" />
+        <result property="patientGender"  column="PATIENT_GENDER" />
+        <result property="dateOfBirth"  column="DATE_OF_BIRTH" />
+        <result property="occupationCode"  column="OCCUPATION_CODE" />
+        <result property="occupationName"  column="OCCUPATION_NAME" />
+        <result property="NATIONALITY"  column="NATIONALITY" />
+        <result property="ETHNICITY"  column="ETHNICITY" />
+        <result property="EDUCATION"  column="EDUCATION" />
+        <result property="maritalStatus"  column="MARITAL_STATUS" />
+        <result property="newbronMark"  column="NEWBRON_MARK" />
+        <result property="certificateType"  column="CERTIFICATE_TYPE" />
+        <result property="certificateNo"  column="CERTIFICATE_NO" />
+        <result property="healthCardType"  column="HEALTH_CARD_TYPE" />
+        <result property="healthCardNo"  column="HEALTH_CARD_NO" />
+        <result property="insuranceType"  column="INSURANCE_TYPE" />
+        <result property="insuranceNo"  column="INSURANCE_NO" />
+        <result property="residenceProvince"  column="RESIDENCE_PROVINCE" />
+        <result property="residenceCity"  column="RESIDENCE_CITY" />
+        <result property="residenceCounty"  column="RESIDENCE_COUNTY" />
+        <result property="currentAddress"  column="CURRENT_ADDRESS" />
+        <result property="phoneNo"  column="PHONE_NO" />
+        <result property="phoneNo2"  column="PHONE_NO2" />
+        <result property="EMAIL"  column="EMAIL" />
+        <result property="WEIXIN"  column="WEIXIN" />
+        <result property="contactPerson1"  column="CONTACT_PERSON1" />
+        <result property="contactPhoneNo1"  column="CONTACT_PHONE_NO1" />
+        <result property="contactPerson2"  column="CONTACT_PERSON2" />
+        <result property="contactPhoneNo2"  column="CONTACT_PHONE_NO2" />
+        <result property="aboBloodType"  column="ABO_BLOOD_TYPE" />
+        <result property="rhBloodType"  column="RH_BLOOD_TYPE" />
+        <result property="hospitalId"  column="HOSPITAL_ID" />
+        <result property="hospitalName"  column="HOSPITAL_NAME" />
+        <result property="hospitalLevel"  column="HOSPITAL_LEVEL" />
+        <result property="isDischarge"  column="IS_DISCHARGE" />
+        <result property="patienIdentity"  column="PATIEN_IDENTITY" />
+        <result property="bloodTypeS"  column="BLOOD_TYPE_S" />
+        <result property="bloodTypeE"  column="BLOOD_TYPE_E" />
+        <result property="HEIGHT"  column="HEIGHT" />
+        <result property="WEIGHT"  column="WEIGHT" />
+        <result property="newbornDate"  column="NEWBORN_DATE" />
+        <result property="newbornWeight"  column="NEWBORN_WEIGHT" />
+        <result property="newbornCurrentWeight"  column="NEWBORN_CURRENT_WEIGHT" />
+        <result property="isDrugAllergy"  column="IS_DRUG_ALLERGY" />
+        <result property="allergyDrugCode"  column="ALLERGY_DRUG_CODE" />
+        <result property="allergyDrugName"  column="ALLERGY_DRUG_NAME" />
+        <result property="patientPregnant"  column="PATIENT_PREGNANT" />
+        <result property="patientLactating"  column="PATIENT_LACTATING" />
+        <result property="inBedNo"  column="IN_BED_NO" />
+        <result property="outBedNo"  column="OUT_BED_NO" />
+        <result property="imdeptCode"  column="IMDEPT_CODE" />
+        <result property="imdeptName"  column="IMDEPT_NAME" />
+        <result property="transferdeptCode"  column="TRANSFERDEPT_CODE" />
+        <result property="transferdeptName"  column="TRANSFERDEPT_NAME" />
+        <result property="deptCode"  column="DEPT_CODE" />
+        <result property="deptName"  column="DEPT_NAME" />
+        <result property="doctorGroupCode"  column="DOCTOR_GROUP_CODE" />
+        <result property="doctorGroupName"  column="DOCTOR_GROUP_NAME" />
+        <result property="doctorCode"  column="DOCTOR_CODE" />
+        <result property="doctorName"  column="DOCTOR_NAME" />
+        <result property="hospitalTime"  column="HOSPITAL_TIME" />
+        <result property="leaveHospitalType"  column="LEAVE_HOSPITAL_TYPE" />
+        <result property="isUploadDate"  column="IS_UPLOAD_DATE" />
+        <result property="admissionDiseaseId"  column="ADMISSION_DISEASE_ID" />
+        <result property="admissionDiseaseName"  column="ADMISSION_DISEASE_NAME" />
+        <result property="dischargeDiseaseId"  column="DISCHARGE_DISEASE_ID" />
+        <result property="dischargeDiseaseName"  column="DISCHARGE_DISEASE_NAME" />
+        <result property="dischargeReason"  column="DISCHARGE_REASON" />
+        <result property="TSBLBS"  column="TSBLBS" />
+        <result property="diagnosePosition1"  column="DIAGNOSE_POSITION1" />
+        <result property="diagnosePosition2"  column="DIAGNOSE_POSITION2" />
+        <result property="isPathologicalExamination"  column="IS_PATHOLOGICAL_EXAMINATION" />
+        <result property="pathologyCode"  column="PATHOLOGY_CODE" />
+        <result property="isHospitalInfected"  column="IS_HOSPITAL_INFECTED" />
+        <result property="hospitalInfectedCode"  column="HOSPITAL_INFECTED_CODE" />
+        <result property="diseaseType"  column="DISEASE_TYPE" />
+        <result property="specialDiseaseCode"  column="SPECIAL_DISEASE_CODE" />
+        <result property="dischargeOutcome"  column="DISCHARGE_OUTCOME" />
+        <result property="extendData1"  column="EXTEND_DATA1" />
+        <result property="extendData2"  column="EXTEND_DATA2" />
+        <result property="statusCd"  column="STATUS_CD" />
+        <result property="standardGender"  column="STANDARD_GENDER" />
+        <result property="standardOccupationName"  column="STANDARD_OCCUPATION_NAME" />
+        <result property="standardNationality"  column="STANDARD_NATIONALITY" />
+        <result property="standardEthnicity"  column="STANDARD_ETHNICITY" />
+        <result property="standardEducation"  column="STANDARD_EDUCATION" />
+        <result property="standardMaritalStatus"  column="STANDARD_MARITAL_STATUS" />
+        <result property="standardCertificateType"  column="STANDARD_CERTIFICATE_TYPE" />
+        <result property="standardCertificateNo"  column="STANDARD_CERTIFICATE_NO" />
+        <result property="standardHealthCardType"  column="STANDARD_HEALTH_CARD_TYPE" />
+        <result property="standardInsuranceType"  column="STANDARD_INSURANCE_TYPE" />
+        <result property="standardVisitType"  column="STANDARD_VISIT_TYPE" />
+        <result property="standardResidenceProvince"  column="STANDARD_RESIDENCE_PROVINCE" />
+        <result property="standardResidenceCity"  column="STANDARD_RESIDENCE_CITY" />
+        <result property="standardResidenceCounty"  column="STANDARD_RESIDENCE_COUNTY" />
+        <result property="standardCurrentAddress"  column="STANDARD_CURRENT_ADDRESS" />
+        <result property="standardAboBloodType"  column="STANDARD_ABO_BLOOD_TYPE" />
+        <result property="standardRhBloodType"  column="STANDARD_RH_BLOOD_TYPE" />
+        <result property="jsonGender"  column="JSON_GENDER" />
+        <result property="jsonOccupationName"  column="JSON_OCCUPATION_NAME" />
+        <result property="jsonNationality"  column="JSON_NATIONALITY" />
+        <result property="jsonEthnicity"  column="JSON_ETHNICITY" />
+        <result property="jsonEducation"  column="JSON_EDUCATION" />
+        <result property="jsonMaritalStatus"  column="JSON_MARITAL_STATUS" />
+        <result property="jsonCertificateType"  column="JSON_CERTIFICATE_TYPE" />
+        <result property="jsonCertificateNo"  column="JSON_CERTIFICATE_NO" />
+        <result property="jsonHealthCardType"  column="JSON_HEALTH_CARD_TYPE" />
+        <result property="jsonInsuranceType"  column="JSON_INSURANCE_TYPE" />
+        <result property="jsonVisitType"  column="JSON_VISIT_TYPE" />
+        <result property="jsonResidenceProvince1"  column="JSON_RESIDENCE_PROVINCE1" />
+        <result property="jsonResidenceCity1"  column="JSON_RESIDENCE_CITY1" />
+        <result property="jsonResidenceArea1"  column="JSON_RESIDENCE_AREA1" />
+        <result property="jsonResidenceDetail1"  column="JSON_RESIDENCE_DETAIL1" />
+        <result property="jsonResidenceProvince2"  column="JSON_RESIDENCE_PROVINCE2" />
+        <result property="jsonResidenceCity2"  column="JSON_RESIDENCE_CITY2" />
+        <result property="jsonResidenceArea2"  column="JSON_RESIDENCE_AREA2" />
+        <result property="jsonResidenceDetail2"  column="JSON_RESIDENCE_DETAIL2" />
+        <result property="jsonResidenceProvince3"  column="JSON_RESIDENCE_PROVINCE3" />
+        <result property="jsonResidenceCity3"  column="JSON_RESIDENCE_CITY3" />
+        <result property="jsonResidenceArea3"  column="JSON_RESIDENCE_AREA3" />
+        <result property="jsonResidenceDetail3"  column="JSON_RESIDENCE_DETAIL3" />
+        <result property="jsonCurrentAddressProvince"  column="JSON_CURRENT_ADDRESS_PROVINCE" />
+        <result property="jsonCurrentAddressCity"  column="JSON_CURRENT_ADDRESS_CITY" />
+        <result property="jsonCurrentAddressArea"  column="JSON_CURRENT_ADDRESS_AREA" />
+        <result property="jsonCurrentAddressDetail"  column="JSON_CURRENT_ADDRESS_DETAIL" />
+        <result property="jsonAboBloodType"  column="JSON_ABO_BLOOD_TYPE" />
+        <result property="jsonRhBloodType"  column="JSON_RH_BLOOD_TYPE" />
+        <result property="yyId"  column="YY_ID" />
+        <result property="updateTime"  column="UPDATE_TIME" />
+        <result property="createTime"  column="CREATE_TIME" />
+        <result property="createStaff"  column="CREATE_STAFF" />
+        <result property="updateStaff"  column="UPDATE_STAFF" />
+    </resultMap>
+
+    <sql id="selectVisitInfoVo">
+        select VISIT_INFO_ID, PATIENT_ID, VISIT_SN, VISIT_TYPE, VISIT_CARD_NO, OUTPATIENT_NO, VISIT_TIMES, VISIT_DATETIME, MEDICAL_RECORD_NO, INPATIENT_NO, HOSPITALIZATION_TIMES, ADMISSION_DATETIME, DISCHARGE_DATETIME, VISIT_DOCTOR_NO, NAME, GENDER, PATIENT_GENDER, DATE_OF_BIRTH, OCCUPATION_CODE, OCCUPATION_NAME, NATIONALITY, ETHNICITY, EDUCATION, MARITAL_STATUS, NEWBRON_MARK, CERTIFICATE_TYPE, CERTIFICATE_NO, HEALTH_CARD_TYPE, HEALTH_CARD_NO, INSURANCE_TYPE, INSURANCE_NO, RESIDENCE_PROVINCE, RESIDENCE_CITY, RESIDENCE_COUNTY, CURRENT_ADDRESS, PHONE_NO, PHONE_NO2, EMAIL, WEIXIN, CONTACT_PERSON1, CONTACT_PHONE_NO1, CONTACT_PERSON2, CONTACT_PHONE_NO2, ABO_BLOOD_TYPE, RH_BLOOD_TYPE, HOSPITAL_ID, HOSPITAL_NAME, HOSPITAL_LEVEL, IS_DISCHARGE, PATIEN_IDENTITY, BLOOD_TYPE_S, BLOOD_TYPE_E, HEIGHT, WEIGHT, NEWBORN_DATE, NEWBORN_WEIGHT, NEWBORN_CURRENT_WEIGHT, IS_DRUG_ALLERGY, ALLERGY_DRUG_CODE, ALLERGY_DRUG_NAME, PATIENT_PREGNANT, PATIENT_LACTATING, IN_BED_NO, OUT_BED_NO, IMDEPT_CODE, IMDEPT_NAME, TRANSFERDEPT_CODE, TRANSFERDEPT_NAME, DEPT_CODE, DEPT_NAME, DOCTOR_GROUP_CODE, DOCTOR_GROUP_NAME, DOCTOR_CODE, DOCTOR_NAME, HOSPITAL_TIME, LEAVE_HOSPITAL_TYPE, IS_UPLOAD_DATE, ADMISSION_DISEASE_ID, ADMISSION_DISEASE_NAME, DISCHARGE_DISEASE_ID, DISCHARGE_DISEASE_NAME, DISCHARGE_REASON, TSBLBS, DIAGNOSE_POSITION1, DIAGNOSE_POSITION2, IS_PATHOLOGICAL_EXAMINATION, PATHOLOGY_CODE, IS_HOSPITAL_INFECTED, HOSPITAL_INFECTED_CODE, DISEASE_TYPE, SPECIAL_DISEASE_CODE, DISCHARGE_OUTCOME, EXTEND_DATA1, EXTEND_DATA2, STATUS_CD, STANDARD_GENDER, STANDARD_OCCUPATION_NAME, STANDARD_NATIONALITY, STANDARD_ETHNICITY, STANDARD_EDUCATION, STANDARD_MARITAL_STATUS, STANDARD_CERTIFICATE_TYPE, STANDARD_CERTIFICATE_NO, STANDARD_HEALTH_CARD_TYPE, STANDARD_INSURANCE_TYPE, STANDARD_VISIT_TYPE, STANDARD_RESIDENCE_PROVINCE, STANDARD_RESIDENCE_CITY, STANDARD_RESIDENCE_COUNTY, STANDARD_CURRENT_ADDRESS, STANDARD_ABO_BLOOD_TYPE, STANDARD_RH_BLOOD_TYPE, JSON_GENDER, JSON_OCCUPATION_NAME, JSON_NATIONALITY, JSON_ETHNICITY, JSON_EDUCATION, JSON_MARITAL_STATUS, JSON_CERTIFICATE_TYPE, JSON_CERTIFICATE_NO, JSON_HEALTH_CARD_TYPE, JSON_INSURANCE_TYPE, JSON_VISIT_TYPE, JSON_RESIDENCE_PROVINCE1, JSON_RESIDENCE_CITY1, JSON_RESIDENCE_AREA1, JSON_RESIDENCE_DETAIL1, JSON_RESIDENCE_PROVINCE2, JSON_RESIDENCE_CITY2, JSON_RESIDENCE_AREA2, JSON_RESIDENCE_DETAIL2, JSON_RESIDENCE_PROVINCE3, JSON_RESIDENCE_CITY3, JSON_RESIDENCE_AREA3, JSON_RESIDENCE_DETAIL3, JSON_CURRENT_ADDRESS_PROVINCE, JSON_CURRENT_ADDRESS_CITY, JSON_CURRENT_ADDRESS_AREA, JSON_CURRENT_ADDRESS_DETAIL, JSON_ABO_BLOOD_TYPE, JSON_RH_BLOOD_TYPE, YY_ID, UPDATE_TIME, CREATE_TIME, CREATE_STAFF, UPDATE_STAFF from visit_info
+    </sql>
+
+    <select id="selectVisitInfoList" parameterType="VisitInfo" resultMap="VisitInfoResult">
+        <include refid="selectVisitInfoVo"/>
+        <where>  
+            <if test="patientId != null  and patientId != ''"> and PATIENT_ID = #{patientId}</if>
+            <if test="visitSn != null  and visitSn != ''"> and VISIT_SN = #{visitSn}</if>
+            <if test="visitType != null  and visitType != ''"> and VISIT_TYPE = #{visitType}</if>
+            <if test="visitCardNo != null  and visitCardNo != ''"> and VISIT_CARD_NO = #{visitCardNo}</if>
+            <if test="outpatientNo != null  and outpatientNo != ''"> and OUTPATIENT_NO = #{outpatientNo}</if>
+            <if test="visitTimes != null "> and VISIT_TIMES = #{visitTimes}</if>
+            <if test="visitDatetime != null "> and VISIT_DATETIME = #{visitDatetime}</if>
+            <if test="medicalRecordNo != null  and medicalRecordNo != ''"> and MEDICAL_RECORD_NO = #{medicalRecordNo}</if>
+            <if test="inpatientNo != null  and inpatientNo != ''"> and INPATIENT_NO = #{inpatientNo}</if>
+            <if test="hospitalizationTimes != null  and hospitalizationTimes != ''"> and HOSPITALIZATION_TIMES = #{hospitalizationTimes}</if>
+            <if test="admissionDatetime != null "> and ADMISSION_DATETIME = #{admissionDatetime}</if>
+            <if test="dischargeDatetime != null "> and DISCHARGE_DATETIME = #{dischargeDatetime}</if>
+            <if test="visitDoctorNo != null  and visitDoctorNo != ''"> and VISIT_DOCTOR_NO = #{visitDoctorNo}</if>
+            <if test="NAME != null  and NAME != ''"> and NAME like concat('%', #{NAME}, '%')</if>
+            <if test="GENDER != null  and GENDER != ''"> and GENDER = #{GENDER}</if>
+            <if test="patientGender != null  and patientGender != ''"> and PATIENT_GENDER = #{patientGender}</if>
+            <if test="dateOfBirth != null "> and DATE_OF_BIRTH = #{dateOfBirth}</if>
+            <if test="occupationCode != null  and occupationCode != ''"> and OCCUPATION_CODE = #{occupationCode}</if>
+            <if test="occupationName != null  and occupationName != ''"> and OCCUPATION_NAME like concat('%', #{occupationName}, '%')</if>
+            <if test="NATIONALITY != null  and NATIONALITY != ''"> and NATIONALITY = #{NATIONALITY}</if>
+            <if test="ETHNICITY != null  and ETHNICITY != ''"> and ETHNICITY = #{ETHNICITY}</if>
+            <if test="EDUCATION != null  and EDUCATION != ''"> and EDUCATION = #{EDUCATION}</if>
+            <if test="maritalStatus != null  and maritalStatus != ''"> and MARITAL_STATUS = #{maritalStatus}</if>
+            <if test="newbronMark != null  and newbronMark != ''"> and NEWBRON_MARK = #{newbronMark}</if>
+            <if test="certificateType != null  and certificateType != ''"> and CERTIFICATE_TYPE = #{certificateType}</if>
+            <if test="certificateNo != null  and certificateNo != ''"> and CERTIFICATE_NO = #{certificateNo}</if>
+            <if test="healthCardType != null  and healthCardType != ''"> and HEALTH_CARD_TYPE = #{healthCardType}</if>
+            <if test="healthCardNo != null  and healthCardNo != ''"> and HEALTH_CARD_NO = #{healthCardNo}</if>
+            <if test="insuranceType != null  and insuranceType != ''"> and INSURANCE_TYPE = #{insuranceType}</if>
+            <if test="insuranceNo != null  and insuranceNo != ''"> and INSURANCE_NO = #{insuranceNo}</if>
+            <if test="residenceProvince != null  and residenceProvince != ''"> and RESIDENCE_PROVINCE = #{residenceProvince}</if>
+            <if test="residenceCity != null  and residenceCity != ''"> and RESIDENCE_CITY = #{residenceCity}</if>
+            <if test="residenceCounty != null  and residenceCounty != ''"> and RESIDENCE_COUNTY = #{residenceCounty}</if>
+            <if test="currentAddress != null  and currentAddress != ''"> and CURRENT_ADDRESS = #{currentAddress}</if>
+            <if test="phoneNo != null  and phoneNo != ''"> and PHONE_NO = #{phoneNo}</if>
+            <if test="phoneNo2 != null  and phoneNo2 != ''"> and PHONE_NO2 = #{phoneNo2}</if>
+            <if test="EMAIL != null  and EMAIL != ''"> and EMAIL = #{EMAIL}</if>
+            <if test="WEIXIN != null  and WEIXIN != ''"> and WEIXIN = #{WEIXIN}</if>
+            <if test="contactPerson1 != null  and contactPerson1 != ''"> and CONTACT_PERSON1 = #{contactPerson1}</if>
+            <if test="contactPhoneNo1 != null  and contactPhoneNo1 != ''"> and CONTACT_PHONE_NO1 = #{contactPhoneNo1}</if>
+            <if test="contactPerson2 != null  and contactPerson2 != ''"> and CONTACT_PERSON2 = #{contactPerson2}</if>
+            <if test="contactPhoneNo2 != null  and contactPhoneNo2 != ''"> and CONTACT_PHONE_NO2 = #{contactPhoneNo2}</if>
+            <if test="aboBloodType != null  and aboBloodType != ''"> and ABO_BLOOD_TYPE = #{aboBloodType}</if>
+            <if test="rhBloodType != null  and rhBloodType != ''"> and RH_BLOOD_TYPE = #{rhBloodType}</if>
+            <if test="hospitalId != null  and hospitalId != ''"> and HOSPITAL_ID = #{hospitalId}</if>
+            <if test="hospitalName != null  and hospitalName != ''"> and HOSPITAL_NAME like concat('%', #{hospitalName}, '%')</if>
+            <if test="hospitalLevel != null  and hospitalLevel != ''"> and HOSPITAL_LEVEL = #{hospitalLevel}</if>
+            <if test="isDischarge != null  and isDischarge != ''"> and IS_DISCHARGE = #{isDischarge}</if>
+            <if test="patienIdentity != null  and patienIdentity != ''"> and PATIEN_IDENTITY = #{patienIdentity}</if>
+            <if test="bloodTypeS != null  and bloodTypeS != ''"> and BLOOD_TYPE_S = #{bloodTypeS}</if>
+            <if test="bloodTypeE != null  and bloodTypeE != ''"> and BLOOD_TYPE_E = #{bloodTypeE}</if>
+            <if test="HEIGHT != null  and HEIGHT != ''"> and HEIGHT = #{HEIGHT}</if>
+            <if test="WEIGHT != null  and WEIGHT != ''"> and WEIGHT = #{WEIGHT}</if>
+            <if test="newbornDate != null  and newbornDate != ''"> and NEWBORN_DATE = #{newbornDate}</if>
+            <if test="newbornWeight != null  and newbornWeight != ''"> and NEWBORN_WEIGHT = #{newbornWeight}</if>
+            <if test="newbornCurrentWeight != null  and newbornCurrentWeight != ''"> and NEWBORN_CURRENT_WEIGHT = #{newbornCurrentWeight}</if>
+            <if test="isDrugAllergy != null  and isDrugAllergy != ''"> and IS_DRUG_ALLERGY = #{isDrugAllergy}</if>
+            <if test="allergyDrugCode != null  and allergyDrugCode != ''"> and ALLERGY_DRUG_CODE = #{allergyDrugCode}</if>
+            <if test="allergyDrugName != null  and allergyDrugName != ''"> and ALLERGY_DRUG_NAME like concat('%', #{allergyDrugName}, '%')</if>
+            <if test="patientPregnant != null  and patientPregnant != ''"> and PATIENT_PREGNANT = #{patientPregnant}</if>
+            <if test="patientLactating != null  and patientLactating != ''"> and PATIENT_LACTATING = #{patientLactating}</if>
+            <if test="inBedNo != null  and inBedNo != ''"> and IN_BED_NO = #{inBedNo}</if>
+            <if test="outBedNo != null  and outBedNo != ''"> and OUT_BED_NO = #{outBedNo}</if>
+            <if test="imdeptCode != null  and imdeptCode != ''"> and IMDEPT_CODE = #{imdeptCode}</if>
+            <if test="imdeptName != null  and imdeptName != ''"> and IMDEPT_NAME like concat('%', #{imdeptName}, '%')</if>
+            <if test="transferdeptCode != null  and transferdeptCode != ''"> and TRANSFERDEPT_CODE = #{transferdeptCode}</if>
+            <if test="transferdeptName != null  and transferdeptName != ''"> and TRANSFERDEPT_NAME like concat('%', #{transferdeptName}, '%')</if>
+            <if test="deptCode != null  and deptCode != ''"> and DEPT_CODE = #{deptCode}</if>
+            <if test="deptName != null  and deptName != ''"> and DEPT_NAME like concat('%', #{deptName}, '%')</if>
+            <if test="doctorGroupCode != null  and doctorGroupCode != ''"> and DOCTOR_GROUP_CODE = #{doctorGroupCode}</if>
+            <if test="doctorGroupName != null  and doctorGroupName != ''"> and DOCTOR_GROUP_NAME like concat('%', #{doctorGroupName}, '%')</if>
+            <if test="doctorCode != null  and doctorCode != ''"> and DOCTOR_CODE = #{doctorCode}</if>
+            <if test="doctorName != null  and doctorName != ''"> and DOCTOR_NAME like concat('%', #{doctorName}, '%')</if>
+            <if test="hospitalTime != null  and hospitalTime != ''"> and HOSPITAL_TIME = #{hospitalTime}</if>
+            <if test="leaveHospitalType != null  and leaveHospitalType != ''"> and LEAVE_HOSPITAL_TYPE = #{leaveHospitalType}</if>
+            <if test="isUploadDate != null  and isUploadDate != ''"> and IS_UPLOAD_DATE = #{isUploadDate}</if>
+            <if test="admissionDiseaseId != null  and admissionDiseaseId != ''"> and ADMISSION_DISEASE_ID = #{admissionDiseaseId}</if>
+            <if test="admissionDiseaseName != null  and admissionDiseaseName != ''"> and ADMISSION_DISEASE_NAME like concat('%', #{admissionDiseaseName}, '%')</if>
+            <if test="dischargeDiseaseId != null  and dischargeDiseaseId != ''"> and DISCHARGE_DISEASE_ID = #{dischargeDiseaseId}</if>
+            <if test="dischargeDiseaseName != null  and dischargeDiseaseName != ''"> and DISCHARGE_DISEASE_NAME like concat('%', #{dischargeDiseaseName}, '%')</if>
+            <if test="dischargeReason != null  and dischargeReason != ''"> and DISCHARGE_REASON = #{dischargeReason}</if>
+            <if test="TSBLBS != null  and TSBLBS != ''"> and TSBLBS = #{TSBLBS}</if>
+            <if test="diagnosePosition1 != null  and diagnosePosition1 != ''"> and DIAGNOSE_POSITION1 = #{diagnosePosition1}</if>
+            <if test="diagnosePosition2 != null  and diagnosePosition2 != ''"> and DIAGNOSE_POSITION2 = #{diagnosePosition2}</if>
+            <if test="isPathologicalExamination != null  and isPathologicalExamination != ''"> and IS_PATHOLOGICAL_EXAMINATION = #{isPathologicalExamination}</if>
+            <if test="pathologyCode != null  and pathologyCode != ''"> and PATHOLOGY_CODE = #{pathologyCode}</if>
+            <if test="isHospitalInfected != null  and isHospitalInfected != ''"> and IS_HOSPITAL_INFECTED = #{isHospitalInfected}</if>
+            <if test="hospitalInfectedCode != null  and hospitalInfectedCode != ''"> and HOSPITAL_INFECTED_CODE = #{hospitalInfectedCode}</if>
+            <if test="diseaseType != null  and diseaseType != ''"> and DISEASE_TYPE = #{diseaseType}</if>
+            <if test="specialDiseaseCode != null  and specialDiseaseCode != ''"> and SPECIAL_DISEASE_CODE = #{specialDiseaseCode}</if>
+            <if test="dischargeOutcome != null  and dischargeOutcome != ''"> and DISCHARGE_OUTCOME = #{dischargeOutcome}</if>
+            <if test="extendData1 != null  and extendData1 != ''"> and EXTEND_DATA1 = #{extendData1}</if>
+            <if test="extendData2 != null  and extendData2 != ''"> and EXTEND_DATA2 = #{extendData2}</if>
+            <if test="statusCd != null  and statusCd != ''"> and STATUS_CD = #{statusCd}</if>
+            <if test="standardGender != null  and standardGender != ''"> and STANDARD_GENDER = #{standardGender}</if>
+            <if test="standardOccupationName != null  and standardOccupationName != ''"> and STANDARD_OCCUPATION_NAME like concat('%', #{standardOccupationName}, '%')</if>
+            <if test="standardNationality != null  and standardNationality != ''"> and STANDARD_NATIONALITY = #{standardNationality}</if>
+            <if test="standardEthnicity != null  and standardEthnicity != ''"> and STANDARD_ETHNICITY = #{standardEthnicity}</if>
+            <if test="standardEducation != null  and standardEducation != ''"> and STANDARD_EDUCATION = #{standardEducation}</if>
+            <if test="standardMaritalStatus != null  and standardMaritalStatus != ''"> and STANDARD_MARITAL_STATUS = #{standardMaritalStatus}</if>
+            <if test="standardCertificateType != null  and standardCertificateType != ''"> and STANDARD_CERTIFICATE_TYPE = #{standardCertificateType}</if>
+            <if test="standardCertificateNo != null  and standardCertificateNo != ''"> and STANDARD_CERTIFICATE_NO = #{standardCertificateNo}</if>
+            <if test="standardHealthCardType != null  and standardHealthCardType != ''"> and STANDARD_HEALTH_CARD_TYPE = #{standardHealthCardType}</if>
+            <if test="standardInsuranceType != null  and standardInsuranceType != ''"> and STANDARD_INSURANCE_TYPE = #{standardInsuranceType}</if>
+            <if test="standardVisitType != null  and standardVisitType != ''"> and STANDARD_VISIT_TYPE = #{standardVisitType}</if>
+            <if test="standardResidenceProvince != null  and standardResidenceProvince != ''"> and STANDARD_RESIDENCE_PROVINCE = #{standardResidenceProvince}</if>
+            <if test="standardResidenceCity != null  and standardResidenceCity != ''"> and STANDARD_RESIDENCE_CITY = #{standardResidenceCity}</if>
+            <if test="standardResidenceCounty != null  and standardResidenceCounty != ''"> and STANDARD_RESIDENCE_COUNTY = #{standardResidenceCounty}</if>
+            <if test="standardCurrentAddress != null  and standardCurrentAddress != ''"> and STANDARD_CURRENT_ADDRESS = #{standardCurrentAddress}</if>
+            <if test="standardAboBloodType != null  and standardAboBloodType != ''"> and STANDARD_ABO_BLOOD_TYPE = #{standardAboBloodType}</if>
+            <if test="standardRhBloodType != null  and standardRhBloodType != ''"> and STANDARD_RH_BLOOD_TYPE = #{standardRhBloodType}</if>
+            <if test="jsonGender != null  and jsonGender != ''"> and JSON_GENDER = #{jsonGender}</if>
+            <if test="jsonOccupationName != null  and jsonOccupationName != ''"> and JSON_OCCUPATION_NAME like concat('%', #{jsonOccupationName}, '%')</if>
+            <if test="jsonNationality != null  and jsonNationality != ''"> and JSON_NATIONALITY = #{jsonNationality}</if>
+            <if test="jsonEthnicity != null  and jsonEthnicity != ''"> and JSON_ETHNICITY = #{jsonEthnicity}</if>
+            <if test="jsonEducation != null  and jsonEducation != ''"> and JSON_EDUCATION = #{jsonEducation}</if>
+            <if test="jsonMaritalStatus != null  and jsonMaritalStatus != ''"> and JSON_MARITAL_STATUS = #{jsonMaritalStatus}</if>
+            <if test="jsonCertificateType != null  and jsonCertificateType != ''"> and JSON_CERTIFICATE_TYPE = #{jsonCertificateType}</if>
+            <if test="jsonCertificateNo != null  and jsonCertificateNo != ''"> and JSON_CERTIFICATE_NO = #{jsonCertificateNo}</if>
+            <if test="jsonHealthCardType != null  and jsonHealthCardType != ''"> and JSON_HEALTH_CARD_TYPE = #{jsonHealthCardType}</if>
+            <if test="jsonInsuranceType != null  and jsonInsuranceType != ''"> and JSON_INSURANCE_TYPE = #{jsonInsuranceType}</if>
+            <if test="jsonVisitType != null  and jsonVisitType != ''"> and JSON_VISIT_TYPE = #{jsonVisitType}</if>
+            <if test="jsonResidenceProvince1 != null  and jsonResidenceProvince1 != ''"> and JSON_RESIDENCE_PROVINCE1 = #{jsonResidenceProvince1}</if>
+            <if test="jsonResidenceCity1 != null  and jsonResidenceCity1 != ''"> and JSON_RESIDENCE_CITY1 = #{jsonResidenceCity1}</if>
+            <if test="jsonResidenceArea1 != null  and jsonResidenceArea1 != ''"> and JSON_RESIDENCE_AREA1 = #{jsonResidenceArea1}</if>
+            <if test="jsonResidenceDetail1 != null  and jsonResidenceDetail1 != ''"> and JSON_RESIDENCE_DETAIL1 = #{jsonResidenceDetail1}</if>
+            <if test="jsonResidenceProvince2 != null  and jsonResidenceProvince2 != ''"> and JSON_RESIDENCE_PROVINCE2 = #{jsonResidenceProvince2}</if>
+            <if test="jsonResidenceCity2 != null  and jsonResidenceCity2 != ''"> and JSON_RESIDENCE_CITY2 = #{jsonResidenceCity2}</if>
+            <if test="jsonResidenceArea2 != null  and jsonResidenceArea2 != ''"> and JSON_RESIDENCE_AREA2 = #{jsonResidenceArea2}</if>
+            <if test="jsonResidenceDetail2 != null  and jsonResidenceDetail2 != ''"> and JSON_RESIDENCE_DETAIL2 = #{jsonResidenceDetail2}</if>
+            <if test="jsonResidenceProvince3 != null  and jsonResidenceProvince3 != ''"> and JSON_RESIDENCE_PROVINCE3 = #{jsonResidenceProvince3}</if>
+            <if test="jsonResidenceCity3 != null  and jsonResidenceCity3 != ''"> and JSON_RESIDENCE_CITY3 = #{jsonResidenceCity3}</if>
+            <if test="jsonResidenceArea3 != null  and jsonResidenceArea3 != ''"> and JSON_RESIDENCE_AREA3 = #{jsonResidenceArea3}</if>
+            <if test="jsonResidenceDetail3 != null  and jsonResidenceDetail3 != ''"> and JSON_RESIDENCE_DETAIL3 = #{jsonResidenceDetail3}</if>
+            <if test="jsonCurrentAddressProvince != null  and jsonCurrentAddressProvince != ''"> and JSON_CURRENT_ADDRESS_PROVINCE = #{jsonCurrentAddressProvince}</if>
+            <if test="jsonCurrentAddressCity != null  and jsonCurrentAddressCity != ''"> and JSON_CURRENT_ADDRESS_CITY = #{jsonCurrentAddressCity}</if>
+            <if test="jsonCurrentAddressArea != null  and jsonCurrentAddressArea != ''"> and JSON_CURRENT_ADDRESS_AREA = #{jsonCurrentAddressArea}</if>
+            <if test="jsonCurrentAddressDetail != null  and jsonCurrentAddressDetail != ''"> and JSON_CURRENT_ADDRESS_DETAIL = #{jsonCurrentAddressDetail}</if>
+            <if test="jsonAboBloodType != null  and jsonAboBloodType != ''"> and JSON_ABO_BLOOD_TYPE = #{jsonAboBloodType}</if>
+            <if test="jsonRhBloodType != null  and jsonRhBloodType != ''"> and JSON_RH_BLOOD_TYPE = #{jsonRhBloodType}</if>
+            <if test="yyId != null  and yyId != ''"> and YY_ID = #{yyId}</if>
+            <if test="updateTime != null "> and UPDATE_TIME = #{updateTime}</if>
+            <if test="createTime != null "> and CREATE_TIME = #{createTime}</if>
+            <if test="createStaff != null "> and CREATE_STAFF = #{createStaff}</if>
+            <if test="updateStaff != null "> and UPDATE_STAFF = #{updateStaff}</if>
+        </where>
+    </select>
+    
+    <select id="selectVisitInfoByVisitInfoId" parameterType="Long" resultMap="VisitInfoResult">
+        <include refid="selectVisitInfoVo"/>
+        where VISIT_INFO_ID = #{visitInfoId}
+    </select>
+        
+    <insert id="insertVisitInfo" parameterType="VisitInfo">
+        insert into visit_info
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="visitInfoId != null">VISIT_INFO_ID,</if>
+            <if test="patientId != null">PATIENT_ID,</if>
+            <if test="visitSn != null">VISIT_SN,</if>
+            <if test="visitType != null">VISIT_TYPE,</if>
+            <if test="visitCardNo != null">VISIT_CARD_NO,</if>
+            <if test="outpatientNo != null">OUTPATIENT_NO,</if>
+            <if test="visitTimes != null">VISIT_TIMES,</if>
+            <if test="visitDatetime != null">VISIT_DATETIME,</if>
+            <if test="medicalRecordNo != null">MEDICAL_RECORD_NO,</if>
+            <if test="inpatientNo != null">INPATIENT_NO,</if>
+            <if test="hospitalizationTimes != null">HOSPITALIZATION_TIMES,</if>
+            <if test="admissionDatetime != null">ADMISSION_DATETIME,</if>
+            <if test="dischargeDatetime != null">DISCHARGE_DATETIME,</if>
+            <if test="visitDoctorNo != null">VISIT_DOCTOR_NO,</if>
+            <if test="NAME != null">NAME,</if>
+            <if test="GENDER != null">GENDER,</if>
+            <if test="patientGender != null">PATIENT_GENDER,</if>
+            <if test="dateOfBirth != null">DATE_OF_BIRTH,</if>
+            <if test="occupationCode != null">OCCUPATION_CODE,</if>
+            <if test="occupationName != null">OCCUPATION_NAME,</if>
+            <if test="NATIONALITY != null">NATIONALITY,</if>
+            <if test="ETHNICITY != null">ETHNICITY,</if>
+            <if test="EDUCATION != null">EDUCATION,</if>
+            <if test="maritalStatus != null">MARITAL_STATUS,</if>
+            <if test="newbronMark != null">NEWBRON_MARK,</if>
+            <if test="certificateType != null">CERTIFICATE_TYPE,</if>
+            <if test="certificateNo != null">CERTIFICATE_NO,</if>
+            <if test="healthCardType != null">HEALTH_CARD_TYPE,</if>
+            <if test="healthCardNo != null">HEALTH_CARD_NO,</if>
+            <if test="insuranceType != null">INSURANCE_TYPE,</if>
+            <if test="insuranceNo != null">INSURANCE_NO,</if>
+            <if test="residenceProvince != null">RESIDENCE_PROVINCE,</if>
+            <if test="residenceCity != null">RESIDENCE_CITY,</if>
+            <if test="residenceCounty != null">RESIDENCE_COUNTY,</if>
+            <if test="currentAddress != null">CURRENT_ADDRESS,</if>
+            <if test="phoneNo != null">PHONE_NO,</if>
+            <if test="phoneNo2 != null">PHONE_NO2,</if>
+            <if test="EMAIL != null">EMAIL,</if>
+            <if test="WEIXIN != null">WEIXIN,</if>
+            <if test="contactPerson1 != null">CONTACT_PERSON1,</if>
+            <if test="contactPhoneNo1 != null">CONTACT_PHONE_NO1,</if>
+            <if test="contactPerson2 != null">CONTACT_PERSON2,</if>
+            <if test="contactPhoneNo2 != null">CONTACT_PHONE_NO2,</if>
+            <if test="aboBloodType != null">ABO_BLOOD_TYPE,</if>
+            <if test="rhBloodType != null">RH_BLOOD_TYPE,</if>
+            <if test="hospitalId != null">HOSPITAL_ID,</if>
+            <if test="hospitalName != null">HOSPITAL_NAME,</if>
+            <if test="hospitalLevel != null">HOSPITAL_LEVEL,</if>
+            <if test="isDischarge != null">IS_DISCHARGE,</if>
+            <if test="patienIdentity != null">PATIEN_IDENTITY,</if>
+            <if test="bloodTypeS != null">BLOOD_TYPE_S,</if>
+            <if test="bloodTypeE != null">BLOOD_TYPE_E,</if>
+            <if test="HEIGHT != null">HEIGHT,</if>
+            <if test="WEIGHT != null">WEIGHT,</if>
+            <if test="newbornDate != null">NEWBORN_DATE,</if>
+            <if test="newbornWeight != null">NEWBORN_WEIGHT,</if>
+            <if test="newbornCurrentWeight != null">NEWBORN_CURRENT_WEIGHT,</if>
+            <if test="isDrugAllergy != null">IS_DRUG_ALLERGY,</if>
+            <if test="allergyDrugCode != null">ALLERGY_DRUG_CODE,</if>
+            <if test="allergyDrugName != null">ALLERGY_DRUG_NAME,</if>
+            <if test="patientPregnant != null">PATIENT_PREGNANT,</if>
+            <if test="patientLactating != null">PATIENT_LACTATING,</if>
+            <if test="inBedNo != null">IN_BED_NO,</if>
+            <if test="outBedNo != null">OUT_BED_NO,</if>
+            <if test="imdeptCode != null">IMDEPT_CODE,</if>
+            <if test="imdeptName != null">IMDEPT_NAME,</if>
+            <if test="transferdeptCode != null">TRANSFERDEPT_CODE,</if>
+            <if test="transferdeptName != null">TRANSFERDEPT_NAME,</if>
+            <if test="deptCode != null">DEPT_CODE,</if>
+            <if test="deptName != null">DEPT_NAME,</if>
+            <if test="doctorGroupCode != null">DOCTOR_GROUP_CODE,</if>
+            <if test="doctorGroupName != null">DOCTOR_GROUP_NAME,</if>
+            <if test="doctorCode != null">DOCTOR_CODE,</if>
+            <if test="doctorName != null">DOCTOR_NAME,</if>
+            <if test="hospitalTime != null">HOSPITAL_TIME,</if>
+            <if test="leaveHospitalType != null">LEAVE_HOSPITAL_TYPE,</if>
+            <if test="isUploadDate != null">IS_UPLOAD_DATE,</if>
+            <if test="admissionDiseaseId != null">ADMISSION_DISEASE_ID,</if>
+            <if test="admissionDiseaseName != null">ADMISSION_DISEASE_NAME,</if>
+            <if test="dischargeDiseaseId != null">DISCHARGE_DISEASE_ID,</if>
+            <if test="dischargeDiseaseName != null">DISCHARGE_DISEASE_NAME,</if>
+            <if test="dischargeReason != null">DISCHARGE_REASON,</if>
+            <if test="TSBLBS != null">TSBLBS,</if>
+            <if test="diagnosePosition1 != null">DIAGNOSE_POSITION1,</if>
+            <if test="diagnosePosition2 != null">DIAGNOSE_POSITION2,</if>
+            <if test="isPathologicalExamination != null">IS_PATHOLOGICAL_EXAMINATION,</if>
+            <if test="pathologyCode != null">PATHOLOGY_CODE,</if>
+            <if test="isHospitalInfected != null">IS_HOSPITAL_INFECTED,</if>
+            <if test="hospitalInfectedCode != null">HOSPITAL_INFECTED_CODE,</if>
+            <if test="diseaseType != null">DISEASE_TYPE,</if>
+            <if test="specialDiseaseCode != null">SPECIAL_DISEASE_CODE,</if>
+            <if test="dischargeOutcome != null">DISCHARGE_OUTCOME,</if>
+            <if test="extendData1 != null">EXTEND_DATA1,</if>
+            <if test="extendData2 != null">EXTEND_DATA2,</if>
+            <if test="statusCd != null">STATUS_CD,</if>
+            <if test="standardGender != null">STANDARD_GENDER,</if>
+            <if test="standardOccupationName != null">STANDARD_OCCUPATION_NAME,</if>
+            <if test="standardNationality != null">STANDARD_NATIONALITY,</if>
+            <if test="standardEthnicity != null">STANDARD_ETHNICITY,</if>
+            <if test="standardEducation != null">STANDARD_EDUCATION,</if>
+            <if test="standardMaritalStatus != null">STANDARD_MARITAL_STATUS,</if>
+            <if test="standardCertificateType != null">STANDARD_CERTIFICATE_TYPE,</if>
+            <if test="standardCertificateNo != null">STANDARD_CERTIFICATE_NO,</if>
+            <if test="standardHealthCardType != null">STANDARD_HEALTH_CARD_TYPE,</if>
+            <if test="standardInsuranceType != null">STANDARD_INSURANCE_TYPE,</if>
+            <if test="standardVisitType != null">STANDARD_VISIT_TYPE,</if>
+            <if test="standardResidenceProvince != null">STANDARD_RESIDENCE_PROVINCE,</if>
+            <if test="standardResidenceCity != null">STANDARD_RESIDENCE_CITY,</if>
+            <if test="standardResidenceCounty != null">STANDARD_RESIDENCE_COUNTY,</if>
+            <if test="standardCurrentAddress != null">STANDARD_CURRENT_ADDRESS,</if>
+            <if test="standardAboBloodType != null">STANDARD_ABO_BLOOD_TYPE,</if>
+            <if test="standardRhBloodType != null">STANDARD_RH_BLOOD_TYPE,</if>
+            <if test="jsonGender != null">JSON_GENDER,</if>
+            <if test="jsonOccupationName != null">JSON_OCCUPATION_NAME,</if>
+            <if test="jsonNationality != null">JSON_NATIONALITY,</if>
+            <if test="jsonEthnicity != null">JSON_ETHNICITY,</if>
+            <if test="jsonEducation != null">JSON_EDUCATION,</if>
+            <if test="jsonMaritalStatus != null">JSON_MARITAL_STATUS,</if>
+            <if test="jsonCertificateType != null">JSON_CERTIFICATE_TYPE,</if>
+            <if test="jsonCertificateNo != null">JSON_CERTIFICATE_NO,</if>
+            <if test="jsonHealthCardType != null">JSON_HEALTH_CARD_TYPE,</if>
+            <if test="jsonInsuranceType != null">JSON_INSURANCE_TYPE,</if>
+            <if test="jsonVisitType != null">JSON_VISIT_TYPE,</if>
+            <if test="jsonResidenceProvince1 != null">JSON_RESIDENCE_PROVINCE1,</if>
+            <if test="jsonResidenceCity1 != null">JSON_RESIDENCE_CITY1,</if>
+            <if test="jsonResidenceArea1 != null">JSON_RESIDENCE_AREA1,</if>
+            <if test="jsonResidenceDetail1 != null">JSON_RESIDENCE_DETAIL1,</if>
+            <if test="jsonResidenceProvince2 != null">JSON_RESIDENCE_PROVINCE2,</if>
+            <if test="jsonResidenceCity2 != null">JSON_RESIDENCE_CITY2,</if>
+            <if test="jsonResidenceArea2 != null">JSON_RESIDENCE_AREA2,</if>
+            <if test="jsonResidenceDetail2 != null">JSON_RESIDENCE_DETAIL2,</if>
+            <if test="jsonResidenceProvince3 != null">JSON_RESIDENCE_PROVINCE3,</if>
+            <if test="jsonResidenceCity3 != null">JSON_RESIDENCE_CITY3,</if>
+            <if test="jsonResidenceArea3 != null">JSON_RESIDENCE_AREA3,</if>
+            <if test="jsonResidenceDetail3 != null">JSON_RESIDENCE_DETAIL3,</if>
+            <if test="jsonCurrentAddressProvince != null">JSON_CURRENT_ADDRESS_PROVINCE,</if>
+            <if test="jsonCurrentAddressCity != null">JSON_CURRENT_ADDRESS_CITY,</if>
+            <if test="jsonCurrentAddressArea != null">JSON_CURRENT_ADDRESS_AREA,</if>
+            <if test="jsonCurrentAddressDetail != null">JSON_CURRENT_ADDRESS_DETAIL,</if>
+            <if test="jsonAboBloodType != null">JSON_ABO_BLOOD_TYPE,</if>
+            <if test="jsonRhBloodType != null">JSON_RH_BLOOD_TYPE,</if>
+            <if test="yyId != null">YY_ID,</if>
+            <if test="updateTime != null">UPDATE_TIME,</if>
+            <if test="createTime != null">CREATE_TIME,</if>
+            <if test="createStaff != null">CREATE_STAFF,</if>
+            <if test="updateStaff != null">UPDATE_STAFF,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="visitInfoId != null">#{visitInfoId},</if>
+            <if test="patientId != null">#{patientId},</if>
+            <if test="visitSn != null">#{visitSn},</if>
+            <if test="visitType != null">#{visitType},</if>
+            <if test="visitCardNo != null">#{visitCardNo},</if>
+            <if test="outpatientNo != null">#{outpatientNo},</if>
+            <if test="visitTimes != null">#{visitTimes},</if>
+            <if test="visitDatetime != null">#{visitDatetime},</if>
+            <if test="medicalRecordNo != null">#{medicalRecordNo},</if>
+            <if test="inpatientNo != null">#{inpatientNo},</if>
+            <if test="hospitalizationTimes != null">#{hospitalizationTimes},</if>
+            <if test="admissionDatetime != null">#{admissionDatetime},</if>
+            <if test="dischargeDatetime != null">#{dischargeDatetime},</if>
+            <if test="visitDoctorNo != null">#{visitDoctorNo},</if>
+            <if test="NAME != null">#{NAME},</if>
+            <if test="GENDER != null">#{GENDER},</if>
+            <if test="patientGender != null">#{patientGender},</if>
+            <if test="dateOfBirth != null">#{dateOfBirth},</if>
+            <if test="occupationCode != null">#{occupationCode},</if>
+            <if test="occupationName != null">#{occupationName},</if>
+            <if test="NATIONALITY != null">#{NATIONALITY},</if>
+            <if test="ETHNICITY != null">#{ETHNICITY},</if>
+            <if test="EDUCATION != null">#{EDUCATION},</if>
+            <if test="maritalStatus != null">#{maritalStatus},</if>
+            <if test="newbronMark != null">#{newbronMark},</if>
+            <if test="certificateType != null">#{certificateType},</if>
+            <if test="certificateNo != null">#{certificateNo},</if>
+            <if test="healthCardType != null">#{healthCardType},</if>
+            <if test="healthCardNo != null">#{healthCardNo},</if>
+            <if test="insuranceType != null">#{insuranceType},</if>
+            <if test="insuranceNo != null">#{insuranceNo},</if>
+            <if test="residenceProvince != null">#{residenceProvince},</if>
+            <if test="residenceCity != null">#{residenceCity},</if>
+            <if test="residenceCounty != null">#{residenceCounty},</if>
+            <if test="currentAddress != null">#{currentAddress},</if>
+            <if test="phoneNo != null">#{phoneNo},</if>
+            <if test="phoneNo2 != null">#{phoneNo2},</if>
+            <if test="EMAIL != null">#{EMAIL},</if>
+            <if test="WEIXIN != null">#{WEIXIN},</if>
+            <if test="contactPerson1 != null">#{contactPerson1},</if>
+            <if test="contactPhoneNo1 != null">#{contactPhoneNo1},</if>
+            <if test="contactPerson2 != null">#{contactPerson2},</if>
+            <if test="contactPhoneNo2 != null">#{contactPhoneNo2},</if>
+            <if test="aboBloodType != null">#{aboBloodType},</if>
+            <if test="rhBloodType != null">#{rhBloodType},</if>
+            <if test="hospitalId != null">#{hospitalId},</if>
+            <if test="hospitalName != null">#{hospitalName},</if>
+            <if test="hospitalLevel != null">#{hospitalLevel},</if>
+            <if test="isDischarge != null">#{isDischarge},</if>
+            <if test="patienIdentity != null">#{patienIdentity},</if>
+            <if test="bloodTypeS != null">#{bloodTypeS},</if>
+            <if test="bloodTypeE != null">#{bloodTypeE},</if>
+            <if test="HEIGHT != null">#{HEIGHT},</if>
+            <if test="WEIGHT != null">#{WEIGHT},</if>
+            <if test="newbornDate != null">#{newbornDate},</if>
+            <if test="newbornWeight != null">#{newbornWeight},</if>
+            <if test="newbornCurrentWeight != null">#{newbornCurrentWeight},</if>
+            <if test="isDrugAllergy != null">#{isDrugAllergy},</if>
+            <if test="allergyDrugCode != null">#{allergyDrugCode},</if>
+            <if test="allergyDrugName != null">#{allergyDrugName},</if>
+            <if test="patientPregnant != null">#{patientPregnant},</if>
+            <if test="patientLactating != null">#{patientLactating},</if>
+            <if test="inBedNo != null">#{inBedNo},</if>
+            <if test="outBedNo != null">#{outBedNo},</if>
+            <if test="imdeptCode != null">#{imdeptCode},</if>
+            <if test="imdeptName != null">#{imdeptName},</if>
+            <if test="transferdeptCode != null">#{transferdeptCode},</if>
+            <if test="transferdeptName != null">#{transferdeptName},</if>
+            <if test="deptCode != null">#{deptCode},</if>
+            <if test="deptName != null">#{deptName},</if>
+            <if test="doctorGroupCode != null">#{doctorGroupCode},</if>
+            <if test="doctorGroupName != null">#{doctorGroupName},</if>
+            <if test="doctorCode != null">#{doctorCode},</if>
+            <if test="doctorName != null">#{doctorName},</if>
+            <if test="hospitalTime != null">#{hospitalTime},</if>
+            <if test="leaveHospitalType != null">#{leaveHospitalType},</if>
+            <if test="isUploadDate != null">#{isUploadDate},</if>
+            <if test="admissionDiseaseId != null">#{admissionDiseaseId},</if>
+            <if test="admissionDiseaseName != null">#{admissionDiseaseName},</if>
+            <if test="dischargeDiseaseId != null">#{dischargeDiseaseId},</if>
+            <if test="dischargeDiseaseName != null">#{dischargeDiseaseName},</if>
+            <if test="dischargeReason != null">#{dischargeReason},</if>
+            <if test="TSBLBS != null">#{TSBLBS},</if>
+            <if test="diagnosePosition1 != null">#{diagnosePosition1},</if>
+            <if test="diagnosePosition2 != null">#{diagnosePosition2},</if>
+            <if test="isPathologicalExamination != null">#{isPathologicalExamination},</if>
+            <if test="pathologyCode != null">#{pathologyCode},</if>
+            <if test="isHospitalInfected != null">#{isHospitalInfected},</if>
+            <if test="hospitalInfectedCode != null">#{hospitalInfectedCode},</if>
+            <if test="diseaseType != null">#{diseaseType},</if>
+            <if test="specialDiseaseCode != null">#{specialDiseaseCode},</if>
+            <if test="dischargeOutcome != null">#{dischargeOutcome},</if>
+            <if test="extendData1 != null">#{extendData1},</if>
+            <if test="extendData2 != null">#{extendData2},</if>
+            <if test="statusCd != null">#{statusCd},</if>
+            <if test="standardGender != null">#{standardGender},</if>
+            <if test="standardOccupationName != null">#{standardOccupationName},</if>
+            <if test="standardNationality != null">#{standardNationality},</if>
+            <if test="standardEthnicity != null">#{standardEthnicity},</if>
+            <if test="standardEducation != null">#{standardEducation},</if>
+            <if test="standardMaritalStatus != null">#{standardMaritalStatus},</if>
+            <if test="standardCertificateType != null">#{standardCertificateType},</if>
+            <if test="standardCertificateNo != null">#{standardCertificateNo},</if>
+            <if test="standardHealthCardType != null">#{standardHealthCardType},</if>
+            <if test="standardInsuranceType != null">#{standardInsuranceType},</if>
+            <if test="standardVisitType != null">#{standardVisitType},</if>
+            <if test="standardResidenceProvince != null">#{standardResidenceProvince},</if>
+            <if test="standardResidenceCity != null">#{standardResidenceCity},</if>
+            <if test="standardResidenceCounty != null">#{standardResidenceCounty},</if>
+            <if test="standardCurrentAddress != null">#{standardCurrentAddress},</if>
+            <if test="standardAboBloodType != null">#{standardAboBloodType},</if>
+            <if test="standardRhBloodType != null">#{standardRhBloodType},</if>
+            <if test="jsonGender != null">#{jsonGender},</if>
+            <if test="jsonOccupationName != null">#{jsonOccupationName},</if>
+            <if test="jsonNationality != null">#{jsonNationality},</if>
+            <if test="jsonEthnicity != null">#{jsonEthnicity},</if>
+            <if test="jsonEducation != null">#{jsonEducation},</if>
+            <if test="jsonMaritalStatus != null">#{jsonMaritalStatus},</if>
+            <if test="jsonCertificateType != null">#{jsonCertificateType},</if>
+            <if test="jsonCertificateNo != null">#{jsonCertificateNo},</if>
+            <if test="jsonHealthCardType != null">#{jsonHealthCardType},</if>
+            <if test="jsonInsuranceType != null">#{jsonInsuranceType},</if>
+            <if test="jsonVisitType != null">#{jsonVisitType},</if>
+            <if test="jsonResidenceProvince1 != null">#{jsonResidenceProvince1},</if>
+            <if test="jsonResidenceCity1 != null">#{jsonResidenceCity1},</if>
+            <if test="jsonResidenceArea1 != null">#{jsonResidenceArea1},</if>
+            <if test="jsonResidenceDetail1 != null">#{jsonResidenceDetail1},</if>
+            <if test="jsonResidenceProvince2 != null">#{jsonResidenceProvince2},</if>
+            <if test="jsonResidenceCity2 != null">#{jsonResidenceCity2},</if>
+            <if test="jsonResidenceArea2 != null">#{jsonResidenceArea2},</if>
+            <if test="jsonResidenceDetail2 != null">#{jsonResidenceDetail2},</if>
+            <if test="jsonResidenceProvince3 != null">#{jsonResidenceProvince3},</if>
+            <if test="jsonResidenceCity3 != null">#{jsonResidenceCity3},</if>
+            <if test="jsonResidenceArea3 != null">#{jsonResidenceArea3},</if>
+            <if test="jsonResidenceDetail3 != null">#{jsonResidenceDetail3},</if>
+            <if test="jsonCurrentAddressProvince != null">#{jsonCurrentAddressProvince},</if>
+            <if test="jsonCurrentAddressCity != null">#{jsonCurrentAddressCity},</if>
+            <if test="jsonCurrentAddressArea != null">#{jsonCurrentAddressArea},</if>
+            <if test="jsonCurrentAddressDetail != null">#{jsonCurrentAddressDetail},</if>
+            <if test="jsonAboBloodType != null">#{jsonAboBloodType},</if>
+            <if test="jsonRhBloodType != null">#{jsonRhBloodType},</if>
+            <if test="yyId != null">#{yyId},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="createStaff != null">#{createStaff},</if>
+            <if test="updateStaff != null">#{updateStaff},</if>
+         </trim>
+    </insert>
+
+    <update id="updateVisitInfo" parameterType="VisitInfo">
+        update visit_info
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="patientId != null">PATIENT_ID = #{patientId},</if>
+            <if test="visitSn != null">VISIT_SN = #{visitSn},</if>
+            <if test="visitType != null">VISIT_TYPE = #{visitType},</if>
+            <if test="visitCardNo != null">VISIT_CARD_NO = #{visitCardNo},</if>
+            <if test="outpatientNo != null">OUTPATIENT_NO = #{outpatientNo},</if>
+            <if test="visitTimes != null">VISIT_TIMES = #{visitTimes},</if>
+            <if test="visitDatetime != null">VISIT_DATETIME = #{visitDatetime},</if>
+            <if test="medicalRecordNo != null">MEDICAL_RECORD_NO = #{medicalRecordNo},</if>
+            <if test="inpatientNo != null">INPATIENT_NO = #{inpatientNo},</if>
+            <if test="hospitalizationTimes != null">HOSPITALIZATION_TIMES = #{hospitalizationTimes},</if>
+            <if test="admissionDatetime != null">ADMISSION_DATETIME = #{admissionDatetime},</if>
+            <if test="dischargeDatetime != null">DISCHARGE_DATETIME = #{dischargeDatetime},</if>
+            <if test="visitDoctorNo != null">VISIT_DOCTOR_NO = #{visitDoctorNo},</if>
+            <if test="NAME != null">NAME = #{NAME},</if>
+            <if test="GENDER != null">GENDER = #{GENDER},</if>
+            <if test="patientGender != null">PATIENT_GENDER = #{patientGender},</if>
+            <if test="dateOfBirth != null">DATE_OF_BIRTH = #{dateOfBirth},</if>
+            <if test="occupationCode != null">OCCUPATION_CODE = #{occupationCode},</if>
+            <if test="occupationName != null">OCCUPATION_NAME = #{occupationName},</if>
+            <if test="NATIONALITY != null">NATIONALITY = #{NATIONALITY},</if>
+            <if test="ETHNICITY != null">ETHNICITY = #{ETHNICITY},</if>
+            <if test="EDUCATION != null">EDUCATION = #{EDUCATION},</if>
+            <if test="maritalStatus != null">MARITAL_STATUS = #{maritalStatus},</if>
+            <if test="newbronMark != null">NEWBRON_MARK = #{newbronMark},</if>
+            <if test="certificateType != null">CERTIFICATE_TYPE = #{certificateType},</if>
+            <if test="certificateNo != null">CERTIFICATE_NO = #{certificateNo},</if>
+            <if test="healthCardType != null">HEALTH_CARD_TYPE = #{healthCardType},</if>
+            <if test="healthCardNo != null">HEALTH_CARD_NO = #{healthCardNo},</if>
+            <if test="insuranceType != null">INSURANCE_TYPE = #{insuranceType},</if>
+            <if test="insuranceNo != null">INSURANCE_NO = #{insuranceNo},</if>
+            <if test="residenceProvince != null">RESIDENCE_PROVINCE = #{residenceProvince},</if>
+            <if test="residenceCity != null">RESIDENCE_CITY = #{residenceCity},</if>
+            <if test="residenceCounty != null">RESIDENCE_COUNTY = #{residenceCounty},</if>
+            <if test="currentAddress != null">CURRENT_ADDRESS = #{currentAddress},</if>
+            <if test="phoneNo != null">PHONE_NO = #{phoneNo},</if>
+            <if test="phoneNo2 != null">PHONE_NO2 = #{phoneNo2},</if>
+            <if test="EMAIL != null">EMAIL = #{EMAIL},</if>
+            <if test="WEIXIN != null">WEIXIN = #{WEIXIN},</if>
+            <if test="contactPerson1 != null">CONTACT_PERSON1 = #{contactPerson1},</if>
+            <if test="contactPhoneNo1 != null">CONTACT_PHONE_NO1 = #{contactPhoneNo1},</if>
+            <if test="contactPerson2 != null">CONTACT_PERSON2 = #{contactPerson2},</if>
+            <if test="contactPhoneNo2 != null">CONTACT_PHONE_NO2 = #{contactPhoneNo2},</if>
+            <if test="aboBloodType != null">ABO_BLOOD_TYPE = #{aboBloodType},</if>
+            <if test="rhBloodType != null">RH_BLOOD_TYPE = #{rhBloodType},</if>
+            <if test="hospitalId != null">HOSPITAL_ID = #{hospitalId},</if>
+            <if test="hospitalName != null">HOSPITAL_NAME = #{hospitalName},</if>
+            <if test="hospitalLevel != null">HOSPITAL_LEVEL = #{hospitalLevel},</if>
+            <if test="isDischarge != null">IS_DISCHARGE = #{isDischarge},</if>
+            <if test="patienIdentity != null">PATIEN_IDENTITY = #{patienIdentity},</if>
+            <if test="bloodTypeS != null">BLOOD_TYPE_S = #{bloodTypeS},</if>
+            <if test="bloodTypeE != null">BLOOD_TYPE_E = #{bloodTypeE},</if>
+            <if test="HEIGHT != null">HEIGHT = #{HEIGHT},</if>
+            <if test="WEIGHT != null">WEIGHT = #{WEIGHT},</if>
+            <if test="newbornDate != null">NEWBORN_DATE = #{newbornDate},</if>
+            <if test="newbornWeight != null">NEWBORN_WEIGHT = #{newbornWeight},</if>
+            <if test="newbornCurrentWeight != null">NEWBORN_CURRENT_WEIGHT = #{newbornCurrentWeight},</if>
+            <if test="isDrugAllergy != null">IS_DRUG_ALLERGY = #{isDrugAllergy},</if>
+            <if test="allergyDrugCode != null">ALLERGY_DRUG_CODE = #{allergyDrugCode},</if>
+            <if test="allergyDrugName != null">ALLERGY_DRUG_NAME = #{allergyDrugName},</if>
+            <if test="patientPregnant != null">PATIENT_PREGNANT = #{patientPregnant},</if>
+            <if test="patientLactating != null">PATIENT_LACTATING = #{patientLactating},</if>
+            <if test="inBedNo != null">IN_BED_NO = #{inBedNo},</if>
+            <if test="outBedNo != null">OUT_BED_NO = #{outBedNo},</if>
+            <if test="imdeptCode != null">IMDEPT_CODE = #{imdeptCode},</if>
+            <if test="imdeptName != null">IMDEPT_NAME = #{imdeptName},</if>
+            <if test="transferdeptCode != null">TRANSFERDEPT_CODE = #{transferdeptCode},</if>
+            <if test="transferdeptName != null">TRANSFERDEPT_NAME = #{transferdeptName},</if>
+            <if test="deptCode != null">DEPT_CODE = #{deptCode},</if>
+            <if test="deptName != null">DEPT_NAME = #{deptName},</if>
+            <if test="doctorGroupCode != null">DOCTOR_GROUP_CODE = #{doctorGroupCode},</if>
+            <if test="doctorGroupName != null">DOCTOR_GROUP_NAME = #{doctorGroupName},</if>
+            <if test="doctorCode != null">DOCTOR_CODE = #{doctorCode},</if>
+            <if test="doctorName != null">DOCTOR_NAME = #{doctorName},</if>
+            <if test="hospitalTime != null">HOSPITAL_TIME = #{hospitalTime},</if>
+            <if test="leaveHospitalType != null">LEAVE_HOSPITAL_TYPE = #{leaveHospitalType},</if>
+            <if test="isUploadDate != null">IS_UPLOAD_DATE = #{isUploadDate},</if>
+            <if test="admissionDiseaseId != null">ADMISSION_DISEASE_ID = #{admissionDiseaseId},</if>
+            <if test="admissionDiseaseName != null">ADMISSION_DISEASE_NAME = #{admissionDiseaseName},</if>
+            <if test="dischargeDiseaseId != null">DISCHARGE_DISEASE_ID = #{dischargeDiseaseId},</if>
+            <if test="dischargeDiseaseName != null">DISCHARGE_DISEASE_NAME = #{dischargeDiseaseName},</if>
+            <if test="dischargeReason != null">DISCHARGE_REASON = #{dischargeReason},</if>
+            <if test="TSBLBS != null">TSBLBS = #{TSBLBS},</if>
+            <if test="diagnosePosition1 != null">DIAGNOSE_POSITION1 = #{diagnosePosition1},</if>
+            <if test="diagnosePosition2 != null">DIAGNOSE_POSITION2 = #{diagnosePosition2},</if>
+            <if test="isPathologicalExamination != null">IS_PATHOLOGICAL_EXAMINATION = #{isPathologicalExamination},</if>
+            <if test="pathologyCode != null">PATHOLOGY_CODE = #{pathologyCode},</if>
+            <if test="isHospitalInfected != null">IS_HOSPITAL_INFECTED = #{isHospitalInfected},</if>
+            <if test="hospitalInfectedCode != null">HOSPITAL_INFECTED_CODE = #{hospitalInfectedCode},</if>
+            <if test="diseaseType != null">DISEASE_TYPE = #{diseaseType},</if>
+            <if test="specialDiseaseCode != null">SPECIAL_DISEASE_CODE = #{specialDiseaseCode},</if>
+            <if test="dischargeOutcome != null">DISCHARGE_OUTCOME = #{dischargeOutcome},</if>
+            <if test="extendData1 != null">EXTEND_DATA1 = #{extendData1},</if>
+            <if test="extendData2 != null">EXTEND_DATA2 = #{extendData2},</if>
+            <if test="statusCd != null">STATUS_CD = #{statusCd},</if>
+            <if test="standardGender != null">STANDARD_GENDER = #{standardGender},</if>
+            <if test="standardOccupationName != null">STANDARD_OCCUPATION_NAME = #{standardOccupationName},</if>
+            <if test="standardNationality != null">STANDARD_NATIONALITY = #{standardNationality},</if>
+            <if test="standardEthnicity != null">STANDARD_ETHNICITY = #{standardEthnicity},</if>
+            <if test="standardEducation != null">STANDARD_EDUCATION = #{standardEducation},</if>
+            <if test="standardMaritalStatus != null">STANDARD_MARITAL_STATUS = #{standardMaritalStatus},</if>
+            <if test="standardCertificateType != null">STANDARD_CERTIFICATE_TYPE = #{standardCertificateType},</if>
+            <if test="standardCertificateNo != null">STANDARD_CERTIFICATE_NO = #{standardCertificateNo},</if>
+            <if test="standardHealthCardType != null">STANDARD_HEALTH_CARD_TYPE = #{standardHealthCardType},</if>
+            <if test="standardInsuranceType != null">STANDARD_INSURANCE_TYPE = #{standardInsuranceType},</if>
+            <if test="standardVisitType != null">STANDARD_VISIT_TYPE = #{standardVisitType},</if>
+            <if test="standardResidenceProvince != null">STANDARD_RESIDENCE_PROVINCE = #{standardResidenceProvince},</if>
+            <if test="standardResidenceCity != null">STANDARD_RESIDENCE_CITY = #{standardResidenceCity},</if>
+            <if test="standardResidenceCounty != null">STANDARD_RESIDENCE_COUNTY = #{standardResidenceCounty},</if>
+            <if test="standardCurrentAddress != null">STANDARD_CURRENT_ADDRESS = #{standardCurrentAddress},</if>
+            <if test="standardAboBloodType != null">STANDARD_ABO_BLOOD_TYPE = #{standardAboBloodType},</if>
+            <if test="standardRhBloodType != null">STANDARD_RH_BLOOD_TYPE = #{standardRhBloodType},</if>
+            <if test="jsonGender != null">JSON_GENDER = #{jsonGender},</if>
+            <if test="jsonOccupationName != null">JSON_OCCUPATION_NAME = #{jsonOccupationName},</if>
+            <if test="jsonNationality != null">JSON_NATIONALITY = #{jsonNationality},</if>
+            <if test="jsonEthnicity != null">JSON_ETHNICITY = #{jsonEthnicity},</if>
+            <if test="jsonEducation != null">JSON_EDUCATION = #{jsonEducation},</if>
+            <if test="jsonMaritalStatus != null">JSON_MARITAL_STATUS = #{jsonMaritalStatus},</if>
+            <if test="jsonCertificateType != null">JSON_CERTIFICATE_TYPE = #{jsonCertificateType},</if>
+            <if test="jsonCertificateNo != null">JSON_CERTIFICATE_NO = #{jsonCertificateNo},</if>
+            <if test="jsonHealthCardType != null">JSON_HEALTH_CARD_TYPE = #{jsonHealthCardType},</if>
+            <if test="jsonInsuranceType != null">JSON_INSURANCE_TYPE = #{jsonInsuranceType},</if>
+            <if test="jsonVisitType != null">JSON_VISIT_TYPE = #{jsonVisitType},</if>
+            <if test="jsonResidenceProvince1 != null">JSON_RESIDENCE_PROVINCE1 = #{jsonResidenceProvince1},</if>
+            <if test="jsonResidenceCity1 != null">JSON_RESIDENCE_CITY1 = #{jsonResidenceCity1},</if>
+            <if test="jsonResidenceArea1 != null">JSON_RESIDENCE_AREA1 = #{jsonResidenceArea1},</if>
+            <if test="jsonResidenceDetail1 != null">JSON_RESIDENCE_DETAIL1 = #{jsonResidenceDetail1},</if>
+            <if test="jsonResidenceProvince2 != null">JSON_RESIDENCE_PROVINCE2 = #{jsonResidenceProvince2},</if>
+            <if test="jsonResidenceCity2 != null">JSON_RESIDENCE_CITY2 = #{jsonResidenceCity2},</if>
+            <if test="jsonResidenceArea2 != null">JSON_RESIDENCE_AREA2 = #{jsonResidenceArea2},</if>
+            <if test="jsonResidenceDetail2 != null">JSON_RESIDENCE_DETAIL2 = #{jsonResidenceDetail2},</if>
+            <if test="jsonResidenceProvince3 != null">JSON_RESIDENCE_PROVINCE3 = #{jsonResidenceProvince3},</if>
+            <if test="jsonResidenceCity3 != null">JSON_RESIDENCE_CITY3 = #{jsonResidenceCity3},</if>
+            <if test="jsonResidenceArea3 != null">JSON_RESIDENCE_AREA3 = #{jsonResidenceArea3},</if>
+            <if test="jsonResidenceDetail3 != null">JSON_RESIDENCE_DETAIL3 = #{jsonResidenceDetail3},</if>
+            <if test="jsonCurrentAddressProvince != null">JSON_CURRENT_ADDRESS_PROVINCE = #{jsonCurrentAddressProvince},</if>
+            <if test="jsonCurrentAddressCity != null">JSON_CURRENT_ADDRESS_CITY = #{jsonCurrentAddressCity},</if>
+            <if test="jsonCurrentAddressArea != null">JSON_CURRENT_ADDRESS_AREA = #{jsonCurrentAddressArea},</if>
+            <if test="jsonCurrentAddressDetail != null">JSON_CURRENT_ADDRESS_DETAIL = #{jsonCurrentAddressDetail},</if>
+            <if test="jsonAboBloodType != null">JSON_ABO_BLOOD_TYPE = #{jsonAboBloodType},</if>
+            <if test="jsonRhBloodType != null">JSON_RH_BLOOD_TYPE = #{jsonRhBloodType},</if>
+            <if test="yyId != null">YY_ID = #{yyId},</if>
+            <if test="updateTime != null">UPDATE_TIME = #{updateTime},</if>
+            <if test="createTime != null">CREATE_TIME = #{createTime},</if>
+            <if test="createStaff != null">CREATE_STAFF = #{createStaff},</if>
+            <if test="updateStaff != null">UPDATE_STAFF = #{updateStaff},</if>
+        </trim>
+        where VISIT_INFO_ID = #{visitInfoId}
+    </update>
+
+    <delete id="deleteVisitInfoByVisitInfoId" parameterType="Long">
+        delete from visit_info where VISIT_INFO_ID = #{visitInfoId}
+    </delete>
+
+    <delete id="deleteVisitInfoByVisitInfoIds" parameterType="String">
+        delete from visit_info where VISIT_INFO_ID in 
+        <foreach item="visitInfoId" collection="array" open="(" separator="," close=")">
+            #{visitInfoId}
+        </foreach>
+    </delete>
+
+</mapper>

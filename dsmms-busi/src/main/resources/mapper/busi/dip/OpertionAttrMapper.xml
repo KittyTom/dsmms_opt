@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.org.dsmms.busi.dip.mapper.OpertionAttrMapper">
+
+    <resultMap type="OpertionAttr" id="OpertionAttrResult">
+        <result property="opertionAttrId" column="OPERTION_ATTR_ID"/>
+        <result property="serialNo" column="SERIAL_NO"/>
+        <result property="operCode" column="OPER_CODE"/>
+        <result property="operName" column="OPER_NAME"/>
+        <result property="codeType" column="CODE_TYPE"/>
+        <result property="operAttrId" column="OPER_ATTR_ID"/>
+        <result property="operAttrCode" column="OPER_ATTR_CODE"/>
+        <result property="operAttrName" column="OPER_ATTR_NAME"/>
+        <result property="operModeId" column="OPER_MODE_ID"/>
+        <result property="operModerCode" column="OPER_MODER_CODE"/>
+        <result property="operModeName" column="OPER_MODE_NAME"/>
+        <result property="statusCd" column="STATUS_CD"/>
+        <result property="updateDate" column="UPDATE_DATE"/>
+        <result property="createDate" column="CREATE_DATE"/>
+        <result property="createStaff" column="CREATE_STAFF"/>
+        <result property="updateStaff" column="UPDATE_STAFF"/>
+    </resultMap>
+
+    <sql id="selectOpertionAttrVo">
+        select OPERTION_ATTR_ID,
+               SERIAL_NO,
+               OPER_CODE,
+               OPER_NAME,
+               CODE_TYPE,
+               OPER_ATTR_ID,
+               OPER_ATTR_CODE,
+               OPER_ATTR_NAME,
+               OPER_MODE_ID,
+               OPER_MODER_CODE,
+               OPER_MODE_NAME,
+               STATUS_CD,
+               UPDATE_DATE,
+               CREATE_DATE,
+               CREATE_STAFF,
+               UPDATE_STAFF
+        from opertion_attr
+    </sql>
+
+    <select id="selectOpertionAttrList" parameterType="OpertionAttr" resultMap="OpertionAttrResult">
+        <include refid="selectOpertionAttrVo"/>
+        <where>
+            <if test="serialNo != null  and serialNo != ''">and SERIAL_NO = #{serialNo}</if>
+            <if test="operCode != null  and operCode != ''">and OPER_CODE = #{operCode}</if>
+            <if test="operName != null  and operName != ''">and OPER_NAME like concat('%', #{operName}, '%')</if>
+            <if test="codeType != null  and codeType != ''">and CODE_TYPE = #{codeType}</if>
+            <if test="operAttrId != null  and operAttrId != ''">and OPER_ATTR_ID = #{operAttrId}</if>
+            <if test="operAttrCode != null  and operAttrCode != ''">and OPER_ATTR_CODE = #{operAttrCode}</if>
+            <if test="operAttrName != null  and operAttrName != ''">and OPER_ATTR_NAME like concat('%', #{operAttrName},
+                '%')
+            </if>
+            <if test="operModeId != null  and operModeId != ''">and OPER_MODE_ID = #{operModeId}</if>
+            <if test="operModerCode != null  and operModerCode != ''">and OPER_MODER_CODE = #{operModerCode}</if>
+            <if test="operModeName != null  and operModeName != ''">and OPER_MODE_NAME like concat('%', #{operModeName},
+                '%')
+            </if>
+            <if test="statusCd != null  and statusCd != ''">and STATUS_CD = #{statusCd}</if>
+            <if test="updateDate != null ">and UPDATE_DATE = #{updateDate}</if>
+            <if test="createDate != null ">and CREATE_DATE = #{createDate}</if>
+            <if test="createStaff != null ">and CREATE_STAFF = #{createStaff}</if>
+            <if test="updateStaff != null ">and UPDATE_STAFF = #{updateStaff}</if>
+        </where>
+    </select>
+
+    <select id="selectOpertionAttrByOpertionAttrId" parameterType="Long" resultMap="OpertionAttrResult">
+        <include refid="selectOpertionAttrVo"/>
+        where OPERTION_ATTR_ID = #{opertionAttrId}
+    </select>
+    <select id="selectByOperCode" resultMap="OpertionAttrResult">
+        <include refid="selectOpertionAttrVo"/>
+        where OPER_CODE=#{operCode}
+    </select>
+
+    <insert id="insertOpertionAttr" parameterType="OpertionAttr">
+        insert into opertion_attr
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="opertionAttrId != null">OPERTION_ATTR_ID,</if>
+            <if test="serialNo != null">SERIAL_NO,</if>
+            <if test="operCode != null">OPER_CODE,</if>
+            <if test="operName != null">OPER_NAME,</if>
+            <if test="codeType != null">CODE_TYPE,</if>
+            <if test="operAttrId != null">OPER_ATTR_ID,</if>
+            <if test="operAttrCode != null">OPER_ATTR_CODE,</if>
+            <if test="operAttrName != null">OPER_ATTR_NAME,</if>
+            <if test="operModeId != null">OPER_MODE_ID,</if>
+            <if test="operModerCode != null">OPER_MODER_CODE,</if>
+            <if test="operModeName != null">OPER_MODE_NAME,</if>
+            <if test="statusCd != null">STATUS_CD,</if>
+            <if test="updateDate != null">UPDATE_DATE,</if>
+            <if test="createDate != null">CREATE_DATE,</if>
+            <if test="createStaff != null">CREATE_STAFF,</if>
+            <if test="updateStaff != null">UPDATE_STAFF,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="opertionAttrId != null">#{opertionAttrId},</if>
+            <if test="serialNo != null">#{serialNo},</if>
+            <if test="operCode != null">#{operCode},</if>
+            <if test="operName != null">#{operName},</if>
+            <if test="codeType != null">#{codeType},</if>
+            <if test="operAttrId != null">#{operAttrId},</if>
+            <if test="operAttrCode != null">#{operAttrCode},</if>
+            <if test="operAttrName != null">#{operAttrName},</if>
+            <if test="operModeId != null">#{operModeId},</if>
+            <if test="operModerCode != null">#{operModerCode},</if>
+            <if test="operModeName != null">#{operModeName},</if>
+            <if test="statusCd != null">#{statusCd},</if>
+            <if test="updateDate != null">#{updateDate},</if>
+            <if test="createDate != null">#{createDate},</if>
+            <if test="createStaff != null">#{createStaff},</if>
+            <if test="updateStaff != null">#{updateStaff},</if>
+        </trim>
+    </insert>
+
+    <update id="updateOpertionAttr" parameterType="OpertionAttr">
+        update opertion_attr
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="serialNo != null">SERIAL_NO = #{serialNo},</if>
+            <if test="operCode != null">OPER_CODE = #{operCode},</if>
+            <if test="operName != null">OPER_NAME = #{operName},</if>
+            <if test="codeType != null">CODE_TYPE = #{codeType},</if>
+            <if test="operAttrId != null">OPER_ATTR_ID = #{operAttrId},</if>
+            <if test="operAttrCode != null">OPER_ATTR_CODE = #{operAttrCode},</if>
+            <if test="operAttrName != null">OPER_ATTR_NAME = #{operAttrName},</if>
+            <if test="operModeId != null">OPER_MODE_ID = #{operModeId},</if>
+            <if test="operModerCode != null">OPER_MODER_CODE = #{operModerCode},</if>
+            <if test="operModeName != null">OPER_MODE_NAME = #{operModeName},</if>
+            <if test="statusCd != null">STATUS_CD = #{statusCd},</if>
+            <if test="updateDate != null">UPDATE_DATE = #{updateDate},</if>
+            <if test="createDate != null">CREATE_DATE = #{createDate},</if>
+            <if test="createStaff != null">CREATE_STAFF = #{createStaff},</if>
+            <if test="updateStaff != null">UPDATE_STAFF = #{updateStaff},</if>
+        </trim>
+        where OPERTION_ATTR_ID = #{opertionAttrId}
+    </update>
+
+    <delete id="deleteOpertionAttrByOpertionAttrId" parameterType="Long">
+        delete
+        from opertion_attr
+        where OPERTION_ATTR_ID = #{opertionAttrId}
+    </delete>
+
+    <delete id="deleteOpertionAttrByOpertionAttrIds" parameterType="String">
+        delete from opertion_attr where OPERTION_ATTR_ID in
+        <foreach item="opertionAttrId" collection="array" open="(" separator="," close=")">
+            #{opertionAttrId}
+        </foreach>
+    </delete>
+
+</mapper>

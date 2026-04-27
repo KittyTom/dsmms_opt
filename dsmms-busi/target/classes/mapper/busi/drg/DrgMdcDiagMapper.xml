@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.org.dsmms.busi.drg.mapper.DrgMdcDiagMapper">
+
+    <resultMap type="DrgMdcDiag" id="DrgMdcDiagResult">
+        <result property="drgMdcDiagId" column="DRG_MDC_DIAG_ID"/>
+        <result property="mdcCode" column="MDC_CODE"/>
+        <result property="mdcClassify" column="MDC_CLASSIFY"/>
+        <result property="mdcDiagcode" column="MDC_DIAGCODE"/>
+        <result property="mdcDiagname" column="MDC_DIAGNAME"/>
+        <result property="statusCd" column="STATUS_CD"/>
+        <result property="createStaff" column="CREATE_STAFF"/>
+        <result property="createDate" column="CREATE_DATE"/>
+        <result property="updateDate" column="UPDATE_DATE"/>
+        <result property="updateStaff" column="UPDATE_STAFF"/>
+        <result property="remark" column="REMARK"/>
+    </resultMap>
+
+    <sql id="selectDrgMdcDiagVo">
+        select DRG_MDC_DIAG_ID,
+               MDC_CODE,
+               MDC_CLASSIFY,
+               MDC_DIAGCODE,
+               MDC_DIAGNAME,
+               STATUS_CD,
+               CREATE_STAFF,
+               CREATE_DATE,
+               UPDATE_DATE,
+               UPDATE_STAFF,
+               REMARK
+        from drg_mdc_diag
+    </sql>
+
+    <select id="selectDrgMdcDiagList" parameterType="DrgMdcDiag" resultMap="DrgMdcDiagResult">
+        <include refid="selectDrgMdcDiagVo"/>
+        <where>
+            <if test="mdcCode != null  and mdcCode != ''">and MDC_CODE = #{mdcCode}</if>
+            <if test="mdcClassify != null  and mdcClassify != ''">and MDC_CLASSIFY = #{mdcClassify}</if>
+            <if test="mdcDiagcode != null  and mdcDiagcode != ''">and MDC_DIAGCODE = #{mdcDiagcode}</if>
+            <if test="mdcDiagname != null  and mdcDiagname != ''">and MDC_DIAGNAME like concat('%', #{mdcDiagname},
+                '%')
+            </if>
+            <if test="statusCd != null  and statusCd != ''">and STATUS_CD = #{statusCd}</if>
+            <if test="createStaff != null  and createStaff != ''">and CREATE_STAFF = #{createStaff}</if>
+            <if test="createDate != null ">and CREATE_DATE = #{createDate}</if>
+            <if test="updateDate != null ">and UPDATE_DATE = #{updateDate}</if>
+            <if test="updateStaff != null  and updateStaff != ''">and UPDATE_STAFF = #{updateStaff}</if>
+            <if test="remark != null  and remark != ''">and REMARK = #{remark}</if>
+        </where>
+    </select>
+
+    <select id="selectDrgMdcDiagByDrgMdcDiagId" parameterType="Long" resultMap="DrgMdcDiagResult">
+        <include refid="selectDrgMdcDiagVo"/>
+        where DRG_MDC_DIAG_ID = #{drgMdcDiagId}
+    </select>
+
+    <insert id="insertDrgMdcDiag" parameterType="DrgMdcDiag" useGeneratedKeys="true" keyProperty="drgMdcDiagId">
+        insert into drg_mdc_diag
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="mdcCode != null">MDC_CODE,</if>
+            <if test="mdcClassify != null">MDC_CLASSIFY,</if>
+            <if test="mdcDiagcode != null">MDC_DIAGCODE,</if>
+            <if test="mdcDiagname != null">MDC_DIAGNAME,</if>
+            <if test="statusCd != null and statusCd != ''">STATUS_CD,</if>
+            <if test="createStaff != null">CREATE_STAFF,</if>
+            <if test="createDate != null">CREATE_DATE,</if>
+            <if test="updateDate != null">UPDATE_DATE,</if>
+            <if test="updateStaff != null">UPDATE_STAFF,</if>
+            <if test="remark != null">REMARK,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="mdcCode != null">#{mdcCode},</if>
+            <if test="mdcClassify != null">#{mdcClassify},</if>
+            <if test="mdcDiagcode != null">#{mdcDiagcode},</if>
+            <if test="mdcDiagname != null">#{mdcDiagname},</if>
+            <if test="statusCd != null and statusCd != ''">#{statusCd},</if>
+            <if test="createStaff != null">#{createStaff},</if>
+            <if test="createDate != null">#{createDate},</if>
+            <if test="updateDate != null">#{updateDate},</if>
+            <if test="updateStaff != null">#{updateStaff},</if>
+            <if test="remark != null">#{REMARK},</if>
+        </trim>
+    </insert>
+    <insert id="insertDrgMdcDiags">
+        insert into drg_mdc_diag(MDC_CODE,
+        MDC_CLASSIFY,
+        MDC_DIAGCODE,
+        MDC_DIAGNAME,
+        STATUS_CD,
+        CREATE_STAFF,
+        CREATE_DATE,
+        UPDATE_DATE,
+        UPDATE_STAFF,
+        REMARK)
+        values
+        <foreach item="drgMdcDiag" collection="list" separator=",">
+            ( #{drgMdcDiag.mdcCode},
+            #{drgMdcDiag.mdcClassify},
+            #{drgMdcDiag.mdcDiagcode},
+            #{drgMdcDiag.mdcDiagname},
+            #{drgMdcDiag.statusCd},
+            #{drgMdcDiag.createStaff},
+            #{drgMdcDiag.createDate},
+            #{drgMdcDiag.updateDate},
+            #{drgMdcDiag.updateStaff},
+            #{drgMdcDiag.remark})
+        </foreach>
+    </insert>
+
+    <update id="updateDrgMdcDiag" parameterType="DrgMdcDiag">
+        update drg_mdc_diag
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="mdcCode != null">MDC_CODE = #{mdcCode},</if>
+            <if test="mdcClassify != null">MDC_CLASSIFY = #{mdcClassify},</if>
+            <if test="mdcDiagcode != null">MDC_DIAGCODE = #{mdcDiagcode},</if>
+            <if test="mdcDiagname != null">MDC_DIAGNAME = #{mdcDiagname},</if>
+            <if test="statusCd != null and statusCd != ''">STATUS_CD = #{statusCd},</if>
+            <if test="createStaff != null">CREATE_STAFF = #{createStaff},</if>
+            <if test="createDate != null">CREATE_DATE = #{createDate},</if>
+            <if test="updateDate != null">UPDATE_DATE = #{updateDate},</if>
+            <if test="updateStaff != null">UPDATE_STAFF = #{updateStaff},</if>
+            <if test="remark != null">REMARK = #{REMARK},</if>
+        </trim>
+        where DRG_MDC_DIAG_ID = #{drgMdcDiagId}
+    </update>
+
+    <delete id="deleteDrgMdcDiagByDrgMdcDiagId" parameterType="Long">
+        delete
+        from drg_mdc_diag
+        where DRG_MDC_DIAG_ID = #{drgMdcDiagId}
+    </delete>
+
+    <delete id="deleteDrgMdcDiagByDrgMdcDiagIds" parameterType="String">
+        delete from drg_mdc_diag where DRG_MDC_DIAG_ID in
+        <foreach item="drgMdcDiagId" collection="array" open="(" separator="," close=")">
+            #{drgMdcDiagId}
+        </foreach>
+    </delete>
+
+</mapper>

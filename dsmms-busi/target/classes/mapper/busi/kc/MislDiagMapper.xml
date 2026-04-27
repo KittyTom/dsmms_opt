@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.org.dsmms.busi.kc.mapper.MislDiagMapper">
+
+    <resultMap type="MislDiag" id="MislDiagResult">
+        <result property="mislDiagId" column="misl_diag_id"/>
+        <result property="aaz217" column="aaz217"/>
+        <result property="diagKind" column="diag_kind"/>
+        <result property="diagCode" column="diag_code"/>
+        <result property="diagName" column="diag_name"/>
+        <result property="rybq" column="rybq"/>
+        <result property="diagNo" column="diag_no"/>
+        <result property="mislId" column="misl_id"/>
+        <result property="aae100" column="aae100"/>
+        <result property="statusCd" column="STATUS_CD"/>
+        <result property="createDate" column="CREATE_DATE"/>
+        <result property="statusDate" column="STATUS_DATE"/>
+        <result property="updateDate" column="UPDATE_DATE"/>
+        <result property="createStaff" column="CREATE_STAFF"/>
+        <result property="updateStaff" column="UPDATE_STAFF"/>
+    </resultMap>
+
+    <sql id="selectMislDiagVo">
+        select misl_diag_id,
+               aaz217,
+               diag_kind,
+               diag_code,
+               diag_name,
+               rybq,
+               diag_no,
+               misl_id,
+               aae100,
+               STATUS_CD,
+               CREATE_DATE,
+               STATUS_DATE,
+               UPDATE_DATE,
+               CREATE_STAFF,
+               UPDATE_STAFF,
+               REMARK
+        from misl_diag
+    </sql>
+
+    <select id="selectMislDiagList" parameterType="MislDiag" resultMap="MislDiagResult">
+        <include refid="selectMislDiagVo"/>
+        <where>
+            <if test="aaz217 != null  and aaz217 != ''">and aaz217 = #{aaz217}</if>
+            <if test="diagKind != null ">and diag_kind = #{diagKind}</if>
+            <if test="diagCode != null  and diagCode != ''">and diag_code = #{diagCode}</if>
+            <if test="diagName != null  and diagName != ''">and diag_name like concat('%', #{diagName}, '%')</if>
+            <if test="rybq != null ">and rybq = #{rybq}</if>
+            <if test="diagNo != null ">and diag_no = #{diagNo}</if>
+            <if test="mislId != null ">and misl_id = #{mislId}</if>
+            <if test="aae100 != null ">and aae100 = #{aae100}</if>
+            <if test="statusCd != null  and statusCd != ''">and STATUS_CD = #{statusCd}</if>
+            <if test="createDate != null ">and CREATE_DATE = #{createDate}</if>
+            <if test="statusDate != null ">and STATUS_DATE = #{statusDate}</if>
+            <if test="updateDate != null ">and UPDATE_DATE = #{updateDate}</if>
+            <if test="createStaff != null ">and CREATE_STAFF = #{createStaff}</if>
+            <if test="updateStaff != null ">and UPDATE_STAFF = #{updateStaff}</if>
+            <if test="remark != null  and remark != ''">and REMARK = #{remark}</if>
+        </where>
+    </select>
+
+    <select id="selectMislDiagByMislDiagId" parameterType="Long" resultMap="MislDiagResult">
+        <include refid="selectMislDiagVo"/>
+        where misl_diag_id = #{mislDiagId}
+    </select>
+
+    <insert id="insertMislDiag" parameterType="MislDiag">
+        insert into misl_diag
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="mislDiagId != null">misl_diag_id,</if>
+            <if test="aaz217 != null and aaz217 != ''">aaz217,</if>
+            <if test="diagKind != null">diag_kind,</if>
+            <if test="diagCode != null and diagCode != ''">diag_code,</if>
+            <if test="diagName != null and diagName != ''">diag_name,</if>
+            <if test="rybq != null">rybq,</if>
+            <if test="diagNo != null">diag_no,</if>
+            <if test="mislId != null">misl_id,</if>
+            <if test="aae100 != null">aae100,</if>
+            <if test="statusCd != null and statusCd != ''">STATUS_CD,</if>
+            <if test="createDate != null">CREATE_DATE,</if>
+            <if test="statusDate != null">STATUS_DATE,</if>
+            <if test="updateDate != null">UPDATE_DATE,</if>
+            <if test="createStaff != null">CREATE_STAFF,</if>
+            <if test="updateStaff != null">UPDATE_STAFF,</if>
+            <if test="remark != null">REMARK,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="mislDiagId != null">#{mislDiagId},</if>
+            <if test="aaz217 != null and aaz217 != ''">#{aaz217},</if>
+            <if test="diagKind != null">#{diagKind},</if>
+            <if test="diagCode != null and diagCode != ''">#{diagCode},</if>
+            <if test="diagName != null and diagName != ''">#{diagName},</if>
+            <if test="rybq != null">#{rybq},</if>
+            <if test="diagNo != null">#{diagNo},</if>
+            <if test="mislId != null">#{mislId},</if>
+            <if test="aae100 != null">#{aae100},</if>
+            <if test="statusCd != null and statusCd != ''">#{statusCd},</if>
+            <if test="createDate != null">#{createDate},</if>
+            <if test="statusDate != null">#{statusDate},</if>
+            <if test="updateDate != null">#{updateDate},</if>
+            <if test="createStaff != null">#{createStaff},</if>
+            <if test="updateStaff != null">#{updateStaff},</if>
+            <if test="remark != null">#{REMARK},</if>
+        </trim>
+    </insert>
+
+    <update id="updateMislDiag" parameterType="MislDiag">
+        update misl_diag
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="aaz217 != null and aaz217 != ''">aaz217 = #{aaz217},</if>
+            <if test="diagKind != null">diag_kind = #{diagKind},</if>
+            <if test="diagCode != null and diagCode != ''">diag_code = #{diagCode},</if>
+            <if test="diagName != null and diagName != ''">diag_name = #{diagName},</if>
+            <if test="rybq != null">rybq = #{rybq},</if>
+            <if test="diagNo != null">diag_no = #{diagNo},</if>
+            <if test="mislId != null">misl_id = #{mislId},</if>
+            <if test="aae100 != null">aae100 = #{aae100},</if>
+            <if test="statusCd != null and statusCd != ''">STATUS_CD = #{statusCd},</if>
+            <if test="createDate != null">CREATE_DATE = #{createDate},</if>
+            <if test="statusDate != null">STATUS_DATE = #{statusDate},</if>
+            <if test="updateDate != null">UPDATE_DATE = #{updateDate},</if>
+            <if test="createStaff != null">CREATE_STAFF = #{createStaff},</if>
+            <if test="updateStaff != null">UPDATE_STAFF = #{updateStaff},</if>
+            <if test="remark != null">REMARK = #{REMARK},</if>
+        </trim>
+        where misl_diag_id = #{mislDiagId}
+    </update>
+
+    <delete id="deleteMislDiagByMislDiagId" parameterType="Long">
+        delete
+        from misl_diag
+        where misl_diag_id = #{mislDiagId}
+    </delete>
+
+    <delete id="deleteMislDiagByMislDiagIds" parameterType="String">
+        delete from misl_diag where misl_diag_id in
+        <foreach item="mislDiagId" collection="array" open="(" separator="," close=")">
+            #{mislDiagId}
+        </foreach>
+    </delete>
+
+</mapper>

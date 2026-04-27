@@ -1,0 +1,247 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.org.dsmms.system.mapper.SysDeptExtendMapper">
+
+    <resultMap type="SysDeptExtend" id="SysDeptExtendResult">
+        <result property="sysDeptExtendId" column="sys_dept_extend_id"/>
+        <result property="deptId" column="dept_id"/>
+        <result property="levelName" column="level_name"/>
+        <result property="levelCode" column="level_code"/>
+        <result property="typeName" column="type_name"/>
+        <result property="typeCode" column="type_code"/>
+        <result property="planRegionName" column="plan_region_name"/>
+        <result property="planRegionCode" column="plan_region_code"/>
+        <result property="bedNumber" column="bed_number"/>
+        <result property="userNumber" column="user_number"/>
+        <result property="staffNumber" column="staff_number"/>
+        <result property="nickName" column="nick_name"/>
+        <result property="contactsInfo" column="contacts_info"/>
+        <result property="officePhone" column="office_phone"/>
+        <result property="officeEmail" column="office_email"/>
+        <result property="backCode" column="back_code"/>
+        <result property="backCodeSt" column="back_code_st"/>
+        <result property="backCodeNd" column="back_code_nd"/>
+        <result property="backCodeRd" column="back_code_rd"/>
+        <result property="backCond" column="back_cond"/>
+        <result property="backCondSt" column="back_cond_st"/>
+        <result property="backCondNd" column="back_cond_nd"/>
+        <result property="backCondRd" column="back_cond_rd"/>
+        <result property="backDate" column="back_date"/>
+        <result property="backDateSt" column="back_date_st"/>
+        <result property="backDateNd" column="back_date_nd"/>
+        <result property="statusCd" column="status_cd"/>
+        <result property="createStaff" column="create_staff"/>
+        <result property="createDate" column="create_date"/>
+        <result property="updateDate" column="update_date"/>
+        <result property="updateStaff" column="update_staff"/>
+    </resultMap>
+
+    <sql id="selectSysDeptExtendVo">
+        select sys_dept_extend_id,
+               dept_id,
+               level_name,
+               level_code,
+               type_name,
+               type_code,
+               plan_region_name,
+               plan_region_code,
+               bed_number,
+               user_number,
+               staff_number,
+               nick_name,
+               contacts_info,
+               office_phone,
+               office_email,
+               back_code,
+               back_code_st,
+               back_code_nd,
+               back_code_rd,
+               back_cond,
+               back_cond_st,
+               back_cond_nd,
+               back_cond_rd,
+               back_date,
+               back_date_st,
+               back_date_nd,
+               status_cd,
+               create_staff,
+               create_date,
+               update_date,
+               update_staff
+        from sys_dept_extend
+    </sql>
+
+    <select id="selectSysDeptExtendList" parameterType="SysDeptExtend" resultMap="SysDeptExtendResult">
+        <include refid="selectSysDeptExtendVo"/>
+        <where>
+            <if test="deptId != null ">and dept_id = #{deptId}</if>
+            <if test="levelName != null  and levelName != ''">and level_name like concat('%', #{levelName}, '%')</if>
+            <if test="levelCode != null  and levelCode != ''">and level_code = #{levelCode}</if>
+            <if test="typeName != null  and typeName != ''">and type_name like concat('%', #{typeName}, '%')</if>
+            <if test="typeCode != null  and typeCode != ''">and type_code = #{typeCode}</if>
+            <if test="planRegionName != null  and planRegionName != ''">and plan_region_name like concat('%',
+                #{planRegionName}, '%')
+            </if>
+            <if test="planRegionCode != null  and planRegionCode != ''">and plan_region_code = #{planRegionCode}</if>
+            <if test="bedNumber != null ">and bed_number = #{bedNumber}</if>
+            <if test="userNumber != null ">and user_number = #{userNumber}</if>
+            <if test="staffNumber != null ">and staff_number = #{staffNumber}</if>
+            <if test="nickName != null  and nickName != ''">and nick_name like concat('%', #{nickName}, '%')</if>
+            <if test="contactsInfo != null  and contactsInfo != ''">and contacts_info = #{contactsInfo}</if>
+            <if test="officePhone != null  and officePhone != ''">and office_phone = #{officePhone}</if>
+            <if test="officeEmail != null  and officeEmail != ''">and office_email = #{officeEmail}</if>
+            <if test="backCode != null  and backCode != ''">and back_code = #{backCode}</if>
+            <if test="backCodeSt != null  and backCodeSt != ''">and back_code_st = #{backCodeSt}</if>
+            <if test="backCodeNd != null  and backCodeNd != ''">and back_code_nd = #{backCodeNd}</if>
+            <if test="backCodeRd != null  and backCodeRd != ''">and back_code_rd = #{backCodeRd}</if>
+            <if test="backCond != null  and backCond != ''">and back_cond = #{backCond}</if>
+            <if test="backCondSt != null  and backCondSt != ''">and back_cond_st = #{backCondSt}</if>
+            <if test="backCondNd != null  and backCondNd != ''">and back_cond_nd = #{backCondNd}</if>
+            <if test="backCondRd != null  and backCondRd != ''">and back_cond_rd = #{backCondRd}</if>
+            <if test="backDate != null ">and back_date = #{backDate}</if>
+            <if test="backDateSt != null ">and back_date_st = #{backDateSt}</if>
+            <if test="backDateNd != null ">and back_date_nd = #{backDateNd}</if>
+            <if test="statusCd != null  and statusCd != ''">and status_cd = #{statusCd}</if>
+            <if test="createStaff != null  and createStaff != ''">and create_staff = #{createStaff}</if>
+            <if test="createDate != null ">and create_date = #{createDate}</if>
+            <if test="updateDate != null ">and update_date = #{updateDate}</if>
+            <if test="updateStaff != null  and updateStaff != ''">and update_staff = #{updateStaff}</if>
+        </where>
+    </select>
+
+    <select id="selectSysDeptExtendBySysDeptExtendId" parameterType="Long" resultMap="SysDeptExtendResult">
+        <include refid="selectSysDeptExtendVo"/>
+        where sys_dept_extend_id = #{sysDeptExtendId}
+    </select>
+
+    <insert id="insertSysDeptExtend" parameterType="SysDeptExtend" useGeneratedKeys="true"
+            keyProperty="sysDeptExtendId">
+        insert into sys_dept_extend
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="deptId != null">dept_id,</if>
+            <if test="levelName != null">level_name,</if>
+            <if test="levelCode != null">level_code,</if>
+            <if test="typeName != null">type_name,</if>
+            <if test="typeCode != null">type_code,</if>
+            <if test="planRegionName != null">plan_region_name,</if>
+            <if test="planRegionCode != null">plan_region_code,</if>
+            <if test="bedNumber != null">bed_number,</if>
+            <if test="userNumber != null">user_number,</if>
+            <if test="staffNumber != null">staff_number,</if>
+            <if test="nickName != null">nick_name,</if>
+            <if test="contactsInfo != null">contacts_info,</if>
+            <if test="officePhone != null">office_phone,</if>
+            <if test="officeEmail != null">office_email,</if>
+            <if test="backCode != null">back_code,</if>
+            <if test="backCodeSt != null">back_code_st,</if>
+            <if test="backCodeNd != null">back_code_nd,</if>
+            <if test="backCodeRd != null">back_code_rd,</if>
+            <if test="backCond != null">back_cond,</if>
+            <if test="backCondSt != null">back_cond_st,</if>
+            <if test="backCondNd != null">back_cond_nd,</if>
+            <if test="backCondRd != null">back_cond_rd,</if>
+            <if test="backDate != null">back_date,</if>
+            <if test="backDateSt != null">back_date_st,</if>
+            <if test="backDateNd != null">back_date_nd,</if>
+            <if test="statusCd != null">status_cd,</if>
+            <if test="createStaff != null">create_staff,</if>
+            <if test="createDate != null">create_date,</if>
+            <if test="updateDate != null">update_date,</if>
+            <if test="updateStaff != null">update_staff,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="deptId != null">#{deptId},</if>
+            <if test="levelName != null">#{levelName},</if>
+            <if test="levelCode != null">#{levelCode},</if>
+            <if test="typeName != null">#{typeName},</if>
+            <if test="typeCode != null">#{typeCode},</if>
+            <if test="planRegionName != null">#{planRegionName},</if>
+            <if test="planRegionCode != null">#{planRegionCode},</if>
+            <if test="bedNumber != null">#{bedNumber},</if>
+            <if test="userNumber != null">#{userNumber},</if>
+            <if test="staffNumber != null">#{staffNumber},</if>
+            <if test="nickName != null">#{nickName},</if>
+            <if test="contactsInfo != null">#{contactsInfo},</if>
+            <if test="officePhone != null">#{officePhone},</if>
+            <if test="officeEmail != null">#{officeEmail},</if>
+            <if test="backCode != null">#{backCode},</if>
+            <if test="backCodeSt != null">#{backCodeSt},</if>
+            <if test="backCodeNd != null">#{backCodeNd},</if>
+            <if test="backCodeRd != null">#{backCodeRd},</if>
+            <if test="backCond != null">#{backCond},</if>
+            <if test="backCondSt != null">#{backCondSt},</if>
+            <if test="backCondNd != null">#{backCondNd},</if>
+            <if test="backCondRd != null">#{backCondRd},</if>
+            <if test="backDate != null">#{backDate},</if>
+            <if test="backDateSt != null">#{backDateSt},</if>
+            <if test="backDateNd != null">#{backDateNd},</if>
+            <if test="statusCd != null">#{statusCd},</if>
+            <if test="createStaff != null">#{createStaff},</if>
+            <if test="createDate != null">#{createDate},</if>
+            <if test="updateDate != null">#{updateDate},</if>
+            <if test="updateStaff != null">#{updateStaff},</if>
+        </trim>
+    </insert>
+
+    <update id="updateSysDeptExtend" parameterType="SysDeptExtend">
+        update sys_dept_extend
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="deptId != null">dept_id = #{deptId},</if>
+            <if test="levelName != null">level_name = #{levelName},</if>
+            <if test="levelCode != null">level_code = #{levelCode},</if>
+            <if test="typeName != null">type_name = #{typeName},</if>
+            <if test="typeCode != null">type_code = #{typeCode},</if>
+            <if test="planRegionName != null">plan_region_name = #{planRegionName},</if>
+            <if test="planRegionCode != null">plan_region_code = #{planRegionCode},</if>
+            <if test="bedNumber != null">bed_number = #{bedNumber},</if>
+            <if test="userNumber != null">user_number = #{userNumber},</if>
+            <if test="staffNumber != null">staff_number = #{staffNumber},</if>
+            <if test="nickName != null">nick_name = #{nickName},</if>
+            <if test="contactsInfo != null">contacts_info = #{contactsInfo},</if>
+            <if test="officePhone != null">office_phone = #{officePhone},</if>
+            <if test="officeEmail != null">office_email = #{officeEmail},</if>
+            <if test="backCode != null">back_code = #{backCode},</if>
+            <if test="backCodeSt != null">back_code_st = #{backCodeSt},</if>
+            <if test="backCodeNd != null">back_code_nd = #{backCodeNd},</if>
+            <if test="backCodeRd != null">back_code_rd = #{backCodeRd},</if>
+            <if test="backCond != null">back_cond = #{backCond},</if>
+            <if test="backCondSt != null">back_cond_st = #{backCondSt},</if>
+            <if test="backCondNd != null">back_cond_nd = #{backCondNd},</if>
+            <if test="backCondRd != null">back_cond_rd = #{backCondRd},</if>
+            <if test="backDate != null">back_date = #{backDate},</if>
+            <if test="backDateSt != null">back_date_st = #{backDateSt},</if>
+            <if test="backDateNd != null">back_date_nd = #{backDateNd},</if>
+            <if test="statusCd != null">status_cd = #{statusCd},</if>
+            <if test="createStaff != null">create_staff = #{createStaff},</if>
+            <if test="createDate != null">create_date = #{createDate},</if>
+            <if test="updateDate != null">update_date = #{updateDate},</if>
+            <if test="updateStaff != null">update_staff = #{updateStaff},</if>
+        </trim>
+        where dept_id = #{deptId}
+    </update>
+
+    <delete id="deleteSysDeptExtendBySysDeptExtendId" parameterType="Long">
+        delete
+        from sys_dept_extend
+        where sys_dept_extend_id = #{sysDeptExtendId}
+    </delete>
+
+    <delete id="deleteSysDeptExtendBySysDeptExtendIds" parameterType="String">
+        delete from sys_dept_extend where sys_dept_extend_id in
+        <foreach item="sysDeptExtendId" collection="array" open="(" separator="," close=")">
+            #{sysDeptExtendId}
+        </foreach>
+    </delete>
+    <delete id="deleteSysDeptExtendBySysDeptId">
+        delete
+        from sys_dept_extend
+        where dept_id = #{deptId}
+    </delete>
+    <update id="deleteSysDeptExtendBySysDeptVoExtendIds" parameterType="SysDeptExtend">
+        update sys_dept_extend set status_cd=1 where dept_id in
+        <foreach item="deptId" collection="list" open="(" separator="," close=")">
+            #{deptId}
+        </foreach>
+    </update>
+
+</mapper>

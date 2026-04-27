@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.org.dsmms.busi.attr.mapper.AttrRestrictValueMapper">
+    
+    <resultMap type="AttrRestrictValue" id="AttrRestrictValueResult">
+        <result property="restrictValueId"  column="RESTRICT_VALUE_ID" />
+        <result property="restrictId"  column="RESTRICT_ID" />
+        <result property="attrValueId"  column="ATTR_VALUE_ID" />
+        <result property="applyRegionId"  column="APPLY_REGION_ID" />
+        <result property="statusCd"  column="STATUS_CD" />
+        <result property="createStaff"  column="CREATE_STAFF" />
+        <result property="updateStaff"  column="UPDATE_STAFF" />
+        <result property="createDate"  column="CREATE_DATE" />
+        <result property="statusDate"  column="STATUS_DATE" />
+        <result property="updateDate"  column="UPDATE_DATE" />
+        <result property="remark"  column="REMARK" />
+    </resultMap>
+
+    <sql id="selectAttrRestrictValueVo">
+        select RESTRICT_VALUE_ID, RESTRICT_ID, ATTR_VALUE_ID, APPLY_REGION_ID, STATUS_CD, CREATE_STAFF, UPDATE_STAFF, CREATE_DATE, STATUS_DATE, UPDATE_DATE, REMARK from attr_restrict_value
+    </sql>
+
+    <select id="selectAttrRestrictValueList" parameterType="AttrRestrictValue" resultMap="AttrRestrictValueResult">
+        <include refid="selectAttrRestrictValueVo"/>
+        <where>  
+            <if test="restrictId != null "> and RESTRICT_ID = #{restrictId}</if>
+            <if test="attrValueId != null "> and ATTR_VALUE_ID = #{attrValueId}</if>
+            <if test="applyRegionId != null "> and APPLY_REGION_ID = #{applyRegionId}</if>
+            <if test="statusCd != null  and statusCd != ''"> and STATUS_CD = #{statusCd}</if>
+            <if test="createStaff != null "> and CREATE_STAFF = #{createStaff}</if>
+            <if test="updateStaff != null "> and UPDATE_STAFF = #{updateStaff}</if>
+            <if test="createDate != null "> and CREATE_DATE = #{createDate}</if>
+            <if test="statusDate != null "> and STATUS_DATE = #{statusDate}</if>
+            <if test="updateDate != null "> and UPDATE_DATE = #{updateDate}</if>
+            <if test="remark != null  and remark != ''"> and REMARK = #{remark}</if>
+        </where>
+    </select>
+    
+    <select id="selectAttrRestrictValueByRestrictValueId" parameterType="Long" resultMap="AttrRestrictValueResult">
+        <include refid="selectAttrRestrictValueVo"/>
+        where RESTRICT_VALUE_ID = #{restrictValueId}
+    </select>
+        
+    <insert id="insertAttrRestrictValue" parameterType="AttrRestrictValue">
+        insert into attr_restrict_value
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="restrictValueId != null">RESTRICT_VALUE_ID,</if>
+            <if test="restrictId != null">RESTRICT_ID,</if>
+            <if test="attrValueId != null">ATTR_VALUE_ID,</if>
+            <if test="applyRegionId != null">APPLY_REGION_ID,</if>
+            <if test="statusCd != null and statusCd != ''">STATUS_CD,</if>
+            <if test="createStaff != null">CREATE_STAFF,</if>
+            <if test="updateStaff != null">UPDATE_STAFF,</if>
+            <if test="createDate != null">CREATE_DATE,</if>
+            <if test="statusDate != null">STATUS_DATE,</if>
+            <if test="updateDate != null">UPDATE_DATE,</if>
+            <if test="remark != null">REMARK,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="restrictValueId != null">#{restrictValueId},</if>
+            <if test="restrictId != null">#{restrictId},</if>
+            <if test="attrValueId != null">#{attrValueId},</if>
+            <if test="applyRegionId != null">#{applyRegionId},</if>
+            <if test="statusCd != null and statusCd != ''">#{statusCd},</if>
+            <if test="createStaff != null">#{createStaff},</if>
+            <if test="updateStaff != null">#{updateStaff},</if>
+            <if test="createDate != null">#{createDate},</if>
+            <if test="statusDate != null">#{statusDate},</if>
+            <if test="updateDate != null">#{updateDate},</if>
+            <if test="remark != null">#{remark},</if>
+         </trim>
+    </insert>
+
+    <update id="updateAttrRestrictValue" parameterType="AttrRestrictValue">
+        update attr_restrict_value
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="restrictId != null">RESTRICT_ID = #{restrictId},</if>
+            <if test="attrValueId != null">ATTR_VALUE_ID = #{attrValueId},</if>
+            <if test="applyRegionId != null">APPLY_REGION_ID = #{applyRegionId},</if>
+            <if test="statusCd != null and statusCd != ''">STATUS_CD = #{statusCd},</if>
+            <if test="createStaff != null">CREATE_STAFF = #{createStaff},</if>
+            <if test="updateStaff != null">UPDATE_STAFF = #{updateStaff},</if>
+            <if test="createDate != null">CREATE_DATE = #{createDate},</if>
+            <if test="statusDate != null">STATUS_DATE = #{statusDate},</if>
+            <if test="updateDate != null">UPDATE_DATE = #{updateDate},</if>
+            <if test="remark != null">REMARK = #{remark},</if>
+        </trim>
+        where RESTRICT_VALUE_ID = #{restrictValueId}
+    </update>
+
+    <delete id="deleteAttrRestrictValueByRestrictValueId" parameterType="Long">
+        delete from attr_restrict_value where RESTRICT_VALUE_ID = #{restrictValueId}
+    </delete>
+
+    <delete id="deleteAttrRestrictValueByRestrictValueIds" parameterType="String">
+        delete from attr_restrict_value where RESTRICT_VALUE_ID in 
+        <foreach item="restrictValueId" collection="array" open="(" separator="," close=")">
+            #{restrictValueId}
+        </foreach>
+    </delete>
+
+</mapper>

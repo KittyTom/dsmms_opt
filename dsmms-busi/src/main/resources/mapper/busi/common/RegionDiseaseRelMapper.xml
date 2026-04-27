@@ -1,0 +1,258 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.org.dsmms.busi.common.mapper.RegionDiseaseRelMapper">
+
+    <resultMap type="RegionDiseaseRel" id="RegionDiseaseRelResult">
+        <result property="regionDiseaseRelId" column="REGION_DISEASE_REL_ID"/>
+        <result property="serialNo" column="SERIAL_NO"/>
+        <result property="dataType" column="DATA_TYPE"/>
+        <result property="yearVersion" column="YEAR_VERSION"/>
+        <result property="dataVersion" column="DATA_VERSION"/>
+        <result property="regionId" column="REGION_ID"/>
+        <result property="regionCode" column="REGION_CODE"/>
+        <result property="regionName" column="REGION_NAME"/>
+        <result property="dzType" column="DZ_TYPE"/>
+        <result property="dzTypeName" column="DZ_TYPE_NAME"/>
+        <result property="calcWeight" column="CALC_WEIGHT"/>
+        <result property="basisPoint" column="BASIS_POINT"/>
+        <result property="dzWeight" column="DZ_WEIGHT"/>
+        <result property="priorityLevel" column="PRIORITY_LEVEL"/>
+        <result property="sysDiseCode" column="SYS_DISE_CODE"/>
+        <result property="sysDiseName" column="SYS_DISE_NAME"/>
+        <result property="regionDiseCode" column="REGION_DISE_CODE"/>
+        <result property="regionDiseName" column="REGION_DISE_NAME"/>
+        <result property="groupType" column="GROUP_TYPE"/>
+        <result property="groupCode" column="GROUP_CODE"/>
+        <result property="groupName" column="GROUP_NAME"/>
+        <result property="diagCode" column="DIAG_CODE"/>
+        <result property="diagName" column="DIAG_NAME"/>
+        <result property="operCode" column="OPER_CODE"/>
+        <result property="operName" column="OPER_NAME"/>
+        <result property="payRate" column="PAY_RATE"/>
+        <result property="costRate" column="COST_RATE"/>
+        <result property="backSt" column="BACK_ST"/>
+        <result property="statusCd" column="STATUS_CD"/>
+        <result property="createStaff" column="CREATE_STAFF"/>
+        <result property="createDate" column="CREATE_DATE"/>
+        <result property="updateDate" column="UPDATE_DATE"/>
+        <result property="updateStaff" column="UPDATE_STAFF"/>
+        <result property="remark" column="REMARK"/>
+    </resultMap>
+
+    <sql id="selectRegionDiseaseRelVo">
+        select REGION_DISEASE_REL_ID,
+               SERIAL_NO,
+               DATA_TYPE,
+               YEAR_VERSION,
+               DATA_VERSION,
+               REGION_ID,
+               REGION_CODE,
+               REGION_NAME,
+               DZ_TYPE,
+               DZ_TYPE_NAME,
+               CALC_WEIGHT,
+               BASIS_POINT,
+               DZ_WEIGHT,
+               PRIORITY_LEVEL,
+               SYS_DISE_CODE,
+               SYS_DISE_NAME,
+               REGION_DISE_CODE,
+               REGION_DISE_NAME,
+               GROUP_TYPE,
+               GROUP_CODE,
+               GROUP_NAME,
+               DIAG_CODE,
+               DIAG_NAME,
+               OPER_CODE,
+               OPER_NAME,
+               PAY_RATE,
+               COST_RATE,
+               BACK_ST,
+               STATUS_CD,
+               CREATE_STAFF,
+               CREATE_DATE,
+               UPDATE_DATE,
+               UPDATE_STAFF,
+               REMARK
+        from region_disease_rel
+    </sql>
+
+    <select id="selectRegionDiseaseRelList" parameterType="RegionDiseaseRel" resultMap="RegionDiseaseRelResult">
+        <include refid="selectRegionDiseaseRelVo"/>
+        <where>
+            <if test="serialNo != null  and serialNo != ''">and SERIAL_NO = #{serialNo}</if>
+            <if test="dataType != null  and dataType != ''">and DATA_TYPE = #{dataType}</if>
+            <if test="yearVersion != null  and yearVersion != ''">and YEAR_VERSION = #{yearVersion}</if>
+            <if test="dataVersion != null  and dataVersion != ''">and DATA_VERSION = #{dataVersion}</if>
+            <if test="regionId != null  and regionId != ''">and REGION_ID = #{regionId}</if>
+            <if test="regionCode != null  and regionCode != ''">and REGION_CODE = #{regionCode}</if>
+            <if test="regionName != null  and regionName != ''">and REGION_NAME like concat('%', #{regionName}, '%')
+            </if>
+            <if test="dzType != null  and dzType != ''">and DZ_TYPE = #{dzType}</if>
+            <if test="dzTypeName != null  and dzTypeName != ''">and DZ_TYPE_NAME like concat('%', #{dzTypeName}, '%')
+            </if>
+            <if test="calcWeight != null  and calcWeight != ''">and CALC_WEIGHT = #{calcWeight}</if>
+            <if test="basisPoint != null  and basisPoint != ''">and BASIS_POINT = #{basisPoint}</if>
+            <if test="dzWeight != null  and dzWeight != ''">and DZ_WEIGHT = #{dzWeight}</if>
+            <if test="priorityLevel != null  and priorityLevel != ''">and PRIORITY_LEVEL = #{priorityLevel}</if>
+            <if test="sysDiseCode != null  and sysDiseCode != ''">and SYS_DISE_CODE = #{sysDiseCode}</if>
+            <if test="sysDiseName != null  and sysDiseName != ''">and SYS_DISE_NAME like concat('%', #{sysDiseName},
+                '%')
+            </if>
+            <if test="regionDiseCode != null  and regionDiseCode != ''">and REGION_DISE_CODE = #{regionDiseCode}</if>
+            <if test="regionDiseName != null  and regionDiseName != ''">and REGION_DISE_NAME like concat('%',
+                #{regionDiseName}, '%')
+            </if>
+            <if test="groupType != null  and groupType != ''">and GROUP_TYPE = #{groupType}</if>
+            <if test="groupCode != null  and groupCode != ''">and GROUP_CODE = #{groupCode}</if>
+            <if test="groupName != null  and groupName != ''">and GROUP_NAME like concat('%', #{groupName}, '%')</if>
+            <if test="diagCode != null  and diagCode != ''">and DIAG_CODE = #{diagCode}</if>
+            <if test="diagName != null  and diagName != ''">and DIAG_NAME like concat('%', #{diagName}, '%')</if>
+            <if test="operCode != null  and operCode != ''">and OPER_CODE = #{operCode}</if>
+            <if test="operName != null  and operName != ''">and OPER_NAME like concat('%', #{operName}, '%')</if>
+            <if test="payRate != null ">and PAY_RATE = #{payRate}</if>
+            <if test="costRate != null ">and COST_RATE = #{costRate}</if>
+            <if test="backSt != null ">and BACK_ST = #{backSt}</if>
+            <if test="statusCd != null  and statusCd != ''">and STATUS_CD = #{statusCd}</if>
+            <if test="createStaff != null  and createStaff != ''">and CREATE_STAFF = #{createStaff}</if>
+            <if test="createDate != null ">and CREATE_DATE = #{createDate}</if>
+            <if test="updateDate != null ">and UPDATE_DATE = #{updateDate}</if>
+            <if test="updateStaff != null  and updateStaff != ''">and UPDATE_STAFF = #{updateStaff}</if>
+            <if test="remark != null  and remark != ''">and REMARK = #{remark}</if>
+        </where>
+    </select>
+
+    <select id="selectRegionDiseaseRelByRegionDiseaseRelId" parameterType="Long" resultMap="RegionDiseaseRelResult">
+        <include refid="selectRegionDiseaseRelVo"/>
+        where REGION_DISEASE_REL_ID = #{regionDiseaseRelId}
+    </select>
+
+    <insert id="insertRegionDiseaseRel" parameterType="RegionDiseaseRel" useGeneratedKeys="true"
+            keyProperty="regionDiseaseRelId">
+        insert into region_disease_rel
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="serialNo != null">SERIAL_NO,</if>
+            <if test="dataType != null">DATA_TYPE,</if>
+            <if test="yearVersion != null">YEAR_VERSION,</if>
+            <if test="dataVersion != null">DATA_VERSION,</if>
+            <if test="regionId != null">REGION_ID,</if>
+            <if test="regionCode != null">REGION_CODE,</if>
+            <if test="regionName != null">REGION_NAME,</if>
+            <if test="dzType != null">DZ_TYPE,</if>
+            <if test="dzTypeName != null">DZ_TYPE_NAME,</if>
+            <if test="calcWeight != null">CALC_WEIGHT,</if>
+            <if test="basisPoint != null">BASIS_POINT,</if>
+            <if test="dzWeight != null">DZ_WEIGHT,</if>
+            <if test="priorityLevel != null">PRIORITY_LEVEL,</if>
+            <if test="sysDiseCode != null">SYS_DISE_CODE,</if>
+            <if test="sysDiseName != null">SYS_DISE_NAME,</if>
+            <if test="regionDiseCode != null">REGION_DISE_CODE,</if>
+            <if test="regionDiseName != null">REGION_DISE_NAME,</if>
+            <if test="groupType != null">GROUP_TYPE,</if>
+            <if test="groupCode != null">GROUP_CODE,</if>
+            <if test="groupName != null">GROUP_NAME,</if>
+            <if test="diagCode != null">DIAG_CODE,</if>
+            <if test="diagName != null">DIAG_NAME,</if>
+            <if test="operCode != null">OPER_CODE,</if>
+            <if test="operName != null">OPER_NAME,</if>
+            <if test="payRate != null">PAY_RATE,</if>
+            <if test="costRate != null">COST_RATE,</if>
+            <if test="backSt != null">BACK_ST,</if>
+            <if test="statusCd != null">STATUS_CD,</if>
+            <if test="createStaff != null">CREATE_STAFF,</if>
+            <if test="createDate != null">CREATE_DATE,</if>
+            <if test="updateDate != null">UPDATE_DATE,</if>
+            <if test="updateStaff != null">UPDATE_STAFF,</if>
+            <if test="remark != null">REMARK,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="serialNo != null">#{serialNo},</if>
+            <if test="dataType != null">#{dataType},</if>
+            <if test="yearVersion != null">#{yearVersion},</if>
+            <if test="dataVersion != null">#{dataVersion},</if>
+            <if test="regionId != null">#{regionId},</if>
+            <if test="regionCode != null">#{regionCode},</if>
+            <if test="regionName != null">#{regionName},</if>
+            <if test="dzType != null">#{dzType},</if>
+            <if test="dzTypeName != null">#{dzTypeName},</if>
+            <if test="calcWeight != null">#{calcWeight},</if>
+            <if test="basisPoint != null">#{basisPoint},</if>
+            <if test="dzWeight != null">#{dzWeight},</if>
+            <if test="priorityLevel != null">#{priorityLevel},</if>
+            <if test="sysDiseCode != null">#{sysDiseCode},</if>
+            <if test="sysDiseName != null">#{sysDiseName},</if>
+            <if test="regionDiseCode != null">#{regionDiseCode},</if>
+            <if test="regionDiseName != null">#{regionDiseName},</if>
+            <if test="groupType != null">#{groupType},</if>
+            <if test="groupCode != null">#{groupCode},</if>
+            <if test="groupName != null">#{groupName},</if>
+            <if test="diagCode != null">#{diagCode},</if>
+            <if test="diagName != null">#{diagName},</if>
+            <if test="operCode != null">#{operCode},</if>
+            <if test="operName != null">#{operName},</if>
+            <if test="payRate != null">#{payRate},</if>
+            <if test="costRate != null">#{costRate},</if>
+            <if test="backSt != null">#{backSt},</if>
+            <if test="statusCd != null">#{statusCd},</if>
+            <if test="createStaff != null">#{createStaff},</if>
+            <if test="createDate != null">#{createDate},</if>
+            <if test="updateDate != null">#{updateDate},</if>
+            <if test="updateStaff != null">#{updateStaff},</if>
+            <if test="remark != null">#{remark},</if>
+        </trim>
+    </insert>
+
+    <update id="updateRegionDiseaseRel" parameterType="RegionDiseaseRel">
+        update region_disease_rel
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="serialNo != null">SERIAL_NO = #{serialNo},</if>
+            <if test="dataType != null">DATA_TYPE = #{dataType},</if>
+            <if test="yearVersion != null">YEAR_VERSION = #{yearVersion},</if>
+            <if test="dataVersion != null">DATA_VERSION = #{dataVersion},</if>
+            <if test="regionId != null">REGION_ID = #{regionId},</if>
+            <if test="regionCode != null">REGION_CODE = #{regionCode},</if>
+            <if test="regionName != null">REGION_NAME = #{regionName},</if>
+            <if test="dzType != null">DZ_TYPE = #{dzType},</if>
+            <if test="dzTypeName != null">DZ_TYPE_NAME = #{dzTypeName},</if>
+            <if test="calcWeight != null">CALC_WEIGHT = #{calcWeight},</if>
+            <if test="basisPoint != null">BASIS_POINT = #{basisPoint},</if>
+            <if test="dzWeight != null">DZ_WEIGHT = #{dzWeight},</if>
+            <if test="priorityLevel != null">PRIORITY_LEVEL = #{priorityLevel},</if>
+            <if test="sysDiseCode != null">SYS_DISE_CODE = #{sysDiseCode},</if>
+            <if test="sysDiseName != null">SYS_DISE_NAME = #{sysDiseName},</if>
+            <if test="regionDiseCode != null">REGION_DISE_CODE = #{regionDiseCode},</if>
+            <if test="regionDiseName != null">REGION_DISE_NAME = #{regionDiseName},</if>
+            <if test="groupType != null">GROUP_TYPE = #{groupType},</if>
+            <if test="groupCode != null">GROUP_CODE = #{groupCode},</if>
+            <if test="groupName != null">GROUP_NAME = #{groupName},</if>
+            <if test="diagCode != null">DIAG_CODE = #{diagCode},</if>
+            <if test="diagName != null">DIAG_NAME = #{diagName},</if>
+            <if test="operCode != null">OPER_CODE = #{operCode},</if>
+            <if test="operName != null">OPER_NAME = #{operName},</if>
+            <if test="payRate != null">PAY_RATE = #{payRate},</if>
+            <if test="costRate != null">COST_RATE = #{costRate},</if>
+            <if test="backSt != null">BACK_ST = #{backSt},</if>
+            <if test="statusCd != null">STATUS_CD = #{statusCd},</if>
+            <if test="createStaff != null">CREATE_STAFF = #{createStaff},</if>
+            <if test="createDate != null">CREATE_DATE = #{createDate},</if>
+            <if test="updateDate != null">UPDATE_DATE = #{updateDate},</if>
+            <if test="updateStaff != null">UPDATE_STAFF = #{updateStaff},</if>
+            <if test="remark != null">REMARK = #{remark},</if>
+        </trim>
+        where REGION_DISEASE_REL_ID = #{regionDiseaseRelId}
+    </update>
+
+    <delete id="deleteRegionDiseaseRelByRegionDiseaseRelId" parameterType="Long">
+        delete
+        from region_disease_rel
+        where REGION_DISEASE_REL_ID = #{regionDiseaseRelId}
+    </delete>
+
+    <delete id="deleteRegionDiseaseRelByRegionDiseaseRelIds" parameterType="String">
+        delete from region_disease_rel where REGION_DISEASE_REL_ID in
+        <foreach item="regionDiseaseRelId" collection="array" open="(" separator="," close=")">
+            #{regionDiseaseRelId}
+        </foreach>
+    </delete>
+
+</mapper>

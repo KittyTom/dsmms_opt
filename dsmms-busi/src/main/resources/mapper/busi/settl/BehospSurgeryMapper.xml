@@ -1,0 +1,462 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.org.dsmms.busi.settl.mapper.BehospSurgeryMapper">
+    
+    <resultMap type="BehospSurgery" id="BehospSurgeryResult">
+        <result property="behospSurgeryId"  column="BEHOSP_SURGERY_ID" />
+        <result property="patientId"  column="PATIENT_ID" />
+        <result property="visitSn"  column="VISIT_SN" />
+        <result property="medicalRecordNo"  column="MEDICAL_RECORD_NO" />
+        <result property="inpatientNo"  column="INPATIENT_NO" />
+        <result property="hospitalizationTimes"  column="HOSPITALIZATION_TIMES" />
+        <result property="recordSn"  column="RECORD_SN" />
+        <result property="recordDatetime"  column="RECORD_DATETIME" />
+        <result property="surgeonNo"  column="SURGEON_NO" />
+        <result property="technicalTitle"  column="TECHNICAL_TITLE" />
+        <result property="jobTitle"  column="JOB_TITLE" />
+        <result property="executiveDeptCode"  column="EXECUTIVE_DEPT_CODE" />
+        <result property="executiveDeptName"  column="EXECUTIVE_DEPT_NAME" />
+        <result property="surgeryCode"  column="SURGERY_CODE" />
+        <result property="surgeryName"  column="SURGERY_NAME" />
+        <result property="startDatetime"  column="START_DATETIME" />
+        <result property="finishDatetime"  column="FINISH_DATETIME" />
+        <result property="incisionType"  column="INCISION_TYPE" />
+        <result property="operationIncisionClass"  column="OPERATION_INCISION_CLASS" />
+        <result property="operationLevel"  column="OPERATION_LEVEL" />
+        <result property="surgeryLevel"  column="SURGERY_LEVEL" />
+        <result property="surgicalApproach"  column="SURGICAL_APPROACH" />
+        <result property="preventiveAntibioticMark"  column="PREVENTIVE_ANTIBIOTIC_MARK" />
+        <result property="proceduresDescription"  column="PROCEDURES_DESCRIPTION" />
+        <result property="asaSurgeonNo"  column="ASA_SURGEON_NO" />
+        <result property="asaTechnicalTitle"  column="ASA_TECHNICAL_TITLE" />
+        <result property="asaJobTitle"  column="ASA_JOB_TITLE" />
+        <result property="anesthesiaTypeCode"  column="ANESTHESIA_TYPE_CODE" />
+        <result property="anesthesiaType"  column="ANESTHESIA_TYPE" />
+        <result property="asaPhysicalStatus"  column="ASA_PHYSICAL_STATUS" />
+        <result property="anesthesiaStartTime"  column="ANESTHESIA_START_TIME" />
+        <result property="anesthesiaEndTime"  column="ANESTHESIA_END_TIME" />
+        <result property="intakeVolume"  column="INTAKE_VOLUME" />
+        <result property="outputVolume"  column="OUTPUT_VOLUME" />
+        <result property="bloodTransAbo"  column="BLOOD_TRANS_ABO" />
+        <result property="bloodTransRh"  column="BLOOD_TRANS_RH" />
+        <result property="bloodTransComponentCode"  column="BLOOD_TRANS_COMPONENT_CODE" />
+        <result property="bloodTransComponent"  column="BLOOD_TRANS_COMPONENT" />
+        <result property="bloodTransVolume"  column="BLOOD_TRANS_VOLUME" />
+        <result property="bloodLossVolume"  column="BLOOD_LOSS_VOLUME" />
+        <result property="urineVolume"  column="URINE_VOLUME" />
+        <result property="operationDoctorName"  column="OPERATION_DOCTOR_NAME" />
+        <result property="firstOperdoctorcode"  column="FIRST_OPERDOCTORCODE" />
+        <result property="firstOperdoctorname"  column="FIRST_OPERDOCTORNAME" />
+        <result property="secondOperdoctorcode"  column="SECOND_OPERDOCTORCODE" />
+        <result property="secondOperdoctorname"  column="SECOND_OPERDOCTORNAME" />
+        <result property="anesthesiologistName"  column="ANESTHESIOLOGIST_NAME" />
+        <result property="complicationCode"  column="COMPLICATION_CODE" />
+        <result property="complicationName"  column="COMPLICATION_NAME" />
+        <result property="recordDoctorCode"  column="RECORD_DOCTOR_CODE" />
+        <result property="recordDoctorName"  column="RECORD_DOCTOR_NAME" />
+        <result property="createStaff"  column="CREATE_STAFF" />
+        <result property="createDate"  column="CREATE_DATE" />
+        <result property="isComplication"  column="IS_COMPLICATION" />
+        <result property="operationHealClass"  column="OPERATION_HEAL_CLASS" />
+        <result property="operationNo"  column="OPERATION_NO" />
+        <result property="isMajorIden"  column="IS_MAJOR_IDEN" />
+        <result property="extendData1"  column="EXTEND_DATA1" />
+        <result property="extendData2"  column="EXTEND_DATA2" />
+        <result property="statusCd"  column="STATUS_CD" />
+        <result property="standardExecutiveDeptName"  column="STANDARD_EXECUTIVE_DEPT_NAME" />
+        <result property="standardSurgeryName"  column="STANDARD_SURGERY_NAME" />
+        <result property="standardIncisionType"  column="STANDARD_INCISION_TYPE" />
+        <result property="standardSurgeryLevel"  column="STANDARD_SURGERY_LEVEL" />
+        <result property="standardSurgicalApproach"  column="STANDARD_SURGICAL_APPROACH" />
+        <result property="standardAnesthesiaType"  column="STANDARD_ANESTHESIA_TYPE" />
+        <result property="standardAsaPhysicalStatus"  column="STANDARD_ASA_PHYSICAL_STATUS" />
+        <result property="standardBloodTransAbo"  column="STANDARD_BLOOD_TRANS_ABO" />
+        <result property="standardBloodTransRh"  column="STANDARD_BLOOD_TRANS_RH" />
+        <result property="standardBloodTransComponent"  column="STANDARD_BLOOD_TRANS_COMPONENT" />
+        <result property="jsonExecutiveDeptName"  column="JSON_EXECUTIVE_DEPT_NAME" />
+        <result property="jsonIncisionType"  column="JSON_INCISION_TYPE" />
+        <result property="jsonSurgeryLevel"  column="JSON_SURGERY_LEVEL" />
+        <result property="jsonSurgicalApproach"  column="JSON_SURGICAL_APPROACH" />
+        <result property="jsonAnesthesiaType"  column="JSON_ANESTHESIA_TYPE" />
+        <result property="jsonAsaPhysicalStatus"  column="JSON_ASA_PHYSICAL_STATUS" />
+        <result property="jsonBloodTransAbo"  column="JSON_BLOOD_TRANS_ABO" />
+        <result property="jsonBloodTransRh"  column="JSON_BLOOD_TRANS_RH" />
+        <result property="jsonBloodTransComponent"  column="JSON_BLOOD_TRANS_COMPONENT" />
+        <result property="yyId"  column="YY_ID" />
+        <result property="updateTime"  column="UPDATE_TIME" />
+        <result property="createTime"  column="CREATE_TIME" />
+        <result property="updateStaff"  column="UPDATE_STAFF" />
+    </resultMap>
+
+    <sql id="selectBehospSurgeryVo">
+        select BEHOSP_SURGERY_ID, PATIENT_ID, VISIT_SN, MEDICAL_RECORD_NO, INPATIENT_NO, HOSPITALIZATION_TIMES, RECORD_SN, RECORD_DATETIME, SURGEON_NO, TECHNICAL_TITLE, JOB_TITLE, EXECUTIVE_DEPT_CODE, EXECUTIVE_DEPT_NAME, SURGERY_CODE, SURGERY_NAME, START_DATETIME, FINISH_DATETIME, INCISION_TYPE, OPERATION_INCISION_CLASS, OPERATION_LEVEL, SURGERY_LEVEL, SURGICAL_APPROACH, PREVENTIVE_ANTIBIOTIC_MARK, PROCEDURES_DESCRIPTION, ASA_SURGEON_NO, ASA_TECHNICAL_TITLE, ASA_JOB_TITLE, ANESTHESIA_TYPE_CODE, ANESTHESIA_TYPE, ASA_PHYSICAL_STATUS, ANESTHESIA_START_TIME, ANESTHESIA_END_TIME, INTAKE_VOLUME, OUTPUT_VOLUME, BLOOD_TRANS_ABO, BLOOD_TRANS_RH, BLOOD_TRANS_COMPONENT_CODE, BLOOD_TRANS_COMPONENT, BLOOD_TRANS_VOLUME, BLOOD_LOSS_VOLUME, URINE_VOLUME, OPERATION_DOCTOR_NAME, FIRST_OPERDOCTORCODE, FIRST_OPERDOCTORNAME, SECOND_OPERDOCTORCODE, SECOND_OPERDOCTORNAME, ANESTHESIOLOGIST_NAME, COMPLICATION_CODE, COMPLICATION_NAME, RECORD_DOCTOR_CODE, RECORD_DOCTOR_NAME, CREATE_STAFF, CREATE_DATE, IS_COMPLICATION, OPERATION_HEAL_CLASS, OPERATION_NO, IS_MAJOR_IDEN, EXTEND_DATA1, EXTEND_DATA2, STATUS_CD, STANDARD_EXECUTIVE_DEPT_NAME, STANDARD_SURGERY_NAME, STANDARD_INCISION_TYPE, STANDARD_SURGERY_LEVEL, STANDARD_SURGICAL_APPROACH, STANDARD_ANESTHESIA_TYPE, STANDARD_ASA_PHYSICAL_STATUS, STANDARD_BLOOD_TRANS_ABO, STANDARD_BLOOD_TRANS_RH, STANDARD_BLOOD_TRANS_COMPONENT, JSON_EXECUTIVE_DEPT_NAME, JSON_INCISION_TYPE, JSON_SURGERY_LEVEL, JSON_SURGICAL_APPROACH, JSON_ANESTHESIA_TYPE, JSON_ASA_PHYSICAL_STATUS, JSON_BLOOD_TRANS_ABO, JSON_BLOOD_TRANS_RH, JSON_BLOOD_TRANS_COMPONENT, YY_ID, UPDATE_TIME, CREATE_TIME, UPDATE_STAFF from behosp_surgery
+    </sql>
+
+    <select id="selectBehospSurgeryList" parameterType="BehospSurgery" resultMap="BehospSurgeryResult">
+        <include refid="selectBehospSurgeryVo"/>
+        <where>  
+            <if test="patientId != null  and patientId != ''"> and PATIENT_ID = #{patientId}</if>
+            <if test="visitSn != null  and visitSn != ''"> and VISIT_SN = #{visitSn}</if>
+            <if test="medicalRecordNo != null  and medicalRecordNo != ''"> and MEDICAL_RECORD_NO = #{medicalRecordNo}</if>
+            <if test="inpatientNo != null  and inpatientNo != ''"> and INPATIENT_NO = #{inpatientNo}</if>
+            <if test="hospitalizationTimes != null  and hospitalizationTimes != ''"> and HOSPITALIZATION_TIMES = #{hospitalizationTimes}</if>
+            <if test="recordSn != null  and recordSn != ''"> and RECORD_SN = #{recordSn}</if>
+            <if test="recordDatetime != null "> and RECORD_DATETIME = #{recordDatetime}</if>
+            <if test="surgeonNo != null  and surgeonNo != ''"> and SURGEON_NO = #{surgeonNo}</if>
+            <if test="technicalTitle != null  and technicalTitle != ''"> and TECHNICAL_TITLE = #{technicalTitle}</if>
+            <if test="jobTitle != null  and jobTitle != ''"> and JOB_TITLE = #{jobTitle}</if>
+            <if test="executiveDeptCode != null  and executiveDeptCode != ''"> and EXECUTIVE_DEPT_CODE = #{executiveDeptCode}</if>
+            <if test="executiveDeptName != null  and executiveDeptName != ''"> and EXECUTIVE_DEPT_NAME like concat('%', #{executiveDeptName}, '%')</if>
+            <if test="surgeryCode != null  and surgeryCode != ''"> and SURGERY_CODE = #{surgeryCode}</if>
+            <if test="surgeryName != null  and surgeryName != ''"> and SURGERY_NAME like concat('%', #{surgeryName}, '%')</if>
+            <if test="startDatetime != null "> and START_DATETIME = #{startDatetime}</if>
+            <if test="finishDatetime != null "> and FINISH_DATETIME = #{finishDatetime}</if>
+            <if test="incisionType != null  and incisionType != ''"> and INCISION_TYPE = #{incisionType}</if>
+            <if test="operationIncisionClass != null  and operationIncisionClass != ''"> and OPERATION_INCISION_CLASS = #{operationIncisionClass}</if>
+            <if test="operationLevel != null  and operationLevel != ''"> and OPERATION_LEVEL = #{operationLevel}</if>
+            <if test="surgeryLevel != null  and surgeryLevel != ''"> and SURGERY_LEVEL = #{surgeryLevel}</if>
+            <if test="surgicalApproach != null  and surgicalApproach != ''"> and SURGICAL_APPROACH = #{surgicalApproach}</if>
+            <if test="preventiveAntibioticMark != null  and preventiveAntibioticMark != ''"> and PREVENTIVE_ANTIBIOTIC_MARK = #{preventiveAntibioticMark}</if>
+            <if test="proceduresDescription != null  and proceduresDescription != ''"> and PROCEDURES_DESCRIPTION = #{proceduresDescription}</if>
+            <if test="asaSurgeonNo != null  and asaSurgeonNo != ''"> and ASA_SURGEON_NO = #{asaSurgeonNo}</if>
+            <if test="asaTechnicalTitle != null  and asaTechnicalTitle != ''"> and ASA_TECHNICAL_TITLE = #{asaTechnicalTitle}</if>
+            <if test="asaJobTitle != null  and asaJobTitle != ''"> and ASA_JOB_TITLE = #{asaJobTitle}</if>
+            <if test="anesthesiaTypeCode != null  and anesthesiaTypeCode != ''"> and ANESTHESIA_TYPE_CODE = #{anesthesiaTypeCode}</if>
+            <if test="anesthesiaType != null  and anesthesiaType != ''"> and ANESTHESIA_TYPE = #{anesthesiaType}</if>
+            <if test="asaPhysicalStatus != null  and asaPhysicalStatus != ''"> and ASA_PHYSICAL_STATUS = #{asaPhysicalStatus}</if>
+            <if test="anesthesiaStartTime != null "> and ANESTHESIA_START_TIME = #{anesthesiaStartTime}</if>
+            <if test="anesthesiaEndTime != null "> and ANESTHESIA_END_TIME = #{anesthesiaEndTime}</if>
+            <if test="intakeVolume != null  and intakeVolume != ''"> and INTAKE_VOLUME = #{intakeVolume}</if>
+            <if test="outputVolume != null  and outputVolume != ''"> and OUTPUT_VOLUME = #{outputVolume}</if>
+            <if test="bloodTransAbo != null  and bloodTransAbo != ''"> and BLOOD_TRANS_ABO = #{bloodTransAbo}</if>
+            <if test="bloodTransRh != null  and bloodTransRh != ''"> and BLOOD_TRANS_RH = #{bloodTransRh}</if>
+            <if test="bloodTransComponentCode != null  and bloodTransComponentCode != ''"> and BLOOD_TRANS_COMPONENT_CODE = #{bloodTransComponentCode}</if>
+            <if test="bloodTransComponent != null  and bloodTransComponent != ''"> and BLOOD_TRANS_COMPONENT = #{bloodTransComponent}</if>
+            <if test="bloodTransVolume != null  and bloodTransVolume != ''"> and BLOOD_TRANS_VOLUME = #{bloodTransVolume}</if>
+            <if test="bloodLossVolume != null  and bloodLossVolume != ''"> and BLOOD_LOSS_VOLUME = #{bloodLossVolume}</if>
+            <if test="urineVolume != null  and urineVolume != ''"> and URINE_VOLUME = #{urineVolume}</if>
+            <if test="operationDoctorName != null  and operationDoctorName != ''"> and OPERATION_DOCTOR_NAME like concat('%', #{operationDoctorName}, '%')</if>
+            <if test="firstOperdoctorcode != null  and firstOperdoctorcode != ''"> and FIRST_OPERDOCTORCODE = #{firstOperdoctorcode}</if>
+            <if test="firstOperdoctorname != null  and firstOperdoctorname != ''"> and FIRST_OPERDOCTORNAME like concat('%', #{firstOperdoctorname}, '%')</if>
+            <if test="secondOperdoctorcode != null  and secondOperdoctorcode != ''"> and SECOND_OPERDOCTORCODE = #{secondOperdoctorcode}</if>
+            <if test="secondOperdoctorname != null  and secondOperdoctorname != ''"> and SECOND_OPERDOCTORNAME like concat('%', #{secondOperdoctorname}, '%')</if>
+            <if test="anesthesiologistName != null  and anesthesiologistName != ''"> and ANESTHESIOLOGIST_NAME like concat('%', #{anesthesiologistName}, '%')</if>
+            <if test="complicationCode != null  and complicationCode != ''"> and COMPLICATION_CODE = #{complicationCode}</if>
+            <if test="complicationName != null  and complicationName != ''"> and COMPLICATION_NAME like concat('%', #{complicationName}, '%')</if>
+            <if test="recordDoctorCode != null  and recordDoctorCode != ''"> and RECORD_DOCTOR_CODE = #{recordDoctorCode}</if>
+            <if test="recordDoctorName != null  and recordDoctorName != ''"> and RECORD_DOCTOR_NAME like concat('%', #{recordDoctorName}, '%')</if>
+            <if test="createStaff != null  and createStaff != ''"> and CREATE_STAFF = #{createStaff}</if>
+            <if test="createDate != null  and createDate != ''"> and CREATE_DATE = #{createDate}</if>
+            <if test="isComplication != null  and isComplication != ''"> and IS_COMPLICATION = #{isComplication}</if>
+            <if test="operationHealClass != null  and operationHealClass != ''"> and OPERATION_HEAL_CLASS = #{operationHealClass}</if>
+            <if test="operationNo != null  and operationNo != ''"> and OPERATION_NO = #{operationNo}</if>
+            <if test="isMajorIden != null  and isMajorIden != ''"> and IS_MAJOR_IDEN = #{isMajorIden}</if>
+            <if test="extendData1 != null  and extendData1 != ''"> and EXTEND_DATA1 = #{extendData1}</if>
+            <if test="extendData2 != null  and extendData2 != ''"> and EXTEND_DATA2 = #{extendData2}</if>
+            <if test="statusCd != null  and statusCd != ''"> and STATUS_CD = #{statusCd}</if>
+            <if test="standardExecutiveDeptName != null  and standardExecutiveDeptName != ''"> and STANDARD_EXECUTIVE_DEPT_NAME like concat('%', #{standardExecutiveDeptName}, '%')</if>
+            <if test="standardSurgeryName != null  and standardSurgeryName != ''"> and STANDARD_SURGERY_NAME like concat('%', #{standardSurgeryName}, '%')</if>
+            <if test="standardIncisionType != null  and standardIncisionType != ''"> and STANDARD_INCISION_TYPE = #{standardIncisionType}</if>
+            <if test="standardSurgeryLevel != null  and standardSurgeryLevel != ''"> and STANDARD_SURGERY_LEVEL = #{standardSurgeryLevel}</if>
+            <if test="standardSurgicalApproach != null  and standardSurgicalApproach != ''"> and STANDARD_SURGICAL_APPROACH = #{standardSurgicalApproach}</if>
+            <if test="standardAnesthesiaType != null  and standardAnesthesiaType != ''"> and STANDARD_ANESTHESIA_TYPE = #{standardAnesthesiaType}</if>
+            <if test="standardAsaPhysicalStatus != null  and standardAsaPhysicalStatus != ''"> and STANDARD_ASA_PHYSICAL_STATUS = #{standardAsaPhysicalStatus}</if>
+            <if test="standardBloodTransAbo != null  and standardBloodTransAbo != ''"> and STANDARD_BLOOD_TRANS_ABO = #{standardBloodTransAbo}</if>
+            <if test="standardBloodTransRh != null  and standardBloodTransRh != ''"> and STANDARD_BLOOD_TRANS_RH = #{standardBloodTransRh}</if>
+            <if test="standardBloodTransComponent != null  and standardBloodTransComponent != ''"> and STANDARD_BLOOD_TRANS_COMPONENT = #{standardBloodTransComponent}</if>
+            <if test="jsonExecutiveDeptName != null  and jsonExecutiveDeptName != ''"> and JSON_EXECUTIVE_DEPT_NAME like concat('%', #{jsonExecutiveDeptName}, '%')</if>
+            <if test="jsonIncisionType != null  and jsonIncisionType != ''"> and JSON_INCISION_TYPE = #{jsonIncisionType}</if>
+            <if test="jsonSurgeryLevel != null  and jsonSurgeryLevel != ''"> and JSON_SURGERY_LEVEL = #{jsonSurgeryLevel}</if>
+            <if test="jsonSurgicalApproach != null  and jsonSurgicalApproach != ''"> and JSON_SURGICAL_APPROACH = #{jsonSurgicalApproach}</if>
+            <if test="jsonAnesthesiaType != null  and jsonAnesthesiaType != ''"> and JSON_ANESTHESIA_TYPE = #{jsonAnesthesiaType}</if>
+            <if test="jsonAsaPhysicalStatus != null  and jsonAsaPhysicalStatus != ''"> and JSON_ASA_PHYSICAL_STATUS = #{jsonAsaPhysicalStatus}</if>
+            <if test="jsonBloodTransAbo != null  and jsonBloodTransAbo != ''"> and JSON_BLOOD_TRANS_ABO = #{jsonBloodTransAbo}</if>
+            <if test="jsonBloodTransRh != null  and jsonBloodTransRh != ''"> and JSON_BLOOD_TRANS_RH = #{jsonBloodTransRh}</if>
+            <if test="jsonBloodTransComponent != null  and jsonBloodTransComponent != ''"> and JSON_BLOOD_TRANS_COMPONENT = #{jsonBloodTransComponent}</if>
+            <if test="yyId != null  and yyId != ''"> and YY_ID = #{yyId}</if>
+            <if test="updateTime != null "> and UPDATE_TIME = #{updateTime}</if>
+            <if test="createTime != null "> and CREATE_TIME = #{createTime}</if>
+            <if test="updateStaff != null "> and UPDATE_STAFF = #{updateStaff}</if>
+        </where>
+    </select>
+    
+    <select id="selectBehospSurgeryByBehospSurgeryId" parameterType="Long" resultMap="BehospSurgeryResult">
+        <include refid="selectBehospSurgeryVo"/>
+        where BEHOSP_SURGERY_ID = #{behospSurgeryId}
+    </select>
+        
+    <insert id="insertBehospSurgery" parameterType="BehospSurgery">
+        insert into behosp_surgery
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="behospSurgeryId != null">BEHOSP_SURGERY_ID,</if>
+            <if test="patientId != null">PATIENT_ID,</if>
+            <if test="visitSn != null">VISIT_SN,</if>
+            <if test="medicalRecordNo != null">MEDICAL_RECORD_NO,</if>
+            <if test="inpatientNo != null">INPATIENT_NO,</if>
+            <if test="hospitalizationTimes != null">HOSPITALIZATION_TIMES,</if>
+            <if test="recordSn != null">RECORD_SN,</if>
+            <if test="recordDatetime != null">RECORD_DATETIME,</if>
+            <if test="surgeonNo != null">SURGEON_NO,</if>
+            <if test="technicalTitle != null">TECHNICAL_TITLE,</if>
+            <if test="jobTitle != null">JOB_TITLE,</if>
+            <if test="executiveDeptCode != null">EXECUTIVE_DEPT_CODE,</if>
+            <if test="executiveDeptName != null">EXECUTIVE_DEPT_NAME,</if>
+            <if test="surgeryCode != null">SURGERY_CODE,</if>
+            <if test="surgeryName != null">SURGERY_NAME,</if>
+            <if test="startDatetime != null">START_DATETIME,</if>
+            <if test="finishDatetime != null">FINISH_DATETIME,</if>
+            <if test="incisionType != null">INCISION_TYPE,</if>
+            <if test="operationIncisionClass != null">OPERATION_INCISION_CLASS,</if>
+            <if test="operationLevel != null">OPERATION_LEVEL,</if>
+            <if test="surgeryLevel != null">SURGERY_LEVEL,</if>
+            <if test="surgicalApproach != null">SURGICAL_APPROACH,</if>
+            <if test="preventiveAntibioticMark != null">PREVENTIVE_ANTIBIOTIC_MARK,</if>
+            <if test="proceduresDescription != null">PROCEDURES_DESCRIPTION,</if>
+            <if test="asaSurgeonNo != null">ASA_SURGEON_NO,</if>
+            <if test="asaTechnicalTitle != null">ASA_TECHNICAL_TITLE,</if>
+            <if test="asaJobTitle != null">ASA_JOB_TITLE,</if>
+            <if test="anesthesiaTypeCode != null">ANESTHESIA_TYPE_CODE,</if>
+            <if test="anesthesiaType != null">ANESTHESIA_TYPE,</if>
+            <if test="asaPhysicalStatus != null">ASA_PHYSICAL_STATUS,</if>
+            <if test="anesthesiaStartTime != null">ANESTHESIA_START_TIME,</if>
+            <if test="anesthesiaEndTime != null">ANESTHESIA_END_TIME,</if>
+            <if test="intakeVolume != null">INTAKE_VOLUME,</if>
+            <if test="outputVolume != null">OUTPUT_VOLUME,</if>
+            <if test="bloodTransAbo != null">BLOOD_TRANS_ABO,</if>
+            <if test="bloodTransRh != null">BLOOD_TRANS_RH,</if>
+            <if test="bloodTransComponentCode != null">BLOOD_TRANS_COMPONENT_CODE,</if>
+            <if test="bloodTransComponent != null">BLOOD_TRANS_COMPONENT,</if>
+            <if test="bloodTransVolume != null">BLOOD_TRANS_VOLUME,</if>
+            <if test="bloodLossVolume != null">BLOOD_LOSS_VOLUME,</if>
+            <if test="urineVolume != null">URINE_VOLUME,</if>
+            <if test="operationDoctorName != null">OPERATION_DOCTOR_NAME,</if>
+            <if test="firstOperdoctorcode != null">FIRST_OPERDOCTORCODE,</if>
+            <if test="firstOperdoctorname != null">FIRST_OPERDOCTORNAME,</if>
+            <if test="secondOperdoctorcode != null">SECOND_OPERDOCTORCODE,</if>
+            <if test="secondOperdoctorname != null">SECOND_OPERDOCTORNAME,</if>
+            <if test="anesthesiologistName != null">ANESTHESIOLOGIST_NAME,</if>
+            <if test="complicationCode != null">COMPLICATION_CODE,</if>
+            <if test="complicationName != null">COMPLICATION_NAME,</if>
+            <if test="recordDoctorCode != null">RECORD_DOCTOR_CODE,</if>
+            <if test="recordDoctorName != null">RECORD_DOCTOR_NAME,</if>
+            <if test="createStaff != null">CREATE_STAFF,</if>
+            <if test="createDate != null">CREATE_DATE,</if>
+            <if test="isComplication != null">IS_COMPLICATION,</if>
+            <if test="operationHealClass != null">OPERATION_HEAL_CLASS,</if>
+            <if test="operationNo != null">OPERATION_NO,</if>
+            <if test="isMajorIden != null">IS_MAJOR_IDEN,</if>
+            <if test="extendData1 != null">EXTEND_DATA1,</if>
+            <if test="extendData2 != null">EXTEND_DATA2,</if>
+            <if test="statusCd != null">STATUS_CD,</if>
+            <if test="standardExecutiveDeptName != null">STANDARD_EXECUTIVE_DEPT_NAME,</if>
+            <if test="standardSurgeryName != null">STANDARD_SURGERY_NAME,</if>
+            <if test="standardIncisionType != null">STANDARD_INCISION_TYPE,</if>
+            <if test="standardSurgeryLevel != null">STANDARD_SURGERY_LEVEL,</if>
+            <if test="standardSurgicalApproach != null">STANDARD_SURGICAL_APPROACH,</if>
+            <if test="standardAnesthesiaType != null">STANDARD_ANESTHESIA_TYPE,</if>
+            <if test="standardAsaPhysicalStatus != null">STANDARD_ASA_PHYSICAL_STATUS,</if>
+            <if test="standardBloodTransAbo != null">STANDARD_BLOOD_TRANS_ABO,</if>
+            <if test="standardBloodTransRh != null">STANDARD_BLOOD_TRANS_RH,</if>
+            <if test="standardBloodTransComponent != null">STANDARD_BLOOD_TRANS_COMPONENT,</if>
+            <if test="jsonExecutiveDeptName != null">JSON_EXECUTIVE_DEPT_NAME,</if>
+            <if test="jsonIncisionType != null">JSON_INCISION_TYPE,</if>
+            <if test="jsonSurgeryLevel != null">JSON_SURGERY_LEVEL,</if>
+            <if test="jsonSurgicalApproach != null">JSON_SURGICAL_APPROACH,</if>
+            <if test="jsonAnesthesiaType != null">JSON_ANESTHESIA_TYPE,</if>
+            <if test="jsonAsaPhysicalStatus != null">JSON_ASA_PHYSICAL_STATUS,</if>
+            <if test="jsonBloodTransAbo != null">JSON_BLOOD_TRANS_ABO,</if>
+            <if test="jsonBloodTransRh != null">JSON_BLOOD_TRANS_RH,</if>
+            <if test="jsonBloodTransComponent != null">JSON_BLOOD_TRANS_COMPONENT,</if>
+            <if test="yyId != null">YY_ID,</if>
+            <if test="updateTime != null">UPDATE_TIME,</if>
+            <if test="createTime != null">CREATE_TIME,</if>
+            <if test="updateStaff != null">UPDATE_STAFF,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="behospSurgeryId != null">#{behospSurgeryId},</if>
+            <if test="patientId != null">#{patientId},</if>
+            <if test="visitSn != null">#{visitSn},</if>
+            <if test="medicalRecordNo != null">#{medicalRecordNo},</if>
+            <if test="inpatientNo != null">#{inpatientNo},</if>
+            <if test="hospitalizationTimes != null">#{hospitalizationTimes},</if>
+            <if test="recordSn != null">#{recordSn},</if>
+            <if test="recordDatetime != null">#{recordDatetime},</if>
+            <if test="surgeonNo != null">#{surgeonNo},</if>
+            <if test="technicalTitle != null">#{technicalTitle},</if>
+            <if test="jobTitle != null">#{jobTitle},</if>
+            <if test="executiveDeptCode != null">#{executiveDeptCode},</if>
+            <if test="executiveDeptName != null">#{executiveDeptName},</if>
+            <if test="surgeryCode != null">#{surgeryCode},</if>
+            <if test="surgeryName != null">#{surgeryName},</if>
+            <if test="startDatetime != null">#{startDatetime},</if>
+            <if test="finishDatetime != null">#{finishDatetime},</if>
+            <if test="incisionType != null">#{incisionType},</if>
+            <if test="operationIncisionClass != null">#{operationIncisionClass},</if>
+            <if test="operationLevel != null">#{operationLevel},</if>
+            <if test="surgeryLevel != null">#{surgeryLevel},</if>
+            <if test="surgicalApproach != null">#{surgicalApproach},</if>
+            <if test="preventiveAntibioticMark != null">#{preventiveAntibioticMark},</if>
+            <if test="proceduresDescription != null">#{proceduresDescription},</if>
+            <if test="asaSurgeonNo != null">#{asaSurgeonNo},</if>
+            <if test="asaTechnicalTitle != null">#{asaTechnicalTitle},</if>
+            <if test="asaJobTitle != null">#{asaJobTitle},</if>
+            <if test="anesthesiaTypeCode != null">#{anesthesiaTypeCode},</if>
+            <if test="anesthesiaType != null">#{anesthesiaType},</if>
+            <if test="asaPhysicalStatus != null">#{asaPhysicalStatus},</if>
+            <if test="anesthesiaStartTime != null">#{anesthesiaStartTime},</if>
+            <if test="anesthesiaEndTime != null">#{anesthesiaEndTime},</if>
+            <if test="intakeVolume != null">#{intakeVolume},</if>
+            <if test="outputVolume != null">#{outputVolume},</if>
+            <if test="bloodTransAbo != null">#{bloodTransAbo},</if>
+            <if test="bloodTransRh != null">#{bloodTransRh},</if>
+            <if test="bloodTransComponentCode != null">#{bloodTransComponentCode},</if>
+            <if test="bloodTransComponent != null">#{bloodTransComponent},</if>
+            <if test="bloodTransVolume != null">#{bloodTransVolume},</if>
+            <if test="bloodLossVolume != null">#{bloodLossVolume},</if>
+            <if test="urineVolume != null">#{urineVolume},</if>
+            <if test="operationDoctorName != null">#{operationDoctorName},</if>
+            <if test="firstOperdoctorcode != null">#{firstOperdoctorcode},</if>
+            <if test="firstOperdoctorname != null">#{firstOperdoctorname},</if>
+            <if test="secondOperdoctorcode != null">#{secondOperdoctorcode},</if>
+            <if test="secondOperdoctorname != null">#{secondOperdoctorname},</if>
+            <if test="anesthesiologistName != null">#{anesthesiologistName},</if>
+            <if test="complicationCode != null">#{complicationCode},</if>
+            <if test="complicationName != null">#{complicationName},</if>
+            <if test="recordDoctorCode != null">#{recordDoctorCode},</if>
+            <if test="recordDoctorName != null">#{recordDoctorName},</if>
+            <if test="createStaff != null">#{createStaff},</if>
+            <if test="createDate != null">#{createDate},</if>
+            <if test="isComplication != null">#{isComplication},</if>
+            <if test="operationHealClass != null">#{operationHealClass},</if>
+            <if test="operationNo != null">#{operationNo},</if>
+            <if test="isMajorIden != null">#{isMajorIden},</if>
+            <if test="extendData1 != null">#{extendData1},</if>
+            <if test="extendData2 != null">#{extendData2},</if>
+            <if test="statusCd != null">#{statusCd},</if>
+            <if test="standardExecutiveDeptName != null">#{standardExecutiveDeptName},</if>
+            <if test="standardSurgeryName != null">#{standardSurgeryName},</if>
+            <if test="standardIncisionType != null">#{standardIncisionType},</if>
+            <if test="standardSurgeryLevel != null">#{standardSurgeryLevel},</if>
+            <if test="standardSurgicalApproach != null">#{standardSurgicalApproach},</if>
+            <if test="standardAnesthesiaType != null">#{standardAnesthesiaType},</if>
+            <if test="standardAsaPhysicalStatus != null">#{standardAsaPhysicalStatus},</if>
+            <if test="standardBloodTransAbo != null">#{standardBloodTransAbo},</if>
+            <if test="standardBloodTransRh != null">#{standardBloodTransRh},</if>
+            <if test="standardBloodTransComponent != null">#{standardBloodTransComponent},</if>
+            <if test="jsonExecutiveDeptName != null">#{jsonExecutiveDeptName},</if>
+            <if test="jsonIncisionType != null">#{jsonIncisionType},</if>
+            <if test="jsonSurgeryLevel != null">#{jsonSurgeryLevel},</if>
+            <if test="jsonSurgicalApproach != null">#{jsonSurgicalApproach},</if>
+            <if test="jsonAnesthesiaType != null">#{jsonAnesthesiaType},</if>
+            <if test="jsonAsaPhysicalStatus != null">#{jsonAsaPhysicalStatus},</if>
+            <if test="jsonBloodTransAbo != null">#{jsonBloodTransAbo},</if>
+            <if test="jsonBloodTransRh != null">#{jsonBloodTransRh},</if>
+            <if test="jsonBloodTransComponent != null">#{jsonBloodTransComponent},</if>
+            <if test="yyId != null">#{yyId},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateStaff != null">#{updateStaff},</if>
+         </trim>
+    </insert>
+
+    <update id="updateBehospSurgery" parameterType="BehospSurgery">
+        update behosp_surgery
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="patientId != null">PATIENT_ID = #{patientId},</if>
+            <if test="visitSn != null">VISIT_SN = #{visitSn},</if>
+            <if test="medicalRecordNo != null">MEDICAL_RECORD_NO = #{medicalRecordNo},</if>
+            <if test="inpatientNo != null">INPATIENT_NO = #{inpatientNo},</if>
+            <if test="hospitalizationTimes != null">HOSPITALIZATION_TIMES = #{hospitalizationTimes},</if>
+            <if test="recordSn != null">RECORD_SN = #{recordSn},</if>
+            <if test="recordDatetime != null">RECORD_DATETIME = #{recordDatetime},</if>
+            <if test="surgeonNo != null">SURGEON_NO = #{surgeonNo},</if>
+            <if test="technicalTitle != null">TECHNICAL_TITLE = #{technicalTitle},</if>
+            <if test="jobTitle != null">JOB_TITLE = #{jobTitle},</if>
+            <if test="executiveDeptCode != null">EXECUTIVE_DEPT_CODE = #{executiveDeptCode},</if>
+            <if test="executiveDeptName != null">EXECUTIVE_DEPT_NAME = #{executiveDeptName},</if>
+            <if test="surgeryCode != null">SURGERY_CODE = #{surgeryCode},</if>
+            <if test="surgeryName != null">SURGERY_NAME = #{surgeryName},</if>
+            <if test="startDatetime != null">START_DATETIME = #{startDatetime},</if>
+            <if test="finishDatetime != null">FINISH_DATETIME = #{finishDatetime},</if>
+            <if test="incisionType != null">INCISION_TYPE = #{incisionType},</if>
+            <if test="operationIncisionClass != null">OPERATION_INCISION_CLASS = #{operationIncisionClass},</if>
+            <if test="operationLevel != null">OPERATION_LEVEL = #{operationLevel},</if>
+            <if test="surgeryLevel != null">SURGERY_LEVEL = #{surgeryLevel},</if>
+            <if test="surgicalApproach != null">SURGICAL_APPROACH = #{surgicalApproach},</if>
+            <if test="preventiveAntibioticMark != null">PREVENTIVE_ANTIBIOTIC_MARK = #{preventiveAntibioticMark},</if>
+            <if test="proceduresDescription != null">PROCEDURES_DESCRIPTION = #{proceduresDescription},</if>
+            <if test="asaSurgeonNo != null">ASA_SURGEON_NO = #{asaSurgeonNo},</if>
+            <if test="asaTechnicalTitle != null">ASA_TECHNICAL_TITLE = #{asaTechnicalTitle},</if>
+            <if test="asaJobTitle != null">ASA_JOB_TITLE = #{asaJobTitle},</if>
+            <if test="anesthesiaTypeCode != null">ANESTHESIA_TYPE_CODE = #{anesthesiaTypeCode},</if>
+            <if test="anesthesiaType != null">ANESTHESIA_TYPE = #{anesthesiaType},</if>
+            <if test="asaPhysicalStatus != null">ASA_PHYSICAL_STATUS = #{asaPhysicalStatus},</if>
+            <if test="anesthesiaStartTime != null">ANESTHESIA_START_TIME = #{anesthesiaStartTime},</if>
+            <if test="anesthesiaEndTime != null">ANESTHESIA_END_TIME = #{anesthesiaEndTime},</if>
+            <if test="intakeVolume != null">INTAKE_VOLUME = #{intakeVolume},</if>
+            <if test="outputVolume != null">OUTPUT_VOLUME = #{outputVolume},</if>
+            <if test="bloodTransAbo != null">BLOOD_TRANS_ABO = #{bloodTransAbo},</if>
+            <if test="bloodTransRh != null">BLOOD_TRANS_RH = #{bloodTransRh},</if>
+            <if test="bloodTransComponentCode != null">BLOOD_TRANS_COMPONENT_CODE = #{bloodTransComponentCode},</if>
+            <if test="bloodTransComponent != null">BLOOD_TRANS_COMPONENT = #{bloodTransComponent},</if>
+            <if test="bloodTransVolume != null">BLOOD_TRANS_VOLUME = #{bloodTransVolume},</if>
+            <if test="bloodLossVolume != null">BLOOD_LOSS_VOLUME = #{bloodLossVolume},</if>
+            <if test="urineVolume != null">URINE_VOLUME = #{urineVolume},</if>
+            <if test="operationDoctorName != null">OPERATION_DOCTOR_NAME = #{operationDoctorName},</if>
+            <if test="firstOperdoctorcode != null">FIRST_OPERDOCTORCODE = #{firstOperdoctorcode},</if>
+            <if test="firstOperdoctorname != null">FIRST_OPERDOCTORNAME = #{firstOperdoctorname},</if>
+            <if test="secondOperdoctorcode != null">SECOND_OPERDOCTORCODE = #{secondOperdoctorcode},</if>
+            <if test="secondOperdoctorname != null">SECOND_OPERDOCTORNAME = #{secondOperdoctorname},</if>
+            <if test="anesthesiologistName != null">ANESTHESIOLOGIST_NAME = #{anesthesiologistName},</if>
+            <if test="complicationCode != null">COMPLICATION_CODE = #{complicationCode},</if>
+            <if test="complicationName != null">COMPLICATION_NAME = #{complicationName},</if>
+            <if test="recordDoctorCode != null">RECORD_DOCTOR_CODE = #{recordDoctorCode},</if>
+            <if test="recordDoctorName != null">RECORD_DOCTOR_NAME = #{recordDoctorName},</if>
+            <if test="createStaff != null">CREATE_STAFF = #{createStaff},</if>
+            <if test="createDate != null">CREATE_DATE = #{createDate},</if>
+            <if test="isComplication != null">IS_COMPLICATION = #{isComplication},</if>
+            <if test="operationHealClass != null">OPERATION_HEAL_CLASS = #{operationHealClass},</if>
+            <if test="operationNo != null">OPERATION_NO = #{operationNo},</if>
+            <if test="isMajorIden != null">IS_MAJOR_IDEN = #{isMajorIden},</if>
+            <if test="extendData1 != null">EXTEND_DATA1 = #{extendData1},</if>
+            <if test="extendData2 != null">EXTEND_DATA2 = #{extendData2},</if>
+            <if test="statusCd != null">STATUS_CD = #{statusCd},</if>
+            <if test="standardExecutiveDeptName != null">STANDARD_EXECUTIVE_DEPT_NAME = #{standardExecutiveDeptName},</if>
+            <if test="standardSurgeryName != null">STANDARD_SURGERY_NAME = #{standardSurgeryName},</if>
+            <if test="standardIncisionType != null">STANDARD_INCISION_TYPE = #{standardIncisionType},</if>
+            <if test="standardSurgeryLevel != null">STANDARD_SURGERY_LEVEL = #{standardSurgeryLevel},</if>
+            <if test="standardSurgicalApproach != null">STANDARD_SURGICAL_APPROACH = #{standardSurgicalApproach},</if>
+            <if test="standardAnesthesiaType != null">STANDARD_ANESTHESIA_TYPE = #{standardAnesthesiaType},</if>
+            <if test="standardAsaPhysicalStatus != null">STANDARD_ASA_PHYSICAL_STATUS = #{standardAsaPhysicalStatus},</if>
+            <if test="standardBloodTransAbo != null">STANDARD_BLOOD_TRANS_ABO = #{standardBloodTransAbo},</if>
+            <if test="standardBloodTransRh != null">STANDARD_BLOOD_TRANS_RH = #{standardBloodTransRh},</if>
+            <if test="standardBloodTransComponent != null">STANDARD_BLOOD_TRANS_COMPONENT = #{standardBloodTransComponent},</if>
+            <if test="jsonExecutiveDeptName != null">JSON_EXECUTIVE_DEPT_NAME = #{jsonExecutiveDeptName},</if>
+            <if test="jsonIncisionType != null">JSON_INCISION_TYPE = #{jsonIncisionType},</if>
+            <if test="jsonSurgeryLevel != null">JSON_SURGERY_LEVEL = #{jsonSurgeryLevel},</if>
+            <if test="jsonSurgicalApproach != null">JSON_SURGICAL_APPROACH = #{jsonSurgicalApproach},</if>
+            <if test="jsonAnesthesiaType != null">JSON_ANESTHESIA_TYPE = #{jsonAnesthesiaType},</if>
+            <if test="jsonAsaPhysicalStatus != null">JSON_ASA_PHYSICAL_STATUS = #{jsonAsaPhysicalStatus},</if>
+            <if test="jsonBloodTransAbo != null">JSON_BLOOD_TRANS_ABO = #{jsonBloodTransAbo},</if>
+            <if test="jsonBloodTransRh != null">JSON_BLOOD_TRANS_RH = #{jsonBloodTransRh},</if>
+            <if test="jsonBloodTransComponent != null">JSON_BLOOD_TRANS_COMPONENT = #{jsonBloodTransComponent},</if>
+            <if test="yyId != null">YY_ID = #{yyId},</if>
+            <if test="updateTime != null">UPDATE_TIME = #{updateTime},</if>
+            <if test="createTime != null">CREATE_TIME = #{createTime},</if>
+            <if test="updateStaff != null">UPDATE_STAFF = #{updateStaff},</if>
+        </trim>
+        where BEHOSP_SURGERY_ID = #{behospSurgeryId}
+    </update>
+
+    <delete id="deleteBehospSurgeryByBehospSurgeryId" parameterType="Long">
+        delete from behosp_surgery where BEHOSP_SURGERY_ID = #{behospSurgeryId}
+    </delete>
+
+    <delete id="deleteBehospSurgeryByBehospSurgeryIds" parameterType="String">
+        delete from behosp_surgery where BEHOSP_SURGERY_ID in 
+        <foreach item="behospSurgeryId" collection="array" open="(" separator="," close=")">
+            #{behospSurgeryId}
+        </foreach>
+    </delete>
+
+</mapper>

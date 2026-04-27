@@ -1,0 +1,270 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.org.dsmms.busi.homepage.mapper.VerifRuleDictMapper">
+
+    <resultMap type="VerifRuleDict" id="VerifRuleDictResult">
+        <result property="verifRuleDictId"  column="VERIF_RULE_DICT_ID" />
+        <result property="ruleDictNbr"  column="RULE_DICT_NBR" />
+        <result property="applyMethod"  column="APPLY_METHOD" />
+        <result property="preconditions"  column="PRECONDITIONS" />
+        <result property="preconditionsName"  column="PRECONDITIONS_NAME" />
+        <result property="enColumnName"  column="EN_COLUMN_NAME" />
+        <result property="cnColumnName"  column="CN_COLUMN_NAME" />
+        <result property="tipsMsg"  column="TIPS_MSG" />
+        <result property="verifRuleType"  column="VERIF_RULE_TYPE" />
+        <result property="verifRuleName"  column="VERIF_RULE_NAME" />
+        <result property="ruleCtlg"  column="RULE_CTLG" />
+        <result property="ruleCtlgName"  column="RULE_CTLG_NAME" />
+        <result property="infoCtlg"  column="INFO_CTLG" />
+        <result property="infoCtlgName"  column="INFO_CTLG_NAME" />
+        <result property="infoCtlgTotalScore"  column="INFO_CTLG_TOTAL_SCORE" />
+        <result property="ruleCtlgTotalScore"  column="RULE_CTLG_TOTAL_SCORE" />
+        <result property="ruleCtlgLastScore"  column="RULE_CTLG_LAST_SCORE" />
+        <result property="ruleItemScore"  column="RULE_ITEM_SCORE" />
+        <result property="ruleItemTotalScore"  column="RULE_ITEM_TOTAL_SCORE" />
+        <result property="ruleItemTotalLastScore"  column="RULE_ITEM_TOTAL_LAST_SCORE" />
+        <result property="sameItem"  column="SAME_ITEM" />
+        <result property="majorLevel"  column="MAJOR_LEVEL" />
+        <result property="showSort"  column="SHOW_SORT" />
+        <result property="majorFlag"  column="MAJOR_FLAG" />
+        <result property="showFlag"  column="SHOW_FLAG" />
+        <result property="modFlag"  column="MOD_FLAG" />
+        <result property="nullableFlag"  column="NULLABLE_FLAG" />
+        <result property="paramType"  column="PARAM_TYPE" />
+        <result property="paramPath"  column="PARAM_PATH" />
+        <result property="paramKey"  column="PARAM_KEY" />
+        <result property="paramMapKey"  column="PARAM_MAP_KEY" />
+        <result property="attrId"  column="ATTR_ID" />
+        <result property="attrNbr"  column="ATTR_NBR" />
+        <result property="defaultValue"  column="DEFAULT_VALUE" />
+        <result property="statusCd"  column="STATUS_CD" />
+        <result property="createStaff"  column="CREATE_STAFF" />
+        <result property="updateStaff"  column="UPDATE_STAFF" />
+        <result property="createDate"  column="CREATE_DATE" />
+        <result property="statusDate"  column="STATUS_DATE" />
+        <result property="updateDate"  column="UPDATE_DATE" />
+        <result property="remark"  column="REMARK" />
+        <result property="extAttrId"  column="EXT_ATTR_ID" />
+        <result property="grpAttrNbr"  column="GRP_ATTR_NBR" />
+        <result property="formatMsg"  column="FORMAT_MSG" />
+        <result property="hasLinkRuleNbr"  column="HAS_LINK_RULE_NBR" />
+    </resultMap>
+
+    <sql id="selectVerifRuleDictVo">
+        select VERIF_RULE_DICT_ID, RULE_DICT_NBR, APPLY_METHOD, PRECONDITIONS, PRECONDITIONS_NAME, EN_COLUMN_NAME, CN_COLUMN_NAME, TIPS_MSG, VERIF_RULE_TYPE, VERIF_RULE_NAME, RULE_CTLG, RULE_CTLG_NAME, INFO_CTLG, INFO_CTLG_NAME, INFO_CTLG_TOTAL_SCORE, RULE_CTLG_TOTAL_SCORE, RULE_CTLG_LAST_SCORE, RULE_ITEM_SCORE, RULE_ITEM_TOTAL_SCORE, RULE_ITEM_TOTAL_LAST_SCORE, SAME_ITEM, MAJOR_LEVEL, SHOW_SORT, MAJOR_FLAG, SHOW_FLAG, MOD_FLAG, NULLABLE_FLAG, PARAM_TYPE, PARAM_PATH, PARAM_KEY, PARAM_MAP_KEY, ATTR_ID, ATTR_NBR, DEFAULT_VALUE, STATUS_CD, CREATE_STAFF, UPDATE_STAFF, CREATE_DATE, STATUS_DATE, UPDATE_DATE, REMARK, EXT_ATTR_ID, GRP_ATTR_NBR, FORMAT_MSG, HAS_LINK_RULE_NBR from verif_rule_dict
+    </sql>
+
+    <select id="selectVerifRuleDictList" parameterType="VerifRuleDict" resultMap="VerifRuleDictResult">
+        <include refid="selectVerifRuleDictVo"/>
+        <where>
+            <if test="ruleDictNbr != null  and ruleDictNbr != ''"> and RULE_DICT_NBR = #{ruleDictNbr}</if>
+            <if test="applyMethod != null  and applyMethod != ''"> and APPLY_METHOD = #{applyMethod}</if>
+            <if test="preconditions != null  and preconditions != ''"> and PRECONDITIONS = #{preconditions}</if>
+            <if test="preconditionsName != null  and preconditionsName != ''"> and PRECONDITIONS_NAME like concat('%', #{preconditionsName}, '%')</if>
+            <if test="enColumnName != null  and enColumnName != ''"> and EN_COLUMN_NAME like concat('%', #{enColumnName}, '%')</if>
+            <if test="cnColumnName != null  and cnColumnName != ''"> and CN_COLUMN_NAME like concat('%', #{cnColumnName}, '%')</if>
+            <if test="tipsMsg != null  and tipsMsg != ''"> and TIPS_MSG = #{tipsMsg}</if>
+            <if test="verifRuleType != null  and verifRuleType != ''"> and VERIF_RULE_TYPE = #{verifRuleType}</if>
+            <if test="verifRuleName != null  and verifRuleName != ''"> and VERIF_RULE_NAME like concat('%', #{verifRuleName}, '%')</if>
+            <if test="ruleCtlg != null  and ruleCtlg != ''"> and RULE_CTLG = #{ruleCtlg}</if>
+            <if test="ruleCtlgName != null  and ruleCtlgName != ''"> and RULE_CTLG_NAME like concat('%', #{ruleCtlgName}, '%')</if>
+            <if test="infoCtlg != null  and infoCtlg != ''"> and INFO_CTLG = #{infoCtlg}</if>
+            <if test="infoCtlgName != null  and infoCtlgName != ''"> and INFO_CTLG_NAME like concat('%', #{infoCtlgName}, '%')</if>
+            <if test="infoCtlgTotalScore != null "> and INFO_CTLG_TOTAL_SCORE = #{infoCtlgTotalScore}</if>
+            <if test="ruleCtlgTotalScore != null "> and RULE_CTLG_TOTAL_SCORE = #{ruleCtlgTotalScore}</if>
+            <if test="ruleCtlgLastScore != null "> and RULE_CTLG_LAST_SCORE = #{ruleCtlgLastScore}</if>
+            <if test="ruleItemScore != null "> and RULE_ITEM_SCORE = #{ruleItemScore}</if>
+            <if test="ruleItemTotalScore != null "> and RULE_ITEM_TOTAL_SCORE = #{ruleItemTotalScore}</if>
+            <if test="ruleItemTotalLastScore != null "> and RULE_ITEM_TOTAL_LAST_SCORE = #{ruleItemTotalLastScore}</if>
+            <if test="sameItem != null  and sameItem != ''"> and SAME_ITEM = #{sameItem}</if>
+            <if test="majorLevel != null  and majorLevel != ''"> and MAJOR_LEVEL = #{majorLevel}</if>
+            <if test="showSort != null "> and SHOW_SORT = #{showSort}</if>
+            <if test="majorFlag != null "> and MAJOR_FLAG = #{majorFlag}</if>
+            <if test="showFlag != null "> and SHOW_FLAG = #{showFlag}</if>
+            <if test="modFlag != null "> and MOD_FLAG = #{modFlag}</if>
+            <if test="nullableFlag != null "> and NULLABLE_FLAG = #{nullableFlag}</if>
+            <if test="paramType != null  and paramType != ''"> and PARAM_TYPE = #{paramType}</if>
+            <if test="paramPath != null  and paramPath != ''"> and PARAM_PATH = #{paramPath}</if>
+            <if test="paramKey != null  and paramKey != ''"> and PARAM_KEY = #{paramKey}</if>
+            <if test="paramMapKey != null  and paramMapKey != ''"> and PARAM_MAP_KEY = #{paramMapKey}</if>
+            <if test="attrId != null "> and ATTR_ID = #{attrId}</if>
+            <if test="attrNbr != null  and attrNbr != ''"> and ATTR_NBR = #{attrNbr}</if>
+            <if test="defaultValue != null  and defaultValue != ''"> and DEFAULT_VALUE = #{defaultValue}</if>
+            <if test="statusCd != null  and statusCd != ''"> and STATUS_CD = #{statusCd}</if>
+            <if test="createStaff != null "> and CREATE_STAFF = #{createStaff}</if>
+            <if test="updateStaff != null "> and UPDATE_STAFF = #{updateStaff}</if>
+            <if test="createDate != null "> and CREATE_DATE = #{createDate}</if>
+            <if test="statusDate != null "> and STATUS_DATE = #{statusDate}</if>
+            <if test="updateDate != null "> and UPDATE_DATE = #{updateDate}</if>
+            <if test="remark != null  and remark != ''"> and REMARK = #{remark}</if>
+            <if test="extAttrId != null  and extAttrId != ''"> and EXT_ATTR_ID = #{extAttrId}</if>
+            <if test="grpAttrNbr != null  and grpAttrNbr != ''"> and GRP_ATTR_NBR = #{grpAttrNbr}</if>
+            <if test="formatMsg != null  and formatMsg != ''"> and FORMAT_MSG = #{formatMsg}</if>
+            <if test="hasLinkRuleNbr != null  and hasLinkRuleNbr != ''"> and HAS_LINK_RULE_NBR = #{hasLinkRuleNbr}</if>
+        </where>
+    </select>
+
+    <select id="selectVerifRuleDictByVerifRuleDictId" parameterType="Long" resultMap="VerifRuleDictResult">
+        <include refid="selectVerifRuleDictVo"/>
+        where VERIF_RULE_DICT_ID = #{verifRuleDictId}
+    </select>
+
+    <insert id="insertVerifRuleDict" parameterType="VerifRuleDict" useGeneratedKeys="true" keyProperty="verifRuleDictId">
+        insert into verif_rule_dict
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="ruleDictNbr != null and ruleDictNbr != ''">RULE_DICT_NBR,</if>
+            <if test="applyMethod != null">APPLY_METHOD,</if>
+            <if test="preconditions != null">PRECONDITIONS,</if>
+            <if test="preconditionsName != null">PRECONDITIONS_NAME,</if>
+            <if test="enColumnName != null">EN_COLUMN_NAME,</if>
+            <if test="cnColumnName != null">CN_COLUMN_NAME,</if>
+            <if test="tipsMsg != null">TIPS_MSG,</if>
+            <if test="verifRuleType != null">VERIF_RULE_TYPE,</if>
+            <if test="verifRuleName != null">VERIF_RULE_NAME,</if>
+            <if test="ruleCtlg != null">RULE_CTLG,</if>
+            <if test="ruleCtlgName != null">RULE_CTLG_NAME,</if>
+            <if test="infoCtlg != null">INFO_CTLG,</if>
+            <if test="infoCtlgName != null">INFO_CTLG_NAME,</if>
+            <if test="infoCtlgTotalScore != null">INFO_CTLG_TOTAL_SCORE,</if>
+            <if test="ruleCtlgTotalScore != null">RULE_CTLG_TOTAL_SCORE,</if>
+            <if test="ruleCtlgLastScore != null">RULE_CTLG_LAST_SCORE,</if>
+            <if test="ruleItemScore != null">RULE_ITEM_SCORE,</if>
+            <if test="ruleItemTotalScore != null">RULE_ITEM_TOTAL_SCORE,</if>
+            <if test="ruleItemTotalLastScore != null">RULE_ITEM_TOTAL_LAST_SCORE,</if>
+            <if test="sameItem != null">SAME_ITEM,</if>
+            <if test="majorLevel != null">MAJOR_LEVEL,</if>
+            <if test="showSort != null">SHOW_SORT,</if>
+            <if test="majorFlag != null">MAJOR_FLAG,</if>
+            <if test="showFlag != null">SHOW_FLAG,</if>
+            <if test="modFlag != null">MOD_FLAG,</if>
+            <if test="nullableFlag != null">NULLABLE_FLAG,</if>
+            <if test="paramType != null">PARAM_TYPE,</if>
+            <if test="paramPath != null">PARAM_PATH,</if>
+            <if test="paramKey != null">PARAM_KEY,</if>
+            <if test="paramMapKey != null">PARAM_MAP_KEY,</if>
+            <if test="attrId != null">ATTR_ID,</if>
+            <if test="attrNbr != null">ATTR_NBR,</if>
+            <if test="defaultValue != null">DEFAULT_VALUE,</if>
+            <if test="statusCd != null and statusCd != ''">STATUS_CD,</if>
+            <if test="createStaff != null">CREATE_STAFF,</if>
+            <if test="updateStaff != null">UPDATE_STAFF,</if>
+            <if test="createDate != null">CREATE_DATE,</if>
+            <if test="statusDate != null">STATUS_DATE,</if>
+            <if test="updateDate != null">UPDATE_DATE,</if>
+            <if test="remark != null">REMARK,</if>
+            <if test="extAttrId != null">EXT_ATTR_ID,</if>
+            <if test="grpAttrNbr != null">GRP_ATTR_NBR,</if>
+            <if test="formatMsg != null">FORMAT_MSG,</if>
+            <if test="hasLinkRuleNbr != null">HAS_LINK_RULE_NBR,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="ruleDictNbr != null and ruleDictNbr != ''">#{ruleDictNbr},</if>
+            <if test="applyMethod != null">#{applyMethod},</if>
+            <if test="preconditions != null">#{preconditions},</if>
+            <if test="preconditionsName != null">#{preconditionsName},</if>
+            <if test="enColumnName != null">#{enColumnName},</if>
+            <if test="cnColumnName != null">#{cnColumnName},</if>
+            <if test="tipsMsg != null">#{tipsMsg},</if>
+            <if test="verifRuleType != null">#{verifRuleType},</if>
+            <if test="verifRuleName != null">#{verifRuleName},</if>
+            <if test="ruleCtlg != null">#{ruleCtlg},</if>
+            <if test="ruleCtlgName != null">#{ruleCtlgName},</if>
+            <if test="infoCtlg != null">#{infoCtlg},</if>
+            <if test="infoCtlgName != null">#{infoCtlgName},</if>
+            <if test="infoCtlgTotalScore != null">#{infoCtlgTotalScore},</if>
+            <if test="ruleCtlgTotalScore != null">#{ruleCtlgTotalScore},</if>
+            <if test="ruleCtlgLastScore != null">#{ruleCtlgLastScore},</if>
+            <if test="ruleItemScore != null">#{ruleItemScore},</if>
+            <if test="ruleItemTotalScore != null">#{ruleItemTotalScore},</if>
+            <if test="ruleItemTotalLastScore != null">#{ruleItemTotalLastScore},</if>
+            <if test="sameItem != null">#{sameItem},</if>
+            <if test="majorLevel != null">#{majorLevel},</if>
+            <if test="showSort != null">#{showSort},</if>
+            <if test="majorFlag != null">#{majorFlag},</if>
+            <if test="showFlag != null">#{showFlag},</if>
+            <if test="modFlag != null">#{modFlag},</if>
+            <if test="nullableFlag != null">#{nullableFlag},</if>
+            <if test="paramType != null">#{paramType},</if>
+            <if test="paramPath != null">#{paramPath},</if>
+            <if test="paramKey != null">#{paramKey},</if>
+            <if test="paramMapKey != null">#{paramMapKey},</if>
+            <if test="attrId != null">#{attrId},</if>
+            <if test="attrNbr != null">#{attrNbr},</if>
+            <if test="defaultValue != null">#{defaultValue},</if>
+            <if test="statusCd != null and statusCd != ''">#{statusCd},</if>
+            <if test="createStaff != null">#{createStaff},</if>
+            <if test="updateStaff != null">#{updateStaff},</if>
+            <if test="createDate != null">#{createDate},</if>
+            <if test="statusDate != null">#{statusDate},</if>
+            <if test="updateDate != null">#{updateDate},</if>
+            <if test="remark != null">#{REMARK},</if>
+            <if test="extAttrId != null">#{extAttrId},</if>
+            <if test="grpAttrNbr != null">#{grpAttrNbr},</if>
+            <if test="formatMsg != null">#{formatMsg},</if>
+            <if test="hasLinkRuleNbr != null">#{hasLinkRuleNbr},</if>
+        </trim>
+    </insert>
+
+    <update id="updateVerifRuleDict" parameterType="VerifRuleDict">
+        update verif_rule_dict
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="ruleDictNbr != null and ruleDictNbr != ''">RULE_DICT_NBR = #{ruleDictNbr},</if>
+            <if test="applyMethod != null">APPLY_METHOD = #{applyMethod},</if>
+            <if test="preconditions != null">PRECONDITIONS = #{preconditions},</if>
+            <if test="preconditionsName != null">PRECONDITIONS_NAME = #{preconditionsName},</if>
+            <if test="enColumnName != null">EN_COLUMN_NAME = #{enColumnName},</if>
+            <if test="cnColumnName != null">CN_COLUMN_NAME = #{cnColumnName},</if>
+            <if test="tipsMsg != null">TIPS_MSG = #{tipsMsg},</if>
+            <if test="verifRuleType != null">VERIF_RULE_TYPE = #{verifRuleType},</if>
+            <if test="verifRuleName != null">VERIF_RULE_NAME = #{verifRuleName},</if>
+            <if test="ruleCtlg != null">RULE_CTLG = #{ruleCtlg},</if>
+            <if test="ruleCtlgName != null">RULE_CTLG_NAME = #{ruleCtlgName},</if>
+            <if test="infoCtlg != null">INFO_CTLG = #{infoCtlg},</if>
+            <if test="infoCtlgName != null">INFO_CTLG_NAME = #{infoCtlgName},</if>
+            <if test="infoCtlgTotalScore != null">INFO_CTLG_TOTAL_SCORE = #{infoCtlgTotalScore},</if>
+            <if test="ruleCtlgTotalScore != null">RULE_CTLG_TOTAL_SCORE = #{ruleCtlgTotalScore},</if>
+            <if test="ruleCtlgLastScore != null">RULE_CTLG_LAST_SCORE = #{ruleCtlgLastScore},</if>
+            <if test="ruleItemScore != null">RULE_ITEM_SCORE = #{ruleItemScore},</if>
+            <if test="ruleItemTotalScore != null">RULE_ITEM_TOTAL_SCORE = #{ruleItemTotalScore},</if>
+            <if test="ruleItemTotalLastScore != null">RULE_ITEM_TOTAL_LAST_SCORE = #{ruleItemTotalLastScore},</if>
+            <if test="sameItem != null">SAME_ITEM = #{sameItem},</if>
+            <if test="majorLevel != null">MAJOR_LEVEL = #{majorLevel},</if>
+            <if test="showSort != null">SHOW_SORT = #{showSort},</if>
+            <if test="majorFlag != null">MAJOR_FLAG = #{majorFlag},</if>
+            <if test="showFlag != null">SHOW_FLAG = #{showFlag},</if>
+            <if test="modFlag != null">MOD_FLAG = #{modFlag},</if>
+            <if test="nullableFlag != null">NULLABLE_FLAG = #{nullableFlag},</if>
+            <if test="paramType != null">PARAM_TYPE = #{paramType},</if>
+            <if test="paramPath != null">PARAM_PATH = #{paramPath},</if>
+            <if test="paramKey != null">PARAM_KEY = #{paramKey},</if>
+            <if test="paramMapKey != null">PARAM_MAP_KEY = #{paramMapKey},</if>
+            <if test="attrId != null">ATTR_ID = #{attrId},</if>
+            <if test="attrNbr != null">ATTR_NBR = #{attrNbr},</if>
+            <if test="defaultValue != null">DEFAULT_VALUE = #{defaultValue},</if>
+            <if test="statusCd != null and statusCd != ''">STATUS_CD = #{statusCd},</if>
+            <if test="createStaff != null">CREATE_STAFF = #{createStaff},</if>
+            <if test="updateStaff != null">UPDATE_STAFF = #{updateStaff},</if>
+            <if test="createDate != null">CREATE_DATE = #{createDate},</if>
+            <if test="statusDate != null">STATUS_DATE = #{statusDate},</if>
+            <if test="updateDate != null">UPDATE_DATE = #{updateDate},</if>
+            <if test="remark != null">REMARK = #{remark},</if>
+            <if test="extAttrId != null">EXT_ATTR_ID = #{extAttrId},</if>
+            <if test="grpAttrNbr != null">GRP_ATTR_NBR = #{grpAttrNbr},</if>
+            <if test="formatMsg != null">FORMAT_MSG = #{formatMsg},</if>
+            <if test="hasLinkRuleNbr != null">HAS_LINK_RULE_NBR = #{hasLinkRuleNbr},</if>
+        </trim>
+        where VERIF_RULE_DICT_ID = #{verifRuleDictId}
+    </update>
+
+    <delete id="deleteVerifRuleDictByVerifRuleDictId" parameterType="Long">
+        delete from verif_rule_dict where VERIF_RULE_DICT_ID = #{verifRuleDictId}
+    </delete>
+
+    <delete id="deleteVerifRuleDictByVerifRuleDictIds" parameterType="String">
+        delete from verif_rule_dict where VERIF_RULE_DICT_ID in
+        <foreach item="verifRuleDictId" collection="array" open="(" separator="," close=")">
+            #{verifRuleDictId}
+        </foreach>
+    </delete>
+
+</mapper>

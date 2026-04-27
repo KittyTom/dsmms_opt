@@ -1,0 +1,248 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.org.dsmms.busi.homepage.mapper.MdedrecordsBabyInfoMapper">
+
+    <resultMap type="MdedrecordsBabyInfo" id="MdedrecordsBabyInfoResult">
+        <result property="mdedrecordsBabyInfoId" column="MDEDRECORDS_BABY_INFO_ID"/>
+        <result property="mdedrecordsInfoId" column="MDEDRECORDS_INFO_ID"/>
+        <result property="medicalHomePageId" column="MEDICAL_HOME_PAGE_ID"/>
+        <result property="admissionNo" column="ADMISSION_NO"/>
+        <result property="AAZ217" column="AAZ217"/>
+        <result property="ageDay" column="AGE_DAY"/>
+        <result property="inHospWeight" column="IN_HOSP_WEIGHT"/>
+        <result property="nwbAdmType" column="NWB_ADM_TYPE"/>
+        <result property="nwbBirWt" column="NWB_BIR_WT"/>
+        <result property="nwbAdmWt" column="NWB_ADM_WT"/>
+        <result property="mulNwbBirWt" column="MUL_NWB_BIR_WT"/>
+        <result property="mulNwbAdmWt" column="MUL_NWB_ADM_WT"/>
+        <result property="babyBirthWeight1" column="BABY_BIRTH_WEIGHT1"/>
+        <result property="babyBirthWeight2" column="BABY_BIRTH_WEIGHT2"/>
+        <result property="babyBirthWeight3" column="BABY_BIRTH_WEIGHT3"/>
+        <result property="babyBirthWeight4" column="BABY_BIRTH_WEIGHT4"/>
+        <result property="babyBirthWeight5" column="BABY_BIRTH_WEIGHT5"/>
+        <result property="babyBirthWeight6" column="BABY_BIRTH_WEIGHT6"/>
+        <result property="babyBirthWeight7" column="BABY_BIRTH_WEIGHT7"/>
+        <result property="babyBirthWeight8" column="BABY_BIRTH_WEIGHT8"/>
+        <result property="statusCd" column="STATUS_CD"/>
+        <result property="createDate" column="CREATE_DATE"/>
+        <result property="statusDate" column="STATUS_DATE"/>
+        <result property="updateDate" column="UPDATE_DATE"/>
+        <result property="createStaff" column="CREATE_STAFF"/>
+        <result property="updateStaff" column="UPDATE_STAFF"/>
+        <result property="remark" column="REMARK"/>
+    </resultMap>
+
+    <sql id="selectMdedrecordsBabyInfoVo">
+        select MDEDRECORDS_BABY_INFO_ID,
+               MDEDRECORDS_INFO_ID,
+               MEDICAL_HOME_PAGE_ID,
+               ADMISSION_NO,
+               AAZ217,
+               AGE_DAY,
+               IN_HOSP_WEIGHT,
+               NWB_ADM_TYPE,
+               NWB_BIR_WT,
+               NWB_ADM_WT,
+               MUL_NWB_BIR_WT,
+               MUL_NWB_ADM_WT,
+               BABY_BIRTH_WEIGHT1,
+               BABY_BIRTH_WEIGHT2,
+               BABY_BIRTH_WEIGHT3,
+               BABY_BIRTH_WEIGHT4,
+               BABY_BIRTH_WEIGHT5,
+               BABY_BIRTH_WEIGHT6,
+               BABY_BIRTH_WEIGHT7,
+               BABY_BIRTH_WEIGHT8,
+               STATUS_CD,
+               CREATE_DATE,
+               STATUS_DATE,
+               UPDATE_DATE,
+               CREATE_STAFF,
+               UPDATE_STAFF,
+               REMARK
+        from mdedrecords_baby_info
+    </sql>
+
+    <select id="selectMdedrecordsBabyInfoList" parameterType="MdedrecordsBabyInfo"
+            resultMap="MdedrecordsBabyInfoResult">
+        <include refid="selectMdedrecordsBabyInfoVo"/>
+        <where>
+            <if test="mdedrecordsInfoId != null ">and MDEDRECORDS_INFO_ID = #{mdedrecordsInfoId}</if>
+            <if test="medicalHomePageId != null ">and MEDICAL_HOME_PAGE_ID = #{medicalHomePageId}</if>
+            <if test="admissionNo != null  and admissionNo != ''">and ADMISSION_NO = #{admissionNo}</if>
+            <if test="AAZ217 != null  and AAZ217 != ''">and AAZ217 = #{AAZ217}</if>
+            <if test="ageDay != null ">and AGE_DAY = #{ageDay}</if>
+            <if test="inHospWeight != null ">and IN_HOSP_WEIGHT = #{inHospWeight}</if>
+            <if test="nwbAdmType != null ">and NWB_ADM_TYPE = #{nwbAdmType}</if>
+            <if test="nwbBirWt != null ">and NWB_BIR_WT = #{nwbBirWt}</if>
+            <if test="nwbAdmWt != null ">and NWB_ADM_WT = #{nwbAdmWt}</if>
+            <if test="mulNwbBirWt != null ">and MUL_NWB_BIR_WT = #{mulNwbBirWt}</if>
+            <if test="mulNwbAdmWt != null ">and MUL_NWB_ADM_WT = #{mulNwbAdmWt}</if>
+            <if test="babyBirthWeight1 != null ">and BABY_BIRTH_WEIGHT1 = #{babyBirthWeight1}</if>
+            <if test="babyBirthWeight2 != null ">and BABY_BIRTH_WEIGHT2 = #{babyBirthWeight2}</if>
+            <if test="babyBirthWeight3 != null ">and BABY_BIRTH_WEIGHT3 = #{babyBirthWeight3}</if>
+            <if test="babyBirthWeight4 != null ">and BABY_BIRTH_WEIGHT4 = #{babyBirthWeight4}</if>
+            <if test="babyBirthWeight5 != null ">and BABY_BIRTH_WEIGHT5 = #{babyBirthWeight5}</if>
+            <if test="babyBirthWeight6 != null ">and BABY_BIRTH_WEIGHT6 = #{babyBirthWeight6}</if>
+            <if test="babyBirthWeight7 != null ">and BABY_BIRTH_WEIGHT7 = #{babyBirthWeight7}</if>
+            <if test="babyBirthWeight8 != null ">and BABY_BIRTH_WEIGHT8 = #{babyBirthWeight8}</if>
+            <if test="statusCd != null  and statusCd != ''">and STATUS_CD = #{statusCd}</if>
+            <if test="createDate != null ">and CREATE_DATE = #{createDate}</if>
+            <if test="statusDate != null ">and STATUS_DATE = #{statusDate}</if>
+            <if test="updateDate != null ">and UPDATE_DATE = #{updateDate}</if>
+            <if test="createStaff != null  and createStaff != ''">and CREATE_STAFF = #{createStaff}</if>
+            <if test="updateStaff != null  and updateStaff != ''">and UPDATE_STAFF = #{updateStaff}</if>
+            <if test="remark != null  and remark != ''">and REMARK = #{remark}</if>
+        </where>
+    </select>
+
+    <select id="selectMdedrecordsBabyInfoByMdedrecordsBabyInfoId" parameterType="Long"
+            resultMap="MdedrecordsBabyInfoResult">
+        <include refid="selectMdedrecordsBabyInfoVo"/>
+        where MDEDRECORDS_BABY_INFO_ID = #{mdedrecordsBabyInfoId}
+    </select>
+
+    <insert id="insertMdedrecordsBabyInfo" parameterType="MdedrecordsBabyInfo" useGeneratedKeys="true"
+            keyProperty="mdedrecordsBabyInfoId">
+        insert into mdedrecords_baby_info
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="mdedrecordsInfoId != null">MDEDRECORDS_INFO_ID,</if>
+            <if test="medicalHomePageId != null">MEDICAL_HOME_PAGE_ID,</if>
+            <if test="admissionNo != null">ADMISSION_NO,</if>
+            <if test="AAZ217 != null">AAZ217,</if>
+            <if test="ageDay != null">AGE_DAY,</if>
+            <if test="inHospWeight != null">IN_HOSP_WEIGHT,</if>
+            <if test="nwbAdmType != null">NWB_ADM_TYPE,</if>
+            <if test="nwbBirWt != null">NWB_BIR_WT,</if>
+            <if test="nwbAdmWt != null">NWB_ADM_WT,</if>
+            <if test="mulNwbBirWt != null">MUL_NWB_BIR_WT,</if>
+            <if test="mulNwbAdmWt != null">MUL_NWB_ADM_WT,</if>
+            <if test="babyBirthWeight1 != null">BABY_BIRTH_WEIGHT1,</if>
+            <if test="babyBirthWeight2 != null">BABY_BIRTH_WEIGHT2,</if>
+            <if test="babyBirthWeight3 != null">BABY_BIRTH_WEIGHT3,</if>
+            <if test="babyBirthWeight4 != null">BABY_BIRTH_WEIGHT4,</if>
+            <if test="babyBirthWeight5 != null">BABY_BIRTH_WEIGHT5,</if>
+            <if test="babyBirthWeight6 != null">BABY_BIRTH_WEIGHT6,</if>
+            <if test="babyBirthWeight7 != null">BABY_BIRTH_WEIGHT7,</if>
+            <if test="babyBirthWeight8 != null">BABY_BIRTH_WEIGHT8,</if>
+            <if test="statusCd != null">STATUS_CD,</if>
+            <if test="createDate != null">CREATE_DATE,</if>
+            <if test="statusDate != null">STATUS_DATE,</if>
+            <if test="updateDate != null">UPDATE_DATE,</if>
+            <if test="createStaff != null">CREATE_STAFF,</if>
+            <if test="updateStaff != null">UPDATE_STAFF,</if>
+            <if test="remark != null">REMARK,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="mdedrecordsInfoId != null">#{mdedrecordsInfoId},</if>
+            <if test="medicalHomePageId != null">#{medicalHomePageId},</if>
+            <if test="admissionNo != null">#{admissionNo},</if>
+            <if test="AAZ217 != null">#{AAZ217},</if>
+            <if test="ageDay != null">#{ageDay},</if>
+            <if test="inHospWeight != null">#{inHospWeight},</if>
+            <if test="nwbAdmType != null">#{nwbAdmType},</if>
+            <if test="nwbBirWt != null">#{nwbBirWt},</if>
+            <if test="nwbAdmWt != null">#{nwbAdmWt},</if>
+            <if test="mulNwbBirWt != null">#{mulNwbBirWt},</if>
+            <if test="mulNwbAdmWt != null">#{mulNwbAdmWt},</if>
+            <if test="babyBirthWeight1 != null">#{babyBirthWeight1},</if>
+            <if test="babyBirthWeight2 != null">#{babyBirthWeight2},</if>
+            <if test="babyBirthWeight3 != null">#{babyBirthWeight3},</if>
+            <if test="babyBirthWeight4 != null">#{babyBirthWeight4},</if>
+            <if test="babyBirthWeight5 != null">#{babyBirthWeight5},</if>
+            <if test="babyBirthWeight6 != null">#{babyBirthWeight6},</if>
+            <if test="babyBirthWeight7 != null">#{babyBirthWeight7},</if>
+            <if test="babyBirthWeight8 != null">#{babyBirthWeight8},</if>
+            <if test="statusCd != null">#{statusCd},</if>
+            <if test="createDate != null">#{createDate},</if>
+            <if test="statusDate != null">#{statusDate},</if>
+            <if test="updateDate != null">#{updateDate},</if>
+            <if test="createStaff != null">#{createStaff},</if>
+            <if test="updateStaff != null">#{updateStaff},</if>
+            <if test="remark != null">#{remark},</if>
+        </trim>
+    </insert>
+
+    <update id="updateMdedrecordsBabyInfo" parameterType="MdedrecordsBabyInfo">
+        update mdedrecords_baby_info
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="mdedrecordsInfoId != null">MDEDRECORDS_INFO_ID = #{mdedrecordsInfoId},</if>
+            <if test="medicalHomePageId != null">MEDICAL_HOME_PAGE_ID = #{medicalHomePageId},</if>
+            <if test="admissionNo != null">ADMISSION_NO = #{admissionNo},</if>
+            <if test="AAZ217 != null">AAZ217 = #{AAZ217},</if>
+            <if test="ageDay != null">AGE_DAY = #{ageDay},</if>
+            <if test="inHospWeight != null">IN_HOSP_WEIGHT = #{inHospWeight},</if>
+            <if test="nwbAdmType != null">NWB_ADM_TYPE = #{nwbAdmType},</if>
+            <if test="nwbBirWt != null">NWB_BIR_WT = #{nwbBirWt},</if>
+            <if test="nwbAdmWt != null">NWB_ADM_WT = #{nwbAdmWt},</if>
+            <if test="mulNwbBirWt != null">MUL_NWB_BIR_WT = #{mulNwbBirWt},</if>
+            <if test="mulNwbAdmWt != null">MUL_NWB_ADM_WT = #{mulNwbAdmWt},</if>
+            <if test="babyBirthWeight1 != null">BABY_BIRTH_WEIGHT1 = #{babyBirthWeight1},</if>
+            <if test="babyBirthWeight2 != null">BABY_BIRTH_WEIGHT2 = #{babyBirthWeight2},</if>
+            <if test="babyBirthWeight3 != null">BABY_BIRTH_WEIGHT3 = #{babyBirthWeight3},</if>
+            <if test="babyBirthWeight4 != null">BABY_BIRTH_WEIGHT4 = #{babyBirthWeight4},</if>
+            <if test="babyBirthWeight5 != null">BABY_BIRTH_WEIGHT5 = #{babyBirthWeight5},</if>
+            <if test="babyBirthWeight6 != null">BABY_BIRTH_WEIGHT6 = #{babyBirthWeight6},</if>
+            <if test="babyBirthWeight7 != null">BABY_BIRTH_WEIGHT7 = #{babyBirthWeight7},</if>
+            <if test="babyBirthWeight8 != null">BABY_BIRTH_WEIGHT8 = #{babyBirthWeight8},</if>
+            <if test="statusCd != null">STATUS_CD = #{statusCd},</if>
+            <if test="createDate != null">CREATE_DATE = #{createDate},</if>
+            <if test="statusDate != null">STATUS_DATE = #{statusDate},</if>
+            <if test="updateDate != null">UPDATE_DATE = #{updateDate},</if>
+            <if test="createStaff != null">CREATE_STAFF = #{createStaff},</if>
+            <if test="updateStaff != null">UPDATE_STAFF = #{updateStaff},</if>
+            <if test="remark != null">REMARK = #{remark},</if>
+        </trim>
+        where MDEDRECORDS_BABY_INFO_ID = #{mdedrecordsBabyInfoId}
+    </update>
+    <update id="updateMdedrecordsBabyInfoByAdmission">
+        update mdedrecords_baby_info
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="mdedrecordsInfoId != null">MDEDRECORDS_INFO_ID = #{mdedrecordsInfoId},</if>
+            <if test="medicalHomePageId != null">MEDICAL_HOME_PAGE_ID = #{medicalHomePageId},</if>
+            <if test="AAZ217 != null">AAZ217 = #{AAZ217},</if>
+            <if test="ageDay != null">AGE_DAY = #{ageDay},</if>
+            <if test="inHospWeight != null">IN_HOSP_WEIGHT = #{inHospWeight},</if>
+            <if test="nwbAdmType != null">NWB_ADM_TYPE = #{nwbAdmType},</if>
+            <if test="nwbBirWt != null">NWB_BIR_WT = #{nwbBirWt},</if>
+            <if test="nwbAdmWt != null">NWB_ADM_WT = #{nwbAdmWt},</if>
+            <if test="mulNwbBirWt != null">MUL_NWB_BIR_WT = #{mulNwbBirWt},</if>
+            <if test="mulNwbAdmWt != null">MUL_NWB_ADM_WT = #{mulNwbAdmWt},</if>
+            <if test="babyBirthWeight1 != null">BABY_BIRTH_WEIGHT1 = #{babyBirthWeight1},</if>
+            <if test="babyBirthWeight2 != null">BABY_BIRTH_WEIGHT2 = #{babyBirthWeight2},</if>
+            <if test="babyBirthWeight3 != null">BABY_BIRTH_WEIGHT3 = #{babyBirthWeight3},</if>
+            <if test="babyBirthWeight4 != null">BABY_BIRTH_WEIGHT4 = #{babyBirthWeight4},</if>
+            <if test="babyBirthWeight5 != null">BABY_BIRTH_WEIGHT5 = #{babyBirthWeight5},</if>
+            <if test="babyBirthWeight6 != null">BABY_BIRTH_WEIGHT6 = #{babyBirthWeight6},</if>
+            <if test="babyBirthWeight7 != null">BABY_BIRTH_WEIGHT7 = #{babyBirthWeight7},</if>
+            <if test="babyBirthWeight8 != null">BABY_BIRTH_WEIGHT8 = #{babyBirthWeight8},</if>
+            <if test="statusCd != null">STATUS_CD = #{statusCd},</if>
+            <if test="createDate != null">CREATE_DATE = #{createDate},</if>
+            <if test="statusDate != null">STATUS_DATE = #{statusDate},</if>
+            <if test="updateDate != null">UPDATE_DATE = #{updateDate},</if>
+            <if test="createStaff != null">CREATE_STAFF = #{createStaff},</if>
+            <if test="updateStaff != null">UPDATE_STAFF = #{updateStaff},</if>
+            <if test="remark != null">REMARK = #{remark},</if>
+        </trim>
+        where ADMISSION_NO = #{admissionNo}
+    </update>
+
+    <delete id="deleteMdedrecordsBabyInfoByMdedrecordsBabyInfoId" parameterType="Long">
+        delete
+        from mdedrecords_baby_info
+        where MDEDRECORDS_BABY_INFO_ID = #{mdedrecordsBabyInfoId}
+    </delete>
+
+    <delete id="deleteMdedrecordsBabyInfoByMdedrecordsBabyInfoIds" parameterType="String">
+        delete from mdedrecords_baby_info where MDEDRECORDS_BABY_INFO_ID in
+        <foreach item="mdedrecordsBabyInfoId" collection="array" open="(" separator="," close=")">
+            #{mdedrecordsBabyInfoId}
+        </foreach>
+    </delete>
+    <delete id="deleteMdedrecordsBabyInfoByAdmissionNo">
+        delete
+        from mdedrecords_baby_info
+        where ADMISSION_NO = #{admissionNo}
+    </delete>
+
+</mapper>

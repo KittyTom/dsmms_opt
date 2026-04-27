@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.org.dsmms.busi.drg.mapper.DrgMccMapper">
+
+    <resultMap type="DrgMcc" id="DrgMccResult">
+        <result property="drgMccId" column="DRG_MCC_ID"/>
+        <result property="mccOperCode" column="MCC_OPER_CODE"/>
+        <result property="mccOperName" column="MCC_OPER_NAME"/>
+        <result property="mccExcludeTableId" column="MCC_EXCLUDE_TABLE_ID"/>
+        <result property="statusCd" column="STATUS_CD"/>
+        <result property="createStaff" column="CREATE_STAFF"/>
+        <result property="createDate" column="CREATE_DATE"/>
+        <result property="updateDate" column="UPDATE_DATE"/>
+        <result property="updateStaff" column="UPDATE_STAFF"/>
+        <result property="remark" column="REMARK"/>
+    </resultMap>
+
+    <sql id="selectDrgMccVo">
+        select DRG_MCC_ID,
+               MCC_OPER_CODE,
+               MCC_OPER_NAME,
+               MCC_EXCLUDE_TABLE_ID,
+               STATUS_CD,
+               CREATE_STAFF,
+               CREATE_DATE,
+               UPDATE_DATE,
+               UPDATE_STAFF,
+               REMARK
+        from drg_mcc
+    </sql>
+
+    <select id="selectDrgMccList" parameterType="DrgMcc" resultMap="DrgMccResult">
+        <include refid="selectDrgMccVo"/>
+        <where>
+            <if test="mccOperCode != null  and mccOperCode != ''">and MCC_OPER_CODE = #{mccOperCode}</if>
+            <if test="mccOperName != null  and mccOperName != ''">and MCC_OPER_NAME like concat('%', #{mccOperName},
+                '%')
+            </if>
+            <if test="mccExcludeTableId != null  and mccExcludeTableId != ''">and MCC_EXCLUDE_TABLE_ID =
+                #{mccExcludeTableId}
+            </if>
+            <if test="statusCd != null  and statusCd != ''">and STATUS_CD = #{statusCd}</if>
+            <if test="createStaff != null  and createStaff != ''">and CREATE_STAFF = #{createStaff}</if>
+            <if test="createDate != null ">and CREATE_DATE = #{createDate}</if>
+            <if test="updateDate != null ">and UPDATE_DATE = #{updateDate}</if>
+            <if test="updateStaff != null  and updateStaff != ''">and UPDATE_STAFF = #{updateStaff}</if>
+            <if test="remark != null  and remark != ''">and REMARK = #{remark}</if>
+        </where>
+    </select>
+
+    <select id="selectDrgMccByDrgMccId" parameterType="Long" resultMap="DrgMccResult">
+        <include refid="selectDrgMccVo"/>
+        where DRG_MCC_ID = #{drgMccId}
+    </select>
+
+    <insert id="insertDrgMcc" parameterType="DrgMcc" useGeneratedKeys="true" keyProperty="drgMccId">
+        insert into drg_mcc
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="mccOperCode != null">MCC_OPER_CODE,</if>
+            <if test="mccOperName != null">MCC_OPER_NAME,</if>
+            <if test="mccExcludeTableId != null">MCC_EXCLUDE_TABLE_ID,</if>
+            <if test="statusCd != null and statusCd != ''">STATUS_CD,</if>
+            <if test="createStaff != null">CREATE_STAFF,</if>
+            <if test="createDate != null">CREATE_DATE,</if>
+            <if test="updateDate != null">UPDATE_DATE,</if>
+            <if test="updateStaff != null">UPDATE_STAFF,</if>
+            <if test="remark != null">REMARK,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="mccOperCode != null">#{mccOperCode},</if>
+            <if test="mccOperName != null">#{mccOperName},</if>
+            <if test="mccExcludeTableId != null">#{mccExcludeTableId},</if>
+            <if test="statusCd != null and statusCd != ''">#{statusCd},</if>
+            <if test="createStaff != null">#{createStaff},</if>
+            <if test="createDate != null">#{createDate},</if>
+            <if test="updateDate != null">#{updateDate},</if>
+            <if test="updateStaff != null">#{updateStaff},</if>
+            <if test="remark != null">#{REMARK},</if>
+        </trim>
+    </insert>
+    <insert id="insertDrgMccs">
+        insert into drg_mcc
+        (
+        MCC_OPER_CODE,
+        MCC_OPER_NAME,
+        MCC_EXCLUDE_TABLE_ID,
+        STATUS_CD,
+        CREATE_STAFF,
+        CREATE_DATE,
+        UPDATE_DATE,
+        UPDATE_STAFF,
+        REMARK
+        )
+        values
+        <foreach collection="list" item="DRGMcc" separator=",">
+            (
+            #{DRGMcc.mccOperCode},
+            #{DRGMcc.mccOperName},
+            #{DRGMcc.mccExcludeTableId},
+            #{DRGMcc.statusCd},
+            #{DRGMcc.createStaff},
+            #{DRGMcc.createDate},
+            #{DRGMcc.updateDate},
+            #{DRGMcc.updateStaff},
+            #{DRGMcc.remark})
+        </foreach>
+    </insert>
+
+    <update id="updateDrgMcc" parameterType="DrgMcc">
+        update drg_mcc
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="mccOperCode != null">MCC_OPER_CODE = #{mccOperCode},</if>
+            <if test="mccOperName != null">MCC_OPER_NAME = #{mccOperName},</if>
+            <if test="mccExcludeTableId != null">MCC_EXCLUDE_TABLE_ID = #{mccExcludeTableId},</if>
+            <if test="statusCd != null and statusCd != ''">STATUS_CD = #{statusCd},</if>
+            <if test="createStaff != null">CREATE_STAFF = #{createStaff},</if>
+            <if test="createDate != null">CREATE_DATE = #{createDate},</if>
+            <if test="updateDate != null">UPDATE_DATE = #{updateDate},</if>
+            <if test="updateStaff != null">UPDATE_STAFF = #{updateStaff},</if>
+            <if test="remark != null">REMARK = #{REMARK},</if>
+        </trim>
+        where DRG_MCC_ID = #{drgMccId}
+    </update>
+
+    <delete id="deleteDrgMccByDrgMccId" parameterType="Long">
+        delete
+        from drg_mcc
+        where DRG_MCC_ID = #{drgMccId}
+    </delete>
+
+    <delete id="deleteDrgMccByDrgMccIds" parameterType="String">
+        delete from drg_mcc where DRG_MCC_ID in
+        <foreach item="drgMccId" collection="array" open="(" separator="," close=")">
+            #{drgMccId}
+        </foreach>
+    </delete>
+
+</mapper>

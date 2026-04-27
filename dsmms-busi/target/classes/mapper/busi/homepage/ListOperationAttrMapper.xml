@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.org.dsmms.busi.homepage.mapper.ListOperationAttrMapper">
+    
+    <resultMap type="ListOperationAttr" id="ListOperationAttrResult">
+        <result property="listOperationAttrId"  column="LIST_OPERATION_ATTR_ID" />
+        <result property="listOperationId"  column="LIST_OPERATION_ID" />
+        <result property="admissionNo"  column="ADMISSION_NO" />
+        <result property="attrId"  column="ATTR_ID" />
+        <result property="attrValueId"  column="ATTR_VALUE_ID" />
+        <result property="attrValue"  column="ATTR_VALUE" />
+        <result property="attrValueName"  column="ATTR_VALUE_NAME" />
+        <result property="attrDesc"  column="ATTR_DESC" />
+        <result property="statusCd"  column="STATUS_CD" />
+        <result property="createDate"  column="CREATE_DATE" />
+        <result property="updateDate"  column="UPDATE_DATE" />
+        <result property="statusDate"  column="STATUS_DATE" />
+        <result property="createStaff"  column="CREATE_STAFF" />
+        <result property="updateStaff"  column="UPDATE_STAFF" />
+        <result property="remark"  column="REMARK" />
+    </resultMap>
+
+    <sql id="selectListOperationAttrVo">
+        select LIST_OPERATION_ATTR_ID, LIST_OPERATION_ID, ADMISSION_NO, ATTR_ID, ATTR_VALUE_ID, ATTR_VALUE, ATTR_VALUE_NAME, ATTR_DESC, STATUS_CD, CREATE_DATE, UPDATE_DATE, STATUS_DATE, CREATE_STAFF, UPDATE_STAFF, REMARK from list_operation_attr
+    </sql>
+
+    <select id="selectListOperationAttrList" parameterType="ListOperationAttr" resultMap="ListOperationAttrResult">
+        <include refid="selectListOperationAttrVo"/>
+        <where>  
+            <if test="listOperationId != null "> and LIST_OPERATION_ID = #{listOperationId}</if>
+            <if test="admissionNo != null  and admissionNo != ''"> and ADMISSION_NO = #{admissionNo}</if>
+            <if test="attrId != null "> and ATTR_ID = #{attrId}</if>
+            <if test="attrValueId != null "> and ATTR_VALUE_ID = #{attrValueId}</if>
+            <if test="attrValue != null  and attrValue != ''"> and ATTR_VALUE = #{attrValue}</if>
+            <if test="attrValueName != null  and attrValueName != ''"> and ATTR_VALUE_NAME like concat('%', #{attrValueName}, '%')</if>
+            <if test="attrDesc != null  and attrDesc != ''"> and ATTR_DESC = #{attrDesc}</if>
+            <if test="statusCd != null  and statusCd != ''"> and STATUS_CD = #{statusCd}</if>
+            <if test="createDate != null "> and CREATE_DATE = #{createDate}</if>
+            <if test="updateDate != null "> and UPDATE_DATE = #{updateDate}</if>
+            <if test="statusDate != null "> and STATUS_DATE = #{statusDate}</if>
+            <if test="createStaff != null  and createStaff != ''"> and CREATE_STAFF = #{createStaff}</if>
+            <if test="updateStaff != null  and updateStaff != ''"> and UPDATE_STAFF = #{updateStaff}</if>
+            <if test="remark != null  and remark != ''"> and REMARK = #{remark}</if>
+        </where>
+    </select>
+    
+    <select id="selectListOperationAttrByListOperationAttrId" parameterType="Long" resultMap="ListOperationAttrResult">
+        <include refid="selectListOperationAttrVo"/>
+        where LIST_OPERATION_ATTR_ID = #{listOperationAttrId}
+    </select>
+        
+    <insert id="insertListOperationAttr" parameterType="ListOperationAttr" useGeneratedKeys="true" keyProperty="listOperationAttrId">
+        insert into list_operation_attr
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="listOperationId != null">LIST_OPERATION_ID,</if>
+            <if test="admissionNo != null">ADMISSION_NO,</if>
+            <if test="attrId != null">ATTR_ID,</if>
+            <if test="attrValueId != null">ATTR_VALUE_ID,</if>
+            <if test="attrValue != null">ATTR_VALUE,</if>
+            <if test="attrValueName != null">ATTR_VALUE_NAME,</if>
+            <if test="attrDesc != null">ATTR_DESC,</if>
+            <if test="statusCd != null and statusCd != ''">STATUS_CD,</if>
+            <if test="createDate != null">CREATE_DATE,</if>
+            <if test="updateDate != null">UPDATE_DATE,</if>
+            <if test="statusDate != null">STATUS_DATE,</if>
+            <if test="createStaff != null">CREATE_STAFF,</if>
+            <if test="updateStaff != null">UPDATE_STAFF,</if>
+            <if test="remark != null">REMARK,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="listOperationId != null">#{listOperationId},</if>
+            <if test="admissionNo != null">#{admissionNo},</if>
+            <if test="attrId != null">#{attrId},</if>
+            <if test="attrValueId != null">#{attrValueId},</if>
+            <if test="attrValue != null">#{attrValue},</if>
+            <if test="attrValueName != null">#{attrValueName},</if>
+            <if test="attrDesc != null">#{attrDesc},</if>
+            <if test="statusCd != null and statusCd != ''">#{statusCd},</if>
+            <if test="createDate != null">#{createDate},</if>
+            <if test="updateDate != null">#{updateDate},</if>
+            <if test="statusDate != null">#{statusDate},</if>
+            <if test="createStaff != null">#{createStaff},</if>
+            <if test="updateStaff != null">#{updateStaff},</if>
+            <if test="remark != null">#{remark},</if>
+         </trim>
+    </insert>
+
+    <update id="updateListOperationAttr" parameterType="ListOperationAttr">
+        update list_operation_attr
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="listOperationId != null">LIST_OPERATION_ID = #{listOperationId},</if>
+            <if test="admissionNo != null">ADMISSION_NO = #{admissionNo},</if>
+            <if test="attrId != null">ATTR_ID = #{attrId},</if>
+            <if test="attrValueId != null">ATTR_VALUE_ID = #{attrValueId},</if>
+            <if test="attrValue != null">ATTR_VALUE = #{attrValue},</if>
+            <if test="attrValueName != null">ATTR_VALUE_NAME = #{attrValueName},</if>
+            <if test="attrDesc != null">ATTR_DESC = #{attrDesc},</if>
+            <if test="statusCd != null and statusCd != ''">STATUS_CD = #{statusCd},</if>
+            <if test="createDate != null">CREATE_DATE = #{createDate},</if>
+            <if test="updateDate != null">UPDATE_DATE = #{updateDate},</if>
+            <if test="statusDate != null">STATUS_DATE = #{statusDate},</if>
+            <if test="createStaff != null">CREATE_STAFF = #{createStaff},</if>
+            <if test="updateStaff != null">UPDATE_STAFF = #{updateStaff},</if>
+            <if test="remark != null">REMARK = #{remark},</if>
+        </trim>
+        where LIST_OPERATION_ATTR_ID = #{listOperationAttrId}
+    </update>
+
+    <delete id="deleteListOperationAttrByListOperationAttrId" parameterType="Long">
+        delete from list_operation_attr where LIST_OPERATION_ATTR_ID = #{listOperationAttrId}
+    </delete>
+
+    <delete id="deleteListOperationAttrByListOperationAttrIds" parameterType="String">
+        delete from list_operation_attr where LIST_OPERATION_ATTR_ID in 
+        <foreach item="listOperationAttrId" collection="array" open="(" separator="," close=")">
+            #{listOperationAttrId}
+        </foreach>
+    </delete>
+
+</mapper>

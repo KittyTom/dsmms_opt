@@ -1,0 +1,160 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.org.dsmms.busi.kc.mapper.N041FeeMapper">
+
+    <resultMap type="N041Fee" id="N041FeeResult">
+        <result property="n041FeeId" column="n041_fee_id"/>
+        <result property="aaz217" column="aaz217"/>
+        <result property="feeType" column="fee_type"/>
+        <result property="feeName" column="fee_name"/>
+        <result property="feeAmount" column="fee_amount"/>
+        <result property="zfje" column="zfje"/>
+        <result property="dataStatus" column="data_status"/>
+        <result property="nid" column="nid"/>
+        <result property="id" column="id"/>
+        <result property="createBy" column="CREATE_BY"/>
+        <result property="createStaff" column="CREATE_STAFF"/>
+        <result property="createDate" column="CREATE_DATE"/>
+        <result property="isUpload" column="IS_UPLOAD"/>
+        <result property="isValid" column="IS_VALID"/>
+        <result property="operator" column="OPERATOR"/>
+        <result property="operatingDate" column="OPERATING_DATE"/>
+        <result property="yyId" column="YY_ID"/>
+        <result property="updateDate" column="UPDATE_DATE"/>
+        <result property="updateStaff" column="UPDATE_STAFF"/>
+    </resultMap>
+
+    <sql id="selectN041FeeVo">
+        select n041_fee_id,
+               aaz217,
+               fee_type,
+               fee_name,
+               fee_amount,
+               zfje,
+               data_status,
+               nid,
+               id,
+               CREATE_BY,
+               CREATE_STAFF,
+               CREATE_DATE,
+               IS_UPLOAD,
+               IS_VALID,
+               OPERATOR,
+               OPERATING_DATE,
+               YY_ID,
+               UPDATE_DATE,
+               UPDATE_STAFF
+        from n041_fee
+    </sql>
+
+    <select id="selectN041FeeList" parameterType="N041Fee" resultMap="N041FeeResult">
+        <include refid="selectN041FeeVo"/>
+        <where>
+            <if test="aaz217 != null  and aaz217 != ''">and aaz217 = #{aaz217}</if>
+            <if test="feeType != null ">and fee_type = #{feeType}</if>
+            <if test="feeName != null  and feeName != ''">and fee_name like concat('%', #{feeName}, '%')</if>
+            <if test="feeAmount != null ">and fee_amount = #{feeAmount}</if>
+            <if test="zfje != null ">and zfje = #{zfje}</if>
+            <if test="dataStatus != null  and dataStatus != ''">and data_status = #{dataStatus}</if>
+            <if test="nid != null ">and nid = #{nid}</if>
+            <if test="createBy != null  and createBy != ''">and CREATE_BY = #{createBy}</if>
+            <if test="createStaff != null  and createStaff != ''">and CREATE_STAFF = #{createStaff}</if>
+            <if test="createDate != null ">and CREATE_DATE = #{createDate}</if>
+            <if test="isUpload != null  and isUpload != ''">and IS_UPLOAD = #{isUpload}</if>
+            <if test="isValid != null  and isValid != ''">and IS_VALID = #{isValid}</if>
+            <if test="operator != null  and operator != ''">and OPERATOR = #{operator}</if>
+            <if test="operatingDate != null ">and OPERATING_DATE = #{operatingDate}</if>
+            <if test="yyId != null  and yyId != ''">and YY_ID = #{yyId}</if>
+            <if test="updateDate != null ">and UPDATE_DATE = #{updateDate}</if>
+            <if test="updateStaff != null  and updateStaff != ''">and UPDATE_STAFF = #{updateStaff}</if>
+        </where>
+    </select>
+
+    <select id="selectN041FeeByN041FeeId" parameterType="Long" resultMap="N041FeeResult">
+        <include refid="selectN041FeeVo"/>
+        where n041_fee_id = #{n041FeeId}
+    </select>
+
+    <insert id="insertN041Fee" parameterType="N041Fee" useGeneratedKeys="true" keyProperty="n041FeeId">
+        insert into n041_fee
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="aaz217 != null">aaz217,</if>
+            <if test="feeType != null">fee_type,</if>
+            <if test="feeName != null">fee_name,</if>
+            <if test="feeAmount != null">fee_amount,</if>
+            <if test="zfje != null">zfje,</if>
+            <if test="dataStatus != null">data_status,</if>
+            <if test="nid != null">nid,</if>
+            <if test="id != null">id,</if>
+            <if test="createBy != null">CREATE_BY,</if>
+            <if test="createStaff != null">CREATE_STAFF,</if>
+            <if test="createDate != null">CREATE_DATE,</if>
+            <if test="isUpload != null">IS_UPLOAD,</if>
+            <if test="isValid != null">IS_VALID,</if>
+            <if test="operator != null">OPERATOR,</if>
+            <if test="operatingDate != null">OPERATING_DATE,</if>
+            <if test="yyId != null">YY_ID,</if>
+            <if test="updateDate != null">UPDATE_DATE,</if>
+            <if test="updateStaff != null">UPDATE_STAFF,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="aaz217 != null">#{aaz217},</if>
+            <if test="feeType != null">#{feeType},</if>
+            <if test="feeName != null">#{feeName},</if>
+            <if test="feeAmount != null">#{feeAmount},</if>
+            <if test="zfje != null">#{zfje},</if>
+            <if test="dataStatus != null">#{dataStatus},</if>
+            <if test="nid != null">#{nid},</if>
+            <if test="id != null">#{id},</if>
+            <if test="createBy != null">#{createBy},</if>
+            <if test="createStaff != null">#{createStaff},</if>
+            <if test="createDate != null">#{createDate},</if>
+            <if test="isUpload != null">#{isUpload},</if>
+            <if test="isValid != null">#{isValid},</if>
+            <if test="operator != null">#{operator},</if>
+            <if test="operatingDate != null">#{operatingDate},</if>
+            <if test="yyId != null">#{yyId},</if>
+            <if test="updateDate != null">#{updateDate},</if>
+            <if test="updateStaff != null">#{updateStaff},</if>
+        </trim>
+    </insert>
+
+    <update id="updateN041Fee" parameterType="N041Fee">
+        update n041_fee
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="aaz217 != null">aaz217 = #{aaz217},</if>
+            <if test="feeType != null">fee_type = #{feeType},</if>
+            <if test="feeName != null">fee_name = #{feeName},</if>
+            <if test="feeAmount != null">fee_amount = #{feeAmount},</if>
+            <if test="zfje != null">zfje = #{zfje},</if>
+            <if test="dataStatus != null">data_status = #{dataStatus},</if>
+            <if test="nid != null">nid = #{nid},</if>
+            <if test="id != null">id = #{id},</if>
+            <if test="createBy != null">CREATE_BY = #{createBy},</if>
+            <if test="createStaff != null">CREATE_STAFF = #{createStaff},</if>
+            <if test="createDate != null">CREATE_DATE = #{createDate},</if>
+            <if test="isUpload != null">IS_UPLOAD = #{isUpload},</if>
+            <if test="isValid != null">IS_VALID = #{isValid},</if>
+            <if test="operator != null">OPERATOR = #{operator},</if>
+            <if test="operatingDate != null">OPERATING_DATE = #{operatingDate},</if>
+            <if test="yyId != null">YY_ID = #{yyId},</if>
+            <if test="updateDate != null">UPDATE_DATE = #{updateDate},</if>
+            <if test="updateStaff != null">UPDATE_STAFF = #{updateStaff},</if>
+        </trim>
+        where n041_fee_id = #{n041FeeId}
+    </update>
+
+    <delete id="deleteN041FeeByN041FeeId" parameterType="Long">
+        delete
+        from n041_fee
+        where n041_fee_id = #{n041FeeId}
+    </delete>
+
+    <delete id="deleteN041FeeByN041FeeIds" parameterType="String">
+        delete from n041_fee where n041_fee_id in
+        <foreach item="n041FeeId" collection="array" open="(" separator="," close=")">
+            #{n041FeeId}
+        </foreach>
+    </delete>
+
+</mapper>

@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.org.dsmms.busi.attr.mapper.AttrValueRelMapper">
+    
+    <resultMap type="AttrValueRel" id="AttrValueRelResult">
+        <result property="attrValueRelId"  column="ATTR_VALUE_REL_ID" />
+        <result property="aAttrValueId"  column="A_ATTR_VALUE_ID" />
+        <result property="zAttrValueId"  column="Z_ATTR_VALUE_ID" />
+        <result property="transType"  column="TRANS_TYPE" />
+        <result property="statusCd"  column="STATUS_CD" />
+        <result property="createStaff"  column="CREATE_STAFF" />
+        <result property="updateStaff"  column="UPDATE_STAFF" />
+        <result property="createDate"  column="CREATE_DATE" />
+        <result property="statusDate"  column="STATUS_DATE" />
+        <result property="updateDate"  column="UPDATE_DATE" />
+        <result property="remark"  column="REMARK" />
+        <result property="isDefault"  column="IS_DEFAULT" />
+        <result property="aAttrId"  column="A_ATTR_ID" />
+    </resultMap>
+
+    <sql id="selectAttrValueRelVo">
+        select ATTR_VALUE_REL_ID, A_ATTR_VALUE_ID, Z_ATTR_VALUE_ID, TRANS_TYPE, STATUS_CD, CREATE_STAFF, UPDATE_STAFF, CREATE_DATE, STATUS_DATE, UPDATE_DATE, REMARK, IS_DEFAULT, A_ATTR_ID from attr_value_rel
+    </sql>
+
+    <select id="selectAttrValueRelList" parameterType="AttrValueRel" resultMap="AttrValueRelResult">
+        <include refid="selectAttrValueRelVo"/>
+        <where>  
+            <if test="aAttrValueId != null "> and A_ATTR_VALUE_ID = #{aAttrValueId}</if>
+            <if test="zAttrValueId != null "> and Z_ATTR_VALUE_ID = #{zAttrValueId}</if>
+            <if test="transType != null "> and TRANS_TYPE = #{transType}</if>
+            <if test="statusCd != null  and statusCd != ''"> and STATUS_CD = #{statusCd}</if>
+            <if test="createStaff != null "> and CREATE_STAFF = #{createStaff}</if>
+            <if test="updateStaff != null "> and UPDATE_STAFF = #{updateStaff}</if>
+            <if test="createDate != null "> and CREATE_DATE = #{createDate}</if>
+            <if test="statusDate != null "> and STATUS_DATE = #{statusDate}</if>
+            <if test="updateDate != null "> and UPDATE_DATE = #{updateDate}</if>
+            <if test="remark != null  and remark != ''"> and REMARK = #{remark}</if>
+            <if test="isDefault != null "> and IS_DEFAULT = #{isDefault}</if>
+            <if test="aAttrId != null "> and A_ATTR_ID = #{aAttrId}</if>
+        </where>
+    </select>
+    
+    <select id="selectAttrValueRelByAttrValueRelId" parameterType="Long" resultMap="AttrValueRelResult">
+        <include refid="selectAttrValueRelVo"/>
+        where ATTR_VALUE_REL_ID = #{attrValueRelId}
+    </select>
+        
+    <insert id="insertAttrValueRel" parameterType="AttrValueRel">
+        insert into attr_value_rel
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="attrValueRelId != null">ATTR_VALUE_REL_ID,</if>
+            <if test="aAttrValueId != null">A_ATTR_VALUE_ID,</if>
+            <if test="zAttrValueId != null">Z_ATTR_VALUE_ID,</if>
+            <if test="transType != null">TRANS_TYPE,</if>
+            <if test="statusCd != null and statusCd != ''">STATUS_CD,</if>
+            <if test="createStaff != null">CREATE_STAFF,</if>
+            <if test="updateStaff != null">UPDATE_STAFF,</if>
+            <if test="createDate != null">CREATE_DATE,</if>
+            <if test="statusDate != null">STATUS_DATE,</if>
+            <if test="updateDate != null">UPDATE_DATE,</if>
+            <if test="remark != null">REMARK,</if>
+            <if test="isDefault != null">IS_DEFAULT,</if>
+            <if test="aAttrId != null">A_ATTR_ID,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="attrValueRelId != null">#{attrValueRelId},</if>
+            <if test="aAttrValueId != null">#{aAttrValueId},</if>
+            <if test="zAttrValueId != null">#{zAttrValueId},</if>
+            <if test="transType != null">#{transType},</if>
+            <if test="statusCd != null and statusCd != ''">#{statusCd},</if>
+            <if test="createStaff != null">#{createStaff},</if>
+            <if test="updateStaff != null">#{updateStaff},</if>
+            <if test="createDate != null">#{createDate},</if>
+            <if test="statusDate != null">#{statusDate},</if>
+            <if test="updateDate != null">#{updateDate},</if>
+            <if test="remark != null">#{remark},</if>
+            <if test="isDefault != null">#{isDefault},</if>
+            <if test="aAttrId != null">#{aAttrId},</if>
+         </trim>
+    </insert>
+
+    <update id="updateAttrValueRel" parameterType="AttrValueRel">
+        update attr_value_rel
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="aAttrValueId != null">A_ATTR_VALUE_ID = #{aAttrValueId},</if>
+            <if test="zAttrValueId != null">Z_ATTR_VALUE_ID = #{zAttrValueId},</if>
+            <if test="transType != null">TRANS_TYPE = #{transType},</if>
+            <if test="statusCd != null and statusCd != ''">STATUS_CD = #{statusCd},</if>
+            <if test="createStaff != null">CREATE_STAFF = #{createStaff},</if>
+            <if test="updateStaff != null">UPDATE_STAFF = #{updateStaff},</if>
+            <if test="createDate != null">CREATE_DATE = #{createDate},</if>
+            <if test="statusDate != null">STATUS_DATE = #{statusDate},</if>
+            <if test="updateDate != null">UPDATE_DATE = #{updateDate},</if>
+            <if test="remark != null">REMARK = #{remark},</if>
+            <if test="isDefault != null">IS_DEFAULT = #{isDefault},</if>
+            <if test="aAttrId != null">A_ATTR_ID = #{aAttrId},</if>
+        </trim>
+        where ATTR_VALUE_REL_ID = #{attrValueRelId}
+    </update>
+
+    <delete id="deleteAttrValueRelByAttrValueRelId" parameterType="Long">
+        delete from attr_value_rel where ATTR_VALUE_REL_ID = #{attrValueRelId}
+    </delete>
+
+    <delete id="deleteAttrValueRelByAttrValueRelIds" parameterType="String">
+        delete from attr_value_rel where ATTR_VALUE_REL_ID in 
+        <foreach item="attrValueRelId" collection="array" open="(" separator="," close=")">
+            #{attrValueRelId}
+        </foreach>
+    </delete>
+
+</mapper>

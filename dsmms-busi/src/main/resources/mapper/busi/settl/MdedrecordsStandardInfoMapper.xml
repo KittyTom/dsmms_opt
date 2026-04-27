@@ -1,0 +1,217 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.org.dsmms.busi.settl.mapper.MdedrecordsStandardInfoMapper">
+
+    <resultMap type="MdedrecordsStandardInfo" id="MdedrecordsStandardInfoResult">
+        <result property="mdedrecordsStandardInfoId"  column="MDEDRECORDS_STANDARD_INFO_ID" />
+        <result property="mdedrecordsInfoId"  column="MDEDRECORDS_INFO_ID" />
+        <result property="standardA46c"  column="STANDARD_A46C" />
+        <result property="standardA12c"  column="STANDARD_A12C" />
+        <result property="standardA15c"  column="STANDARD_A15C" />
+        <result property="standardA21c"  column="STANDARD_A21C" />
+        <result property="standardA38c"  column="STANDARD_A38C" />
+        <result property="standardA19c"  column="STANDARD_A19C" />
+        <result property="standardA20n"  column="STANDARD_A20N" />
+        <result property="standardA20"  column="STANDARD_A20" />
+        <result property="standardA22"  column="STANDARD_A22" />
+        <result property="standardA23c"  column="STANDARD_A23C" />
+        <result property="standardA24"  column="STANDARD_A24" />
+        <result property="standardA26"  column="STANDARD_A26" />
+        <result property="standardA29"  column="STANDARD_A29" />
+        <result property="standardA33c"  column="STANDARD_A33C" />
+        <result property="standardA34"  column="STANDARD_A34" />
+        <result property="standardB11c"  column="STANDARD_B11C" />
+        <result property="standardB13c"  column="STANDARD_B13C" />
+        <result property="standardB21c"  column="STANDARD_B21C" />
+        <result property="standardCykb"  column="STANDARD_CYKB" />
+        <result property="standardMzdZyzd"  column="STANDARD_MZD_ZYZD" />
+        <result property="standardC02n"  column="STANDARD_C02N" />
+        <result property="standardC25"  column="STANDARD_C25" />
+        <result property="standardC26c"  column="STANDARD_C26C" />
+        <result property="standardC27c"  column="STANDARD_C27C" />
+        <result property="standardB34c"  column="STANDARD_B34C" />
+        <result property="standardF03n"  column="STANDARD_F03N" />
+        <result property="createDate"  column="CREATE_DATE" />
+        <result property="statusDate"  column="STATUS_DATE" />
+        <result property="updateDate"  column="UPDATE_DATE" />
+        <result property="createStaff"  column="CREATE_STAFF" />
+        <result property="updateStaff"  column="UPDATE_STAFF" />
+
+    </resultMap>
+
+    <sql id="selectMdedrecordsStandardInfoVo">
+        select MDEDRECORDS_STANDARD_INFO_ID, MDEDRECORDS_INFO_ID, STANDARD_A46C, STANDARD_A12C, STANDARD_A15C, STANDARD_A21C, STANDARD_A38C, STANDARD_A19C, STANDARD_A20N, STANDARD_A20, STANDARD_A22, STANDARD_A23C, STANDARD_A24, STANDARD_A26, STANDARD_A29, STANDARD_A33C, STANDARD_A34, STANDARD_B11C, STANDARD_B13C, STANDARD_B21C, STANDARD_CYKB, STANDARD_MZD_ZYZD, STANDARD_C02N, STANDARD_C25, STANDARD_C26C, STANDARD_C27C, STANDARD_B34C, STANDARD_F03N, CREATE_DATE, STATUS_DATE, UPDATE_DATE, CREATE_STAFF, UPDATE_STAFF, REMARK from mdedrecords_standard_info
+    </sql>
+
+    <select id="selectMdedrecordsStandardInfoList" parameterType="MdedrecordsStandardInfo" resultMap="MdedrecordsStandardInfoResult">
+        <include refid="selectMdedrecordsStandardInfoVo"/>
+        <where>
+            <if test="mdedrecordsInfoId != null "> and MDEDRECORDS_INFO_ID = #{mdedrecordsInfoId}</if>
+            <if test="standardA46c != null  and standardA46c != ''"> and STANDARD_A46C = #{standardA46c}</if>
+            <if test="standardA12c != null  and standardA12c != ''"> and STANDARD_A12C = #{standardA12c}</if>
+            <if test="standardA15c != null  and standardA15c != ''"> and STANDARD_A15C = #{standardA15c}</if>
+            <if test="standardA21c != null  and standardA21c != ''"> and STANDARD_A21C = #{standardA21c}</if>
+            <if test="standardA38c != null  and standardA38c != ''"> and STANDARD_A38C = #{standardA38c}</if>
+            <if test="standardA19c != null  and standardA19c != ''"> and STANDARD_A19C = #{standardA19c}</if>
+            <if test="standardA20n != null  and standardA20n != ''"> and STANDARD_A20N = #{standardA20n}</if>
+            <if test="standardA20 != null  and standardA20 != ''"> and STANDARD_A20 = #{standardA20}</if>
+            <if test="standardA22 != null  and standardA22 != ''"> and STANDARD_A22 = #{standardA22}</if>
+            <if test="standardA23c != null  and standardA23c != ''"> and STANDARD_A23C = #{standardA23c}</if>
+            <if test="standardA24 != null  and standardA24 != ''"> and STANDARD_A24 = #{standardA24}</if>
+            <if test="standardA26 != null  and standardA26 != ''"> and STANDARD_A26 = #{standardA26}</if>
+            <if test="standardA29 != null  and standardA29 != ''"> and STANDARD_A29 = #{standardA29}</if>
+            <if test="standardA33c != null  and standardA33c != ''"> and STANDARD_A33C = #{standardA33c}</if>
+            <if test="standardA34 != null  and standardA34 != ''"> and STANDARD_A34 = #{standardA34}</if>
+            <if test="standardB11c != null  and standardB11c != ''"> and STANDARD_B11C = #{standardB11c}</if>
+            <if test="standardB13c != null  and standardB13c != ''"> and STANDARD_B13C = #{standardB13c}</if>
+            <if test="standardB21c != null  and standardB21c != ''"> and STANDARD_B21C = #{standardB21c}</if>
+            <if test="standardCykb != null  and standardCykb != ''"> and STANDARD_CYKB = #{standardCykb}</if>
+            <if test="standardMzdZyzd != null  and standardMzdZyzd != ''"> and STANDARD_MZD_ZYZD = #{standardMzdZyzd}</if>
+            <if test="standardC02n != null  and standardC02n != ''"> and STANDARD_C02N = #{standardC02n}</if>
+            <if test="standardC25 != null  and standardC25 != ''"> and STANDARD_C25 = #{standardC25}</if>
+            <if test="standardC26c != null  and standardC26c != ''"> and STANDARD_C26C = #{standardC26c}</if>
+            <if test="standardC27c != null  and standardC27c != ''"> and STANDARD_C27C = #{standardC27c}</if>
+            <if test="standardB34c != null  and standardB34c != ''"> and STANDARD_B34C = #{standardB34c}</if>
+            <if test="standardF03n != null  and standardF03n != ''"> and STANDARD_F03N = #{standardF03n}</if>
+            <if test="createDate != null "> and CREATE_DATE = #{createDate}</if>
+            <if test="statusDate != null "> and STATUS_DATE = #{statusDate}</if>
+            <if test="updateDate != null "> and UPDATE_DATE = #{updateDate}</if>
+            <if test="createStaff != null "> and CREATE_STAFF = #{createStaff}</if>
+            <if test="updateStaff != null "> and UPDATE_STAFF = #{updateStaff}</if>
+            <if test="remark != null  and remark != ''"> and REMARK = #{remark}</if>
+        </where>
+    </select>
+
+    <select id="selectMdedrecordsStandardInfoByMdedrecordsStandardInfoId" parameterType="Long" resultMap="MdedrecordsStandardInfoResult">
+        <include refid="selectMdedrecordsStandardInfoVo"/>
+        where MDEDRECORDS_STANDARD_INFO_ID = #{mdedrecordsStandardInfoId}
+    </select>
+
+    <insert id="insertMdedrecordsStandardInfo" parameterType="MdedrecordsStandardInfo">
+        insert into mdedrecords_standard_info
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="mdedrecordsStandardInfoId != null">MDEDRECORDS_STANDARD_INFO_ID,</if>
+            <if test="mdedrecordsInfoId != null">MDEDRECORDS_INFO_ID,</if>
+            <if test="standardA46c != null">STANDARD_A46C,</if>
+            <if test="standardA12c != null">STANDARD_A12C,</if>
+            <if test="standardA15c != null">STANDARD_A15C,</if>
+            <if test="standardA21c != null">STANDARD_A21C,</if>
+            <if test="standardA38c != null">STANDARD_A38C,</if>
+            <if test="standardA19c != null">STANDARD_A19C,</if>
+            <if test="standardA20n != null">STANDARD_A20N,</if>
+            <if test="standardA20 != null">STANDARD_A20,</if>
+            <if test="standardA22 != null">STANDARD_A22,</if>
+            <if test="standardA23c != null">STANDARD_A23C,</if>
+            <if test="standardA24 != null">STANDARD_A24,</if>
+            <if test="standardA26 != null">STANDARD_A26,</if>
+            <if test="standardA29 != null">STANDARD_A29,</if>
+            <if test="standardA33c != null">STANDARD_A33C,</if>
+            <if test="standardA34 != null">STANDARD_A34,</if>
+            <if test="standardB11c != null">STANDARD_B11C,</if>
+            <if test="standardB13c != null">STANDARD_B13C,</if>
+            <if test="standardB21c != null">STANDARD_B21C,</if>
+            <if test="standardCykb != null">STANDARD_CYKB,</if>
+            <if test="standardMzdZyzd != null">STANDARD_MZD_ZYZD,</if>
+            <if test="standardC02n != null">STANDARD_C02N,</if>
+            <if test="standardC25 != null">STANDARD_C25,</if>
+            <if test="standardC26c != null">STANDARD_C26C,</if>
+            <if test="standardC27c != null">STANDARD_C27C,</if>
+            <if test="standardB34c != null">STANDARD_B34C,</if>
+            <if test="standardF03n != null">STANDARD_F03N,</if>
+            <if test="createDate != null">CREATE_DATE,</if>
+            <if test="statusDate != null">STATUS_DATE,</if>
+            <if test="updateDate != null">UPDATE_DATE,</if>
+            <if test="createStaff != null">CREATE_STAFF,</if>
+            <if test="updateStaff != null">UPDATE_STAFF,</if>
+            <if test="remark != null">REMARK,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="mdedrecordsStandardInfoId != null">#{mdedrecordsStandardInfoId},</if>
+            <if test="mdedrecordsInfoId != null">#{mdedrecordsInfoId},</if>
+            <if test="standardA46c != null">#{standardA46c},</if>
+            <if test="standardA12c != null">#{standardA12c},</if>
+            <if test="standardA15c != null">#{standardA15c},</if>
+            <if test="standardA21c != null">#{standardA21c},</if>
+            <if test="standardA38c != null">#{standardA38c},</if>
+            <if test="standardA19c != null">#{standardA19c},</if>
+            <if test="standardA20n != null">#{standardA20n},</if>
+            <if test="standardA20 != null">#{standardA20},</if>
+            <if test="standardA22 != null">#{standardA22},</if>
+            <if test="standardA23c != null">#{standardA23c},</if>
+            <if test="standardA24 != null">#{standardA24},</if>
+            <if test="standardA26 != null">#{standardA26},</if>
+            <if test="standardA29 != null">#{standardA29},</if>
+            <if test="standardA33c != null">#{standardA33c},</if>
+            <if test="standardA34 != null">#{standardA34},</if>
+            <if test="standardB11c != null">#{standardB11c},</if>
+            <if test="standardB13c != null">#{standardB13c},</if>
+            <if test="standardB21c != null">#{standardB21c},</if>
+            <if test="standardCykb != null">#{standardCykb},</if>
+            <if test="standardMzdZyzd != null">#{standardMzdZyzd},</if>
+            <if test="standardC02n != null">#{standardC02n},</if>
+            <if test="standardC25 != null">#{standardC25},</if>
+            <if test="standardC26c != null">#{standardC26c},</if>
+            <if test="standardC27c != null">#{standardC27c},</if>
+            <if test="standardB34c != null">#{standardB34c},</if>
+            <if test="standardF03n != null">#{standardF03n},</if>
+            <if test="createDate != null">#{createDate},</if>
+            <if test="statusDate != null">#{statusDate},</if>
+            <if test="updateDate != null">#{updateDate},</if>
+            <if test="createStaff != null">#{createStaff},</if>
+            <if test="updateStaff != null">#{updateStaff},</if>
+            <if test="remark != null">#{REMARK},</if>
+         </trim>
+    </insert>
+
+    <update id="updateMdedrecordsStandardInfo" parameterType="MdedrecordsStandardInfo">
+        update mdedrecords_standard_info
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="mdedrecordsInfoId != null">MDEDRECORDS_INFO_ID = #{mdedrecordsInfoId},</if>
+            <if test="standardA46c != null">STANDARD_A46C = #{standardA46c},</if>
+            <if test="standardA12c != null">STANDARD_A12C = #{standardA12c},</if>
+            <if test="standardA15c != null">STANDARD_A15C = #{standardA15c},</if>
+            <if test="standardA21c != null">STANDARD_A21C = #{standardA21c},</if>
+            <if test="standardA38c != null">STANDARD_A38C = #{standardA38c},</if>
+            <if test="standardA19c != null">STANDARD_A19C = #{standardA19c},</if>
+            <if test="standardA20n != null">STANDARD_A20N = #{standardA20n},</if>
+            <if test="standardA20 != null">STANDARD_A20 = #{standardA20},</if>
+            <if test="standardA22 != null">STANDARD_A22 = #{standardA22},</if>
+            <if test="standardA23c != null">STANDARD_A23C = #{standardA23c},</if>
+            <if test="standardA24 != null">STANDARD_A24 = #{standardA24},</if>
+            <if test="standardA26 != null">STANDARD_A26 = #{standardA26},</if>
+            <if test="standardA29 != null">STANDARD_A29 = #{standardA29},</if>
+            <if test="standardA33c != null">STANDARD_A33C = #{standardA33c},</if>
+            <if test="standardA34 != null">STANDARD_A34 = #{standardA34},</if>
+            <if test="standardB11c != null">STANDARD_B11C = #{standardB11c},</if>
+            <if test="standardB13c != null">STANDARD_B13C = #{standardB13c},</if>
+            <if test="standardB21c != null">STANDARD_B21C = #{standardB21c},</if>
+            <if test="standardCykb != null">STANDARD_CYKB = #{standardCykb},</if>
+            <if test="standardMzdZyzd != null">STANDARD_MZD_ZYZD = #{standardMzdZyzd},</if>
+            <if test="standardC02n != null">STANDARD_C02N = #{standardC02n},</if>
+            <if test="standardC25 != null">STANDARD_C25 = #{standardC25},</if>
+            <if test="standardC26c != null">STANDARD_C26C = #{standardC26c},</if>
+            <if test="standardC27c != null">STANDARD_C27C = #{standardC27c},</if>
+            <if test="standardB34c != null">STANDARD_B34C = #{standardB34c},</if>
+            <if test="standardF03n != null">STANDARD_F03N = #{standardF03n},</if>
+            <if test="createDate != null">CREATE_DATE = #{createDate},</if>
+            <if test="statusDate != null">STATUS_DATE = #{statusDate},</if>
+            <if test="updateDate != null">UPDATE_DATE = #{updateDate},</if>
+            <if test="createStaff != null">CREATE_STAFF = #{createStaff},</if>
+            <if test="updateStaff != null">UPDATE_STAFF = #{updateStaff},</if>
+            <if test="remark != null">REMARK = #{REMARK},</if>
+        </trim>
+        where MDEDRECORDS_STANDARD_INFO_ID = #{mdedrecordsStandardInfoId}
+    </update>
+
+    <delete id="deleteMdedrecordsStandardInfoByMdedrecordsStandardInfoId" parameterType="Long">
+        delete from mdedrecords_standard_info where MDEDRECORDS_STANDARD_INFO_ID = #{mdedrecordsStandardInfoId}
+    </delete>
+
+    <delete id="deleteMdedrecordsStandardInfoByMdedrecordsStandardInfoIds" parameterType="String">
+        delete from mdedrecords_standard_info where MDEDRECORDS_STANDARD_INFO_ID in
+        <foreach item="mdedrecordsStandardInfoId" collection="array" open="(" separator="," close=")">
+            #{mdedrecordsStandardInfoId}
+        </foreach>
+    </delete>
+
+</mapper>

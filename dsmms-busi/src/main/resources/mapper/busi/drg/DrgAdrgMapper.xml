@@ -1,0 +1,197 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.org.dsmms.busi.drg.mapper.DrgAdrgMapper">
+
+    <resultMap type="DrgAdrg" id="DrgAdrgResult">
+        <result property="drgAdrgId" column="DRG_ADRG_ID"/>
+        <result property="mdcCode" column="MDC_CODE"/>
+        <result property="mdcName" column="MDC_NAME"/>
+        <result property="adrgCode" column="ADRG_CODE"/>
+        <result property="adrgName" column="ADRG_NAME"/>
+        <result property="isUseDiag" column="IS_USE_DIAG"/>
+        <result property="isUseOper" column="IS_USE_OPER"/>
+        <result property="isUseOngAge" column="IS_USE_ONG_AGE"/>
+        <result property="isUseBabyWeight" column="IS_USE_BABY_WEIGHT"/>
+        <result property="adrgBigClassify" column="ADRG_BIG_CLASSIFY"/>
+        <result property="adrgClassify" column="ADRG_CLASSIFY"/>
+        <result property="adrgType" column="ADRG_TYPE"/>
+        <result property="adrgRemaek" column="ADRG_REMAEK"/>
+        <result property="statusCd" column="STATUS_CD"/>
+        <result property="createStaff" column="CREATE_STAFF"/>
+        <result property="createDate" column="CREATE_DATE"/>
+        <result property="updateDate" column="UPDATE_DATE"/>
+        <result property="updateStaff" column="UPDATE_STAFF"/>
+        <result property="remark" column="REMARK"/>
+    </resultMap>
+
+    <sql id="selectDrgAdrgVo">
+        select DRG_ADRG_ID,
+               MDC_CODE,
+               MDC_NAME,
+               ADRG_CODE,
+               ADRG_NAME,
+               IS_USE_DIAG,
+               IS_USE_OPER,
+               IS_USE_ONG_AGE,
+               IS_USE_BABY_WEIGHT,
+               ADRG_BIG_CLASSIFY,
+               ADRG_CLASSIFY,
+               ADRG_TYPE,
+               ADRG_REMAEK,
+               STATUS_CD,
+               CREATE_STAFF,
+               CREATE_DATE,
+               UPDATE_DATE,
+               UPDATE_STAFF,
+               REMARK
+        from drg_adrg
+    </sql>
+
+    <select id="selectDrgAdrgList" parameterType="DrgAdrg" resultMap="DrgAdrgResult">
+        <include refid="selectDrgAdrgVo"/>
+        <where>
+            <if test="mdcCode != null  and mdcCode != ''">and MDC_CODE = #{mdcCode}</if>
+            <if test="mdcName != null  and mdcName != ''">and MDC_NAME like concat('%', #{mdcName}, '%')</if>
+            <if test="adrgCode != null  and adrgCode != ''">and ADRG_CODE = #{adrgCode}</if>
+            <if test="adrgName != null  and adrgName != ''">and ADRG_NAME like concat('%', #{adrgName}, '%')</if>
+            <if test="isUseDiag != null  and isUseDiag != ''">and IS_USE_DIAG = #{isUseDiag}</if>
+            <if test="isUseOper != null  and isUseOper != ''">and IS_USE_OPER = #{isUseOper}</if>
+            <if test="isUseOngAge != null  and isUseOngAge != ''">and IS_USE_ONG_AGE = #{isUseOngAge}</if>
+            <if test="isUseBabyWeight != null  and isUseBabyWeight != ''">and IS_USE_BABY_WEIGHT = #{isUseBabyWeight}
+            </if>
+            <if test="adrgBigClassify != null  and adrgBigClassify != ''">and ADRG_BIG_CLASSIFY = #{adrgBigClassify}
+            </if>
+            <if test="adrgClassify != null  and adrgClassify != ''">and ADRG_CLASSIFY = #{adrgClassify}</if>
+            <if test="adrgType != null  and adrgType != ''">and ADRG_TYPE = #{adrgType}</if>
+            <if test="adrgRemaek != null  and adrgRemaek != ''">and ADRG_REMAEK = #{adrgRemaek}</if>
+            <if test="statusCd != null  and statusCd != ''">and STATUS_CD = #{statusCd}</if>
+            <if test="createStaff != null  and createStaff != ''">and CREATE_STAFF = #{createStaff}</if>
+            <if test="createDate != null ">and CREATE_DATE = #{createDate}</if>
+            <if test="updateDate != null ">and UPDATE_DATE = #{updateDate}</if>
+            <if test="updateStaff != null  and updateStaff != ''">and UPDATE_STAFF = #{updateStaff}</if>
+            <if test="remark != null  and remark != ''">and REMARK = #{remark}</if>
+        </where>
+    </select>
+
+    <select id="selectDrgAdrgByDrgAdrgId" parameterType="Long" resultMap="DrgAdrgResult">
+        <include refid="selectDrgAdrgVo"/>
+        where DRG_ADRG_ID = #{drgAdrgId}
+    </select>
+    <select id="selectFirstLevelDirectory" resultType="java.lang.String">
+        SELECT DISTINCT `MDC_CODE`
+        FROM `drg_adrg_diag`
+        UNION
+        SELECT DISTINCT `MDC_CODE`
+        FROM `drg_adrg_oper`;
+    </select>
+    <select id="selectSecondLevelDirectory" resultType="java.lang.String">
+        SELECT DISTINCT ADRG_CLASSIFY FROM `drg_adrg_diag`
+        <where>
+            <if test="firstLevelCode != null  and firstLevelCode != ''">and ADRG_CLASSIFY like concat(
+                #{firstLevelCode}, '%')
+            </if>
+        </where>
+        UNION
+        SELECT DISTINCT ADRG_CLASSIFY FROM `drg_adrg_oper`
+        <where>
+            <if test="firstLevelCode != null  and firstLevelCode != ''">and ADRG_CLASSIFY like concat(
+                #{firstLevelCode}, '%')
+            </if>
+        </where>
+        UNION
+        SELECT DISTINCT ADRG_CLASSIFY FROM `drg_adrg_oper`
+        <where>
+            <if test="firstLevelCode != null  and firstLevelCode != ''">and ADRG_CLASSIFY like concat(
+                #{firstLevelCode}, '%')
+            </if>
+        </where>
+    </select>
+    <select id="selectThirdLevelDirectory" resultType="java.lang.String">
+        SELECT distinct DRG_CODE
+        FROM `drg_group_rule`
+        WHERE ADRG_CODE = #{secondLevelCode}
+    </select>
+
+    <insert id="insertDrgAdrg" parameterType="DrgAdrg" useGeneratedKeys="true" keyProperty="drgAdrgId">
+        insert into drg_adrg
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="mdcCode != null">MDC_CODE,</if>
+            <if test="mdcName != null">MDC_NAME,</if>
+            <if test="adrgCode != null">ADRG_CODE,</if>
+            <if test="adrgName != null">ADRG_NAME,</if>
+            <if test="isUseDiag != null">IS_USE_DIAG,</if>
+            <if test="isUseOper != null">IS_USE_OPER,</if>
+            <if test="isUseOngAge != null">IS_USE_ONG_AGE,</if>
+            <if test="isUseBabyWeight != null">IS_USE_BABY_WEIGHT,</if>
+            <if test="adrgBigClassify != null">ADRG_BIG_CLASSIFY,</if>
+            <if test="adrgClassify != null">ADRG_CLASSIFY,</if>
+            <if test="adrgType != null">ADRG_TYPE,</if>
+            <if test="adrgRemaek != null">ADRG_REMAEK,</if>
+            <if test="statusCd != null and statusCd != ''">STATUS_CD,</if>
+            <if test="createStaff != null">CREATE_STAFF,</if>
+            <if test="createDate != null">CREATE_DATE,</if>
+            <if test="updateDate != null">UPDATE_DATE,</if>
+            <if test="updateStaff != null">UPDATE_STAFF,</if>
+            <if test="remark != null">REMARK,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="mdcCode != null">#{mdcCode},</if>
+            <if test="mdcName != null">#{mdcName},</if>
+            <if test="adrgCode != null">#{adrgCode},</if>
+            <if test="adrgName != null">#{adrgName},</if>
+            <if test="isUseDiag != null">#{isUseDiag},</if>
+            <if test="isUseOper != null">#{isUseOper},</if>
+            <if test="isUseOngAge != null">#{isUseOngAge},</if>
+            <if test="isUseBabyWeight != null">#{isUseBabyWeight},</if>
+            <if test="adrgBigClassify != null">#{adrgBigClassify},</if>
+            <if test="adrgClassify != null">#{adrgClassify},</if>
+            <if test="adrgType != null">#{adrgType},</if>
+            <if test="adrgRemaek != null">#{adrgRemaek},</if>
+            <if test="statusCd != null and statusCd != ''">#{statusCd},</if>
+            <if test="createStaff != null">#{createStaff},</if>
+            <if test="createDate != null">#{createDate},</if>
+            <if test="updateDate != null">#{updateDate},</if>
+            <if test="updateStaff != null">#{updateStaff},</if>
+            <if test="remark != null">#{REMARK},</if>
+        </trim>
+    </insert>
+
+    <update id="updateDrgAdrg" parameterType="DrgAdrg">
+        update drg_adrg
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="mdcCode != null">MDC_CODE = #{mdcCode},</if>
+            <if test="mdcName != null">MDC_NAME = #{mdcName},</if>
+            <if test="adrgCode != null">ADRG_CODE = #{adrgCode},</if>
+            <if test="adrgName != null">ADRG_NAME = #{adrgName},</if>
+            <if test="isUseDiag != null">IS_USE_DIAG = #{isUseDiag},</if>
+            <if test="isUseOper != null">IS_USE_OPER = #{isUseOper},</if>
+            <if test="isUseOngAge != null">IS_USE_ONG_AGE = #{isUseOngAge},</if>
+            <if test="isUseBabyWeight != null">IS_USE_BABY_WEIGHT = #{isUseBabyWeight},</if>
+            <if test="adrgBigClassify != null">ADRG_BIG_CLASSIFY = #{adrgBigClassify},</if>
+            <if test="adrgClassify != null">ADRG_CLASSIFY = #{adrgClassify},</if>
+            <if test="adrgType != null">ADRG_TYPE = #{adrgType},</if>
+            <if test="adrgRemaek != null">ADRG_REMAEK = #{adrgRemaek},</if>
+            <if test="statusCd != null and statusCd != ''">STATUS_CD = #{statusCd},</if>
+            <if test="createStaff != null">CREATE_STAFF = #{createStaff},</if>
+            <if test="createDate != null">CREATE_DATE = #{createDate},</if>
+            <if test="updateDate != null">UPDATE_DATE = #{updateDate},</if>
+            <if test="updateStaff != null">UPDATE_STAFF = #{updateStaff},</if>
+            <if test="remark != null">REMARK = #{REMARK},</if>
+        </trim>
+        where DRG_ADRG_ID = #{drgAdrgId}
+    </update>
+
+    <delete id="deleteDrgAdrgByDrgAdrgId" parameterType="Long">
+        delete
+        from drg_adrg
+        where DRG_ADRG_ID = #{drgAdrgId}
+    </delete>
+
+    <delete id="deleteDrgAdrgByDrgAdrgIds" parameterType="String">
+        delete from drg_adrg where DRG_ADRG_ID in
+        <foreach item="drgAdrgId" collection="array" open="(" separator="," close=")">
+            #{drgAdrgId}
+        </foreach>
+    </delete>
+
+</mapper>

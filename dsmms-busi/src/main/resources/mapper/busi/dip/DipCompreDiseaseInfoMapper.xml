@@ -1,0 +1,163 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.org.dsmms.busi.dip.mapper.DipCompreDiseaseInfoMapper">
+
+    <resultMap type="DipDiseaseInfo" id="DipDiseaseInfoResult">
+        <result property="dipDiseaseInfoId"  column="DIP_DISEASE_INFO_ID" />
+        <result property="serialNo"  column="SERIAL_NO" />
+        <result property="diagCode"  column="DIAG_CODE" />
+        <result property="diagName"  column="DIAG_NAME" />
+        <result property="operCode"  column="OPER_CODE" />
+        <result property="operName"  column="OPER_NAME" />
+        <result property="diagType"  column="DIAG_TYPE" />
+        <result property="corrected_score"  column="CORRECTED_SCORE" />
+        <result property="diagTypeName"  column="DIAG_TYPE_NAME" />
+        <result property="priorityLevel"  column="PRIORITY_LEVEL" />
+        <result property="basicFlag"  column="BASIC_FLAG" />
+        <result property="dipDiseCode"  column="DIP_DISE_CODE" />
+        <result property="dipDiseName"  column="DIP_DISE_NAME" />
+        <result property="statusCd"  column="STATUS_CD" />
+        <result property="updateDate"  column="UPDATE_DATE" />
+        <result property="createDate"  column="CREATE_DATE" />
+        <result property="createStaff"  column="CREATE_STAFF" />
+        <result property="updateStaff"  column="UPDATE_STAFF" />
+    </resultMap>
+
+    <sql id="selectDipDiseaseInfoVo">
+        select DIP_DISEASE_INFO_ID,
+               SERIAL_NO,
+               DIAG_CODE,
+               DIAG_NAME,
+               OPER_CODE,
+               OPER_NAME,
+               DIAG_TYPE,
+               DIAG_TYPE_NAME,
+               PRIORITY_LEVEL,
+               BASIC_FLAG,
+               CORRECTED_SCORE,
+               DIP_DISE_CODE,
+               DIP_DISE_NAME,
+               STATUS_CD,
+               UPDATE_DATE,
+               CREATE_DATE,
+               CREATE_STAFF,
+               UPDATE_STAFF
+        from dip_compre_disease_info
+    </sql>
+
+    <select id="selectDipDiseaseInfoList" parameterType="DipDiseaseInfo" resultMap="DipDiseaseInfoResult">
+        <include refid="selectDipDiseaseInfoVo"/>
+        <where>
+            <if test="serialNo != null  and serialNo != ''">and SERIAL_NO = #{serialNo}</if>
+            <if test="diagCode != null  and diagCode != ''">and DIAG_CODE = #{diagCode}</if>
+            <if test="diagName != null  and diagName != ''">and DIAG_NAME like concat('%', #{diagName}, '%')</if>
+            <if test="operCode != null  and operCode != ''">and OPER_CODE = #{operCode}</if>
+            <if test="operName != null  and operName != ''">and OPER_NAME like concat('%', #{operName}, '%')</if>
+            <if test="diagType != null  and diagType != ''">and DIAG_TYPE = #{diagType}</if>
+            <if test="diagTypeName != null  and diagTypeName != ''">and DIAG_TYPE_NAME like concat('%', #{diagTypeName},
+                '%')
+            </if>
+            <if test="priorityLevel != null  and priorityLevel != ''">and PRIORITY_LEVEL = #{priorityLevel}</if>
+            <if test="basicFlag != null  and basicFlag != ''">and BASIC_FLAG = #{basicFlag}</if>
+            <if test="dipDiseCode != null  and dipDiseCode != ''">and DIP_DISE_CODE = #{dipDiseCode}</if>
+            <if test="dipDiseName != null  and dipDiseName != ''">and DIP_DISE_NAME like concat('%', #{dipDiseName},
+                '%')
+            </if>
+            <if test="statusCd != null  and statusCd != ''">and STATUS_CD = #{statusCd}</if>
+            <if test="updateDate != null ">and UPDATE_DATE = #{updateDate}</if>
+            <if test="createDate != null ">and CREATE_DATE = #{createDate}</if>
+            <if test="createStaff != null ">and CREATE_STAFF = #{createStaff}</if>
+            <if test="updateStaff != null ">and UPDATE_STAFF = #{updateStaff}</if>
+        </where>
+    </select>
+
+    <select id="selectDipDiseaseInfoByDipDiseaseInfoId" parameterType="Long" resultMap="DipDiseaseInfoResult">
+        <include refid="selectDipDiseaseInfoVo"/>
+        where DIP_DISEASE_INFO_ID = #{dipDiseaseInfoId}
+    </select>
+    <select id="selectDipDiseaseInfoByDipDiseCode" resultMap="DipDiseaseInfoResult">
+        <include refid="selectDipDiseaseInfoVo"/>
+        where DIP_DISE_CODE = #{dipDiseCode}
+    </select>
+
+    <insert id="insertDipDiseaseInfo" parameterType="DipDiseaseInfo">
+        insert into dip_compre_disease_info
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="dipDiseaseInfoId != null">DIP_DISEASE_INFO_ID,</if>
+            <if test="serialNo != null">SERIAL_NO,</if>
+            <if test="diagCode != null">DIAG_CODE,</if>
+            <if test="diagName != null">DIAG_NAME,</if>
+            <if test="operCode != null">OPER_CODE,</if>
+            <if test="operName != null">OPER_NAME,</if>
+            <if test=" corrected_score != null">CORRECTED_SCORE,</if>
+            <if test="diagType != null">DIAG_TYPE,</if>
+            <if test="diagTypeName != null">DIAG_TYPE_NAME,</if>
+            <if test="priorityLevel != null">PRIORITY_LEVEL,</if>
+            <if test="basicFlag != null">BASIC_FLAG,</if>
+            <if test="dipDiseCode != null">DIP_DISE_CODE,</if>
+            <if test="dipDiseName != null">DIP_DISE_NAME,</if>
+            <if test="statusCd != null">STATUS_CD,</if>
+            <if test="updateDate != null">UPDATE_DATE,</if>
+            <if test="createDate != null">CREATE_DATE,</if>
+            <if test="createStaff != null">CREATE_STAFF,</if>
+            <if test="updateStaff != null">UPDATE_STAFF,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="dipDiseaseInfoId != null">#{dipDiseaseInfoId},</if>
+            <if test="serialNo != null">#{serialNo},</if>
+            <if test="diagCode != null">#{diagCode},</if>
+            <if test="diagName != null">#{diagName},</if>
+            <if test="operCode != null">#{operCode},</if>
+            <if test="operName != null">#{operName},</if>
+            <if test=" corrected_score != null">#{corrected_score},</if>
+            <if test="diagType != null">#{diagType},</if>
+            <if test="diagTypeName != null">#{diagTypeName},</if>
+            <if test="priorityLevel != null">#{priorityLevel},</if>
+            <if test="basicFlag != null">#{basicFlag},</if>
+            <if test="dipDiseCode != null">#{dipDiseCode},</if>
+            <if test="dipDiseName != null">#{dipDiseName},</if>
+            <if test="statusCd != null">#{statusCd},</if>
+            <if test="updateDate != null">#{updateDate},</if>
+            <if test="createDate != null">#{createDate},</if>
+            <if test="createStaff != null">#{createStaff},</if>
+            <if test="updateStaff != null">#{updateStaff},</if>
+        </trim>
+    </insert>
+
+    <update id="updateDipDiseaseInfo" parameterType="DipDiseaseInfo">
+        update dip_compre_disease_info
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="serialNo != null">SERIAL_NO = #{serialNo},</if>
+            <if test="diagCode != null">DIAG_CODE = #{diagCode},</if>
+            <if test="diagName != null">DIAG_NAME = #{diagName},</if>
+            <if test="operCode != null">OPER_CODE = #{operCode},</if>
+            <if test="operName != null">OPER_NAME = #{operName},</if>
+            <if test="diagType != null">DIAG_TYPE = #{diagType},</if>
+            <if test="diagTypeName != null">DIAG_TYPE_NAME = #{diagTypeName},</if>
+            <if test="priorityLevel != null">PRIORITY_LEVEL = #{priorityLevel},</if>
+            <if test="basicFlag != null">BASIC_FLAG = #{basicFlag},</if>
+            <if test="dipDiseCode != null">DIP_DISE_CODE = #{dipDiseCode},</if>
+            <if test="dipDiseName != null">DIP_DISE_NAME = #{dipDiseName},</if>
+            <if test="statusCd != null">STATUS_CD = #{statusCd},</if>
+            <if test="updateDate != null">UPDATE_DATE = #{updateDate},</if>
+            <if test="createDate != null">CREATE_DATE = #{createDate},</if>
+            <if test="createStaff != null">CREATE_STAFF = #{createStaff},</if>
+            <if test="updateStaff != null">UPDATE_STAFF = #{updateStaff},</if>
+        </trim>
+        where DIP_DISEASE_INFO_ID = #{dipDiseaseInfoId}
+    </update>
+
+    <delete id="deleteDipDiseaseInfoByDipDiseaseInfoId" parameterType="Long">
+        delete
+        from dip_compre_disease_info
+        where DIP_DISEASE_INFO_ID = #{dipDiseaseInfoId}
+    </delete>
+
+    <delete id="deleteDipDiseaseInfoByDipDiseaseInfoIds" parameterType="String">
+        delete from dip_compre_disease_info where DIP_DISEASE_INFO_ID in
+        <foreach item="dipDiseaseInfoId" collection="array" open="(" separator="," close=")">
+            #{dipDiseaseInfoId}
+        </foreach>
+    </delete>
+
+</mapper>

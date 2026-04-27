@@ -1,0 +1,192 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.org.dsmms.busi.settl.mapper.BehospInfoMapper">
+    
+    <resultMap type="BehospInfo" id="BehospInfoResult">
+        <result property="behospInfoId"  column="BEHOSP_INFO_ID" />
+        <result property="patientId"  column="PATIENT_ID" />
+        <result property="visitSn"  column="VISIT_SN" />
+        <result property="visitCardNo"  column="VISIT_CARD_NO" />
+        <result property="medicalRecordNo"  column="MEDICAL_RECORD_NO" />
+        <result property="inpatientNo"  column="INPATIENT_NO" />
+        <result property="hospitalizationTimes"  column="HOSPITALIZATION_TIMES" />
+        <result property="NAME"  column="NAME" />
+        <result property="admissionDatetime"  column="ADMISSION_DATETIME" />
+        <result property="currentDeptCode"  column="CURRENT_DEPT_CODE" />
+        <result property="currentDeptName"  column="CURRENT_DEPT_NAME" />
+        <result property="currentWardName"  column="CURRENT_WARD_NAME" />
+        <result property="currentBedName"  column="CURRENT_BED_NAME" />
+        <result property="visitDoctorNo"  column="VISIT_DOCTOR_NO" />
+        <result property="dischargeDatetime"  column="DISCHARGE_DATETIME" />
+        <result property="dischargeDeptCode"  column="DISCHARGE_DEPT_CODE" />
+        <result property="dischargeDeptName"  column="DISCHARGE_DEPT_NAME" />
+        <result property="extendData1"  column="EXTEND_DATA1" />
+        <result property="extendData2"  column="EXTEND_DATA2" />
+        <result property="statusCd"  column="STATUS_CD" />
+        <result property="standardCurrentDeptName"  column="STANDARD_CURRENT_DEPT_NAME" />
+        <result property="standardDischargeDeptName"  column="STANDARD_DISCHARGE_DEPT_NAME" />
+        <result property="jsonCurrentDeptName"  column="JSON_CURRENT_DEPT_NAME" />
+        <result property="jsonDischargeDeptName"  column="JSON_DISCHARGE_DEPT_NAME" />
+        <result property="yyId"  column="YY_ID" />
+        <result property="updateTime"  column="UPDATE_TIME" />
+        <result property="createTime"  column="CREATE_TIME" />
+        <result property="createStaff"  column="CREATE_STAFF" />
+        <result property="updateStaff"  column="UPDATE_STAFF" />
+    </resultMap>
+
+    <sql id="selectBehospInfoVo">
+        select BEHOSP_INFO_ID, PATIENT_ID, VISIT_SN, VISIT_CARD_NO, MEDICAL_RECORD_NO, INPATIENT_NO, HOSPITALIZATION_TIMES, NAME, ADMISSION_DATETIME, CURRENT_DEPT_CODE, CURRENT_DEPT_NAME, CURRENT_WARD_NAME, CURRENT_BED_NAME, VISIT_DOCTOR_NO, DISCHARGE_DATETIME, DISCHARGE_DEPT_CODE, DISCHARGE_DEPT_NAME, EXTEND_DATA1, EXTEND_DATA2, STATUS_CD, STANDARD_CURRENT_DEPT_NAME, STANDARD_DISCHARGE_DEPT_NAME, JSON_CURRENT_DEPT_NAME, JSON_DISCHARGE_DEPT_NAME, YY_ID, UPDATE_TIME, CREATE_TIME, CREATE_STAFF, UPDATE_STAFF from behosp_info
+    </sql>
+
+    <select id="selectBehospInfoList" parameterType="BehospInfo" resultMap="BehospInfoResult">
+        <include refid="selectBehospInfoVo"/>
+        <where>  
+            <if test="patientId != null  and patientId != ''"> and PATIENT_ID = #{patientId}</if>
+            <if test="visitSn != null  and visitSn != ''"> and VISIT_SN = #{visitSn}</if>
+            <if test="visitCardNo != null  and visitCardNo != ''"> and VISIT_CARD_NO = #{visitCardNo}</if>
+            <if test="medicalRecordNo != null  and medicalRecordNo != ''"> and MEDICAL_RECORD_NO = #{medicalRecordNo}</if>
+            <if test="inpatientNo != null  and inpatientNo != ''"> and INPATIENT_NO = #{inpatientNo}</if>
+            <if test="hospitalizationTimes != null  and hospitalizationTimes != ''"> and HOSPITALIZATION_TIMES = #{hospitalizationTimes}</if>
+            <if test="NAME != null  and NAME != ''"> and NAME like concat('%', #{NAME}, '%')</if>
+            <if test="admissionDatetime != null "> and ADMISSION_DATETIME = #{admissionDatetime}</if>
+            <if test="currentDeptCode != null  and currentDeptCode != ''"> and CURRENT_DEPT_CODE = #{currentDeptCode}</if>
+            <if test="currentDeptName != null  and currentDeptName != ''"> and CURRENT_DEPT_NAME like concat('%', #{currentDeptName}, '%')</if>
+            <if test="currentWardName != null  and currentWardName != ''"> and CURRENT_WARD_NAME like concat('%', #{currentWardName}, '%')</if>
+            <if test="currentBedName != null  and currentBedName != ''"> and CURRENT_BED_NAME like concat('%', #{currentBedName}, '%')</if>
+            <if test="visitDoctorNo != null  and visitDoctorNo != ''"> and VISIT_DOCTOR_NO = #{visitDoctorNo}</if>
+            <if test="dischargeDatetime != null "> and DISCHARGE_DATETIME = #{dischargeDatetime}</if>
+            <if test="dischargeDeptCode != null  and dischargeDeptCode != ''"> and DISCHARGE_DEPT_CODE = #{dischargeDeptCode}</if>
+            <if test="dischargeDeptName != null  and dischargeDeptName != ''"> and DISCHARGE_DEPT_NAME like concat('%', #{dischargeDeptName}, '%')</if>
+            <if test="extendData1 != null  and extendData1 != ''"> and EXTEND_DATA1 = #{extendData1}</if>
+            <if test="extendData2 != null  and extendData2 != ''"> and EXTEND_DATA2 = #{extendData2}</if>
+            <if test="statusCd != null "> and STATUS_CD = #{statusCd}</if>
+            <if test="standardCurrentDeptName != null  and standardCurrentDeptName != ''"> and STANDARD_CURRENT_DEPT_NAME like concat('%', #{standardCurrentDeptName}, '%')</if>
+            <if test="standardDischargeDeptName != null  and standardDischargeDeptName != ''"> and STANDARD_DISCHARGE_DEPT_NAME like concat('%', #{standardDischargeDeptName}, '%')</if>
+            <if test="jsonCurrentDeptName != null  and jsonCurrentDeptName != ''"> and JSON_CURRENT_DEPT_NAME like concat('%', #{jsonCurrentDeptName}, '%')</if>
+            <if test="jsonDischargeDeptName != null  and jsonDischargeDeptName != ''"> and JSON_DISCHARGE_DEPT_NAME like concat('%', #{jsonDischargeDeptName}, '%')</if>
+            <if test="yyId != null  and yyId != ''"> and YY_ID = #{yyId}</if>
+            <if test="updateTime != null "> and UPDATE_TIME = #{updateTime}</if>
+            <if test="createTime != null "> and CREATE_TIME = #{createTime}</if>
+            <if test="createStaff != null "> and CREATE_STAFF = #{createStaff}</if>
+            <if test="updateStaff != null "> and UPDATE_STAFF = #{updateStaff}</if>
+        </where>
+    </select>
+    
+    <select id="selectBehospInfoByBehospInfoId" parameterType="Long" resultMap="BehospInfoResult">
+        <include refid="selectBehospInfoVo"/>
+        where BEHOSP_INFO_ID = #{behospInfoId}
+    </select>
+        
+    <insert id="insertBehospInfo" parameterType="BehospInfo">
+        insert into behosp_info
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="behospInfoId != null">BEHOSP_INFO_ID,</if>
+            <if test="patientId != null">PATIENT_ID,</if>
+            <if test="visitSn != null">VISIT_SN,</if>
+            <if test="visitCardNo != null">VISIT_CARD_NO,</if>
+            <if test="medicalRecordNo != null">MEDICAL_RECORD_NO,</if>
+            <if test="inpatientNo != null">INPATIENT_NO,</if>
+            <if test="hospitalizationTimes != null">HOSPITALIZATION_TIMES,</if>
+            <if test="NAME != null">NAME,</if>
+            <if test="admissionDatetime != null">ADMISSION_DATETIME,</if>
+            <if test="currentDeptCode != null">CURRENT_DEPT_CODE,</if>
+            <if test="currentDeptName != null">CURRENT_DEPT_NAME,</if>
+            <if test="currentWardName != null">CURRENT_WARD_NAME,</if>
+            <if test="currentBedName != null">CURRENT_BED_NAME,</if>
+            <if test="visitDoctorNo != null">VISIT_DOCTOR_NO,</if>
+            <if test="dischargeDatetime != null">DISCHARGE_DATETIME,</if>
+            <if test="dischargeDeptCode != null">DISCHARGE_DEPT_CODE,</if>
+            <if test="dischargeDeptName != null">DISCHARGE_DEPT_NAME,</if>
+            <if test="extendData1 != null">EXTEND_DATA1,</if>
+            <if test="extendData2 != null">EXTEND_DATA2,</if>
+            <if test="statusCd != null">STATUS_CD,</if>
+            <if test="standardCurrentDeptName != null">STANDARD_CURRENT_DEPT_NAME,</if>
+            <if test="standardDischargeDeptName != null">STANDARD_DISCHARGE_DEPT_NAME,</if>
+            <if test="jsonCurrentDeptName != null">JSON_CURRENT_DEPT_NAME,</if>
+            <if test="jsonDischargeDeptName != null">JSON_DISCHARGE_DEPT_NAME,</if>
+            <if test="yyId != null">YY_ID,</if>
+            <if test="updateTime != null">UPDATE_TIME,</if>
+            <if test="createTime != null">CREATE_TIME,</if>
+            <if test="createStaff != null">CREATE_STAFF,</if>
+            <if test="updateStaff != null">UPDATE_STAFF,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="behospInfoId != null">#{behospInfoId},</if>
+            <if test="patientId != null">#{patientId},</if>
+            <if test="visitSn != null">#{visitSn},</if>
+            <if test="visitCardNo != null">#{visitCardNo},</if>
+            <if test="medicalRecordNo != null">#{medicalRecordNo},</if>
+            <if test="inpatientNo != null">#{inpatientNo},</if>
+            <if test="hospitalizationTimes != null">#{hospitalizationTimes},</if>
+            <if test="NAME != null">#{NAME},</if>
+            <if test="admissionDatetime != null">#{admissionDatetime},</if>
+            <if test="currentDeptCode != null">#{currentDeptCode},</if>
+            <if test="currentDeptName != null">#{currentDeptName},</if>
+            <if test="currentWardName != null">#{currentWardName},</if>
+            <if test="currentBedName != null">#{currentBedName},</if>
+            <if test="visitDoctorNo != null">#{visitDoctorNo},</if>
+            <if test="dischargeDatetime != null">#{dischargeDatetime},</if>
+            <if test="dischargeDeptCode != null">#{dischargeDeptCode},</if>
+            <if test="dischargeDeptName != null">#{dischargeDeptName},</if>
+            <if test="extendData1 != null">#{extendData1},</if>
+            <if test="extendData2 != null">#{extendData2},</if>
+            <if test="statusCd != null">#{statusCd},</if>
+            <if test="standardCurrentDeptName != null">#{standardCurrentDeptName},</if>
+            <if test="standardDischargeDeptName != null">#{standardDischargeDeptName},</if>
+            <if test="jsonCurrentDeptName != null">#{jsonCurrentDeptName},</if>
+            <if test="jsonDischargeDeptName != null">#{jsonDischargeDeptName},</if>
+            <if test="yyId != null">#{yyId},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="createStaff != null">#{createStaff},</if>
+            <if test="updateStaff != null">#{updateStaff},</if>
+         </trim>
+    </insert>
+
+    <update id="updateBehospInfo" parameterType="BehospInfo">
+        update behosp_info
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="patientId != null">PATIENT_ID = #{patientId},</if>
+            <if test="visitSn != null">VISIT_SN = #{visitSn},</if>
+            <if test="visitCardNo != null">VISIT_CARD_NO = #{visitCardNo},</if>
+            <if test="medicalRecordNo != null">MEDICAL_RECORD_NO = #{medicalRecordNo},</if>
+            <if test="inpatientNo != null">INPATIENT_NO = #{inpatientNo},</if>
+            <if test="hospitalizationTimes != null">HOSPITALIZATION_TIMES = #{hospitalizationTimes},</if>
+            <if test="NAME != null">NAME = #{NAME},</if>
+            <if test="admissionDatetime != null">ADMISSION_DATETIME = #{admissionDatetime},</if>
+            <if test="currentDeptCode != null">CURRENT_DEPT_CODE = #{currentDeptCode},</if>
+            <if test="currentDeptName != null">CURRENT_DEPT_NAME = #{currentDeptName},</if>
+            <if test="currentWardName != null">CURRENT_WARD_NAME = #{currentWardName},</if>
+            <if test="currentBedName != null">CURRENT_BED_NAME = #{currentBedName},</if>
+            <if test="visitDoctorNo != null">VISIT_DOCTOR_NO = #{visitDoctorNo},</if>
+            <if test="dischargeDatetime != null">DISCHARGE_DATETIME = #{dischargeDatetime},</if>
+            <if test="dischargeDeptCode != null">DISCHARGE_DEPT_CODE = #{dischargeDeptCode},</if>
+            <if test="dischargeDeptName != null">DISCHARGE_DEPT_NAME = #{dischargeDeptName},</if>
+            <if test="extendData1 != null">EXTEND_DATA1 = #{extendData1},</if>
+            <if test="extendData2 != null">EXTEND_DATA2 = #{extendData2},</if>
+            <if test="statusCd != null">STATUS_CD = #{statusCd},</if>
+            <if test="standardCurrentDeptName != null">STANDARD_CURRENT_DEPT_NAME = #{standardCurrentDeptName},</if>
+            <if test="standardDischargeDeptName != null">STANDARD_DISCHARGE_DEPT_NAME = #{standardDischargeDeptName},</if>
+            <if test="jsonCurrentDeptName != null">JSON_CURRENT_DEPT_NAME = #{jsonCurrentDeptName},</if>
+            <if test="jsonDischargeDeptName != null">JSON_DISCHARGE_DEPT_NAME = #{jsonDischargeDeptName},</if>
+            <if test="yyId != null">YY_ID = #{yyId},</if>
+            <if test="updateTime != null">UPDATE_TIME = #{updateTime},</if>
+            <if test="createTime != null">CREATE_TIME = #{createTime},</if>
+            <if test="createStaff != null">CREATE_STAFF = #{createStaff},</if>
+            <if test="updateStaff != null">UPDATE_STAFF = #{updateStaff},</if>
+        </trim>
+        where BEHOSP_INFO_ID = #{behospInfoId}
+    </update>
+
+    <delete id="deleteBehospInfoByBehospInfoId" parameterType="Long">
+        delete from behosp_info where BEHOSP_INFO_ID = #{behospInfoId}
+    </delete>
+
+    <delete id="deleteBehospInfoByBehospInfoIds" parameterType="String">
+        delete from behosp_info where BEHOSP_INFO_ID in 
+        <foreach item="behospInfoId" collection="array" open="(" separator="," close=")">
+            #{behospInfoId}
+        </foreach>
+    </delete>
+
+</mapper>

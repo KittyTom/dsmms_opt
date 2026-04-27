@@ -1,0 +1,232 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.org.dsmms.busi.settl.mapper.DiagInfoMapper">
+    
+    <resultMap type="DiagInfo" id="DiagInfoResult">
+        <result property="diagInfoId"  column="DIAG_INFO_ID" />
+        <result property="patientId"  column="PATIENT_ID" />
+        <result property="visitSn"  column="VISIT_SN" />
+        <result property="visitType"  column="VISIT_TYPE" />
+        <result property="visitCardNo"  column="VISIT_CARD_NO" />
+        <result property="medicalRecordNo"  column="MEDICAL_RECORD_NO" />
+        <result property="outpatientNo"  column="OUTPATIENT_NO" />
+        <result property="visitTimes"  column="VISIT_TIMES" />
+        <result property="inpatientNo"  column="INPATIENT_NO" />
+        <result property="hospitalizationTimes"  column="HOSPITALIZATION_TIMES" />
+        <result property="NAME"  column="NAME" />
+        <result property="diagId"  column="DIAG_ID" />
+        <result property="diagSerialNumber"  column="DIAG_SERIAL_NUMBER" />
+        <result property="diagType"  column="DIAG_TYPE" />
+        <result property="diagCode"  column="DIAG_CODE" />
+        <result property="diagName"  column="DIAG_NAME" />
+        <result property="diagExplanation"  column="DIAG_EXPLANATION" />
+        <result property="diagDatetime"  column="DIAG_DATETIME" />
+        <result property="confirmedDiagMark"  column="CONFIRMED_DIAG_MARK" />
+        <result property="maindiagMark"  column="MAINDIAG_MARK" />
+        <result property="diagDoctorNo"  column="DIAG_DOCTOR_NO" />
+        <result property="extendData1"  column="EXTEND_DATA1" />
+        <result property="extendData2"  column="EXTEND_DATA2" />
+        <result property="statusCd"  column="STATUS_CD" />
+        <result property="standardDiagType"  column="STANDARD_DIAG_TYPE" />
+        <result property="standardDiagNameD"  column="STANDARD_DIAG_NAME_D" />
+        <result property="standardDiagNameP"  column="STANDARD_DIAG_NAME_P" />
+        <result property="standardVisitType"  column="STANDARD_VISIT_TYPE" />
+        <result property="jsonDiagType"  column="JSON_DIAG_TYPE" />
+        <result property="jsonDiagNameD"  column="JSON_DIAG_NAME_D" />
+        <result property="jsonDiagNameP"  column="JSON_DIAG_NAME_P" />
+        <result property="jsonVisitType"  column="JSON_VISIT_TYPE" />
+        <result property="yyId"  column="YY_ID" />
+        <result property="updateTime"  column="UPDATE_TIME" />
+        <result property="createTime"  column="CREATE_TIME" />
+        <result property="createStaff"  column="CREATE_STAFF" />
+        <result property="updateStaff"  column="UPDATE_STAFF" />
+    </resultMap>
+
+    <sql id="selectDiagInfoVo">
+        select DIAG_INFO_ID, PATIENT_ID, VISIT_SN, VISIT_TYPE, VISIT_CARD_NO, MEDICAL_RECORD_NO, OUTPATIENT_NO, VISIT_TIMES, INPATIENT_NO, HOSPITALIZATION_TIMES, NAME, DIAG_ID, DIAG_SERIAL_NUMBER, DIAG_TYPE, DIAG_CODE, DIAG_NAME, DIAG_EXPLANATION, DIAG_DATETIME, CONFIRMED_DIAG_MARK, MAINDIAG_MARK, DIAG_DOCTOR_NO, EXTEND_DATA1, EXTEND_DATA2, STATUS_CD, STANDARD_DIAG_TYPE, STANDARD_DIAG_NAME_D, STANDARD_DIAG_NAME_P, STANDARD_VISIT_TYPE, JSON_DIAG_TYPE, JSON_DIAG_NAME_D, JSON_DIAG_NAME_P, JSON_VISIT_TYPE, YY_ID, UPDATE_TIME, CREATE_TIME, CREATE_STAFF, UPDATE_STAFF from diag_info
+    </sql>
+
+    <select id="selectDiagInfoList" parameterType="DiagInfo" resultMap="DiagInfoResult">
+        <include refid="selectDiagInfoVo"/>
+        <where>  
+            <if test="patientId != null  and patientId != ''"> and PATIENT_ID = #{patientId}</if>
+            <if test="visitSn != null  and visitSn != ''"> and VISIT_SN = #{visitSn}</if>
+            <if test="visitType != null  and visitType != ''"> and VISIT_TYPE = #{visitType}</if>
+            <if test="visitCardNo != null  and visitCardNo != ''"> and VISIT_CARD_NO = #{visitCardNo}</if>
+            <if test="medicalRecordNo != null  and medicalRecordNo != ''"> and MEDICAL_RECORD_NO = #{medicalRecordNo}</if>
+            <if test="outpatientNo != null  and outpatientNo != ''"> and OUTPATIENT_NO = #{outpatientNo}</if>
+            <if test="visitTimes != null "> and VISIT_TIMES = #{visitTimes}</if>
+            <if test="inpatientNo != null  and inpatientNo != ''"> and INPATIENT_NO = #{inpatientNo}</if>
+            <if test="hospitalizationTimes != null  and hospitalizationTimes != ''"> and HOSPITALIZATION_TIMES = #{hospitalizationTimes}</if>
+            <if test="NAME != null  and NAME != ''"> and NAME like concat('%', #{NAME}, '%')</if>
+            <if test="diagId != null  and diagId != ''"> and DIAG_ID = #{diagId}</if>
+            <if test="diagSerialNumber != null  and diagSerialNumber != ''"> and DIAG_SERIAL_NUMBER = #{diagSerialNumber}</if>
+            <if test="diagType != null  and diagType != ''"> and DIAG_TYPE = #{diagType}</if>
+            <if test="diagCode != null  and diagCode != ''"> and DIAG_CODE = #{diagCode}</if>
+            <if test="diagName != null  and diagName != ''"> and DIAG_NAME like concat('%', #{diagName}, '%')</if>
+            <if test="diagExplanation != null  and diagExplanation != ''"> and DIAG_EXPLANATION = #{diagExplanation}</if>
+            <if test="diagDatetime != null "> and DIAG_DATETIME = #{diagDatetime}</if>
+            <if test="confirmedDiagMark != null  and confirmedDiagMark != ''"> and CONFIRMED_DIAG_MARK = #{confirmedDiagMark}</if>
+            <if test="maindiagMark != null  and maindiagMark != ''"> and MAINDIAG_MARK = #{maindiagMark}</if>
+            <if test="diagDoctorNo != null  and diagDoctorNo != ''"> and DIAG_DOCTOR_NO = #{diagDoctorNo}</if>
+            <if test="extendData1 != null  and extendData1 != ''"> and EXTEND_DATA1 = #{extendData1}</if>
+            <if test="extendData2 != null  and extendData2 != ''"> and EXTEND_DATA2 = #{extendData2}</if>
+            <if test="statusCd != null "> and STATUS_CD = #{statusCd}</if>
+            <if test="standardDiagType != null  and standardDiagType != ''"> and STANDARD_DIAG_TYPE = #{standardDiagType}</if>
+            <if test="standardDiagNameD != null  and standardDiagNameD != ''"> and STANDARD_DIAG_NAME_D = #{standardDiagNameD}</if>
+            <if test="standardDiagNameP != null  and standardDiagNameP != ''"> and STANDARD_DIAG_NAME_P = #{standardDiagNameP}</if>
+            <if test="standardVisitType != null  and standardVisitType != ''"> and STANDARD_VISIT_TYPE = #{standardVisitType}</if>
+            <if test="jsonDiagType != null  and jsonDiagType != ''"> and JSON_DIAG_TYPE = #{jsonDiagType}</if>
+            <if test="jsonDiagNameD != null  and jsonDiagNameD != ''"> and JSON_DIAG_NAME_D = #{jsonDiagNameD}</if>
+            <if test="jsonDiagNameP != null  and jsonDiagNameP != ''"> and JSON_DIAG_NAME_P = #{jsonDiagNameP}</if>
+            <if test="jsonVisitType != null  and jsonVisitType != ''"> and JSON_VISIT_TYPE = #{jsonVisitType}</if>
+            <if test="yyId != null  and yyId != ''"> and YY_ID = #{yyId}</if>
+            <if test="updateTime != null "> and UPDATE_TIME = #{updateTime}</if>
+            <if test="createTime != null "> and CREATE_TIME = #{createTime}</if>
+            <if test="createStaff != null "> and CREATE_STAFF = #{createStaff}</if>
+            <if test="updateStaff != null "> and UPDATE_STAFF = #{updateStaff}</if>
+        </where>
+    </select>
+    
+    <select id="selectDiagInfoByDiagInfoId" parameterType="Long" resultMap="DiagInfoResult">
+        <include refid="selectDiagInfoVo"/>
+        where DIAG_INFO_ID = #{diagInfoId}
+    </select>
+        
+    <insert id="insertDiagInfo" parameterType="DiagInfo">
+        insert into diag_info
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="diagInfoId != null">DIAG_INFO_ID,</if>
+            <if test="patientId != null">PATIENT_ID,</if>
+            <if test="visitSn != null">VISIT_SN,</if>
+            <if test="visitType != null">VISIT_TYPE,</if>
+            <if test="visitCardNo != null">VISIT_CARD_NO,</if>
+            <if test="medicalRecordNo != null">MEDICAL_RECORD_NO,</if>
+            <if test="outpatientNo != null">OUTPATIENT_NO,</if>
+            <if test="visitTimes != null">VISIT_TIMES,</if>
+            <if test="inpatientNo != null">INPATIENT_NO,</if>
+            <if test="hospitalizationTimes != null">HOSPITALIZATION_TIMES,</if>
+            <if test="NAME != null">NAME,</if>
+            <if test="diagId != null">DIAG_ID,</if>
+            <if test="diagSerialNumber != null">DIAG_SERIAL_NUMBER,</if>
+            <if test="diagType != null">DIAG_TYPE,</if>
+            <if test="diagCode != null">DIAG_CODE,</if>
+            <if test="diagName != null">DIAG_NAME,</if>
+            <if test="diagExplanation != null">DIAG_EXPLANATION,</if>
+            <if test="diagDatetime != null">DIAG_DATETIME,</if>
+            <if test="confirmedDiagMark != null">CONFIRMED_DIAG_MARK,</if>
+            <if test="maindiagMark != null">MAINDIAG_MARK,</if>
+            <if test="diagDoctorNo != null">DIAG_DOCTOR_NO,</if>
+            <if test="extendData1 != null">EXTEND_DATA1,</if>
+            <if test="extendData2 != null">EXTEND_DATA2,</if>
+            <if test="statusCd != null">STATUS_CD,</if>
+            <if test="standardDiagType != null">STANDARD_DIAG_TYPE,</if>
+            <if test="standardDiagNameD != null">STANDARD_DIAG_NAME_D,</if>
+            <if test="standardDiagNameP != null">STANDARD_DIAG_NAME_P,</if>
+            <if test="standardVisitType != null">STANDARD_VISIT_TYPE,</if>
+            <if test="jsonDiagType != null">JSON_DIAG_TYPE,</if>
+            <if test="jsonDiagNameD != null">JSON_DIAG_NAME_D,</if>
+            <if test="jsonDiagNameP != null">JSON_DIAG_NAME_P,</if>
+            <if test="jsonVisitType != null">JSON_VISIT_TYPE,</if>
+            <if test="yyId != null">YY_ID,</if>
+            <if test="updateTime != null">UPDATE_TIME,</if>
+            <if test="createTime != null">CREATE_TIME,</if>
+            <if test="createStaff != null">CREATE_STAFF,</if>
+            <if test="updateStaff != null">UPDATE_STAFF,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="diagInfoId != null">#{diagInfoId},</if>
+            <if test="patientId != null">#{patientId},</if>
+            <if test="visitSn != null">#{visitSn},</if>
+            <if test="visitType != null">#{visitType},</if>
+            <if test="visitCardNo != null">#{visitCardNo},</if>
+            <if test="medicalRecordNo != null">#{medicalRecordNo},</if>
+            <if test="outpatientNo != null">#{outpatientNo},</if>
+            <if test="visitTimes != null">#{visitTimes},</if>
+            <if test="inpatientNo != null">#{inpatientNo},</if>
+            <if test="hospitalizationTimes != null">#{hospitalizationTimes},</if>
+            <if test="NAME != null">#{NAME},</if>
+            <if test="diagId != null">#{diagId},</if>
+            <if test="diagSerialNumber != null">#{diagSerialNumber},</if>
+            <if test="diagType != null">#{diagType},</if>
+            <if test="diagCode != null">#{diagCode},</if>
+            <if test="diagName != null">#{diagName},</if>
+            <if test="diagExplanation != null">#{diagExplanation},</if>
+            <if test="diagDatetime != null">#{diagDatetime},</if>
+            <if test="confirmedDiagMark != null">#{confirmedDiagMark},</if>
+            <if test="maindiagMark != null">#{maindiagMark},</if>
+            <if test="diagDoctorNo != null">#{diagDoctorNo},</if>
+            <if test="extendData1 != null">#{extendData1},</if>
+            <if test="extendData2 != null">#{extendData2},</if>
+            <if test="statusCd != null">#{statusCd},</if>
+            <if test="standardDiagType != null">#{standardDiagType},</if>
+            <if test="standardDiagNameD != null">#{standardDiagNameD},</if>
+            <if test="standardDiagNameP != null">#{standardDiagNameP},</if>
+            <if test="standardVisitType != null">#{standardVisitType},</if>
+            <if test="jsonDiagType != null">#{jsonDiagType},</if>
+            <if test="jsonDiagNameD != null">#{jsonDiagNameD},</if>
+            <if test="jsonDiagNameP != null">#{jsonDiagNameP},</if>
+            <if test="jsonVisitType != null">#{jsonVisitType},</if>
+            <if test="yyId != null">#{yyId},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="createStaff != null">#{createStaff},</if>
+            <if test="updateStaff != null">#{updateStaff},</if>
+         </trim>
+    </insert>
+
+    <update id="updateDiagInfo" parameterType="DiagInfo">
+        update diag_info
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="patientId != null">PATIENT_ID = #{patientId},</if>
+            <if test="visitSn != null">VISIT_SN = #{visitSn},</if>
+            <if test="visitType != null">VISIT_TYPE = #{visitType},</if>
+            <if test="visitCardNo != null">VISIT_CARD_NO = #{visitCardNo},</if>
+            <if test="medicalRecordNo != null">MEDICAL_RECORD_NO = #{medicalRecordNo},</if>
+            <if test="outpatientNo != null">OUTPATIENT_NO = #{outpatientNo},</if>
+            <if test="visitTimes != null">VISIT_TIMES = #{visitTimes},</if>
+            <if test="inpatientNo != null">INPATIENT_NO = #{inpatientNo},</if>
+            <if test="hospitalizationTimes != null">HOSPITALIZATION_TIMES = #{hospitalizationTimes},</if>
+            <if test="NAME != null">NAME = #{NAME},</if>
+            <if test="diagId != null">DIAG_ID = #{diagId},</if>
+            <if test="diagSerialNumber != null">DIAG_SERIAL_NUMBER = #{diagSerialNumber},</if>
+            <if test="diagType != null">DIAG_TYPE = #{diagType},</if>
+            <if test="diagCode != null">DIAG_CODE = #{diagCode},</if>
+            <if test="diagName != null">DIAG_NAME = #{diagName},</if>
+            <if test="diagExplanation != null">DIAG_EXPLANATION = #{diagExplanation},</if>
+            <if test="diagDatetime != null">DIAG_DATETIME = #{diagDatetime},</if>
+            <if test="confirmedDiagMark != null">CONFIRMED_DIAG_MARK = #{confirmedDiagMark},</if>
+            <if test="maindiagMark != null">MAINDIAG_MARK = #{maindiagMark},</if>
+            <if test="diagDoctorNo != null">DIAG_DOCTOR_NO = #{diagDoctorNo},</if>
+            <if test="extendData1 != null">EXTEND_DATA1 = #{extendData1},</if>
+            <if test="extendData2 != null">EXTEND_DATA2 = #{extendData2},</if>
+            <if test="statusCd != null">STATUS_CD = #{statusCd},</if>
+            <if test="standardDiagType != null">STANDARD_DIAG_TYPE = #{standardDiagType},</if>
+            <if test="standardDiagNameD != null">STANDARD_DIAG_NAME_D = #{standardDiagNameD},</if>
+            <if test="standardDiagNameP != null">STANDARD_DIAG_NAME_P = #{standardDiagNameP},</if>
+            <if test="standardVisitType != null">STANDARD_VISIT_TYPE = #{standardVisitType},</if>
+            <if test="jsonDiagType != null">JSON_DIAG_TYPE = #{jsonDiagType},</if>
+            <if test="jsonDiagNameD != null">JSON_DIAG_NAME_D = #{jsonDiagNameD},</if>
+            <if test="jsonDiagNameP != null">JSON_DIAG_NAME_P = #{jsonDiagNameP},</if>
+            <if test="jsonVisitType != null">JSON_VISIT_TYPE = #{jsonVisitType},</if>
+            <if test="yyId != null">YY_ID = #{yyId},</if>
+            <if test="updateTime != null">UPDATE_TIME = #{updateTime},</if>
+            <if test="createTime != null">CREATE_TIME = #{createTime},</if>
+            <if test="createStaff != null">CREATE_STAFF = #{createStaff},</if>
+            <if test="updateStaff != null">UPDATE_STAFF = #{updateStaff},</if>
+        </trim>
+        where DIAG_INFO_ID = #{diagInfoId}
+    </update>
+
+    <delete id="deleteDiagInfoByDiagInfoId" parameterType="Long">
+        delete from diag_info where DIAG_INFO_ID = #{diagInfoId}
+    </delete>
+
+    <delete id="deleteDiagInfoByDiagInfoIds" parameterType="String">
+        delete from diag_info where DIAG_INFO_ID in 
+        <foreach item="diagInfoId" collection="array" open="(" separator="," close=")">
+            #{diagInfoId}
+        </foreach>
+    </delete>
+
+</mapper>

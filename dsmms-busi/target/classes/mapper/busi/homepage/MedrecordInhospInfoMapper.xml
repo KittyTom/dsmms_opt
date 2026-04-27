@@ -1,0 +1,275 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.org.dsmms.busi.homepage.mapper.MedrecordInhospInfoMapper">
+
+    <resultMap type="MedrecordInhospInfo" id="MedrecordInhospInfoResult">
+        <result property="medrecordInhospInfoId" column="MEDRECORD_INHOSP_INFO_ID"/>
+        <result property="medicalHomePageId" column="MEDICAL_HOME_PAGE_ID"/>
+        <result property="admissionNo" column="ADMISSION_NO"/>
+        <result property="medicalRecordId" column="MEDICAL_RECORD_ID"/>
+        <result property="patientId" column="PATIENT_ID"/>
+        <result property="visitSn" column="VISIT_SN"/>
+        <result property="username" column="USERNAME"/>
+        <result property="inHospChannel" column="IN_HOSP_CHANNEL"/>
+        <result property="zllb" column="ZLLB"/>
+        <result property="imdeptStateCode" column="IMDEPT_STATE_CODE"/>
+        <result property="imdeptStateName" column="IMDEPT_STATE_NAME"/>
+        <result property="imdeptStateExt" column="IMDEPT_STATE_EXT"/>
+        <result property="rysj" column="RYSJ"/>
+        <result property="rysjS" column="RYSJ_S"/>
+        <result property="rykb" column="RYKB"/>
+        <result property="ryhospRoom" column="RYHOSP_ROOM"/>
+        <result property="inBedNo" column="IN_BED_NO"/>
+        <result property="transferSj" column="TRANSFER_SJ"/>
+        <result property="transferKb" column="TRANSFER_KB"/>
+        <result property="transferRoom" column="TRANSFER_ROOM"/>
+        <result property="transferBedNo" column="TRANSFER_BED_NO"/>
+        <result property="cysj" column="CYSJ"/>
+        <result property="cysjS" column="CYSJ_S"/>
+        <result property="cykb" column="CYKB"/>
+        <result property="cyhospRoom" column="CYHOSP_ROOM"/>
+        <result property="outBedNo" column="OUT_BED_NO"/>
+        <result property="actualzyday" column="ACTUALZYDAY"/>
+        <result property="backCode" column="BACK_CODE"/>
+        <result property="backCodeSt" column="BACK_CODE_ST"/>
+        <result property="backCodeNd" column="BACK_CODE_ND"/>
+        <result property="statusCd" column="STATUS_CD"/>
+        <result property="createDate" column="CREATE_DATE"/>
+        <result property="updateDate" column="UPDATE_DATE"/>
+        <result property="createStaff" column="CREATE_STAFF"/>
+        <result property="updateStaff" column="UPDATE_STAFF"/>
+        <result property="remark" column="REMARK"/>
+    </resultMap>
+
+    <sql id="selectMedrecordInhospInfoVo">
+        select MEDRECORD_INHOSP_INFO_ID,
+               MEDICAL_HOME_PAGE_ID,
+               ADMISSION_NO,
+               MEDICAL_RECORD_ID,
+               PATIENT_ID,
+               VISIT_SN,
+               USERNAME,
+               IN_HOSP_CHANNEL,
+               ZLLB,
+               IMDEPT_STATE_CODE,
+               IMDEPT_STATE_NAME,
+               IMDEPT_STATE_EXT,
+               RYSJ,
+               RYSJ_S,
+               RYKB,
+               RYHOSP_ROOM,
+               IN_BED_NO,
+               TRANSFER_SJ,
+               TRANSFER_KB,
+               TRANSFER_ROOM,
+               TRANSFER_BED_NO,
+               CYSJ,
+               CYSJ_S,
+               CYKB,
+               CYHOSP_ROOM,
+               OUT_BED_NO,
+               ACTUALZYDAY,
+               BACK_CODE,
+               BACK_CODE_ST,
+               BACK_CODE_ND,
+               STATUS_CD,
+               CREATE_DATE,
+               UPDATE_DATE,
+               CREATE_STAFF,
+               UPDATE_STAFF,
+               REMARK
+        from medrecord_inhosp_info
+    </sql>
+
+    <select id="selectMedrecordInhospInfoList" parameterType="MedrecordInhospInfo"
+            resultMap="MedrecordInhospInfoResult">
+        <include refid="selectMedrecordInhospInfoVo"/>
+        <where>
+            <if test="medicalHomePageId != null ">and MEDICAL_HOME_PAGE_ID = #{medicalHomePageId}</if>
+            <if test="admissionNo != null  and admissionNo != ''">and ADMISSION_NO = #{admissionNo}</if>
+            <if test="medicalRecordId != null  and medicalRecordId != ''">and MEDICAL_RECORD_ID = #{medicalRecordId}
+            </if>
+            <if test="patientId != null  and patientId != ''">and PATIENT_ID = #{patientId}</if>
+            <if test="visitSn != null  and visitSn != ''">and VISIT_SN = #{visitSn}</if>
+            <if test="username != null  and username != ''">and USERNAME like concat('%', #{username}, '%')</if>
+            <if test="inHospChannel != null  and inHospChannel != ''">and IN_HOSP_CHANNEL = #{inHospChannel}</if>
+            <if test="zllb != null  and zllb != ''">and ZLLB = #{zllb}</if>
+            <if test="imdeptStateCode != null  and imdeptStateCode != ''">and IMDEPT_STATE_CODE = #{imdeptStateCode}
+            </if>
+            <if test="imdeptStateName != null  and imdeptStateName != ''">and IMDEPT_STATE_NAME like concat('%',
+                #{imdeptStateName}, '%')
+            </if>
+            <if test="imdeptStateExt != null  and imdeptStateExt != ''">and IMDEPT_STATE_EXT = #{imdeptStateExt}</if>
+            <if test="rysj != null ">and RYSJ = #{rysj}</if>
+            <if test="rysjS != null  and rysjS != ''">and RYSJ_S = #{rysjS}</if>
+            <if test="rykb != null  and rykb != ''">and RYKB = #{rykb}</if>
+            <if test="ryhospRoom != null  and ryhospRoom != ''">and RYHOSP_ROOM = #{ryhospRoom}</if>
+            <if test="inBedNo != null  and inBedNo != ''">and IN_BED_NO = #{inBedNo}</if>
+            <if test="transferSj != null ">and TRANSFER_SJ = #{transferSj}</if>
+            <if test="transferKb != null  and transferKb != ''">and TRANSFER_KB = #{transferKb}</if>
+            <if test="transferRoom != null  and transferRoom != ''">and TRANSFER_ROOM = #{transferRoom}</if>
+            <if test="transferBedNo != null  and transferBedNo != ''">and TRANSFER_BED_NO = #{transferBedNo}</if>
+            <if test="cysj != null ">and CYSJ = #{cysj}</if>
+            <if test="cysjS != null  and cysjS != ''">and CYSJ_S = #{cysjS}</if>
+            <if test="cykb != null  and cykb != ''">and CYKB = #{cykb}</if>
+            <if test="cyhospRoom != null  and cyhospRoom != ''">and CYHOSP_ROOM = #{cyhospRoom}</if>
+            <if test="outBedNo != null  and outBedNo != ''">and OUT_BED_NO = #{outBedNo}</if>
+            <if test="actualzyday != null ">and ACTUALZYDAY = #{actualzyday}</if>
+            <if test="backCode != null  and backCode != ''">and BACK_CODE = #{backCode}</if>
+            <if test="backCodeSt != null  and backCodeSt != ''">and BACK_CODE_ST = #{backCodeSt}</if>
+            <if test="backCodeNd != null  and backCodeNd != ''">and BACK_CODE_ND = #{backCodeNd}</if>
+            <if test="statusCd != null  and statusCd != ''">and STATUS_CD = #{statusCd}</if>
+            <if test="createDate != null ">and CREATE_DATE = #{createDate}</if>
+            <if test="updateDate != null ">and UPDATE_DATE = #{updateDate}</if>
+            <if test="createStaff != null  and createStaff != ''">and CREATE_STAFF = #{createStaff}</if>
+            <if test="updateStaff != null  and updateStaff != ''">and UPDATE_STAFF = #{updateStaff}</if>
+            <if test="remark != null  and remark != ''">and REMARK = #{remark}</if>
+        </where>
+    </select>
+
+    <select id="selectMedrecordInhospInfoByMedrecordInhospInfoId" parameterType="Long"
+            resultMap="MedrecordInhospInfoResult">
+        <include refid="selectMedrecordInhospInfoVo"/>
+        where MEDRECORD_INHOSP_INFO_ID = #{medrecordInhospInfoId}
+    </select>
+
+    <insert id="insertMedrecordInhospInfo" parameterType="MedrecordInhospInfo" useGeneratedKeys="true"
+            keyProperty="medrecordInhospInfoId">
+        insert into medrecord_inhosp_info
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="medicalHomePageId != null">MEDICAL_HOME_PAGE_ID,</if>
+            <if test="admissionNo != null">ADMISSION_NO,</if>
+            <if test="medicalRecordId != null">MEDICAL_RECORD_ID,</if>
+            <if test="patientId != null">PATIENT_ID,</if>
+            <if test="visitSn != null">VISIT_SN,</if>
+            <if test="username != null">USERNAME,</if>
+            <if test="inHospChannel != null">IN_HOSP_CHANNEL,</if>
+            <if test="zllb != null">ZLLB,</if>
+            <if test="imdeptStateCode != null">IMDEPT_STATE_CODE,</if>
+            <if test="imdeptStateName != null">IMDEPT_STATE_NAME,</if>
+            <if test="imdeptStateExt != null">IMDEPT_STATE_EXT,</if>
+            <if test="rysj != null">RYSJ,</if>
+            <if test="rysjS != null">RYSJ_S,</if>
+            <if test="rykb != null">RYKB,</if>
+            <if test="ryhospRoom != null">RYHOSP_ROOM,</if>
+            <if test="inBedNo != null">IN_BED_NO,</if>
+            <if test="transferSj != null">TRANSFER_SJ,</if>
+            <if test="transferKb != null">TRANSFER_KB,</if>
+            <if test="transferRoom != null">TRANSFER_ROOM,</if>
+            <if test="transferBedNo != null">TRANSFER_BED_NO,</if>
+            <if test="cysj != null">CYSJ,</if>
+            <if test="cysjS != null">CYSJ_S,</if>
+            <if test="cykb != null">CYKB,</if>
+            <if test="cyhospRoom != null">CYHOSP_ROOM,</if>
+            <if test="outBedNo != null">OUT_BED_NO,</if>
+            <if test="actualzyday != null">ACTUALZYDAY,</if>
+            <if test="backCode != null">BACK_CODE,</if>
+            <if test="backCodeSt != null">BACK_CODE_ST,</if>
+            <if test="backCodeNd != null">BACK_CODE_ND,</if>
+            <if test="statusCd != null">STATUS_CD,</if>
+            <if test="createDate != null">CREATE_DATE,</if>
+            <if test="updateDate != null">UPDATE_DATE,</if>
+            <if test="createStaff != null">CREATE_STAFF,</if>
+            <if test="updateStaff != null">UPDATE_STAFF,</if>
+            <if test="remark != null">REMARK,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="medicalHomePageId != null">#{medicalHomePageId},</if>
+            <if test="admissionNo != null">#{admissionNo},</if>
+            <if test="medicalRecordId != null">#{medicalRecordId},</if>
+            <if test="patientId != null">#{patientId},</if>
+            <if test="visitSn != null">#{visitSn},</if>
+            <if test="username != null">#{username},</if>
+            <if test="inHospChannel != null">#{inHospChannel},</if>
+            <if test="zllb != null">#{zllb},</if>
+            <if test="imdeptStateCode != null">#{imdeptStateCode},</if>
+            <if test="imdeptStateName != null">#{imdeptStateName},</if>
+            <if test="imdeptStateExt != null">#{imdeptStateExt},</if>
+            <if test="rysj != null">#{rysj},</if>
+            <if test="rysjS != null">#{rysjS},</if>
+            <if test="rykb != null">#{rykb},</if>
+            <if test="ryhospRoom != null">#{ryhospRoom},</if>
+            <if test="inBedNo != null">#{inBedNo},</if>
+            <if test="transferSj != null">#{transferSj},</if>
+            <if test="transferKb != null">#{transferKb},</if>
+            <if test="transferRoom != null">#{transferRoom},</if>
+            <if test="transferBedNo != null">#{transferBedNo},</if>
+            <if test="cysj != null">#{cysj},</if>
+            <if test="cysjS != null">#{cysjS},</if>
+            <if test="cykb != null">#{cykb},</if>
+            <if test="cyhospRoom != null">#{cyhospRoom},</if>
+            <if test="outBedNo != null">#{outBedNo},</if>
+            <if test="actualzyday != null">#{actualzyday},</if>
+            <if test="backCode != null">#{backCode},</if>
+            <if test="backCodeSt != null">#{backCodeSt},</if>
+            <if test="backCodeNd != null">#{backCodeNd},</if>
+            <if test="statusCd != null">#{statusCd},</if>
+            <if test="createDate != null">#{createDate},</if>
+            <if test="updateDate != null">#{updateDate},</if>
+            <if test="createStaff != null">#{createStaff},</if>
+            <if test="updateStaff != null">#{updateStaff},</if>
+            <if test="remark != null">#{remark},</if>
+        </trim>
+    </insert>
+
+    <update id="updateMedrecordInhospInfo" parameterType="MedrecordInhospInfo">
+        update medrecord_inhosp_info
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="medicalHomePageId != null">MEDICAL_HOME_PAGE_ID = #{medicalHomePageId},</if>
+            <if test="admissionNo != null">ADMISSION_NO = #{admissionNo},</if>
+            <if test="medicalRecordId != null">MEDICAL_RECORD_ID = #{medicalRecordId},</if>
+            <if test="patientId != null">PATIENT_ID = #{patientId},</if>
+            <if test="visitSn != null">VISIT_SN = #{visitSn},</if>
+            <if test="username != null">USERNAME = #{username},</if>
+            <if test="inHospChannel != null">IN_HOSP_CHANNEL = #{inHospChannel},</if>
+            <if test="zllb != null">ZLLB = #{zllb},</if>
+            <if test="imdeptStateCode != null">IMDEPT_STATE_CODE = #{imdeptStateCode},</if>
+            <if test="imdeptStateName != null">IMDEPT_STATE_NAME = #{imdeptStateName},</if>
+            <if test="imdeptStateExt != null">IMDEPT_STATE_EXT = #{imdeptStateExt},</if>
+            <if test="rysj != null">RYSJ = #{rysj},</if>
+            <if test="rysjS != null">RYSJ_S = #{rysjS},</if>
+            <if test="rykb != null">RYKB = #{rykb},</if>
+            <if test="ryhospRoom != null">RYHOSP_ROOM = #{ryhospRoom},</if>
+            <if test="inBedNo != null">IN_BED_NO = #{inBedNo},</if>
+            <if test="transferSj != null">TRANSFER_SJ = #{transferSj},</if>
+            <if test="transferKb != null">TRANSFER_KB = #{transferKb},</if>
+            <if test="transferRoom != null">TRANSFER_ROOM = #{transferRoom},</if>
+            <if test="transferBedNo != null">TRANSFER_BED_NO = #{transferBedNo},</if>
+            <if test="cysj != null">CYSJ = #{cysj},</if>
+            <if test="cysjS != null">CYSJ_S = #{cysjS},</if>
+            <if test="cykb != null">CYKB = #{cykb},</if>
+            <if test="cyhospRoom != null">CYHOSP_ROOM = #{cyhospRoom},</if>
+            <if test="outBedNo != null">OUT_BED_NO = #{outBedNo},</if>
+            <if test="actualzyday != null">ACTUALZYDAY = #{actualzyday},</if>
+            <if test="backCode != null">BACK_CODE = #{backCode},</if>
+            <if test="backCodeSt != null">BACK_CODE_ST = #{backCodeSt},</if>
+            <if test="backCodeNd != null">BACK_CODE_ND = #{backCodeNd},</if>
+            <if test="statusCd != null">STATUS_CD = #{statusCd},</if>
+            <if test="createDate != null">CREATE_DATE = #{createDate},</if>
+            <if test="updateDate != null">UPDATE_DATE = #{updateDate},</if>
+            <if test="createStaff != null">CREATE_STAFF = #{createStaff},</if>
+            <if test="updateStaff != null">UPDATE_STAFF = #{updateStaff},</if>
+            <if test="remark != null">REMARK = #{remark},</if>
+        </trim>
+        where MEDRECORD_INHOSP_INFO_ID = #{medrecordInhospInfoId}
+    </update>
+
+    <delete id="deleteMedrecordInhospInfoByMedrecordInhospInfoId" parameterType="Long">
+        delete
+        from medrecord_inhosp_info
+        where MEDRECORD_INHOSP_INFO_ID = #{medrecordInhospInfoId}
+    </delete>
+
+    <delete id="deleteMedrecordInhospInfoByMedrecordInhospInfoIds" parameterType="String">
+        delete from medrecord_inhosp_info where MEDRECORD_INHOSP_INFO_ID in
+        <foreach item="medrecordInhospInfoId" collection="array" open="(" separator="," close=")">
+            #{medrecordInhospInfoId}
+        </foreach>
+    </delete>
+    <delete id="deleteMedrecordInhospInfoByAdmissionNo">
+        delete
+        from medrecord_inhosp_info
+        where ADMISSION_NO = #{admissionNo}
+    </delete>
+
+</mapper>

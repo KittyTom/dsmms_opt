@@ -1,0 +1,190 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.org.dsmms.busi.homepage.mapper.ListFeeHisMapper">
+    
+    <resultMap type="ListFeeHis" id="ListFeeHisResult">
+        <result property="listFeeHisId"  column="list_fee_his_id" />
+        <result property="listFeeId"  column="list_fee_id" />
+        <result property="admissionNo"  column="ADMISSION_NO" />
+        <result property="BILLDATE"  column="BILLDATE" />
+        <result property="PID"  column="PID" />
+        <result property="PTYPE"  column="PTYPE" />
+        <result property="FEETYPE"  column="FEETYPE" />
+        <result property="itemDate"  column="ITEM_DATE" />
+        <result property="itemId"  column="ITEM_ID" />
+        <result property="itemName"  column="ITEM_NAME" />
+        <result property="itemTypeId"  column="ITEM_TYPE_ID" />
+        <result property="itemTypeName"  column="ITEM_TYPE_NAME" />
+        <result property="PRICE"  column="PRICE" />
+        <result property="NUMBERS"  column="NUMBERS" />
+        <result property="COSTS"  column="COSTS" />
+        <result property="physicianId"  column="PHYSICIAN_ID" />
+        <result property="physicianName"  column="PHYSICIAN_NAME" />
+        <result property="deptId"  column="DEPT_ID" />
+        <result property="deptName"  column="DEPT_NAME" />
+        <result property="yyId"  column="YY_ID" />
+        <result property="statusCd"  column="STATUS_CD" />
+        <result property="patientId"  column="PATIENT_ID" />
+        <result property="visitSn"  column="VISIT_SN" />
+        <result property="createDate"  column="CREATE_DATE" />
+        <result property="updateDate"  column="UPDATE_DATE" />
+        <result property="createStaff"  column="CREATE_STAFF" />
+        <result property="updateStaff"  column="UPDATE_STAFF" />
+        <result property="dumpDate"  column="DUMP_DATE" />
+        <result property="dumpStaff"  column="DUMP_STAFF" />
+    </resultMap>
+
+    <sql id="selectListFeeHisVo">
+        select list_fee_his_id, list_fee_id, ADMISSION_NO, BILLDATE, PID, PTYPE, FEETYPE, ITEM_DATE, ITEM_ID, ITEM_NAME, ITEM_TYPE_ID, ITEM_TYPE_NAME, PRICE, NUMBERS, COSTS, PHYSICIAN_ID, PHYSICIAN_NAME, DEPT_ID, DEPT_NAME, YY_ID, STATUS_CD, PATIENT_ID, VISIT_SN, CREATE_DATE, UPDATE_DATE, CREATE_STAFF, UPDATE_STAFF, DUMP_DATE, DUMP_STAFF from list_fee_his
+    </sql>
+
+    <select id="selectListFeeHisList" parameterType="ListFeeHis" resultMap="ListFeeHisResult">
+        <include refid="selectListFeeHisVo"/>
+        <where>  
+            <if test="listFeeId != null "> and list_fee_id = #{listFeeId}</if>
+            <if test="admissionNo != null  and admissionNo != ''"> and ADMISSION_NO = #{admissionNo}</if>
+            <if test="BILLDATE != null "> and BILLDATE = #{BILLDATE}</if>
+            <if test="PID != null  and PID != ''"> and PID = #{PID}</if>
+            <if test="PTYPE != null  and PTYPE != ''"> and PTYPE = #{PTYPE}</if>
+            <if test="FEETYPE != null  and FEETYPE != ''"> and FEETYPE = #{FEETYPE}</if>
+            <if test="itemDate != null "> and ITEM_DATE = #{itemDate}</if>
+            <if test="itemId != null  and itemId != ''"> and ITEM_ID = #{itemId}</if>
+            <if test="itemName != null  and itemName != ''"> and ITEM_NAME like concat('%', #{itemName}, '%')</if>
+            <if test="itemTypeId != null  and itemTypeId != ''"> and ITEM_TYPE_ID = #{itemTypeId}</if>
+            <if test="itemTypeName != null  and itemTypeName != ''"> and ITEM_TYPE_NAME like concat('%', #{itemTypeName}, '%')</if>
+            <if test="PRICE != null "> and PRICE = #{PRICE}</if>
+            <if test="NUMBERS != null "> and NUMBERS = #{NUMBERS}</if>
+            <if test="COSTS != null "> and COSTS = #{COSTS}</if>
+            <if test="physicianId != null  and physicianId != ''"> and PHYSICIAN_ID = #{physicianId}</if>
+            <if test="physicianName != null  and physicianName != ''"> and PHYSICIAN_NAME like concat('%', #{physicianName}, '%')</if>
+            <if test="deptId != null  and deptId != ''"> and DEPT_ID = #{deptId}</if>
+            <if test="deptName != null  and deptName != ''"> and DEPT_NAME like concat('%', #{deptName}, '%')</if>
+            <if test="yyId != null  and yyId != ''"> and YY_ID = #{yyId}</if>
+            <if test="statusCd != null  and statusCd != ''"> and STATUS_CD = #{statusCd}</if>
+            <if test="patientId != null  and patientId != ''"> and PATIENT_ID = #{patientId}</if>
+            <if test="visitSn != null  and visitSn != ''"> and VISIT_SN = #{visitSn}</if>
+            <if test="createDate != null "> and CREATE_DATE = #{createDate}</if>
+            <if test="updateDate != null "> and UPDATE_DATE = #{updateDate}</if>
+            <if test="createStaff != null  and createStaff != ''"> and CREATE_STAFF = #{createStaff}</if>
+            <if test="updateStaff != null  and updateStaff != ''"> and UPDATE_STAFF = #{updateStaff}</if>
+            <if test="dumpDate != null "> and DUMP_DATE = #{dumpDate}</if>
+            <if test="dumpStaff != null  and dumpStaff != ''"> and DUMP_STAFF = #{dumpStaff}</if>
+        </where>
+    </select>
+    
+    <select id="selectListFeeHisByListFeeHisId" parameterType="Long" resultMap="ListFeeHisResult">
+        <include refid="selectListFeeHisVo"/>
+        where list_fee_his_id = #{listFeeHisId}
+    </select>
+        
+    <insert id="insertListFeeHis" parameterType="ListFeeHis" useGeneratedKeys="true" keyProperty="listFeeHisId">
+        insert into list_fee_his
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="listFeeId != null">list_fee_id,</if>
+            <if test="admissionNo != null">ADMISSION_NO,</if>
+            <if test="BILLDATE != null">BILLDATE,</if>
+            <if test="PID != null">PID,</if>
+            <if test="PTYPE != null">PTYPE,</if>
+            <if test="FEETYPE != null">FEETYPE,</if>
+            <if test="itemDate != null">ITEM_DATE,</if>
+            <if test="itemId != null">ITEM_ID,</if>
+            <if test="itemName != null">ITEM_NAME,</if>
+            <if test="itemTypeId != null">ITEM_TYPE_ID,</if>
+            <if test="itemTypeName != null">ITEM_TYPE_NAME,</if>
+            <if test="PRICE != null">PRICE,</if>
+            <if test="NUMBERS != null">NUMBERS,</if>
+            <if test="COSTS != null">COSTS,</if>
+            <if test="physicianId != null">PHYSICIAN_ID,</if>
+            <if test="physicianName != null">PHYSICIAN_NAME,</if>
+            <if test="deptId != null">DEPT_ID,</if>
+            <if test="deptName != null">DEPT_NAME,</if>
+            <if test="yyId != null">YY_ID,</if>
+            <if test="statusCd != null">STATUS_CD,</if>
+            <if test="patientId != null">PATIENT_ID,</if>
+            <if test="visitSn != null">VISIT_SN,</if>
+            <if test="createDate != null">CREATE_DATE,</if>
+            <if test="updateDate != null">UPDATE_DATE,</if>
+            <if test="createStaff != null">CREATE_STAFF,</if>
+            <if test="updateStaff != null">UPDATE_STAFF,</if>
+            <if test="dumpDate != null">DUMP_DATE,</if>
+            <if test="dumpStaff != null">DUMP_STAFF,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="listFeeId != null">#{listFeeId},</if>
+            <if test="admissionNo != null">#{admissionNo},</if>
+            <if test="BILLDATE != null">#{BILLDATE},</if>
+            <if test="PID != null">#{PID},</if>
+            <if test="PTYPE != null">#{PTYPE},</if>
+            <if test="FEETYPE != null">#{FEETYPE},</if>
+            <if test="itemDate != null">#{itemDate},</if>
+            <if test="itemId != null">#{itemId},</if>
+            <if test="itemName != null">#{itemName},</if>
+            <if test="itemTypeId != null">#{itemTypeId},</if>
+            <if test="itemTypeName != null">#{itemTypeName},</if>
+            <if test="PRICE != null">#{PRICE},</if>
+            <if test="NUMBERS != null">#{NUMBERS},</if>
+            <if test="COSTS != null">#{COSTS},</if>
+            <if test="physicianId != null">#{physicianId},</if>
+            <if test="physicianName != null">#{physicianName},</if>
+            <if test="deptId != null">#{deptId},</if>
+            <if test="deptName != null">#{deptName},</if>
+            <if test="yyId != null">#{yyId},</if>
+            <if test="statusCd != null">#{statusCd},</if>
+            <if test="patientId != null">#{patientId},</if>
+            <if test="visitSn != null">#{visitSn},</if>
+            <if test="createDate != null">#{createDate},</if>
+            <if test="updateDate != null">#{updateDate},</if>
+            <if test="createStaff != null">#{createStaff},</if>
+            <if test="updateStaff != null">#{updateStaff},</if>
+            <if test="dumpDate != null">#{dumpDate},</if>
+            <if test="dumpStaff != null">#{dumpStaff},</if>
+         </trim>
+    </insert>
+
+    <update id="updateListFeeHis" parameterType="ListFeeHis">
+        update list_fee_his
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="listFeeId != null">list_fee_id = #{listFeeId},</if>
+            <if test="admissionNo != null">ADMISSION_NO = #{admissionNo},</if>
+            <if test="BILLDATE != null">BILLDATE = #{BILLDATE},</if>
+            <if test="PID != null">PID = #{PID},</if>
+            <if test="PTYPE != null">PTYPE = #{PTYPE},</if>
+            <if test="FEETYPE != null">FEETYPE = #{FEETYPE},</if>
+            <if test="itemDate != null">ITEM_DATE = #{itemDate},</if>
+            <if test="itemId != null">ITEM_ID = #{itemId},</if>
+            <if test="itemName != null">ITEM_NAME = #{itemName},</if>
+            <if test="itemTypeId != null">ITEM_TYPE_ID = #{itemTypeId},</if>
+            <if test="itemTypeName != null">ITEM_TYPE_NAME = #{itemTypeName},</if>
+            <if test="PRICE != null">PRICE = #{PRICE},</if>
+            <if test="NUMBERS != null">NUMBERS = #{NUMBERS},</if>
+            <if test="COSTS != null">COSTS = #{COSTS},</if>
+            <if test="physicianId != null">PHYSICIAN_ID = #{physicianId},</if>
+            <if test="physicianName != null">PHYSICIAN_NAME = #{physicianName},</if>
+            <if test="deptId != null">DEPT_ID = #{deptId},</if>
+            <if test="deptName != null">DEPT_NAME = #{deptName},</if>
+            <if test="yyId != null">YY_ID = #{yyId},</if>
+            <if test="statusCd != null">STATUS_CD = #{statusCd},</if>
+            <if test="patientId != null">PATIENT_ID = #{patientId},</if>
+            <if test="visitSn != null">VISIT_SN = #{visitSn},</if>
+            <if test="createDate != null">CREATE_DATE = #{createDate},</if>
+            <if test="updateDate != null">UPDATE_DATE = #{updateDate},</if>
+            <if test="createStaff != null">CREATE_STAFF = #{createStaff},</if>
+            <if test="updateStaff != null">UPDATE_STAFF = #{updateStaff},</if>
+            <if test="dumpDate != null">DUMP_DATE = #{dumpDate},</if>
+            <if test="dumpStaff != null">DUMP_STAFF = #{dumpStaff},</if>
+        </trim>
+        where list_fee_his_id = #{listFeeHisId}
+    </update>
+
+    <delete id="deleteListFeeHisByListFeeHisId" parameterType="Long">
+        delete from list_fee_his where list_fee_his_id = #{listFeeHisId}
+    </delete>
+
+    <delete id="deleteListFeeHisByListFeeHisIds" parameterType="String">
+        delete from list_fee_his where list_fee_his_id in 
+        <foreach item="listFeeHisId" collection="array" open="(" separator="," close=")">
+            #{listFeeHisId}
+        </foreach>
+    </delete>
+
+</mapper>

@@ -1,0 +1,630 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.org.dsmms.busi.homepage.mapper.MedicalHomePageHisMapper">
+    
+    <resultMap type="MedicalHomePageHis" id="MedicalHomePageHisResult">
+        <result property="medicalHomePageHisId"  column="MEDICAL_HOME_PAGE_HIS_ID" />
+        <result property="medicalHomePageId"  column="MEDICAL_HOME_PAGE_ID" />
+        <result property="statusCd"  column="STATUS_CD" />
+        <result property="admissionNo"  column="ADMISSION_NO" />
+        <result property="medicalRecordId"  column="MEDICAL_RECORD_ID" />
+        <result property="hospitalizedNo"  column="HOSPITALIZED_NO" />
+        <result property="hospitalId"  column="HOSPITAL_ID" />
+        <result property="hospitalName"  column="HOSPITAL_NAME" />
+        <result property="hospitalLevel"  column="HOSPITAL_LEVEL" />
+        <result property="isDischarge"  column="IS_DISCHARGE" />
+        <result property="patientId"  column="PATIENT_ID" />
+        <result property="patientIdno"  column="PATIENT_IDNO" />
+        <result property="patientName"  column="PATIENT_NAME" />
+        <result property="patientGender"  column="PATIENT_GENDER" />
+        <result property="patientBirthday"  column="PATIENT_BIRTHDAY" />
+        <result property="patienIdentity"  column="PATIEN_IDENTITY" />
+        <result property="bloodTypeS"  column="BLOOD_TYPE_S" />
+        <result property="bloodTypeE"  column="BLOOD_TYPE_E" />
+        <result property="HEIGHT"  column="HEIGHT" />
+        <result property="WEIGHT"  column="WEIGHT" />
+        <result property="MARRIAGE"  column="MARRIAGE" />
+        <result property="newbornDate"  column="NEWBORN_DATE" />
+        <result property="newbornWeight"  column="NEWBORN_WEIGHT" />
+        <result property="newbornCurrentWeight"  column="NEWBORN_CURRENT_WEIGHT" />
+        <result property="isDrugAllergy"  column="IS_DRUG_ALLERGY" />
+        <result property="allergyDrugCode"  column="ALLERGY_DRUG_CODE" />
+        <result property="allergyDrugName"  column="ALLERGY_DRUG_NAME" />
+        <result property="patientPregnant"  column="PATIENT_PREGNANT" />
+        <result property="patientLactating"  column="PATIENT_LACTATING" />
+        <result property="firstDate"  column="FIRST_DATE" />
+        <result property="opspDiagCatyCode"  column="OPSP_DIAG_CATY_CODE" />
+        <result property="opspDiagCatyName"  column="OPSP_DIAG_CATY_NAME" />
+        <result property="opspMdtrtTime"  column="OPSP_MDTRT_TIME" />
+        <result property="inBedNo"  column="IN_BED_NO" />
+        <result property="outBedNo"  column="OUT_BED_NO" />
+        <result property="imdeptCode"  column="IMDEPT_CODE" />
+        <result property="imdeptName"  column="IMDEPT_NAME" />
+        <result property="transferdeptCode"  column="TRANSFERDEPT_CODE" />
+        <result property="transferdeptName"  column="TRANSFERDEPT_NAME" />
+        <result property="deptCode"  column="DEPT_CODE" />
+        <result property="deptName"  column="DEPT_NAME" />
+        <result property="doctorGroupCode"  column="DOCTOR_GROUP_CODE" />
+        <result property="doctorGroupName"  column="DOCTOR_GROUP_NAME" />
+        <result property="doctorCode"  column="DOCTOR_CODE" />
+        <result property="doctorName"  column="DOCTOR_NAME" />
+        <result property="respNursCode"  column="RESP_NURS_CODE" />
+        <result property="respNursName"  column="RESP_NURS_NAME" />
+        <result property="hospitalTime"  column="HOSPITAL_TIME" />
+        <result property="leaveHospitalType"  column="LEAVE_HOSPITAL_TYPE" />
+        <result property="isUploadDate"  column="IS_UPLOAD_DATE" />
+        <result property="admissionDiseaseId"  column="ADMISSION_DISEASE_ID" />
+        <result property="admissionDiseaseName"  column="ADMISSION_DISEASE_NAME" />
+        <result property="admissionDate"  column="ADMISSION_DATE" />
+        <result property="dischargeDiseaseId"  column="DISCHARGE_DISEASE_ID" />
+        <result property="dischargeDiseaseName"  column="DISCHARGE_DISEASE_NAME" />
+        <result property="dischargeReason"  column="DISCHARGE_REASON" />
+        <result property="dischargeDate"  column="DISCHARGE_DATE" />
+        <result property="TSBLBS"  column="TSBLBS" />
+        <result property="diagnosePosition1"  column="DIAGNOSE_POSITION1" />
+        <result property="diagnosePosition2"  column="DIAGNOSE_POSITION2" />
+        <result property="isPathologicalExamination"  column="IS_PATHOLOGICAL_EXAMINATION" />
+        <result property="pathologyCode"  column="PATHOLOGY_CODE" />
+        <result property="isHospitalInfected"  column="IS_HOSPITAL_INFECTED" />
+        <result property="hospitalInfectedCode"  column="HOSPITAL_INFECTED_CODE" />
+        <result property="diseaseType"  column="DISEASE_TYPE" />
+        <result property="specialDiseaseCode"  column="SPECIAL_DISEASE_CODE" />
+        <result property="dischargeOutcome"  column="DISCHARGE_OUTCOME" />
+        <result property="claimTypeId"  column="CLAIM_TYPE_ID" />
+        <result property="claimTypeName"  column="CLAIM_TYPE_NAME" />
+        <result property="unusualFlag"  column="UNUSUAL_FLAG" />
+        <result property="inPatientTransferFlag"  column="IN_PATIENT_TRANSFER_FLAG" />
+        <result property="hospitalFeeId"  column="HOSPITAL_FEE_ID" />
+        <result property="hospitalFeeName"  column="HOSPITAL_FEE_NAME" />
+        <result property="hospitalOutName"  column="HOSPITAL_OUT_NAME" />
+        <result property="areaId"  column="AREA_ID" />
+        <result property="areaName"  column="AREA_NAME" />
+        <result property="fundTypeId"  column="FUND_TYPE_ID" />
+        <result property="fundTypeName"  column="FUND_TYPE_NAME" />
+        <result property="benefitTypeId"  column="BENEFIT_TYPE_ID" />
+        <result property="benefitTypeName"  column="BENEFIT_TYPE_NAME" />
+        <result property="benefitGroupId"  column="BENEFIT_GROUP_ID" />
+        <result property="benefitGroupName"  column="BENEFIT_GROUP_NAME" />
+        <result property="billDate"  column="BILL_DATE" />
+        <result property="setlBegndAte"  column="SETL_BEGND_ATE" />
+        <result property="setlEndDate"  column="SETL_END_DATE" />
+        <result property="billNo"  column="BILL_NO" />
+        <result property="billCode"  column="BILL_CODE" />
+        <result property="bmiCode"  column="BMI_CODE" />
+        <result property="bmiName"  column="BMI_NAME" />
+        <result property="totalAmount"  column="TOTAL_AMOUNT" />
+        <result property="TCZF"  column="TCZF" />
+        <result property="tradeNo"  column="TRADE_NO" />
+        <result property="specifiedDiseases"  column="SPECIFIED_DISEASES" />
+        <result property="wipedMoney"  column="WIPED_MONEY" />
+        <result property="cashPay"  column="CASH_PAY" />
+        <result property="iptMedType"  column="IPT_MED_TYPE" />
+        <result property="trtType"  column="TRT_TYPE" />
+        <result property="diagCodeCnt"  column="DIAG_CODE_CNT" />
+        <result property="oprnOprtCodeCnt"  column="OPRN_OPRT_CODE_CNT" />
+        <result property="LONGTERM"  column="LONGTERM" />
+        <result property="stasType"  column="STAS_TYPE" />
+        <result property="hsorgOpterCode"  column="HSORG_OPTER_CODE" />
+        <result property="hsorgOpterName"  column="HSORG_OPTER_NAME" />
+        <result property="hsorgName"  column="HSORG_NAME" />
+        <result property="hsorgCode"  column="HSORG_CODE" />
+        <result property="chkCont"  column="CHK_CONT" />
+        <result property="createStaff"  column="CREATE_STAFF" />
+        <result property="createDate"  column="CREATE_DATE" />
+        <result property="isUpload"  column="IS_UPLOAD" />
+        <result property="isValid"  column="IS_VALID" />
+        <result property="OPERATOR"  column="OPERATOR" />
+        <result property="operatingDate"  column="OPERATING_DATE" />
+        <result property="yyId"  column="YY_ID" />
+        <result property="updateDate"  column="UPDATE_DATE" />
+        <result property="updateStaff"  column="UPDATE_STAFF" />
+        <result property="dumpDate"  column="DUMP_DATE" />
+        <result property="dumpStaff"  column="DUMP_STAFF" />
+    </resultMap>
+
+    <sql id="selectMedicalHomePageHisVo">
+        select MEDICAL_HOME_PAGE_HIS_ID, MEDICAL_HOME_PAGE_ID, STATUS_CD, ADMISSION_NO, MEDICAL_RECORD_ID, HOSPITALIZED_NO, HOSPITAL_ID, HOSPITAL_NAME, HOSPITAL_LEVEL, IS_DISCHARGE, PATIENT_ID, PATIENT_IDNO, PATIENT_NAME, PATIENT_GENDER, PATIENT_BIRTHDAY, PATIEN_IDENTITY, BLOOD_TYPE_S, BLOOD_TYPE_E, HEIGHT, WEIGHT, MARRIAGE, NEWBORN_DATE, NEWBORN_WEIGHT, NEWBORN_CURRENT_WEIGHT, IS_DRUG_ALLERGY, ALLERGY_DRUG_CODE, ALLERGY_DRUG_NAME, PATIENT_PREGNANT, PATIENT_LACTATING, FIRST_DATE, OPSP_DIAG_CATY_CODE, OPSP_DIAG_CATY_NAME, OPSP_MDTRT_TIME, IN_BED_NO, OUT_BED_NO, IMDEPT_CODE, IMDEPT_NAME, TRANSFERDEPT_CODE, TRANSFERDEPT_NAME, DEPT_CODE, DEPT_NAME, DOCTOR_GROUP_CODE, DOCTOR_GROUP_NAME, DOCTOR_CODE, DOCTOR_NAME, RESP_NURS_CODE, RESP_NURS_NAME, HOSPITAL_TIME, LEAVE_HOSPITAL_TYPE, IS_UPLOAD_DATE, ADMISSION_DISEASE_ID, ADMISSION_DISEASE_NAME, ADMISSION_DATE, DISCHARGE_DISEASE_ID, DISCHARGE_DISEASE_NAME, DISCHARGE_REASON, DISCHARGE_DATE, TSBLBS, DIAGNOSE_POSITION1, DIAGNOSE_POSITION2, IS_PATHOLOGICAL_EXAMINATION, PATHOLOGY_CODE, IS_HOSPITAL_INFECTED, HOSPITAL_INFECTED_CODE, DISEASE_TYPE, SPECIAL_DISEASE_CODE, DISCHARGE_OUTCOME, CLAIM_TYPE_ID, CLAIM_TYPE_NAME, UNUSUAL_FLAG, IN_PATIENT_TRANSFER_FLAG, HOSPITAL_FEE_ID, HOSPITAL_FEE_NAME, HOSPITAL_OUT_NAME, AREA_ID, AREA_NAME, FUND_TYPE_ID, FUND_TYPE_NAME, BENEFIT_TYPE_ID, BENEFIT_TYPE_NAME, BENEFIT_GROUP_ID, BENEFIT_GROUP_NAME, BILL_DATE, SETL_BEGND_ATE, SETL_END_DATE, BILL_NO, BILL_CODE, BMI_CODE, BMI_NAME, TOTAL_AMOUNT, TCZF, TRADE_NO, SPECIFIED_DISEASES, WIPED_MONEY, CASH_PAY, IPT_MED_TYPE, TRT_TYPE, DIAG_CODE_CNT, OPRN_OPRT_CODE_CNT, LONGTERM, STAS_TYPE, HSORG_OPTER_CODE, HSORG_OPTER_NAME, HSORG_NAME, HSORG_CODE, CHK_CONT, CREATE_STAFF, CREATE_DATE, IS_UPLOAD, IS_VALID, OPERATOR, OPERATING_DATE, YY_ID, UPDATE_DATE, UPDATE_STAFF, DUMP_DATE, DUMP_STAFF from medical_home_page_his
+    </sql>
+
+    <select id="selectMedicalHomePageHisList" parameterType="MedicalHomePageHis" resultMap="MedicalHomePageHisResult">
+        <include refid="selectMedicalHomePageHisVo"/>
+        <where>  
+            <if test="medicalHomePageId != null "> and MEDICAL_HOME_PAGE_ID = #{medicalHomePageId}</if>
+            <if test="statusCd != null  and statusCd != ''"> and STATUS_CD = #{statusCd}</if>
+            <if test="admissionNo != null  and admissionNo != ''"> and ADMISSION_NO = #{admissionNo}</if>
+            <if test="medicalRecordId != null  and medicalRecordId != ''"> and MEDICAL_RECORD_ID = #{medicalRecordId}</if>
+            <if test="hospitalizedNo != null  and hospitalizedNo != ''"> and HOSPITALIZED_NO = #{hospitalizedNo}</if>
+            <if test="hospitalId != null  and hospitalId != ''"> and HOSPITAL_ID = #{hospitalId}</if>
+            <if test="hospitalName != null  and hospitalName != ''"> and HOSPITAL_NAME like concat('%', #{hospitalName}, '%')</if>
+            <if test="hospitalLevel != null  and hospitalLevel != ''"> and HOSPITAL_LEVEL = #{hospitalLevel}</if>
+            <if test="isDischarge != null  and isDischarge != ''"> and IS_DISCHARGE = #{isDischarge}</if>
+            <if test="patientId != null  and patientId != ''"> and PATIENT_ID = #{patientId}</if>
+            <if test="patientIdno != null  and patientIdno != ''"> and PATIENT_IDNO = #{patientIdno}</if>
+            <if test="patientName != null  and patientName != ''"> and PATIENT_NAME like concat('%', #{patientName}, '%')</if>
+            <if test="patientGender != null  and patientGender != ''"> and PATIENT_GENDER = #{patientGender}</if>
+            <if test="patientBirthday != null "> and PATIENT_BIRTHDAY = #{patientBirthday}</if>
+            <if test="patienIdentity != null  and patienIdentity != ''"> and PATIEN_IDENTITY = #{patienIdentity}</if>
+            <if test="bloodTypeS != null  and bloodTypeS != ''"> and BLOOD_TYPE_S = #{bloodTypeS}</if>
+            <if test="bloodTypeE != null  and bloodTypeE != ''"> and BLOOD_TYPE_E = #{bloodTypeE}</if>
+            <if test="HEIGHT != null "> and HEIGHT = #{HEIGHT}</if>
+            <if test="WEIGHT != null "> and WEIGHT = #{WEIGHT}</if>
+            <if test="MARRIAGE != null  and MARRIAGE != ''"> and MARRIAGE = #{MARRIAGE}</if>
+            <if test="newbornDate != null "> and NEWBORN_DATE = #{newbornDate}</if>
+            <if test="newbornWeight != null "> and NEWBORN_WEIGHT = #{newbornWeight}</if>
+            <if test="newbornCurrentWeight != null "> and NEWBORN_CURRENT_WEIGHT = #{newbornCurrentWeight}</if>
+            <if test="isDrugAllergy != null  and isDrugAllergy != ''"> and IS_DRUG_ALLERGY = #{isDrugAllergy}</if>
+            <if test="allergyDrugCode != null  and allergyDrugCode != ''"> and ALLERGY_DRUG_CODE = #{allergyDrugCode}</if>
+            <if test="allergyDrugName != null  and allergyDrugName != ''"> and ALLERGY_DRUG_NAME like concat('%', #{allergyDrugName}, '%')</if>
+            <if test="patientPregnant != null  and patientPregnant != ''"> and PATIENT_PREGNANT = #{patientPregnant}</if>
+            <if test="patientLactating != null  and patientLactating != ''"> and PATIENT_LACTATING = #{patientLactating}</if>
+            <if test="firstDate != null "> and FIRST_DATE = #{firstDate}</if>
+            <if test="opspDiagCatyCode != null  and opspDiagCatyCode != ''"> and OPSP_DIAG_CATY_CODE = #{opspDiagCatyCode}</if>
+            <if test="opspDiagCatyName != null  and opspDiagCatyName != ''"> and OPSP_DIAG_CATY_NAME like concat('%', #{opspDiagCatyName}, '%')</if>
+            <if test="opspMdtrtTime != null "> and OPSP_MDTRT_TIME = #{opspMdtrtTime}</if>
+            <if test="inBedNo != null  and inBedNo != ''"> and IN_BED_NO = #{inBedNo}</if>
+            <if test="outBedNo != null  and outBedNo != ''"> and OUT_BED_NO = #{outBedNo}</if>
+            <if test="imdeptCode != null  and imdeptCode != ''"> and IMDEPT_CODE = #{imdeptCode}</if>
+            <if test="imdeptName != null  and imdeptName != ''"> and IMDEPT_NAME like concat('%', #{imdeptName}, '%')</if>
+            <if test="transferdeptCode != null  and transferdeptCode != ''"> and TRANSFERDEPT_CODE = #{transferdeptCode}</if>
+            <if test="transferdeptName != null  and transferdeptName != ''"> and TRANSFERDEPT_NAME like concat('%', #{transferdeptName}, '%')</if>
+            <if test="deptCode != null  and deptCode != ''"> and DEPT_CODE = #{deptCode}</if>
+            <if test="deptName != null  and deptName != ''"> and DEPT_NAME like concat('%', #{deptName}, '%')</if>
+            <if test="doctorGroupCode != null  and doctorGroupCode != ''"> and DOCTOR_GROUP_CODE = #{doctorGroupCode}</if>
+            <if test="doctorGroupName != null  and doctorGroupName != ''"> and DOCTOR_GROUP_NAME like concat('%', #{doctorGroupName}, '%')</if>
+            <if test="doctorCode != null  and doctorCode != ''"> and DOCTOR_CODE = #{doctorCode}</if>
+            <if test="doctorName != null  and doctorName != ''"> and DOCTOR_NAME like concat('%', #{doctorName}, '%')</if>
+            <if test="respNursCode != null  and respNursCode != ''"> and RESP_NURS_CODE = #{respNursCode}</if>
+            <if test="respNursName != null  and respNursName != ''"> and RESP_NURS_NAME like concat('%', #{respNursName}, '%')</if>
+            <if test="hospitalTime != null  and hospitalTime != ''"> and HOSPITAL_TIME = #{hospitalTime}</if>
+            <if test="leaveHospitalType != null  and leaveHospitalType != ''"> and LEAVE_HOSPITAL_TYPE = #{leaveHospitalType}</if>
+            <if test="isUploadDate != null "> and IS_UPLOAD_DATE = #{isUploadDate}</if>
+            <if test="admissionDiseaseId != null  and admissionDiseaseId != ''"> and ADMISSION_DISEASE_ID = #{admissionDiseaseId}</if>
+            <if test="admissionDiseaseName != null  and admissionDiseaseName != ''"> and ADMISSION_DISEASE_NAME like concat('%', #{admissionDiseaseName}, '%')</if>
+            <if test="admissionDate != null "> and ADMISSION_DATE = #{admissionDate}</if>
+            <if test="dischargeDiseaseId != null  and dischargeDiseaseId != ''"> and DISCHARGE_DISEASE_ID = #{dischargeDiseaseId}</if>
+            <if test="dischargeDiseaseName != null  and dischargeDiseaseName != ''"> and DISCHARGE_DISEASE_NAME like concat('%', #{dischargeDiseaseName}, '%')</if>
+            <if test="dischargeReason != null  and dischargeReason != ''"> and DISCHARGE_REASON = #{dischargeReason}</if>
+            <if test="dischargeDate != null "> and DISCHARGE_DATE = #{dischargeDate}</if>
+            <if test="TSBLBS != null  and TSBLBS != ''"> and TSBLBS = #{TSBLBS}</if>
+            <if test="diagnosePosition1 != null  and diagnosePosition1 != ''"> and DIAGNOSE_POSITION1 = #{diagnosePosition1}</if>
+            <if test="diagnosePosition2 != null  and diagnosePosition2 != ''"> and DIAGNOSE_POSITION2 = #{diagnosePosition2}</if>
+            <if test="isPathologicalExamination != null  and isPathologicalExamination != ''"> and IS_PATHOLOGICAL_EXAMINATION = #{isPathologicalExamination}</if>
+            <if test="pathologyCode != null  and pathologyCode != ''"> and PATHOLOGY_CODE = #{pathologyCode}</if>
+            <if test="isHospitalInfected != null  and isHospitalInfected != ''"> and IS_HOSPITAL_INFECTED = #{isHospitalInfected}</if>
+            <if test="hospitalInfectedCode != null  and hospitalInfectedCode != ''"> and HOSPITAL_INFECTED_CODE = #{hospitalInfectedCode}</if>
+            <if test="diseaseType != null  and diseaseType != ''"> and DISEASE_TYPE = #{diseaseType}</if>
+            <if test="specialDiseaseCode != null  and specialDiseaseCode != ''"> and SPECIAL_DISEASE_CODE = #{specialDiseaseCode}</if>
+            <if test="dischargeOutcome != null  and dischargeOutcome != ''"> and DISCHARGE_OUTCOME = #{dischargeOutcome}</if>
+            <if test="claimTypeId != null  and claimTypeId != ''"> and CLAIM_TYPE_ID = #{claimTypeId}</if>
+            <if test="claimTypeName != null  and claimTypeName != ''"> and CLAIM_TYPE_NAME like concat('%', #{claimTypeName}, '%')</if>
+            <if test="unusualFlag != null  and unusualFlag != ''"> and UNUSUAL_FLAG = #{unusualFlag}</if>
+            <if test="inPatientTransferFlag != null  and inPatientTransferFlag != ''"> and IN_PATIENT_TRANSFER_FLAG = #{inPatientTransferFlag}</if>
+            <if test="hospitalFeeId != null  and hospitalFeeId != ''"> and HOSPITAL_FEE_ID = #{hospitalFeeId}</if>
+            <if test="hospitalFeeName != null  and hospitalFeeName != ''"> and HOSPITAL_FEE_NAME like concat('%', #{hospitalFeeName}, '%')</if>
+            <if test="hospitalOutName != null  and hospitalOutName != ''"> and HOSPITAL_OUT_NAME like concat('%', #{hospitalOutName}, '%')</if>
+            <if test="areaId != null  and areaId != ''"> and AREA_ID = #{areaId}</if>
+            <if test="areaName != null  and areaName != ''"> and AREA_NAME like concat('%', #{areaName}, '%')</if>
+            <if test="fundTypeId != null  and fundTypeId != ''"> and FUND_TYPE_ID = #{fundTypeId}</if>
+            <if test="fundTypeName != null  and fundTypeName != ''"> and FUND_TYPE_NAME like concat('%', #{fundTypeName}, '%')</if>
+            <if test="benefitTypeId != null  and benefitTypeId != ''"> and BENEFIT_TYPE_ID = #{benefitTypeId}</if>
+            <if test="benefitTypeName != null  and benefitTypeName != ''"> and BENEFIT_TYPE_NAME like concat('%', #{benefitTypeName}, '%')</if>
+            <if test="benefitGroupId != null  and benefitGroupId != ''"> and BENEFIT_GROUP_ID = #{benefitGroupId}</if>
+            <if test="benefitGroupName != null  and benefitGroupName != ''"> and BENEFIT_GROUP_NAME like concat('%', #{benefitGroupName}, '%')</if>
+            <if test="billDate != null "> and BILL_DATE = #{billDate}</if>
+            <if test="setlBegndAte != null "> and SETL_BEGND_ATE = #{setlBegndAte}</if>
+            <if test="setlEndDate != null "> and SETL_END_DATE = #{setlEndDate}</if>
+            <if test="billNo != null  and billNo != ''"> and BILL_NO = #{billNo}</if>
+            <if test="billCode != null  and billCode != ''"> and BILL_CODE = #{billCode}</if>
+            <if test="bmiCode != null  and bmiCode != ''"> and BMI_CODE = #{bmiCode}</if>
+            <if test="bmiName != null  and bmiName != ''"> and BMI_NAME like concat('%', #{bmiName}, '%')</if>
+            <if test="totalAmount != null "> and TOTAL_AMOUNT = #{totalAmount}</if>
+            <if test="TCZF != null "> and TCZF = #{TCZF}</if>
+            <if test="tradeNo != null  and tradeNo != ''"> and TRADE_NO = #{tradeNo}</if>
+            <if test="specifiedDiseases != null  and specifiedDiseases != ''"> and SPECIFIED_DISEASES = #{specifiedDiseases}</if>
+            <if test="wipedMoney != null "> and WIPED_MONEY = #{wipedMoney}</if>
+            <if test="cashPay != null "> and CASH_PAY = #{cashPay}</if>
+            <if test="iptMedType != null  and iptMedType != ''"> and IPT_MED_TYPE = #{iptMedType}</if>
+            <if test="trtType != null  and trtType != ''"> and TRT_TYPE = #{trtType}</if>
+            <if test="diagCodeCnt != null "> and DIAG_CODE_CNT = #{diagCodeCnt}</if>
+            <if test="oprnOprtCodeCnt != null "> and OPRN_OPRT_CODE_CNT = #{oprnOprtCodeCnt}</if>
+            <if test="LONGTERM != null  and LONGTERM != ''"> and LONGTERM = #{LONGTERM}</if>
+            <if test="stasType != null  and stasType != ''"> and STAS_TYPE = #{stasType}</if>
+            <if test="hsorgOpterCode != null  and hsorgOpterCode != ''"> and HSORG_OPTER_CODE = #{hsorgOpterCode}</if>
+            <if test="hsorgOpterName != null  and hsorgOpterName != ''"> and HSORG_OPTER_NAME like concat('%', #{hsorgOpterName}, '%')</if>
+            <if test="hsorgName != null  and hsorgName != ''"> and HSORG_NAME like concat('%', #{hsorgName}, '%')</if>
+            <if test="hsorgCode != null  and hsorgCode != ''"> and HSORG_CODE = #{hsorgCode}</if>
+            <if test="chkCont != null  and chkCont != ''"> and CHK_CONT = #{chkCont}</if>
+            <if test="createStaff != null  and createStaff != ''"> and CREATE_STAFF = #{createStaff}</if>
+            <if test="createDate != null "> and CREATE_DATE = #{createDate}</if>
+            <if test="isUpload != null  and isUpload != ''"> and IS_UPLOAD = #{isUpload}</if>
+            <if test="isValid != null  and isValid != ''"> and IS_VALID = #{isValid}</if>
+            <if test="OPERATOR != null  and OPERATOR != ''"> and OPERATOR = #{OPERATOR}</if>
+            <if test="operatingDate != null "> and OPERATING_DATE = #{operatingDate}</if>
+            <if test="yyId != null  and yyId != ''"> and YY_ID = #{yyId}</if>
+            <if test="updateDate != null "> and UPDATE_DATE = #{updateDate}</if>
+            <if test="updateStaff != null  and updateStaff != ''"> and UPDATE_STAFF = #{updateStaff}</if>
+            <if test="dumpDate != null "> and DUMP_DATE = #{dumpDate}</if>
+            <if test="dumpStaff != null  and dumpStaff != ''"> and DUMP_STAFF = #{dumpStaff}</if>
+        </where>
+    </select>
+    
+    <select id="selectMedicalHomePageHisByMedicalHomePageHisId" parameterType="Long" resultMap="MedicalHomePageHisResult">
+        <include refid="selectMedicalHomePageHisVo"/>
+        where MEDICAL_HOME_PAGE_HIS_ID = #{medicalHomePageHisId}
+    </select>
+        
+    <insert id="insertMedicalHomePageHis" parameterType="MedicalHomePageHis" useGeneratedKeys="true" keyProperty="medicalHomePageHisId">
+        insert into medical_home_page_his
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="medicalHomePageId != null">MEDICAL_HOME_PAGE_ID,</if>
+            <if test="statusCd != null">STATUS_CD,</if>
+            <if test="admissionNo != null">ADMISSION_NO,</if>
+            <if test="medicalRecordId != null">MEDICAL_RECORD_ID,</if>
+            <if test="hospitalizedNo != null">HOSPITALIZED_NO,</if>
+            <if test="hospitalId != null">HOSPITAL_ID,</if>
+            <if test="hospitalName != null">HOSPITAL_NAME,</if>
+            <if test="hospitalLevel != null">HOSPITAL_LEVEL,</if>
+            <if test="isDischarge != null">IS_DISCHARGE,</if>
+            <if test="patientId != null">PATIENT_ID,</if>
+            <if test="patientIdno != null">PATIENT_IDNO,</if>
+            <if test="patientName != null">PATIENT_NAME,</if>
+            <if test="patientGender != null">PATIENT_GENDER,</if>
+            <if test="patientBirthday != null">PATIENT_BIRTHDAY,</if>
+            <if test="patienIdentity != null">PATIEN_IDENTITY,</if>
+            <if test="bloodTypeS != null">BLOOD_TYPE_S,</if>
+            <if test="bloodTypeE != null">BLOOD_TYPE_E,</if>
+            <if test="HEIGHT != null">HEIGHT,</if>
+            <if test="WEIGHT != null">WEIGHT,</if>
+            <if test="MARRIAGE != null">MARRIAGE,</if>
+            <if test="newbornDate != null">NEWBORN_DATE,</if>
+            <if test="newbornWeight != null">NEWBORN_WEIGHT,</if>
+            <if test="newbornCurrentWeight != null">NEWBORN_CURRENT_WEIGHT,</if>
+            <if test="isDrugAllergy != null">IS_DRUG_ALLERGY,</if>
+            <if test="allergyDrugCode != null">ALLERGY_DRUG_CODE,</if>
+            <if test="allergyDrugName != null">ALLERGY_DRUG_NAME,</if>
+            <if test="patientPregnant != null">PATIENT_PREGNANT,</if>
+            <if test="patientLactating != null">PATIENT_LACTATING,</if>
+            <if test="firstDate != null">FIRST_DATE,</if>
+            <if test="opspDiagCatyCode != null">OPSP_DIAG_CATY_CODE,</if>
+            <if test="opspDiagCatyName != null">OPSP_DIAG_CATY_NAME,</if>
+            <if test="opspMdtrtTime != null">OPSP_MDTRT_TIME,</if>
+            <if test="inBedNo != null">IN_BED_NO,</if>
+            <if test="outBedNo != null">OUT_BED_NO,</if>
+            <if test="imdeptCode != null">IMDEPT_CODE,</if>
+            <if test="imdeptName != null">IMDEPT_NAME,</if>
+            <if test="transferdeptCode != null">TRANSFERDEPT_CODE,</if>
+            <if test="transferdeptName != null">TRANSFERDEPT_NAME,</if>
+            <if test="deptCode != null">DEPT_CODE,</if>
+            <if test="deptName != null">DEPT_NAME,</if>
+            <if test="doctorGroupCode != null">DOCTOR_GROUP_CODE,</if>
+            <if test="doctorGroupName != null">DOCTOR_GROUP_NAME,</if>
+            <if test="doctorCode != null">DOCTOR_CODE,</if>
+            <if test="doctorName != null">DOCTOR_NAME,</if>
+            <if test="respNursCode != null">RESP_NURS_CODE,</if>
+            <if test="respNursName != null">RESP_NURS_NAME,</if>
+            <if test="hospitalTime != null">HOSPITAL_TIME,</if>
+            <if test="leaveHospitalType != null">LEAVE_HOSPITAL_TYPE,</if>
+            <if test="isUploadDate != null">IS_UPLOAD_DATE,</if>
+            <if test="admissionDiseaseId != null">ADMISSION_DISEASE_ID,</if>
+            <if test="admissionDiseaseName != null">ADMISSION_DISEASE_NAME,</if>
+            <if test="admissionDate != null">ADMISSION_DATE,</if>
+            <if test="dischargeDiseaseId != null">DISCHARGE_DISEASE_ID,</if>
+            <if test="dischargeDiseaseName != null">DISCHARGE_DISEASE_NAME,</if>
+            <if test="dischargeReason != null">DISCHARGE_REASON,</if>
+            <if test="dischargeDate != null">DISCHARGE_DATE,</if>
+            <if test="TSBLBS != null">TSBLBS,</if>
+            <if test="diagnosePosition1 != null">DIAGNOSE_POSITION1,</if>
+            <if test="diagnosePosition2 != null">DIAGNOSE_POSITION2,</if>
+            <if test="isPathologicalExamination != null">IS_PATHOLOGICAL_EXAMINATION,</if>
+            <if test="pathologyCode != null">PATHOLOGY_CODE,</if>
+            <if test="isHospitalInfected != null">IS_HOSPITAL_INFECTED,</if>
+            <if test="hospitalInfectedCode != null">HOSPITAL_INFECTED_CODE,</if>
+            <if test="diseaseType != null">DISEASE_TYPE,</if>
+            <if test="specialDiseaseCode != null">SPECIAL_DISEASE_CODE,</if>
+            <if test="dischargeOutcome != null">DISCHARGE_OUTCOME,</if>
+            <if test="claimTypeId != null">CLAIM_TYPE_ID,</if>
+            <if test="claimTypeName != null">CLAIM_TYPE_NAME,</if>
+            <if test="unusualFlag != null">UNUSUAL_FLAG,</if>
+            <if test="inPatientTransferFlag != null">IN_PATIENT_TRANSFER_FLAG,</if>
+            <if test="hospitalFeeId != null">HOSPITAL_FEE_ID,</if>
+            <if test="hospitalFeeName != null">HOSPITAL_FEE_NAME,</if>
+            <if test="hospitalOutName != null">HOSPITAL_OUT_NAME,</if>
+            <if test="areaId != null">AREA_ID,</if>
+            <if test="areaName != null">AREA_NAME,</if>
+            <if test="fundTypeId != null">FUND_TYPE_ID,</if>
+            <if test="fundTypeName != null">FUND_TYPE_NAME,</if>
+            <if test="benefitTypeId != null">BENEFIT_TYPE_ID,</if>
+            <if test="benefitTypeName != null">BENEFIT_TYPE_NAME,</if>
+            <if test="benefitGroupId != null">BENEFIT_GROUP_ID,</if>
+            <if test="benefitGroupName != null">BENEFIT_GROUP_NAME,</if>
+            <if test="billDate != null">BILL_DATE,</if>
+            <if test="setlBegndAte != null">SETL_BEGND_ATE,</if>
+            <if test="setlEndDate != null">SETL_END_DATE,</if>
+            <if test="billNo != null">BILL_NO,</if>
+            <if test="billCode != null">BILL_CODE,</if>
+            <if test="bmiCode != null">BMI_CODE,</if>
+            <if test="bmiName != null">BMI_NAME,</if>
+            <if test="totalAmount != null">TOTAL_AMOUNT,</if>
+            <if test="TCZF != null">TCZF,</if>
+            <if test="tradeNo != null">TRADE_NO,</if>
+            <if test="specifiedDiseases != null">SPECIFIED_DISEASES,</if>
+            <if test="wipedMoney != null">WIPED_MONEY,</if>
+            <if test="cashPay != null">CASH_PAY,</if>
+            <if test="iptMedType != null">IPT_MED_TYPE,</if>
+            <if test="trtType != null">TRT_TYPE,</if>
+            <if test="diagCodeCnt != null">DIAG_CODE_CNT,</if>
+            <if test="oprnOprtCodeCnt != null">OPRN_OPRT_CODE_CNT,</if>
+            <if test="LONGTERM != null">LONGTERM,</if>
+            <if test="stasType != null">STAS_TYPE,</if>
+            <if test="hsorgOpterCode != null">HSORG_OPTER_CODE,</if>
+            <if test="hsorgOpterName != null">HSORG_OPTER_NAME,</if>
+            <if test="hsorgName != null">HSORG_NAME,</if>
+            <if test="hsorgCode != null">HSORG_CODE,</if>
+            <if test="chkCont != null">CHK_CONT,</if>
+            <if test="createStaff != null">CREATE_STAFF,</if>
+            <if test="createDate != null">CREATE_DATE,</if>
+            <if test="isUpload != null">IS_UPLOAD,</if>
+            <if test="isValid != null">IS_VALID,</if>
+            <if test="OPERATOR != null">OPERATOR,</if>
+            <if test="operatingDate != null">OPERATING_DATE,</if>
+            <if test="yyId != null">YY_ID,</if>
+            <if test="updateDate != null">UPDATE_DATE,</if>
+            <if test="updateStaff != null">UPDATE_STAFF,</if>
+            <if test="dumpDate != null">DUMP_DATE,</if>
+            <if test="dumpStaff != null">DUMP_STAFF,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="medicalHomePageId != null">#{medicalHomePageId},</if>
+            <if test="statusCd != null">#{statusCd},</if>
+            <if test="admissionNo != null">#{admissionNo},</if>
+            <if test="medicalRecordId != null">#{medicalRecordId},</if>
+            <if test="hospitalizedNo != null">#{hospitalizedNo},</if>
+            <if test="hospitalId != null">#{hospitalId},</if>
+            <if test="hospitalName != null">#{hospitalName},</if>
+            <if test="hospitalLevel != null">#{hospitalLevel},</if>
+            <if test="isDischarge != null">#{isDischarge},</if>
+            <if test="patientId != null">#{patientId},</if>
+            <if test="patientIdno != null">#{patientIdno},</if>
+            <if test="patientName != null">#{patientName},</if>
+            <if test="patientGender != null">#{patientGender},</if>
+            <if test="patientBirthday != null">#{patientBirthday},</if>
+            <if test="patienIdentity != null">#{patienIdentity},</if>
+            <if test="bloodTypeS != null">#{bloodTypeS},</if>
+            <if test="bloodTypeE != null">#{bloodTypeE},</if>
+            <if test="HEIGHT != null">#{HEIGHT},</if>
+            <if test="WEIGHT != null">#{WEIGHT},</if>
+            <if test="MARRIAGE != null">#{MARRIAGE},</if>
+            <if test="newbornDate != null">#{newbornDate},</if>
+            <if test="newbornWeight != null">#{newbornWeight},</if>
+            <if test="newbornCurrentWeight != null">#{newbornCurrentWeight},</if>
+            <if test="isDrugAllergy != null">#{isDrugAllergy},</if>
+            <if test="allergyDrugCode != null">#{allergyDrugCode},</if>
+            <if test="allergyDrugName != null">#{allergyDrugName},</if>
+            <if test="patientPregnant != null">#{patientPregnant},</if>
+            <if test="patientLactating != null">#{patientLactating},</if>
+            <if test="firstDate != null">#{firstDate},</if>
+            <if test="opspDiagCatyCode != null">#{opspDiagCatyCode},</if>
+            <if test="opspDiagCatyName != null">#{opspDiagCatyName},</if>
+            <if test="opspMdtrtTime != null">#{opspMdtrtTime},</if>
+            <if test="inBedNo != null">#{inBedNo},</if>
+            <if test="outBedNo != null">#{outBedNo},</if>
+            <if test="imdeptCode != null">#{imdeptCode},</if>
+            <if test="imdeptName != null">#{imdeptName},</if>
+            <if test="transferdeptCode != null">#{transferdeptCode},</if>
+            <if test="transferdeptName != null">#{transferdeptName},</if>
+            <if test="deptCode != null">#{deptCode},</if>
+            <if test="deptName != null">#{deptName},</if>
+            <if test="doctorGroupCode != null">#{doctorGroupCode},</if>
+            <if test="doctorGroupName != null">#{doctorGroupName},</if>
+            <if test="doctorCode != null">#{doctorCode},</if>
+            <if test="doctorName != null">#{doctorName},</if>
+            <if test="respNursCode != null">#{respNursCode},</if>
+            <if test="respNursName != null">#{respNursName},</if>
+            <if test="hospitalTime != null">#{hospitalTime},</if>
+            <if test="leaveHospitalType != null">#{leaveHospitalType},</if>
+            <if test="isUploadDate != null">#{isUploadDate},</if>
+            <if test="admissionDiseaseId != null">#{admissionDiseaseId},</if>
+            <if test="admissionDiseaseName != null">#{admissionDiseaseName},</if>
+            <if test="admissionDate != null">#{admissionDate},</if>
+            <if test="dischargeDiseaseId != null">#{dischargeDiseaseId},</if>
+            <if test="dischargeDiseaseName != null">#{dischargeDiseaseName},</if>
+            <if test="dischargeReason != null">#{dischargeReason},</if>
+            <if test="dischargeDate != null">#{dischargeDate},</if>
+            <if test="TSBLBS != null">#{TSBLBS},</if>
+            <if test="diagnosePosition1 != null">#{diagnosePosition1},</if>
+            <if test="diagnosePosition2 != null">#{diagnosePosition2},</if>
+            <if test="isPathologicalExamination != null">#{isPathologicalExamination},</if>
+            <if test="pathologyCode != null">#{pathologyCode},</if>
+            <if test="isHospitalInfected != null">#{isHospitalInfected},</if>
+            <if test="hospitalInfectedCode != null">#{hospitalInfectedCode},</if>
+            <if test="diseaseType != null">#{diseaseType},</if>
+            <if test="specialDiseaseCode != null">#{specialDiseaseCode},</if>
+            <if test="dischargeOutcome != null">#{dischargeOutcome},</if>
+            <if test="claimTypeId != null">#{claimTypeId},</if>
+            <if test="claimTypeName != null">#{claimTypeName},</if>
+            <if test="unusualFlag != null">#{unusualFlag},</if>
+            <if test="inPatientTransferFlag != null">#{inPatientTransferFlag},</if>
+            <if test="hospitalFeeId != null">#{hospitalFeeId},</if>
+            <if test="hospitalFeeName != null">#{hospitalFeeName},</if>
+            <if test="hospitalOutName != null">#{hospitalOutName},</if>
+            <if test="areaId != null">#{areaId},</if>
+            <if test="areaName != null">#{areaName},</if>
+            <if test="fundTypeId != null">#{fundTypeId},</if>
+            <if test="fundTypeName != null">#{fundTypeName},</if>
+            <if test="benefitTypeId != null">#{benefitTypeId},</if>
+            <if test="benefitTypeName != null">#{benefitTypeName},</if>
+            <if test="benefitGroupId != null">#{benefitGroupId},</if>
+            <if test="benefitGroupName != null">#{benefitGroupName},</if>
+            <if test="billDate != null">#{billDate},</if>
+            <if test="setlBegndAte != null">#{setlBegndAte},</if>
+            <if test="setlEndDate != null">#{setlEndDate},</if>
+            <if test="billNo != null">#{billNo},</if>
+            <if test="billCode != null">#{billCode},</if>
+            <if test="bmiCode != null">#{bmiCode},</if>
+            <if test="bmiName != null">#{bmiName},</if>
+            <if test="totalAmount != null">#{totalAmount},</if>
+            <if test="TCZF != null">#{TCZF},</if>
+            <if test="tradeNo != null">#{tradeNo},</if>
+            <if test="specifiedDiseases != null">#{specifiedDiseases},</if>
+            <if test="wipedMoney != null">#{wipedMoney},</if>
+            <if test="cashPay != null">#{cashPay},</if>
+            <if test="iptMedType != null">#{iptMedType},</if>
+            <if test="trtType != null">#{trtType},</if>
+            <if test="diagCodeCnt != null">#{diagCodeCnt},</if>
+            <if test="oprnOprtCodeCnt != null">#{oprnOprtCodeCnt},</if>
+            <if test="LONGTERM != null">#{LONGTERM},</if>
+            <if test="stasType != null">#{stasType},</if>
+            <if test="hsorgOpterCode != null">#{hsorgOpterCode},</if>
+            <if test="hsorgOpterName != null">#{hsorgOpterName},</if>
+            <if test="hsorgName != null">#{hsorgName},</if>
+            <if test="hsorgCode != null">#{hsorgCode},</if>
+            <if test="chkCont != null">#{chkCont},</if>
+            <if test="createStaff != null">#{createStaff},</if>
+            <if test="createDate != null">#{createDate},</if>
+            <if test="isUpload != null">#{isUpload},</if>
+            <if test="isValid != null">#{isValid},</if>
+            <if test="OPERATOR != null">#{OPERATOR},</if>
+            <if test="operatingDate != null">#{operatingDate},</if>
+            <if test="yyId != null">#{yyId},</if>
+            <if test="updateDate != null">#{updateDate},</if>
+            <if test="updateStaff != null">#{updateStaff},</if>
+            <if test="dumpDate != null">#{dumpDate},</if>
+            <if test="dumpStaff != null">#{dumpStaff},</if>
+         </trim>
+    </insert>
+
+    <update id="updateMedicalHomePageHis" parameterType="MedicalHomePageHis">
+        update medical_home_page_his
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="medicalHomePageId != null">MEDICAL_HOME_PAGE_ID = #{medicalHomePageId},</if>
+            <if test="statusCd != null">STATUS_CD = #{statusCd},</if>
+            <if test="admissionNo != null">ADMISSION_NO = #{admissionNo},</if>
+            <if test="medicalRecordId != null">MEDICAL_RECORD_ID = #{medicalRecordId},</if>
+            <if test="hospitalizedNo != null">HOSPITALIZED_NO = #{hospitalizedNo},</if>
+            <if test="hospitalId != null">HOSPITAL_ID = #{hospitalId},</if>
+            <if test="hospitalName != null">HOSPITAL_NAME = #{hospitalName},</if>
+            <if test="hospitalLevel != null">HOSPITAL_LEVEL = #{hospitalLevel},</if>
+            <if test="isDischarge != null">IS_DISCHARGE = #{isDischarge},</if>
+            <if test="patientId != null">PATIENT_ID = #{patientId},</if>
+            <if test="patientIdno != null">PATIENT_IDNO = #{patientIdno},</if>
+            <if test="patientName != null">PATIENT_NAME = #{patientName},</if>
+            <if test="patientGender != null">PATIENT_GENDER = #{patientGender},</if>
+            <if test="patientBirthday != null">PATIENT_BIRTHDAY = #{patientBirthday},</if>
+            <if test="patienIdentity != null">PATIEN_IDENTITY = #{patienIdentity},</if>
+            <if test="bloodTypeS != null">BLOOD_TYPE_S = #{bloodTypeS},</if>
+            <if test="bloodTypeE != null">BLOOD_TYPE_E = #{bloodTypeE},</if>
+            <if test="HEIGHT != null">HEIGHT = #{HEIGHT},</if>
+            <if test="WEIGHT != null">WEIGHT = #{WEIGHT},</if>
+            <if test="MARRIAGE != null">MARRIAGE = #{MARRIAGE},</if>
+            <if test="newbornDate != null">NEWBORN_DATE = #{newbornDate},</if>
+            <if test="newbornWeight != null">NEWBORN_WEIGHT = #{newbornWeight},</if>
+            <if test="newbornCurrentWeight != null">NEWBORN_CURRENT_WEIGHT = #{newbornCurrentWeight},</if>
+            <if test="isDrugAllergy != null">IS_DRUG_ALLERGY = #{isDrugAllergy},</if>
+            <if test="allergyDrugCode != null">ALLERGY_DRUG_CODE = #{allergyDrugCode},</if>
+            <if test="allergyDrugName != null">ALLERGY_DRUG_NAME = #{allergyDrugName},</if>
+            <if test="patientPregnant != null">PATIENT_PREGNANT = #{patientPregnant},</if>
+            <if test="patientLactating != null">PATIENT_LACTATING = #{patientLactating},</if>
+            <if test="firstDate != null">FIRST_DATE = #{firstDate},</if>
+            <if test="opspDiagCatyCode != null">OPSP_DIAG_CATY_CODE = #{opspDiagCatyCode},</if>
+            <if test="opspDiagCatyName != null">OPSP_DIAG_CATY_NAME = #{opspDiagCatyName},</if>
+            <if test="opspMdtrtTime != null">OPSP_MDTRT_TIME = #{opspMdtrtTime},</if>
+            <if test="inBedNo != null">IN_BED_NO = #{inBedNo},</if>
+            <if test="outBedNo != null">OUT_BED_NO = #{outBedNo},</if>
+            <if test="imdeptCode != null">IMDEPT_CODE = #{imdeptCode},</if>
+            <if test="imdeptName != null">IMDEPT_NAME = #{imdeptName},</if>
+            <if test="transferdeptCode != null">TRANSFERDEPT_CODE = #{transferdeptCode},</if>
+            <if test="transferdeptName != null">TRANSFERDEPT_NAME = #{transferdeptName},</if>
+            <if test="deptCode != null">DEPT_CODE = #{deptCode},</if>
+            <if test="deptName != null">DEPT_NAME = #{deptName},</if>
+            <if test="doctorGroupCode != null">DOCTOR_GROUP_CODE = #{doctorGroupCode},</if>
+            <if test="doctorGroupName != null">DOCTOR_GROUP_NAME = #{doctorGroupName},</if>
+            <if test="doctorCode != null">DOCTOR_CODE = #{doctorCode},</if>
+            <if test="doctorName != null">DOCTOR_NAME = #{doctorName},</if>
+            <if test="respNursCode != null">RESP_NURS_CODE = #{respNursCode},</if>
+            <if test="respNursName != null">RESP_NURS_NAME = #{respNursName},</if>
+            <if test="hospitalTime != null">HOSPITAL_TIME = #{hospitalTime},</if>
+            <if test="leaveHospitalType != null">LEAVE_HOSPITAL_TYPE = #{leaveHospitalType},</if>
+            <if test="isUploadDate != null">IS_UPLOAD_DATE = #{isUploadDate},</if>
+            <if test="admissionDiseaseId != null">ADMISSION_DISEASE_ID = #{admissionDiseaseId},</if>
+            <if test="admissionDiseaseName != null">ADMISSION_DISEASE_NAME = #{admissionDiseaseName},</if>
+            <if test="admissionDate != null">ADMISSION_DATE = #{admissionDate},</if>
+            <if test="dischargeDiseaseId != null">DISCHARGE_DISEASE_ID = #{dischargeDiseaseId},</if>
+            <if test="dischargeDiseaseName != null">DISCHARGE_DISEASE_NAME = #{dischargeDiseaseName},</if>
+            <if test="dischargeReason != null">DISCHARGE_REASON = #{dischargeReason},</if>
+            <if test="dischargeDate != null">DISCHARGE_DATE = #{dischargeDate},</if>
+            <if test="TSBLBS != null">TSBLBS = #{TSBLBS},</if>
+            <if test="diagnosePosition1 != null">DIAGNOSE_POSITION1 = #{diagnosePosition1},</if>
+            <if test="diagnosePosition2 != null">DIAGNOSE_POSITION2 = #{diagnosePosition2},</if>
+            <if test="isPathologicalExamination != null">IS_PATHOLOGICAL_EXAMINATION = #{isPathologicalExamination},</if>
+            <if test="pathologyCode != null">PATHOLOGY_CODE = #{pathologyCode},</if>
+            <if test="isHospitalInfected != null">IS_HOSPITAL_INFECTED = #{isHospitalInfected},</if>
+            <if test="hospitalInfectedCode != null">HOSPITAL_INFECTED_CODE = #{hospitalInfectedCode},</if>
+            <if test="diseaseType != null">DISEASE_TYPE = #{diseaseType},</if>
+            <if test="specialDiseaseCode != null">SPECIAL_DISEASE_CODE = #{specialDiseaseCode},</if>
+            <if test="dischargeOutcome != null">DISCHARGE_OUTCOME = #{dischargeOutcome},</if>
+            <if test="claimTypeId != null">CLAIM_TYPE_ID = #{claimTypeId},</if>
+            <if test="claimTypeName != null">CLAIM_TYPE_NAME = #{claimTypeName},</if>
+            <if test="unusualFlag != null">UNUSUAL_FLAG = #{unusualFlag},</if>
+            <if test="inPatientTransferFlag != null">IN_PATIENT_TRANSFER_FLAG = #{inPatientTransferFlag},</if>
+            <if test="hospitalFeeId != null">HOSPITAL_FEE_ID = #{hospitalFeeId},</if>
+            <if test="hospitalFeeName != null">HOSPITAL_FEE_NAME = #{hospitalFeeName},</if>
+            <if test="hospitalOutName != null">HOSPITAL_OUT_NAME = #{hospitalOutName},</if>
+            <if test="areaId != null">AREA_ID = #{areaId},</if>
+            <if test="areaName != null">AREA_NAME = #{areaName},</if>
+            <if test="fundTypeId != null">FUND_TYPE_ID = #{fundTypeId},</if>
+            <if test="fundTypeName != null">FUND_TYPE_NAME = #{fundTypeName},</if>
+            <if test="benefitTypeId != null">BENEFIT_TYPE_ID = #{benefitTypeId},</if>
+            <if test="benefitTypeName != null">BENEFIT_TYPE_NAME = #{benefitTypeName},</if>
+            <if test="benefitGroupId != null">BENEFIT_GROUP_ID = #{benefitGroupId},</if>
+            <if test="benefitGroupName != null">BENEFIT_GROUP_NAME = #{benefitGroupName},</if>
+            <if test="billDate != null">BILL_DATE = #{billDate},</if>
+            <if test="setlBegndAte != null">SETL_BEGND_ATE = #{setlBegndAte},</if>
+            <if test="setlEndDate != null">SETL_END_DATE = #{setlEndDate},</if>
+            <if test="billNo != null">BILL_NO = #{billNo},</if>
+            <if test="billCode != null">BILL_CODE = #{billCode},</if>
+            <if test="bmiCode != null">BMI_CODE = #{bmiCode},</if>
+            <if test="bmiName != null">BMI_NAME = #{bmiName},</if>
+            <if test="totalAmount != null">TOTAL_AMOUNT = #{totalAmount},</if>
+            <if test="TCZF != null">TCZF = #{TCZF},</if>
+            <if test="tradeNo != null">TRADE_NO = #{tradeNo},</if>
+            <if test="specifiedDiseases != null">SPECIFIED_DISEASES = #{specifiedDiseases},</if>
+            <if test="wipedMoney != null">WIPED_MONEY = #{wipedMoney},</if>
+            <if test="cashPay != null">CASH_PAY = #{cashPay},</if>
+            <if test="iptMedType != null">IPT_MED_TYPE = #{iptMedType},</if>
+            <if test="trtType != null">TRT_TYPE = #{trtType},</if>
+            <if test="diagCodeCnt != null">DIAG_CODE_CNT = #{diagCodeCnt},</if>
+            <if test="oprnOprtCodeCnt != null">OPRN_OPRT_CODE_CNT = #{oprnOprtCodeCnt},</if>
+            <if test="LONGTERM != null">LONGTERM = #{LONGTERM},</if>
+            <if test="stasType != null">STAS_TYPE = #{stasType},</if>
+            <if test="hsorgOpterCode != null">HSORG_OPTER_CODE = #{hsorgOpterCode},</if>
+            <if test="hsorgOpterName != null">HSORG_OPTER_NAME = #{hsorgOpterName},</if>
+            <if test="hsorgName != null">HSORG_NAME = #{hsorgName},</if>
+            <if test="hsorgCode != null">HSORG_CODE = #{hsorgCode},</if>
+            <if test="chkCont != null">CHK_CONT = #{chkCont},</if>
+            <if test="createStaff != null">CREATE_STAFF = #{createStaff},</if>
+            <if test="createDate != null">CREATE_DATE = #{createDate},</if>
+            <if test="isUpload != null">IS_UPLOAD = #{isUpload},</if>
+            <if test="isValid != null">IS_VALID = #{isValid},</if>
+            <if test="OPERATOR != null">OPERATOR = #{OPERATOR},</if>
+            <if test="operatingDate != null">OPERATING_DATE = #{operatingDate},</if>
+            <if test="yyId != null">YY_ID = #{yyId},</if>
+            <if test="updateDate != null">UPDATE_DATE = #{updateDate},</if>
+            <if test="updateStaff != null">UPDATE_STAFF = #{updateStaff},</if>
+            <if test="dumpDate != null">DUMP_DATE = #{dumpDate},</if>
+            <if test="dumpStaff != null">DUMP_STAFF = #{dumpStaff},</if>
+        </trim>
+        where MEDICAL_HOME_PAGE_HIS_ID = #{medicalHomePageHisId}
+    </update>
+
+    <delete id="deleteMedicalHomePageHisByMedicalHomePageHisId" parameterType="Long">
+        delete from medical_home_page_his where MEDICAL_HOME_PAGE_HIS_ID = #{medicalHomePageHisId}
+    </delete>
+
+    <delete id="deleteMedicalHomePageHisByMedicalHomePageHisIds" parameterType="String">
+        delete from medical_home_page_his where MEDICAL_HOME_PAGE_HIS_ID in 
+        <foreach item="medicalHomePageHisId" collection="array" open="(" separator="," close=")">
+            #{medicalHomePageHisId}
+        </foreach>
+    </delete>
+
+</mapper>

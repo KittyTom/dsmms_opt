@@ -1,0 +1,258 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.org.dsmms.busi.homepage.mapper.ListFeesDetailMapper">
+
+    <resultMap type="ListFeesDetail" id="ListFeesDetailResult">
+        <result property="listFeesDetailId" column="LIST_FEES_DETAIL_ID"/>
+        <result property="listFeesId" column="LIST_FEES_ID"/>
+        <result property="admissionNo" column="ADMISSION_NO"/>
+        <result property="patientId" column="PATIENT_ID"/>
+        <result property="listFeeDetailType" column="LIST_FEE_DETAIL_TYPE"/>
+        <result property="visitType" column="VISIT_TYPE"/>
+        <result property="outpatientNo" column="OUTPATIENT_NO"/>
+        <result property="medicalRecordNo" column="MEDICAL_RECORD_NO"/>
+        <result property="inpatientNo" column="INPATIENT_NO"/>
+        <result property="orderType" column="ORDER_TYPE"/>
+        <result property="orderSn" column="ORDER_SN"/>
+        <result property="receiptNo" column="RECEIPT_NO"/>
+        <result property="transactionTypeCode" column="TRANSACTION_TYPE_CODE"/>
+        <result property="transactionTypeName" column="TRANSACTION_TYPE_NAME"/>
+        <result property="itemTypeCode" column="ITEM_TYPE_CODE"/>
+        <result property="itemTypeName" column="ITEM_TYPE_NAME"/>
+        <result property="itemCode" column="ITEM_CODE"/>
+        <result property="itemName" column="ITEM_NAME"/>
+        <result property="doseUnit" column="DOSE_UNIT"/>
+        <result property="dosageForm" column="DOSAGE_FORM"/>
+        <result property="specifications" column="SPECIFICATIONS"/>
+        <result property="itemUnit" column="ITEM_UNIT"/>
+        <result property="itemUnitPrice" column="ITEM_UNIT_PRICE"/>
+        <result property="itemAmount" column="ITEM_AMOUNT"/>
+        <result property="itemTotalPrice" column="ITEM_TOTAL_PRICE"/>
+        <result property="extendData1" column="EXTEND_DATA1"/>
+        <result property="extendData2" column="EXTEND_DATA2"/>
+        <result property="itemDate" column="ITEM_DATE"/>
+        <result property="yyId" column="YY_ID"/>
+        <result property="statusCd" column="STATUS_CD"/>
+        <result property="createDate" column="CREATE_DATE"/>
+        <result property="updateDate" column="UPDATE_DATE"/>
+        <result property="createStaff" column="CREATE_STAFF"/>
+    </resultMap>
+
+    <sql id="selectListFeesDetailVo">
+        select LIST_FEES_DETAIL_ID,
+               LIST_FEES_ID,
+               ADMISSION_NO,
+               PATIENT_ID,
+               LIST_FEE_DETAIL_TYPE,
+               VISIT_TYPE,
+               OUTPATIENT_NO,
+               MEDICAL_RECORD_NO,
+               INPATIENT_NO,
+               ORDER_TYPE,
+               ORDER_SN,
+               RECEIPT_NO,
+               TRANSACTION_TYPE_CODE,
+               TRANSACTION_TYPE_NAME,
+               ITEM_TYPE_CODE,
+               ITEM_TYPE_NAME,
+               ITEM_CODE,
+               ITEM_NAME,
+               DOSE_UNIT,
+               DOSAGE_FORM,
+               SPECIFICATIONS,
+               ITEM_UNIT,
+               ITEM_UNIT_PRICE,
+               ITEM_AMOUNT,
+               ITEM_TOTAL_PRICE,
+               EXTEND_DATA1,
+               EXTEND_DATA2,
+               ITEM_DATE,
+               YY_ID,
+               STATUS_CD,
+               CREATE_DATE,
+               UPDATE_DATE,
+               CREATE_STAFF
+        from list_fees_detail
+    </sql>
+
+    <select id="selectListFeesDetailList" parameterType="ListFeesDetail" resultMap="ListFeesDetailResult">
+        <include refid="selectListFeesDetailVo"/>
+        <where>
+            <if test="listFeesId != null ">and LIST_FEES_ID = #{listFeesId}</if>
+            <if test="admissionNo != null  and admissionNo != ''">and ADMISSION_NO = #{admissionNo}</if>
+            <if test="patientId != null  and patientId != ''">and PATIENT_ID = #{patientId}</if>
+            <if test="listFeeDetailType != null ">and LIST_FEE_DETAIL_TYPE = #{listFeeDetailType}</if>
+            <if test="visitType != null  and visitType != ''">and VISIT_TYPE = #{visitType}</if>
+            <if test="outpatientNo != null  and outpatientNo != ''">and OUTPATIENT_NO = #{outpatientNo}</if>
+            <if test="medicalRecordNo != null  and medicalRecordNo != ''">and MEDICAL_RECORD_NO = #{medicalRecordNo}
+            </if>
+            <if test="inpatientNo != null  and inpatientNo != ''">and INPATIENT_NO = #{inpatientNo}</if>
+            <if test="orderType != null  and orderType != ''">and ORDER_TYPE = #{orderType}</if>
+            <if test="orderSn != null  and orderSn != ''">and ORDER_SN = #{orderSn}</if>
+            <if test="receiptNo != null  and receiptNo != ''">and RECEIPT_NO = #{receiptNo}</if>
+            <if test="transactionTypeCode != null  and transactionTypeCode != ''">and TRANSACTION_TYPE_CODE =
+                #{transactionTypeCode}
+            </if>
+            <if test="transactionTypeName != null  and transactionTypeName != ''">and TRANSACTION_TYPE_NAME like
+                concat('%', #{transactionTypeName}, '%')
+            </if>
+            <if test="itemTypeCode != null  and itemTypeCode != ''">and ITEM_TYPE_CODE = #{itemTypeCode}</if>
+            <if test="itemTypeName != null  and itemTypeName != ''">and ITEM_TYPE_NAME like concat('%', #{itemTypeName},
+                '%')
+            </if>
+            <if test="itemCode != null  and itemCode != ''">and ITEM_CODE = #{itemCode}</if>
+            <if test="itemName != null  and itemName != ''">and ITEM_NAME like concat('%', #{itemName}, '%')</if>
+            <if test="doseUnit != null  and doseUnit != ''">and DOSE_UNIT = #{doseUnit}</if>
+            <if test="dosageForm != null  and dosageForm != ''">and DOSAGE_FORM = #{dosageForm}</if>
+            <if test="specifications != null  and specifications != ''">and SPECIFICATIONS = #{specifications}</if>
+            <if test="itemUnit != null  and itemUnit != ''">and ITEM_UNIT = #{itemUnit}</if>
+            <if test="itemUnitPrice != null ">and ITEM_UNIT_PRICE = #{itemUnitPrice}</if>
+            <if test="itemAmount != null ">and ITEM_AMOUNT = #{itemAmount}</if>
+            <if test="itemTotalPrice != null ">and ITEM_TOTAL_PRICE = #{itemTotalPrice}</if>
+            <if test="extendData1 != null  and extendData1 != ''">and EXTEND_DATA1 = #{extendData1}</if>
+            <if test="extendData2 != null  and extendData2 != ''">and EXTEND_DATA2 = #{extendData2}</if>
+            <if test="itemDate != null ">and ITEM_DATE = #{itemDate}</if>
+            <if test="yyId != null  and yyId != ''">and YY_ID = #{yyId}</if>
+            <if test="statusCd != null  and statusCd != ''">and STATUS_CD = #{statusCd}</if>
+            <if test="createDate != null ">and CREATE_DATE = #{createDate}</if>
+            <if test="updateDate != null ">and UPDATE_DATE = #{updateDate}</if>
+            <if test="createStaff != null  and createStaff != ''">and CREATE_STAFF = #{createStaff}</if>
+        </where>
+    </select>
+
+    <select id="selectListFeesDetailByListFeesDetailId" parameterType="Long" resultMap="ListFeesDetailResult">
+        <include refid="selectListFeesDetailVo"/>
+        where LIST_FEES_DETAIL_ID = #{listFeesDetailId}
+    </select>
+    <select id="selectListFeesDetailByAdmission"
+            resultMap="ListFeesDetailResult">
+        <include refid="selectListFeesDetailVo"/>
+        where ADMISSION_NO = #{admissionNo}
+    </select>
+
+    <insert id="insertListFeesDetail" parameterType="ListFeesDetail" useGeneratedKeys="true"
+            keyProperty="listFeesDetailId">
+        insert into list_fees_detail
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="listFeesId != null">LIST_FEES_ID,</if>
+            <if test="admissionNo != null">ADMISSION_NO,</if>
+            <if test="patientId != null">PATIENT_ID,</if>
+            <if test="listFeeDetailType != null">LIST_FEE_DETAIL_TYPE,</if>
+            <if test="visitType != null">VISIT_TYPE,</if>
+            <if test="outpatientNo != null">OUTPATIENT_NO,</if>
+            <if test="medicalRecordNo != null">MEDICAL_RECORD_NO,</if>
+            <if test="inpatientNo != null">INPATIENT_NO,</if>
+            <if test="orderType != null">ORDER_TYPE,</if>
+            <if test="orderSn != null">ORDER_SN,</if>
+            <if test="receiptNo != null">RECEIPT_NO,</if>
+            <if test="transactionTypeCode != null">TRANSACTION_TYPE_CODE,</if>
+            <if test="transactionTypeName != null">TRANSACTION_TYPE_NAME,</if>
+            <if test="itemTypeCode != null">ITEM_TYPE_CODE,</if>
+            <if test="itemTypeName != null">ITEM_TYPE_NAME,</if>
+            <if test="itemCode != null">ITEM_CODE,</if>
+            <if test="itemName != null">ITEM_NAME,</if>
+            <if test="doseUnit != null">DOSE_UNIT,</if>
+            <if test="dosageForm != null">DOSAGE_FORM,</if>
+            <if test="specifications != null">SPECIFICATIONS,</if>
+            <if test="itemUnit != null">ITEM_UNIT,</if>
+            <if test="itemUnitPrice != null">ITEM_UNIT_PRICE,</if>
+            <if test="itemAmount != null">ITEM_AMOUNT,</if>
+            <if test="itemTotalPrice != null">ITEM_TOTAL_PRICE,</if>
+            <if test="extendData1 != null">EXTEND_DATA1,</if>
+            <if test="extendData2 != null">EXTEND_DATA2,</if>
+            <if test="itemDate != null">ITEM_DATE,</if>
+            <if test="yyId != null">YY_ID,</if>
+            <if test="statusCd != null">STATUS_CD,</if>
+            <if test="createDate != null">CREATE_DATE,</if>
+            <if test="updateDate != null">UPDATE_DATE,</if>
+            <if test="createStaff != null">CREATE_STAFF,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="listFeesId != null">#{listFeesId},</if>
+            <if test="admissionNo != null">#{admissionNo},</if>
+            <if test="patientId != null">#{patientId},</if>
+            <if test="listFeeDetailType != null">#{listFeeDetailType},</if>
+            <if test="visitType != null">#{visitType},</if>
+            <if test="outpatientNo != null">#{outpatientNo},</if>
+            <if test="medicalRecordNo != null">#{medicalRecordNo},</if>
+            <if test="inpatientNo != null">#{inpatientNo},</if>
+            <if test="orderType != null">#{orderType},</if>
+            <if test="orderSn != null">#{orderSn},</if>
+            <if test="receiptNo != null">#{receiptNo},</if>
+            <if test="transactionTypeCode != null">#{transactionTypeCode},</if>
+            <if test="transactionTypeName != null">#{transactionTypeName},</if>
+            <if test="itemTypeCode != null">#{itemTypeCode},</if>
+            <if test="itemTypeName != null">#{itemTypeName},</if>
+            <if test="itemCode != null">#{itemCode},</if>
+            <if test="itemName != null">#{itemName},</if>
+            <if test="doseUnit != null">#{doseUnit},</if>
+            <if test="dosageForm != null">#{dosageForm},</if>
+            <if test="specifications != null">#{specifications},</if>
+            <if test="itemUnit != null">#{itemUnit},</if>
+            <if test="itemUnitPrice != null">#{itemUnitPrice},</if>
+            <if test="itemAmount != null">#{itemAmount},</if>
+            <if test="itemTotalPrice != null">#{itemTotalPrice},</if>
+            <if test="extendData1 != null">#{extendData1},</if>
+            <if test="extendData2 != null">#{extendData2},</if>
+            <if test="itemDate != null">#{itemDate},</if>
+            <if test="yyId != null">#{yyId},</if>
+            <if test="statusCd != null">#{statusCd},</if>
+            <if test="createDate != null">#{createDate},</if>
+            <if test="updateDate != null">#{updateDate},</if>
+            <if test="createStaff != null">#{createStaff},</if>
+        </trim>
+    </insert>
+
+    <update id="updateListFeesDetail" parameterType="ListFeesDetail">
+        update list_fees_detail
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="listFeesId != null">LIST_FEES_ID = #{listFeesId},</if>
+            <if test="admissionNo != null">ADMISSION_NO = #{admissionNo},</if>
+            <if test="patientId != null">PATIENT_ID = #{patientId},</if>
+            <if test="listFeeDetailType != null">LIST_FEE_DETAIL_TYPE = #{listFeeDetailType},</if>
+            <if test="visitType != null">VISIT_TYPE = #{visitType},</if>
+            <if test="outpatientNo != null">OUTPATIENT_NO = #{outpatientNo},</if>
+            <if test="medicalRecordNo != null">MEDICAL_RECORD_NO = #{medicalRecordNo},</if>
+            <if test="inpatientNo != null">INPATIENT_NO = #{inpatientNo},</if>
+            <if test="orderType != null">ORDER_TYPE = #{orderType},</if>
+            <if test="orderSn != null">ORDER_SN = #{orderSn},</if>
+            <if test="receiptNo != null">RECEIPT_NO = #{receiptNo},</if>
+            <if test="transactionTypeCode != null">TRANSACTION_TYPE_CODE = #{transactionTypeCode},</if>
+            <if test="transactionTypeName != null">TRANSACTION_TYPE_NAME = #{transactionTypeName},</if>
+            <if test="itemTypeCode != null">ITEM_TYPE_CODE = #{itemTypeCode},</if>
+            <if test="itemTypeName != null">ITEM_TYPE_NAME = #{itemTypeName},</if>
+            <if test="itemCode != null">ITEM_CODE = #{itemCode},</if>
+            <if test="itemName != null">ITEM_NAME = #{itemName},</if>
+            <if test="doseUnit != null">DOSE_UNIT = #{doseUnit},</if>
+            <if test="dosageForm != null">DOSAGE_FORM = #{dosageForm},</if>
+            <if test="specifications != null">SPECIFICATIONS = #{specifications},</if>
+            <if test="itemUnit != null">ITEM_UNIT = #{itemUnit},</if>
+            <if test="itemUnitPrice != null">ITEM_UNIT_PRICE = #{itemUnitPrice},</if>
+            <if test="itemAmount != null">ITEM_AMOUNT = #{itemAmount},</if>
+            <if test="itemTotalPrice != null">ITEM_TOTAL_PRICE = #{itemTotalPrice},</if>
+            <if test="extendData1 != null">EXTEND_DATA1 = #{extendData1},</if>
+            <if test="extendData2 != null">EXTEND_DATA2 = #{extendData2},</if>
+            <if test="itemDate != null">ITEM_DATE = #{itemDate},</if>
+            <if test="yyId != null">YY_ID = #{yyId},</if>
+            <if test="statusCd != null">STATUS_CD = #{statusCd},</if>
+            <if test="createDate != null">CREATE_DATE = #{createDate},</if>
+            <if test="updateDate != null">UPDATE_DATE = #{updateDate},</if>
+            <if test="createStaff != null">CREATE_STAFF = #{createStaff},</if>
+        </trim>
+        where LIST_FEES_DETAIL_ID = #{listFeesDetailId}
+    </update>
+
+    <delete id="deleteListFeesDetailByListFeesDetailId" parameterType="Long">
+        delete
+        from list_fees_detail
+        where LIST_FEES_DETAIL_ID = #{listFeesDetailId}
+    </delete>
+
+    <delete id="deleteListFeesDetailByListFeesDetailIds" parameterType="String">
+        delete from list_fees_detail where LIST_FEES_DETAIL_ID in
+        <foreach item="listFeesDetailId" collection="array" open="(" separator="," close=")">
+            #{listFeesDetailId}
+        </foreach>
+    </delete>
+
+</mapper>

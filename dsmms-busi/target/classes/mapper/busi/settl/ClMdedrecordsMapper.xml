@@ -1,0 +1,217 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.org.dsmms.busi.settl.mapper.ClMdedrecordsMapper">
+    
+    <resultMap type="ClMdedrecords" id="ClMdedrecordsResult">
+        <result property="clMdedrecordsId"  column="CL_MDEDRECORDS_ID" />
+        <result property="patientId"  column="PATIENT_ID" />
+        <result property="visitSn"  column="VISIT_SN" />
+        <result property="visitType"  column="VISIT_TYPE" />
+        <result property="visitCardNo"  column="VISIT_CARD_NO" />
+        <result property="outpatientNo"  column="OUTPATIENT_NO" />
+        <result property="visitTimes"  column="VISIT_TIMES" />
+        <result property="visitDatetime"  column="VISIT_DATETIME" />
+        <result property="recordSn"  column="RECORD_SN" />
+        <result property="recordDatetime"  column="RECORD_DATETIME" />
+        <result property="recordText"  column="RECORD_TEXT" />
+        <result property="treatmentInfo"  column="TREATMENT_INFO" />
+        <result property="operationInfo"  column="OPERATION_INFO" />
+        <result property="chiefComplaint"  column="CHIEF_COMPLAINT" />
+        <result property="currentMedhistory"  column="CURRENT_MEDHISTORY" />
+        <result property="pastMedhistory"  column="PAST_MEDHISTORY" />
+        <result property="personalMedhistory"  column="PERSONAL_MEDHISTORY" />
+        <result property="familyHistory"  column="FAMILY_HISTORY" />
+        <result property="marriageBirthHistory"  column="MARRIAGE_BIRTH_HISTORY" />
+        <result property="menstrualHistory"  column="MENSTRUAL_HISTORY" />
+        <result property="physicalExam"  column="PHYSICAL_EXAM" />
+        <result property="tcmDiseaseName"  column="TCM_DISEASE_NAME" />
+        <result property="tcmSyndromeName"  column="TCM_SYNDROME_NAME" />
+        <result property="diagnoseDatetime"  column="DIAGNOSE_DATETIME" />
+        <result property="extendData1"  column="EXTEND_DATA1" />
+        <result property="extendData2"  column="EXTEND_DATA2" />
+        <result property="statusCd"  column="STATUS_CD" />
+        <result property="standardVisitType"  column="STANDARD_VISIT_TYPE" />
+        <result property="jsonVisitType"  column="JSON_VISIT_TYPE" />
+        <result property="yyId"  column="YY_ID" />
+        <result property="updateTime"  column="UPDATE_TIME" />
+        <result property="createTime"  column="CREATE_TIME" />
+        <result property="createStaff"  column="CREATE_STAFF" />
+        <result property="updateStaff"  column="UPDATE_STAFF" />
+    </resultMap>
+
+    <sql id="selectClMdedrecordsVo">
+        select CL_MDEDRECORDS_ID, PATIENT_ID, VISIT_SN, VISIT_TYPE, VISIT_CARD_NO, OUTPATIENT_NO, VISIT_TIMES, VISIT_DATETIME, RECORD_SN, RECORD_DATETIME, RECORD_TEXT, TREATMENT_INFO, OPERATION_INFO, CHIEF_COMPLAINT, CURRENT_MEDHISTORY, PAST_MEDHISTORY, PERSONAL_MEDHISTORY, FAMILY_HISTORY, MARRIAGE_BIRTH_HISTORY, MENSTRUAL_HISTORY, PHYSICAL_EXAM, TCM_DISEASE_NAME, TCM_SYNDROME_NAME, DIAGNOSE_DATETIME, EXTEND_DATA1, EXTEND_DATA2, STATUS_CD, STANDARD_VISIT_TYPE, JSON_VISIT_TYPE, YY_ID, UPDATE_TIME, CREATE_TIME, CREATE_STAFF, UPDATE_STAFF from cl_mdedrecords
+    </sql>
+
+    <select id="selectClMdedrecordsList" parameterType="ClMdedrecords" resultMap="ClMdedrecordsResult">
+        <include refid="selectClMdedrecordsVo"/>
+        <where>  
+            <if test="patientId != null  and patientId != ''"> and PATIENT_ID = #{patientId}</if>
+            <if test="visitSn != null  and visitSn != ''"> and VISIT_SN = #{visitSn}</if>
+            <if test="visitType != null  and visitType != ''"> and VISIT_TYPE = #{visitType}</if>
+            <if test="visitCardNo != null  and visitCardNo != ''"> and VISIT_CARD_NO = #{visitCardNo}</if>
+            <if test="outpatientNo != null  and outpatientNo != ''"> and OUTPATIENT_NO = #{outpatientNo}</if>
+            <if test="visitTimes != null "> and VISIT_TIMES = #{visitTimes}</if>
+            <if test="visitDatetime != null "> and VISIT_DATETIME = #{visitDatetime}</if>
+            <if test="recordSn != null  and recordSn != ''"> and RECORD_SN = #{recordSn}</if>
+            <if test="recordDatetime != null "> and RECORD_DATETIME = #{recordDatetime}</if>
+            <if test="recordText != null  and recordText != ''"> and RECORD_TEXT = #{recordText}</if>
+            <if test="treatmentInfo != null  and treatmentInfo != ''"> and TREATMENT_INFO = #{treatmentInfo}</if>
+            <if test="operationInfo != null  and operationInfo != ''"> and OPERATION_INFO = #{operationInfo}</if>
+            <if test="chiefComplaint != null  and chiefComplaint != ''"> and CHIEF_COMPLAINT = #{chiefComplaint}</if>
+            <if test="currentMedhistory != null  and currentMedhistory != ''"> and CURRENT_MEDHISTORY = #{currentMedhistory}</if>
+            <if test="pastMedhistory != null  and pastMedhistory != ''"> and PAST_MEDHISTORY = #{pastMedhistory}</if>
+            <if test="personalMedhistory != null  and personalMedhistory != ''"> and PERSONAL_MEDHISTORY = #{personalMedhistory}</if>
+            <if test="familyHistory != null  and familyHistory != ''"> and FAMILY_HISTORY = #{familyHistory}</if>
+            <if test="marriageBirthHistory != null  and marriageBirthHistory != ''"> and MARRIAGE_BIRTH_HISTORY = #{marriageBirthHistory}</if>
+            <if test="menstrualHistory != null  and menstrualHistory != ''"> and MENSTRUAL_HISTORY = #{menstrualHistory}</if>
+            <if test="physicalExam != null  and physicalExam != ''"> and PHYSICAL_EXAM = #{physicalExam}</if>
+            <if test="tcmDiseaseName != null  and tcmDiseaseName != ''"> and TCM_DISEASE_NAME like concat('%', #{tcmDiseaseName}, '%')</if>
+            <if test="tcmSyndromeName != null  and tcmSyndromeName != ''"> and TCM_SYNDROME_NAME like concat('%', #{tcmSyndromeName}, '%')</if>
+            <if test="diagnoseDatetime != null "> and DIAGNOSE_DATETIME = #{diagnoseDatetime}</if>
+            <if test="extendData1 != null  and extendData1 != ''"> and EXTEND_DATA1 = #{extendData1}</if>
+            <if test="extendData2 != null  and extendData2 != ''"> and EXTEND_DATA2 = #{extendData2}</if>
+            <if test="statusCd != null "> and STATUS_CD = #{statusCd}</if>
+            <if test="standardVisitType != null  and standardVisitType != ''"> and STANDARD_VISIT_TYPE = #{standardVisitType}</if>
+            <if test="jsonVisitType != null  and jsonVisitType != ''"> and JSON_VISIT_TYPE = #{jsonVisitType}</if>
+            <if test="yyId != null  and yyId != ''"> and YY_ID = #{yyId}</if>
+            <if test="updateTime != null "> and UPDATE_TIME = #{updateTime}</if>
+            <if test="createTime != null "> and CREATE_TIME = #{createTime}</if>
+            <if test="createStaff != null "> and CREATE_STAFF = #{createStaff}</if>
+            <if test="updateStaff != null "> and UPDATE_STAFF = #{updateStaff}</if>
+        </where>
+    </select>
+    
+    <select id="selectClMdedrecordsByClMdedrecordsId" parameterType="Long" resultMap="ClMdedrecordsResult">
+        <include refid="selectClMdedrecordsVo"/>
+        where CL_MDEDRECORDS_ID = #{clMdedrecordsId}
+    </select>
+        
+    <insert id="insertClMdedrecords" parameterType="ClMdedrecords">
+        insert into cl_mdedrecords
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="clMdedrecordsId != null">CL_MDEDRECORDS_ID,</if>
+            <if test="patientId != null">PATIENT_ID,</if>
+            <if test="visitSn != null">VISIT_SN,</if>
+            <if test="visitType != null">VISIT_TYPE,</if>
+            <if test="visitCardNo != null">VISIT_CARD_NO,</if>
+            <if test="outpatientNo != null">OUTPATIENT_NO,</if>
+            <if test="visitTimes != null">VISIT_TIMES,</if>
+            <if test="visitDatetime != null">VISIT_DATETIME,</if>
+            <if test="recordSn != null">RECORD_SN,</if>
+            <if test="recordDatetime != null">RECORD_DATETIME,</if>
+            <if test="recordText != null">RECORD_TEXT,</if>
+            <if test="treatmentInfo != null">TREATMENT_INFO,</if>
+            <if test="operationInfo != null">OPERATION_INFO,</if>
+            <if test="chiefComplaint != null">CHIEF_COMPLAINT,</if>
+            <if test="currentMedhistory != null">CURRENT_MEDHISTORY,</if>
+            <if test="pastMedhistory != null">PAST_MEDHISTORY,</if>
+            <if test="personalMedhistory != null">PERSONAL_MEDHISTORY,</if>
+            <if test="familyHistory != null">FAMILY_HISTORY,</if>
+            <if test="marriageBirthHistory != null">MARRIAGE_BIRTH_HISTORY,</if>
+            <if test="menstrualHistory != null">MENSTRUAL_HISTORY,</if>
+            <if test="physicalExam != null">PHYSICAL_EXAM,</if>
+            <if test="tcmDiseaseName != null">TCM_DISEASE_NAME,</if>
+            <if test="tcmSyndromeName != null">TCM_SYNDROME_NAME,</if>
+            <if test="diagnoseDatetime != null">DIAGNOSE_DATETIME,</if>
+            <if test="extendData1 != null">EXTEND_DATA1,</if>
+            <if test="extendData2 != null">EXTEND_DATA2,</if>
+            <if test="statusCd != null">STATUS_CD,</if>
+            <if test="standardVisitType != null">STANDARD_VISIT_TYPE,</if>
+            <if test="jsonVisitType != null">JSON_VISIT_TYPE,</if>
+            <if test="yyId != null">YY_ID,</if>
+            <if test="updateTime != null">UPDATE_TIME,</if>
+            <if test="createTime != null">CREATE_TIME,</if>
+            <if test="createStaff != null">CREATE_STAFF,</if>
+            <if test="updateStaff != null">UPDATE_STAFF,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="clMdedrecordsId != null">#{clMdedrecordsId},</if>
+            <if test="patientId != null">#{patientId},</if>
+            <if test="visitSn != null">#{visitSn},</if>
+            <if test="visitType != null">#{visitType},</if>
+            <if test="visitCardNo != null">#{visitCardNo},</if>
+            <if test="outpatientNo != null">#{outpatientNo},</if>
+            <if test="visitTimes != null">#{visitTimes},</if>
+            <if test="visitDatetime != null">#{visitDatetime},</if>
+            <if test="recordSn != null">#{recordSn},</if>
+            <if test="recordDatetime != null">#{recordDatetime},</if>
+            <if test="recordText != null">#{recordText},</if>
+            <if test="treatmentInfo != null">#{treatmentInfo},</if>
+            <if test="operationInfo != null">#{operationInfo},</if>
+            <if test="chiefComplaint != null">#{chiefComplaint},</if>
+            <if test="currentMedhistory != null">#{currentMedhistory},</if>
+            <if test="pastMedhistory != null">#{pastMedhistory},</if>
+            <if test="personalMedhistory != null">#{personalMedhistory},</if>
+            <if test="familyHistory != null">#{familyHistory},</if>
+            <if test="marriageBirthHistory != null">#{marriageBirthHistory},</if>
+            <if test="menstrualHistory != null">#{menstrualHistory},</if>
+            <if test="physicalExam != null">#{physicalExam},</if>
+            <if test="tcmDiseaseName != null">#{tcmDiseaseName},</if>
+            <if test="tcmSyndromeName != null">#{tcmSyndromeName},</if>
+            <if test="diagnoseDatetime != null">#{diagnoseDatetime},</if>
+            <if test="extendData1 != null">#{extendData1},</if>
+            <if test="extendData2 != null">#{extendData2},</if>
+            <if test="statusCd != null">#{statusCd},</if>
+            <if test="standardVisitType != null">#{standardVisitType},</if>
+            <if test="jsonVisitType != null">#{jsonVisitType},</if>
+            <if test="yyId != null">#{yyId},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="createStaff != null">#{createStaff},</if>
+            <if test="updateStaff != null">#{updateStaff},</if>
+         </trim>
+    </insert>
+
+    <update id="updateClMdedrecords" parameterType="ClMdedrecords">
+        update cl_mdedrecords
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="patientId != null">PATIENT_ID = #{patientId},</if>
+            <if test="visitSn != null">VISIT_SN = #{visitSn},</if>
+            <if test="visitType != null">VISIT_TYPE = #{visitType},</if>
+            <if test="visitCardNo != null">VISIT_CARD_NO = #{visitCardNo},</if>
+            <if test="outpatientNo != null">OUTPATIENT_NO = #{outpatientNo},</if>
+            <if test="visitTimes != null">VISIT_TIMES = #{visitTimes},</if>
+            <if test="visitDatetime != null">VISIT_DATETIME = #{visitDatetime},</if>
+            <if test="recordSn != null">RECORD_SN = #{recordSn},</if>
+            <if test="recordDatetime != null">RECORD_DATETIME = #{recordDatetime},</if>
+            <if test="recordText != null">RECORD_TEXT = #{recordText},</if>
+            <if test="treatmentInfo != null">TREATMENT_INFO = #{treatmentInfo},</if>
+            <if test="operationInfo != null">OPERATION_INFO = #{operationInfo},</if>
+            <if test="chiefComplaint != null">CHIEF_COMPLAINT = #{chiefComplaint},</if>
+            <if test="currentMedhistory != null">CURRENT_MEDHISTORY = #{currentMedhistory},</if>
+            <if test="pastMedhistory != null">PAST_MEDHISTORY = #{pastMedhistory},</if>
+            <if test="personalMedhistory != null">PERSONAL_MEDHISTORY = #{personalMedhistory},</if>
+            <if test="familyHistory != null">FAMILY_HISTORY = #{familyHistory},</if>
+            <if test="marriageBirthHistory != null">MARRIAGE_BIRTH_HISTORY = #{marriageBirthHistory},</if>
+            <if test="menstrualHistory != null">MENSTRUAL_HISTORY = #{menstrualHistory},</if>
+            <if test="physicalExam != null">PHYSICAL_EXAM = #{physicalExam},</if>
+            <if test="tcmDiseaseName != null">TCM_DISEASE_NAME = #{tcmDiseaseName},</if>
+            <if test="tcmSyndromeName != null">TCM_SYNDROME_NAME = #{tcmSyndromeName},</if>
+            <if test="diagnoseDatetime != null">DIAGNOSE_DATETIME = #{diagnoseDatetime},</if>
+            <if test="extendData1 != null">EXTEND_DATA1 = #{extendData1},</if>
+            <if test="extendData2 != null">EXTEND_DATA2 = #{extendData2},</if>
+            <if test="statusCd != null">STATUS_CD = #{statusCd},</if>
+            <if test="standardVisitType != null">STANDARD_VISIT_TYPE = #{standardVisitType},</if>
+            <if test="jsonVisitType != null">JSON_VISIT_TYPE = #{jsonVisitType},</if>
+            <if test="yyId != null">YY_ID = #{yyId},</if>
+            <if test="updateTime != null">UPDATE_TIME = #{updateTime},</if>
+            <if test="createTime != null">CREATE_TIME = #{createTime},</if>
+            <if test="createStaff != null">CREATE_STAFF = #{createStaff},</if>
+            <if test="updateStaff != null">UPDATE_STAFF = #{updateStaff},</if>
+        </trim>
+        where CL_MDEDRECORDS_ID = #{clMdedrecordsId}
+    </update>
+
+    <delete id="deleteClMdedrecordsByClMdedrecordsId" parameterType="Long">
+        delete from cl_mdedrecords where CL_MDEDRECORDS_ID = #{clMdedrecordsId}
+    </delete>
+
+    <delete id="deleteClMdedrecordsByClMdedrecordsIds" parameterType="String">
+        delete from cl_mdedrecords where CL_MDEDRECORDS_ID in 
+        <foreach item="clMdedrecordsId" collection="array" open="(" separator="," close=")">
+            #{clMdedrecordsId}
+        </foreach>
+    </delete>
+
+</mapper>

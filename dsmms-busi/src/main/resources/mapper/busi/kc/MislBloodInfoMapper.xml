@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.org.dsmms.busi.kc.mapper.MislBloodInfoMapper">
+
+    <resultMap type="MislBloodInfo" id="MislBloodInfoResult">
+        <result property="mislBloodId" column="misl_blood_id"/>
+        <result property="mislId" column="misl_id"/>
+        <result property="breedCode" column="breed_code"/>
+        <result property="breedName" column="breed_name"/>
+        <result property="bloodTotal" column="blood_total"/>
+        <result property="unitCode" column="unit_code"/>
+        <result property="unitName" column="unit_name"/>
+        <result property="bloodNo" column="blood_no"/>
+        <result property="aae100" column="aae100"/>
+        <result property="statusCd" column="STATUS_CD"/>
+        <result property="createDate" column="CREATE_DATE"/>
+        <result property="statusDate" column="STATUS_DATE"/>
+        <result property="updateDate" column="UPDATE_DATE"/>
+        <result property="createStaff" column="CREATE_STAFF"/>
+        <result property="updateStaff" column="UPDATE_STAFF"/>
+        <result property="remark" column="REMARK"/>
+    </resultMap>
+
+    <sql id="selectMislBloodInfoVo">
+        select misl_blood_id,
+               misl_id,
+               breed_code,
+               breed_name,
+               blood_total,
+               unit_code,
+               unit_name,
+               blood_no,
+               aae100,
+               STATUS_CD,
+               CREATE_DATE,
+               STATUS_DATE,
+               UPDATE_DATE,
+               CREATE_STAFF,
+               UPDATE_STAFF,
+               REMARK
+        from misl_blood_info
+    </sql>
+
+    <select id="selectMislBloodInfoList" parameterType="MislBloodInfo" resultMap="MislBloodInfoResult">
+        <include refid="selectMislBloodInfoVo"/>
+        <where>
+            <if test="mislId != null ">and misl_id = #{mislId}</if>
+            <if test="breedCode != null  and breedCode != ''">and breed_code = #{breedCode}</if>
+            <if test="breedName != null  and breedName != ''">and breed_name like concat('%', #{breedName}, '%')</if>
+            <if test="bloodTotal != null  and bloodTotal != ''">and blood_total = #{bloodTotal}</if>
+            <if test="unitCode != null  and unitCode != ''">and unit_code = #{unitCode}</if>
+            <if test="unitName != null  and unitName != ''">and unit_name like concat('%', #{unitName}, '%')</if>
+            <if test="bloodNo != null ">and blood_no = #{bloodNo}</if>
+            <if test="aae100 != null ">and aae100 = #{aae100}</if>
+            <if test="statusCd != null  and statusCd != ''">and STATUS_CD = #{statusCd}</if>
+            <if test="createDate != null ">and CREATE_DATE = #{createDate}</if>
+            <if test="statusDate != null ">and STATUS_DATE = #{statusDate}</if>
+            <if test="updateDate != null ">and UPDATE_DATE = #{updateDate}</if>
+            <if test="createStaff != null ">and CREATE_STAFF = #{createStaff}</if>
+            <if test="updateStaff != null ">and UPDATE_STAFF = #{updateStaff}</if>
+            <if test="remark != null  and remark != ''">and REMARK = #{remark}</if>
+        </where>
+    </select>
+
+    <select id="selectMislBloodInfoByMislBloodId" parameterType="Long" resultMap="MislBloodInfoResult">
+        <include refid="selectMislBloodInfoVo"/>
+        where misl_blood_id = #{mislBloodId}
+    </select>
+
+    <insert id="insertMislBloodInfo" parameterType="MislBloodInfo">
+        insert into misl_blood_info
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="mislBloodId != null">misl_blood_id,</if>
+            <if test="mislId != null">misl_id,</if>
+            <if test="breedCode != null">breed_code,</if>
+            <if test="breedName != null">breed_name,</if>
+            <if test="bloodTotal != null">blood_total,</if>
+            <if test="unitCode != null">unit_code,</if>
+            <if test="unitName != null">unit_name,</if>
+            <if test="bloodNo != null">blood_no,</if>
+            <if test="aae100 != null">aae100,</if>
+            <if test="statusCd != null and statusCd != ''">STATUS_CD,</if>
+            <if test="createDate != null">CREATE_DATE,</if>
+            <if test="statusDate != null">STATUS_DATE,</if>
+            <if test="updateDate != null">UPDATE_DATE,</if>
+            <if test="createStaff != null">CREATE_STAFF,</if>
+            <if test="updateStaff != null">UPDATE_STAFF,</if>
+            <if test="remark != null">REMARK,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="mislBloodId != null">#{mislBloodId},</if>
+            <if test="mislId != null">#{mislId},</if>
+            <if test="breedCode != null">#{breedCode},</if>
+            <if test="breedName != null">#{breedName},</if>
+            <if test="bloodTotal != null">#{bloodTotal},</if>
+            <if test="unitCode != null">#{unitCode},</if>
+            <if test="unitName != null">#{unitName},</if>
+            <if test="bloodNo != null">#{bloodNo},</if>
+            <if test="aae100 != null">#{aae100},</if>
+            <if test="statusCd != null and statusCd != ''">#{statusCd},</if>
+            <if test="createDate != null">#{createDate},</if>
+            <if test="statusDate != null">#{statusDate},</if>
+            <if test="updateDate != null">#{updateDate},</if>
+            <if test="createStaff != null">#{createStaff},</if>
+            <if test="updateStaff != null">#{updateStaff},</if>
+            <if test="remark != null">#{REMARK},</if>
+        </trim>
+    </insert>
+
+    <update id="updateMislBloodInfo" parameterType="MislBloodInfo">
+        update misl_blood_info
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="mislId != null">misl_id = #{mislId},</if>
+            <if test="breedCode != null">breed_code = #{breedCode},</if>
+            <if test="breedName != null">breed_name = #{breedName},</if>
+            <if test="bloodTotal != null">blood_total = #{bloodTotal},</if>
+            <if test="unitCode != null">unit_code = #{unitCode},</if>
+            <if test="unitName != null">unit_name = #{unitName},</if>
+            <if test="bloodNo != null">blood_no = #{bloodNo},</if>
+            <if test="aae100 != null">aae100 = #{aae100},</if>
+            <if test="statusCd != null and statusCd != ''">STATUS_CD = #{statusCd},</if>
+            <if test="createDate != null">CREATE_DATE = #{createDate},</if>
+            <if test="statusDate != null">STATUS_DATE = #{statusDate},</if>
+            <if test="updateDate != null">UPDATE_DATE = #{updateDate},</if>
+            <if test="createStaff != null">CREATE_STAFF = #{createStaff},</if>
+            <if test="updateStaff != null">UPDATE_STAFF = #{updateStaff},</if>
+            <if test="remark != null">REMARK = #{REMARK},</if>
+        </trim>
+        where misl_blood_id = #{mislBloodId}
+    </update>
+
+    <delete id="deleteMislBloodInfoByMislBloodId" parameterType="Long">
+        delete
+        from misl_blood_info
+        where misl_blood_id = #{mislBloodId}
+    </delete>
+
+    <delete id="deleteMislBloodInfoByMislBloodIds" parameterType="String">
+        delete from misl_blood_info where misl_blood_id in
+        <foreach item="mislBloodId" collection="array" open="(" separator="," close=")">
+            #{mislBloodId}
+        </foreach>
+    </delete>
+
+</mapper>

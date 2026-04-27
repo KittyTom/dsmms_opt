@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.org.dsmms.busi.common.mapper.FundInsuranceRelMapper">
+
+    <resultMap type="FundInsuranceRel" id="FundInsuranceRelResult">
+        <result property="fundInsuranceRelId" column="FUND_INSURANCE_REL_ID"/>
+        <result property="funcTypeDictId" column="FUNC_TYPE_DICT_ID"/>
+        <result property="insuranceTypeDictId" column="INSURANCE_TYPE_DICT_ID"/>
+        <result property="statusCd" column="STATUS_CD"/>
+        <result property="createStaff" column="CREATE_STAFF"/>
+        <result property="createDate" column="CREATE_DATE"/>
+        <result property="updateDate" column="UPDATE_DATE"/>
+        <result property="updateStaff" column="UPDATE_STAFF"/>
+        <result property="remark" column="REMARK"/>
+    </resultMap>
+
+    <sql id="selectFundInsuranceRelVo">
+        select FUND_INSURANCE_REL_ID,
+               FUNC_TYPE_DICT_ID,
+               INSURANCE_TYPE_DICT_ID,
+               STATUS_CD,
+               CREATE_STAFF,
+               CREATE_DATE,
+               UPDATE_DATE,
+               UPDATE_STAFF,
+               REMARK
+        from fund_insurance_rel
+    </sql>
+
+    <select id="selectFundInsuranceRelList" parameterType="FundInsuranceRel" resultMap="FundInsuranceRelResult">
+        <include refid="selectFundInsuranceRelVo"/>
+        <where>
+            <if test="funcTypeDictId != null ">and FUNC_TYPE_DICT_ID = #{funcTypeDictId}</if>
+            <if test="insuranceTypeDictId != null ">and INSURANCE_TYPE_DICT_ID = #{insuranceTypeDictId}</if>
+            <if test="statusCd != null  and statusCd != ''">and STATUS_CD = #{statusCd}</if>
+            <if test="createStaff != null  and createStaff != ''">and CREATE_STAFF = #{createStaff}</if>
+            <if test="createDate != null ">and CREATE_DATE = #{createDate}</if>
+            <if test="updateDate != null ">and UPDATE_DATE = #{updateDate}</if>
+            <if test="updateStaff != null  and updateStaff != ''">and UPDATE_STAFF = #{updateStaff}</if>
+            <if test="remark != null  and remark != ''">and REMARK = #{remark}</if>
+        </where>
+    </select>
+
+    <select id="selectFundInsuranceRelByFundInsuranceRelId" parameterType="Long" resultMap="FundInsuranceRelResult">
+        <include refid="selectFundInsuranceRelVo"/>
+        where FUND_INSURANCE_REL_ID = #{fundInsuranceRelId}
+    </select>
+
+    <insert id="insertFundInsuranceRel" parameterType="FundInsuranceRel" useGeneratedKeys="true"
+            keyProperty="fundInsuranceRelId">
+        insert into fund_insurance_rel
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="funcTypeDictId != null">FUNC_TYPE_DICT_ID,</if>
+            <if test="insuranceTypeDictId != null">INSURANCE_TYPE_DICT_ID,</if>
+            <if test="statusCd != null">STATUS_CD,</if>
+            <if test="createStaff != null">CREATE_STAFF,</if>
+            <if test="createDate != null">CREATE_DATE,</if>
+            <if test="updateDate != null">UPDATE_DATE,</if>
+            <if test="updateStaff != null">UPDATE_STAFF,</if>
+            <if test="remark != null">REMARK,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="funcTypeDictId != null">#{funcTypeDictId},</if>
+            <if test="insuranceTypeDictId != null">#{insuranceTypeDictId},</if>
+            <if test="statusCd != null">#{statusCd},</if>
+            <if test="createStaff != null">#{createStaff},</if>
+            <if test="createDate != null">#{createDate},</if>
+            <if test="updateDate != null">#{updateDate},</if>
+            <if test="updateStaff != null">#{updateStaff},</if>
+            <if test="remark != null">#{REMARK},</if>
+        </trim>
+    </insert>
+    <insert id="insertFundInsuranceRels">
+        insert into fund_insurance_rel
+        (FUNC_TYPE_DICT_ID,
+        INSURANCE_TYPE_DICT_ID,
+        STATUS_CD,
+        CREATE_STAFF,
+        CREATE_DATE,
+        UPDATE_DATE,
+        UPDATE_STAFF,
+        REMARK
+        )
+        values
+        <foreach item="fundInsuranceRel" collection="list" separator=",">(
+            #{fundInsuranceRel.funcTypeDictId},
+            #{fundInsuranceRel.insuranceTypeDictId},
+            #{fundInsuranceRel.statusCd},
+            #{fundInsuranceRel.createStaff},
+            #{fundInsuranceRel.createDate},
+            #{fundInsuranceRel.updateDate},
+            #{fundInsuranceRel.updateStaff},
+            #{fundInsuranceRel.remark})
+        </foreach>
+    </insert>
+
+    <update id="updateFundInsuranceRel" parameterType="FundInsuranceRel">
+        update fund_insurance_rel
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="funcTypeDictId != null">FUNC_TYPE_DICT_ID = #{funcTypeDictId},</if>
+            <if test="insuranceTypeDictId != null">INSURANCE_TYPE_DICT_ID = #{insuranceTypeDictId},</if>
+            <if test="statusCd != null">STATUS_CD = #{statusCd},</if>
+            <if test="createStaff != null">CREATE_STAFF = #{createStaff},</if>
+            <if test="createDate != null">CREATE_DATE = #{createDate},</if>
+            <if test="updateDate != null">UPDATE_DATE = #{updateDate},</if>
+            <if test="updateStaff != null">UPDATE_STAFF = #{updateStaff},</if>
+            <if test="remark != null">REMARK = #{REMARK},</if>
+        </trim>
+        where FUND_INSURANCE_REL_ID = #{fundInsuranceRelId}
+    </update>
+
+    <delete id="deleteFundInsuranceRelByFundInsuranceRelId" parameterType="Long">
+        delete
+        from fund_insurance_rel
+        where FUND_INSURANCE_REL_ID = #{fundInsuranceRelId}
+    </delete>
+
+    <delete id="deleteFundInsuranceRelByFundInsuranceRelIds" parameterType="String">
+        delete from fund_insurance_rel where FUND_INSURANCE_REL_ID in
+        <foreach item="fundInsuranceRelId" collection="array" open="(" separator="," close=")">
+            #{fundInsuranceRelId}
+        </foreach>
+    </delete>
+    <delete id="deleteFundInsuranceRelByFuncTypeDIctId">
+        delete
+        from fund_insurance_rel
+        where FUNC_TYPE_DICT_ID = #{funcTypeDictId}
+    </delete>
+    <delete id="deleteFundInsuranceRelByFuncTypeDIctIds">
+        delete from fund_insurance_rel where FUNC_TYPE_DICT_ID in
+        <foreach item="funcTypeDictId" collection="array" open="(" separator="," close=")">
+            #{funcTypeDictId}
+        </foreach>
+    </delete>
+
+</mapper>

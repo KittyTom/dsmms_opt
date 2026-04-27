@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.org.dsmms.busi.common.mapper.DiagnosisDictMapper">
+
+    <resultMap type="DiagnosisDict" id="DiagnosisDictResult">
+        <result property="operationDictId" column="OPERATION_DICT_ID"/>
+        <result property="diagCode" column="DIAG_CODE"/>
+        <result property="diagName" column="DIAG_NAME"/>
+        <result property="dataVersionCode" column="DATA_VERSION_CODE"/>
+        <result property="dataVersionName" column="DATA_VERSION_NAME"/>
+        <result property="diagTypeCode" column="DIAG_TYPE_CODE"/>
+        <result property="diagTypeName" column="DIAG_TYPE_NAME"/>
+        <result property="yyId" column="YY_ID"/>
+        <result property="statusCd" column="STATUS_CD"/>
+        <result property="createStaff" column="CREATE_STAFF"/>
+        <result property="createDate" column="CREATE_DATE"/>
+        <result property="updateDate" column="UPDATE_DATE"/>
+        <result property="updateStaff" column="UPDATE_STAFF"/>
+        <result property="remark" column="REMARK"/>
+    </resultMap>
+
+    <sql id="selectDiagnosisDictVo">
+        select OPERATION_DICT_ID,
+               DIAG_CODE,
+               DIAG_NAME,
+               DATA_VERSION_CODE,
+               DATA_VERSION_NAME,
+               DIAG_TYPE_CODE,
+               DIAG_TYPE_NAME,
+               YY_ID,
+               STATUS_CD,
+               CREATE_STAFF,
+               CREATE_DATE,
+               UPDATE_DATE,
+               UPDATE_STAFF,
+               REMARK
+        from diagnosis_dict
+    </sql>
+
+    <select id="selectDiagnosisDictList" parameterType="DiagnosisDict" resultMap="DiagnosisDictResult">
+        <include refid="selectDiagnosisDictVo"/>
+        <where>
+            <if test="diagCode != null  and diagCode != ''">and DIAG_CODE = #{diagCode}</if>
+            <if test="diagName != null  and diagName != ''">and DIAG_NAME like concat('%', #{diagName}, '%')</if>
+            <if test="dataVersionCode != null  and dataVersionCode != ''">and DATA_VERSION_CODE = #{dataVersionCode}
+            </if>
+            <if test="dataVersionName != null  and dataVersionName != ''">and DATA_VERSION_NAME like concat('%',
+                #{dataVersionName}, '%')
+            </if>
+            <if test="diagTypeCode != null  and diagTypeCode != ''">and DIAG_TYPE_CODE = #{diagTypeCode}</if>
+            <if test="diagTypeName != null  and diagTypeName != ''">and DIAG_TYPE_NAME like concat('%', #{diagTypeName},
+                '%')
+            </if>
+            <if test="yyId != null  and yyId != ''">and YY_ID = #{yyId}</if>
+            <if test="statusCd != null  and statusCd != ''">and STATUS_CD = #{statusCd}</if>
+            <if test="createStaff != null  and createStaff != ''">and CREATE_STAFF = #{createStaff}</if>
+            <if test="createDate != null ">and CREATE_DATE = #{createDate}</if>
+            <if test="updateDate != null ">and UPDATE_DATE = #{updateDate}</if>
+            <if test="updateStaff != null ">and UPDATE_STAFF = #{updateStaff}</if>
+            <if test="remark != null  and remark != ''">and REMARK = #{remark}</if>
+        </where>
+    </select>
+
+    <select id="selectDiagnosisDictByOperationDictId" parameterType="Long" resultMap="DiagnosisDictResult">
+        <include refid="selectDiagnosisDictVo"/>
+        where OPERATION_DICT_ID = #{operationDictId}
+    </select>
+    <select id="selectByCodeAndName" resultMap="DiagnosisDictResult">
+        <include refid="selectDiagnosisDictVo"/>
+        <where>
+            <!--            <if test="diagCode != null  and diagCode != ''">and DIAG_CODE like concat('%', #{diagCode}, '%')</if>-->
+            <!--            <if test="diagName != null  and diagName != ''">and DIAG_NAME like concat('%', #{diagName}, '%')</if>-->
+            <if test="diagCode != null  and diagCode != ''">and DIAG_CODE =#{diagCode}</if>
+            <if test="diagName != null  and diagName != ''">and DIAG_NAME =#{diagName}</if>
+        </where>
+    </select>
+    <select id="selectByDiagCodeList" resultMap="DiagnosisDictResult">
+        <include refid="selectDiagnosisDictVo"/>
+        where DIAG_CODE in
+        <foreach collection="array" item="diagCode" separator="," open="(" close=")">
+            #{diagCode}
+        </foreach>
+    </select>
+
+    <insert id="insertDiagnosisDict" parameterType="DiagnosisDict" useGeneratedKeys="true"
+            keyProperty="operationDictId">
+        insert into diagnosis_dict
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="diagCode != null">DIAG_CODE,</if>
+            <if test="diagName != null">DIAG_NAME,</if>
+            <if test="dataVersionCode != null">DATA_VERSION_CODE,</if>
+            <if test="dataVersionName != null">DATA_VERSION_NAME,</if>
+            <if test="diagTypeCode != null">DIAG_TYPE_CODE,</if>
+            <if test="diagTypeName != null">DIAG_TYPE_NAME,</if>
+            <if test="yyId != null">YY_ID,</if>
+            <if test="statusCd != null">STATUS_CD,</if>
+            <if test="createStaff != null">CREATE_STAFF,</if>
+            <if test="createDate != null">CREATE_DATE,</if>
+            <if test="updateDate != null">UPDATE_DATE,</if>
+            <if test="updateStaff != null">UPDATE_STAFF,</if>
+            <if test="remark != null">REMARK,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="diagCode != null">#{diagCode},</if>
+            <if test="diagName != null">#{diagName},</if>
+            <if test="dataVersionCode != null">#{dataVersionCode},</if>
+            <if test="dataVersionName != null">#{dataVersionName},</if>
+            <if test="diagTypeCode != null">#{diagTypeCode},</if>
+            <if test="diagTypeName != null">#{diagTypeName},</if>
+            <if test="yyId != null">#{yyId},</if>
+            <if test="statusCd != null">#{statusCd},</if>
+            <if test="createStaff != null">#{createStaff},</if>
+            <if test="createDate != null">#{createDate},</if>
+            <if test="updateDate != null">#{updateDate},</if>
+            <if test="updateStaff != null">#{updateStaff},</if>
+            <if test="remark != null">#{REMARK},</if>
+        </trim>
+    </insert>
+
+    <update id="updateDiagnosisDict" parameterType="DiagnosisDict">
+        update diagnosis_dict
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="diagCode != null">DIAG_CODE = #{diagCode},</if>
+            <if test="diagName != null">DIAG_NAME = #{diagName},</if>
+            <if test="dataVersionCode != null">DATA_VERSION_CODE = #{dataVersionCode},</if>
+            <if test="dataVersionName != null">DATA_VERSION_NAME = #{dataVersionName},</if>
+            <if test="diagTypeCode != null">DIAG_TYPE_CODE = #{diagTypeCode},</if>
+            <if test="diagTypeName != null">DIAG_TYPE_NAME = #{diagTypeName},</if>
+            <if test="yyId != null">YY_ID = #{yyId},</if>
+            <if test="statusCd != null">STATUS_CD = #{statusCd},</if>
+            <if test="createStaff != null">CREATE_STAFF = #{createStaff},</if>
+            <if test="createDate != null">CREATE_DATE = #{createDate},</if>
+            <if test="updateDate != null">UPDATE_DATE = #{updateDate},</if>
+            <if test="updateStaff != null">UPDATE_STAFF = #{updateStaff},</if>
+            <if test="remark != null">REMARK = #{REMARK},</if>
+        </trim>
+        where OPERATION_DICT_ID = #{operationDictId}
+    </update>
+
+    <delete id="deleteDiagnosisDictByOperationDictId" parameterType="Long">
+        delete
+        from diagnosis_dict
+        where OPERATION_DICT_ID = #{operationDictId}
+    </delete>
+
+    <delete id="deleteDiagnosisDictByOperationDictIds" parameterType="String">
+        delete from diagnosis_dict where OPERATION_DICT_ID in
+        <foreach item="operationDictId" collection="array" open="(" separator="," close=")">
+            #{operationDictId}
+        </foreach>
+    </delete>
+
+</mapper>

@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.org.dsmms.busi.settl.mapper.DiseaseCourseMapper">
+    
+    <resultMap type="DiseaseCourse" id="DiseaseCourseResult">
+        <result property="diseaseCourseId"  column="DISEASE_COURSE_ID" />
+        <result property="patientId"  column="PATIENT_ID" />
+        <result property="visitSn"  column="VISIT_SN" />
+        <result property="medicalRecordNo"  column="MEDICAL_RECORD_NO" />
+        <result property="inpatientNo"  column="INPATIENT_NO" />
+        <result property="hospitalizationTimes"  column="HOSPITALIZATION_TIMES" />
+        <result property="recordSn"  column="RECORD_SN" />
+        <result property="recordDatetime"  column="RECORD_DATETIME" />
+        <result property="recordTitleCode"  column="RECORD_TITLE_CODE" />
+        <result property="recordTitle"  column="RECORD_TITLE" />
+        <result property="recordContent"  column="RECORD_CONTENT" />
+        <result property="extendData1"  column="EXTEND_DATA1" />
+        <result property="extendData2"  column="EXTEND_DATA2" />
+        <result property="statusCd"  column="STATUS_CD" />
+        <result property="standardRecordTitle"  column="STANDARD_RECORD_TITLE" />
+        <result property="jsonRecordTitle"  column="JSON_RECORD_TITLE" />
+        <result property="yyId"  column="YY_ID" />
+        <result property="updateTime"  column="UPDATE_TIME" />
+        <result property="createTime"  column="CREATE_TIME" />
+        <result property="createStaff"  column="CREATE_STAFF" />
+        <result property="updateStaff"  column="UPDATE_STAFF" />
+    </resultMap>
+
+    <sql id="selectDiseaseCourseVo">
+        select DISEASE_COURSE_ID, PATIENT_ID, VISIT_SN, MEDICAL_RECORD_NO, INPATIENT_NO, HOSPITALIZATION_TIMES, RECORD_SN, RECORD_DATETIME, RECORD_TITLE_CODE, RECORD_TITLE, RECORD_CONTENT, EXTEND_DATA1, EXTEND_DATA2, STATUS_CD, STANDARD_RECORD_TITLE, JSON_RECORD_TITLE, YY_ID, UPDATE_TIME, CREATE_TIME, CREATE_STAFF, UPDATE_STAFF from disease_course
+    </sql>
+
+    <select id="selectDiseaseCourseList" parameterType="DiseaseCourse" resultMap="DiseaseCourseResult">
+        <include refid="selectDiseaseCourseVo"/>
+        <where>  
+            <if test="patientId != null  and patientId != ''"> and PATIENT_ID = #{patientId}</if>
+            <if test="visitSn != null  and visitSn != ''"> and VISIT_SN = #{visitSn}</if>
+            <if test="medicalRecordNo != null  and medicalRecordNo != ''"> and MEDICAL_RECORD_NO = #{medicalRecordNo}</if>
+            <if test="inpatientNo != null  and inpatientNo != ''"> and INPATIENT_NO = #{inpatientNo}</if>
+            <if test="hospitalizationTimes != null  and hospitalizationTimes != ''"> and HOSPITALIZATION_TIMES = #{hospitalizationTimes}</if>
+            <if test="recordSn != null  and recordSn != ''"> and RECORD_SN = #{recordSn}</if>
+            <if test="recordDatetime != null "> and RECORD_DATETIME = #{recordDatetime}</if>
+            <if test="recordTitleCode != null  and recordTitleCode != ''"> and RECORD_TITLE_CODE = #{recordTitleCode}</if>
+            <if test="recordTitle != null  and recordTitle != ''"> and RECORD_TITLE = #{recordTitle}</if>
+            <if test="recordContent != null  and recordContent != ''"> and RECORD_CONTENT = #{recordContent}</if>
+            <if test="extendData1 != null  and extendData1 != ''"> and EXTEND_DATA1 = #{extendData1}</if>
+            <if test="extendData2 != null  and extendData2 != ''"> and EXTEND_DATA2 = #{extendData2}</if>
+            <if test="statusCd != null "> and STATUS_CD = #{statusCd}</if>
+            <if test="standardRecordTitle != null  and standardRecordTitle != ''"> and STANDARD_RECORD_TITLE = #{standardRecordTitle}</if>
+            <if test="jsonRecordTitle != null  and jsonRecordTitle != ''"> and JSON_RECORD_TITLE = #{jsonRecordTitle}</if>
+            <if test="yyId != null  and yyId != ''"> and YY_ID = #{yyId}</if>
+            <if test="updateTime != null "> and UPDATE_TIME = #{updateTime}</if>
+            <if test="createTime != null "> and CREATE_TIME = #{createTime}</if>
+            <if test="createStaff != null "> and CREATE_STAFF = #{createStaff}</if>
+            <if test="updateStaff != null "> and UPDATE_STAFF = #{updateStaff}</if>
+        </where>
+    </select>
+    
+    <select id="selectDiseaseCourseByDiseaseCourseId" parameterType="Long" resultMap="DiseaseCourseResult">
+        <include refid="selectDiseaseCourseVo"/>
+        where DISEASE_COURSE_ID = #{diseaseCourseId}
+    </select>
+        
+    <insert id="insertDiseaseCourse" parameterType="DiseaseCourse">
+        insert into disease_course
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="diseaseCourseId != null">DISEASE_COURSE_ID,</if>
+            <if test="patientId != null">PATIENT_ID,</if>
+            <if test="visitSn != null">VISIT_SN,</if>
+            <if test="medicalRecordNo != null">MEDICAL_RECORD_NO,</if>
+            <if test="inpatientNo != null">INPATIENT_NO,</if>
+            <if test="hospitalizationTimes != null">HOSPITALIZATION_TIMES,</if>
+            <if test="recordSn != null">RECORD_SN,</if>
+            <if test="recordDatetime != null">RECORD_DATETIME,</if>
+            <if test="recordTitleCode != null">RECORD_TITLE_CODE,</if>
+            <if test="recordTitle != null">RECORD_TITLE,</if>
+            <if test="recordContent != null">RECORD_CONTENT,</if>
+            <if test="extendData1 != null">EXTEND_DATA1,</if>
+            <if test="extendData2 != null">EXTEND_DATA2,</if>
+            <if test="statusCd != null">STATUS_CD,</if>
+            <if test="standardRecordTitle != null">STANDARD_RECORD_TITLE,</if>
+            <if test="jsonRecordTitle != null">JSON_RECORD_TITLE,</if>
+            <if test="yyId != null">YY_ID,</if>
+            <if test="updateTime != null">UPDATE_TIME,</if>
+            <if test="createTime != null">CREATE_TIME,</if>
+            <if test="createStaff != null">CREATE_STAFF,</if>
+            <if test="updateStaff != null">UPDATE_STAFF,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="diseaseCourseId != null">#{diseaseCourseId},</if>
+            <if test="patientId != null">#{patientId},</if>
+            <if test="visitSn != null">#{visitSn},</if>
+            <if test="medicalRecordNo != null">#{medicalRecordNo},</if>
+            <if test="inpatientNo != null">#{inpatientNo},</if>
+            <if test="hospitalizationTimes != null">#{hospitalizationTimes},</if>
+            <if test="recordSn != null">#{recordSn},</if>
+            <if test="recordDatetime != null">#{recordDatetime},</if>
+            <if test="recordTitleCode != null">#{recordTitleCode},</if>
+            <if test="recordTitle != null">#{recordTitle},</if>
+            <if test="recordContent != null">#{recordContent},</if>
+            <if test="extendData1 != null">#{extendData1},</if>
+            <if test="extendData2 != null">#{extendData2},</if>
+            <if test="statusCd != null">#{statusCd},</if>
+            <if test="standardRecordTitle != null">#{standardRecordTitle},</if>
+            <if test="jsonRecordTitle != null">#{jsonRecordTitle},</if>
+            <if test="yyId != null">#{yyId},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="createStaff != null">#{createStaff},</if>
+            <if test="updateStaff != null">#{updateStaff},</if>
+         </trim>
+    </insert>
+
+    <update id="updateDiseaseCourse" parameterType="DiseaseCourse">
+        update disease_course
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="patientId != null">PATIENT_ID = #{patientId},</if>
+            <if test="visitSn != null">VISIT_SN = #{visitSn},</if>
+            <if test="medicalRecordNo != null">MEDICAL_RECORD_NO = #{medicalRecordNo},</if>
+            <if test="inpatientNo != null">INPATIENT_NO = #{inpatientNo},</if>
+            <if test="hospitalizationTimes != null">HOSPITALIZATION_TIMES = #{hospitalizationTimes},</if>
+            <if test="recordSn != null">RECORD_SN = #{recordSn},</if>
+            <if test="recordDatetime != null">RECORD_DATETIME = #{recordDatetime},</if>
+            <if test="recordTitleCode != null">RECORD_TITLE_CODE = #{recordTitleCode},</if>
+            <if test="recordTitle != null">RECORD_TITLE = #{recordTitle},</if>
+            <if test="recordContent != null">RECORD_CONTENT = #{recordContent},</if>
+            <if test="extendData1 != null">EXTEND_DATA1 = #{extendData1},</if>
+            <if test="extendData2 != null">EXTEND_DATA2 = #{extendData2},</if>
+            <if test="statusCd != null">STATUS_CD = #{statusCd},</if>
+            <if test="standardRecordTitle != null">STANDARD_RECORD_TITLE = #{standardRecordTitle},</if>
+            <if test="jsonRecordTitle != null">JSON_RECORD_TITLE = #{jsonRecordTitle},</if>
+            <if test="yyId != null">YY_ID = #{yyId},</if>
+            <if test="updateTime != null">UPDATE_TIME = #{updateTime},</if>
+            <if test="createTime != null">CREATE_TIME = #{createTime},</if>
+            <if test="createStaff != null">CREATE_STAFF = #{createStaff},</if>
+            <if test="updateStaff != null">UPDATE_STAFF = #{updateStaff},</if>
+        </trim>
+        where DISEASE_COURSE_ID = #{diseaseCourseId}
+    </update>
+
+    <delete id="deleteDiseaseCourseByDiseaseCourseId" parameterType="Long">
+        delete from disease_course where DISEASE_COURSE_ID = #{diseaseCourseId}
+    </delete>
+
+    <delete id="deleteDiseaseCourseByDiseaseCourseIds" parameterType="String">
+        delete from disease_course where DISEASE_COURSE_ID in 
+        <foreach item="diseaseCourseId" collection="array" open="(" separator="," close=")">
+            #{diseaseCourseId}
+        </foreach>
+    </delete>
+
+</mapper>

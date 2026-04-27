@@ -1,0 +1,160 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.org.dsmms.busi.kc.mapper.N041DiagMapper">
+
+    <resultMap type="N041Diag" id="N041DiagResult">
+        <result property="n041DiagId" column="n041_diag_id"/>
+        <result property="aaz217" column="aaz217"/>
+        <result property="diagKind" column="diag_kind"/>
+        <result property="diagCode" column="diag_code"/>
+        <result property="diagName" column="diag_name"/>
+        <result property="rybq" column="rybq"/>
+        <result property="diagNo" column="diag_no"/>
+        <result property="nId" column="n_id"/>
+        <result property="id" column="id"/>
+        <result property="createBy" column="CREATE_BY"/>
+        <result property="createStaff" column="CREATE_STAFF"/>
+        <result property="createDate" column="CREATE_DATE"/>
+        <result property="isUpload" column="IS_UPLOAD"/>
+        <result property="isValid" column="IS_VALID"/>
+        <result property="operator" column="OPERATOR"/>
+        <result property="operatingDate" column="OPERATING_DATE"/>
+        <result property="yyId" column="YY_ID"/>
+        <result property="updateDate" column="UPDATE_DATE"/>
+        <result property="updateStaff" column="UPDATE_STAFF"/>
+    </resultMap>
+
+    <sql id="selectN041DiagVo">
+        select n041_diag_id,
+               aaz217,
+               diag_kind,
+               diag_code,
+               diag_name,
+               rybq,
+               diag_no,
+               n_id,
+               id,
+               CREATE_BY,
+               CREATE_STAFF,
+               CREATE_DATE,
+               IS_UPLOAD,
+               IS_VALID,
+               OPERATOR,
+               OPERATING_DATE,
+               YY_ID,
+               UPDATE_DATE,
+               UPDATE_STAFF
+        from n041_diag
+    </sql>
+
+    <select id="selectN041DiagList" parameterType="N041Diag" resultMap="N041DiagResult">
+        <include refid="selectN041DiagVo"/>
+        <where>
+            <if test="aaz217 != null  and aaz217 != ''">and aaz217 = #{aaz217}</if>
+            <if test="diagKind != null ">and diag_kind = #{diagKind}</if>
+            <if test="diagCode != null  and diagCode != ''">and diag_code = #{diagCode}</if>
+            <if test="diagName != null  and diagName != ''">and diag_name like concat('%', #{diagName}, '%')</if>
+            <if test="rybq != null ">and rybq = #{rybq}</if>
+            <if test="diagNo != null ">and diag_no = #{diagNo}</if>
+            <if test="nId != null ">and n_id = #{nId}</if>
+            <if test="createBy != null  and createBy != ''">and CREATE_BY = #{createBy}</if>
+            <if test="createStaff != null  and createStaff != ''">and CREATE_STAFF = #{createStaff}</if>
+            <if test="createDate != null ">and CREATE_DATE = #{createDate}</if>
+            <if test="isUpload != null  and isUpload != ''">and IS_UPLOAD = #{isUpload}</if>
+            <if test="isValid != null  and isValid != ''">and IS_VALID = #{isValid}</if>
+            <if test="operator != null  and operator != ''">and OPERATOR = #{operator}</if>
+            <if test="operatingDate != null ">and OPERATING_DATE = #{operatingDate}</if>
+            <if test="yyId != null  and yyId != ''">and YY_ID = #{yyId}</if>
+            <if test="updateDate != null ">and UPDATE_DATE = #{updateDate}</if>
+            <if test="updateStaff != null  and updateStaff != ''">and UPDATE_STAFF = #{updateStaff}</if>
+        </where>
+    </select>
+
+    <select id="selectN041DiagByN041DiagId" parameterType="Long" resultMap="N041DiagResult">
+        <include refid="selectN041DiagVo"/>
+        where n041_diag_id = #{n041DiagId}
+    </select>
+
+    <insert id="insertN041Diag" parameterType="N041Diag" useGeneratedKeys="true" keyProperty="n041DiagId">
+        insert into n041_diag
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="aaz217 != null">aaz217,</if>
+            <if test="diagKind != null">diag_kind,</if>
+            <if test="diagCode != null">diag_code,</if>
+            <if test="diagName != null">diag_name,</if>
+            <if test="rybq != null">rybq,</if>
+            <if test="diagNo != null">diag_no,</if>
+            <if test="nId != null">n_id,</if>
+            <if test="id != null">id,</if>
+            <if test="createBy != null">CREATE_BY,</if>
+            <if test="createStaff != null">CREATE_STAFF,</if>
+            <if test="createDate != null">CREATE_DATE,</if>
+            <if test="isUpload != null">IS_UPLOAD,</if>
+            <if test="isValid != null">IS_VALID,</if>
+            <if test="operator != null">OPERATOR,</if>
+            <if test="operatingDate != null">OPERATING_DATE,</if>
+            <if test="yyId != null">YY_ID,</if>
+            <if test="updateDate != null">UPDATE_DATE,</if>
+            <if test="updateStaff != null">UPDATE_STAFF,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="aaz217 != null">#{aaz217},</if>
+            <if test="diagKind != null">#{diagKind},</if>
+            <if test="diagCode != null">#{diagCode},</if>
+            <if test="diagName != null">#{diagName},</if>
+            <if test="rybq != null">#{rybq},</if>
+            <if test="diagNo != null">#{diagNo},</if>
+            <if test="nId != null">#{nId},</if>
+            <if test="id != null">#{id},</if>
+            <if test="createBy != null">#{createBy},</if>
+            <if test="createStaff != null">#{createStaff},</if>
+            <if test="createDate != null">#{createDate},</if>
+            <if test="isUpload != null">#{isUpload},</if>
+            <if test="isValid != null">#{isValid},</if>
+            <if test="operator != null">#{operator},</if>
+            <if test="operatingDate != null">#{operatingDate},</if>
+            <if test="yyId != null">#{yyId},</if>
+            <if test="updateDate != null">#{updateDate},</if>
+            <if test="updateStaff != null">#{updateStaff},</if>
+        </trim>
+    </insert>
+
+    <update id="updateN041Diag" parameterType="N041Diag">
+        update n041_diag
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="aaz217 != null">aaz217 = #{aaz217},</if>
+            <if test="diagKind != null">diag_kind = #{diagKind},</if>
+            <if test="diagCode != null">diag_code = #{diagCode},</if>
+            <if test="diagName != null">diag_name = #{diagName},</if>
+            <if test="rybq != null">rybq = #{rybq},</if>
+            <if test="diagNo != null">diag_no = #{diagNo},</if>
+            <if test="nId != null">n_id = #{nId},</if>
+            <if test="id != null">id = #{id},</if>
+            <if test="createBy != null">CREATE_BY = #{createBy},</if>
+            <if test="createStaff != null">CREATE_STAFF = #{createStaff},</if>
+            <if test="createDate != null">CREATE_DATE = #{createDate},</if>
+            <if test="isUpload != null">IS_UPLOAD = #{isUpload},</if>
+            <if test="isValid != null">IS_VALID = #{isValid},</if>
+            <if test="operator != null">OPERATOR = #{operator},</if>
+            <if test="operatingDate != null">OPERATING_DATE = #{operatingDate},</if>
+            <if test="yyId != null">YY_ID = #{yyId},</if>
+            <if test="updateDate != null">UPDATE_DATE = #{updateDate},</if>
+            <if test="updateStaff != null">UPDATE_STAFF = #{updateStaff},</if>
+        </trim>
+        where n041_diag_id = #{n041DiagId}
+    </update>
+
+    <delete id="deleteN041DiagByN041DiagId" parameterType="Long">
+        delete
+        from n041_diag
+        where n041_diag_id = #{n041DiagId}
+    </delete>
+
+    <delete id="deleteN041DiagByN041DiagIds" parameterType="String">
+        delete from n041_diag where n041_diag_id in
+        <foreach item="n041DiagId" collection="array" open="(" separator="," close=")">
+            #{n041DiagId}
+        </foreach>
+    </delete>
+
+</mapper>

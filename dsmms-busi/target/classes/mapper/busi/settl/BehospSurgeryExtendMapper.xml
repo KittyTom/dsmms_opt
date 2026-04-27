@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.org.dsmms.busi.settl.mapper.BehospSurgeryExtendMapper">
+    
+    <resultMap type="BehospSurgeryExtend" id="BehospSurgeryExtendResult">
+        <result property="behospSurgeryExtendId"  column="BEHOSP_SURGERY_EXTEND_ID" />
+        <result property="startDatetime"  column="START_DATETIME" />
+        <result property="finishDatetime"  column="FINISH_DATETIME" />
+        <result property="jsonSurgeryNameSsxz"  column="JSON_SURGERY_NAME_SSXZ" />
+        <result property="jsonSurgeryNameSsrl"  column="JSON_SURGERY_NAME_SSRL" />
+        <result property="jsonSurgeryNameSsbw"  column="JSON_SURGERY_NAME_SSBW" />
+        <result property="jsonSurgeryNameSsss"  column="JSON_SURGERY_NAME_SSSS" />
+        <result property="jsonSurgeryNameSsmc"  column="JSON_SURGERY_NAME_SSMC" />
+        <result property="jsonSurgeryNameSsfw"  column="JSON_SURGERY_NAME_SSFW" />
+        <result property="statusCd"  column="STATUS_CD" />
+        <result property="yyId"  column="YY_ID" />
+        <result property="updateTime"  column="UPDATE_TIME" />
+        <result property="createTime"  column="CREATE_TIME" />
+        <result property="patientId"  column="PATIENT_ID" />
+        <result property="visitSn"  column="VISIT_SN" />
+        <result property="fkYyId"  column="FK_YY_ID" />
+        <result property="createStaff"  column="CREATE_STAFF" />
+        <result property="updateStaff"  column="UPDATE_STAFF" />
+    </resultMap>
+
+    <sql id="selectBehospSurgeryExtendVo">
+        select BEHOSP_SURGERY_EXTEND_ID, START_DATETIME, FINISH_DATETIME, JSON_SURGERY_NAME_SSXZ, JSON_SURGERY_NAME_SSRL, JSON_SURGERY_NAME_SSBW, JSON_SURGERY_NAME_SSSS, JSON_SURGERY_NAME_SSMC, JSON_SURGERY_NAME_SSFW, STATUS_CD, YY_ID, UPDATE_TIME, CREATE_TIME, PATIENT_ID, VISIT_SN, FK_YY_ID, CREATE_STAFF, UPDATE_STAFF from behosp_surgery_extend
+    </sql>
+
+    <select id="selectBehospSurgeryExtendList" parameterType="BehospSurgeryExtend" resultMap="BehospSurgeryExtendResult">
+        <include refid="selectBehospSurgeryExtendVo"/>
+        <where>  
+            <if test="startDatetime != null "> and START_DATETIME = #{startDatetime}</if>
+            <if test="finishDatetime != null "> and FINISH_DATETIME = #{finishDatetime}</if>
+            <if test="jsonSurgeryNameSsxz != null  and jsonSurgeryNameSsxz != ''"> and JSON_SURGERY_NAME_SSXZ = #{jsonSurgeryNameSsxz}</if>
+            <if test="jsonSurgeryNameSsrl != null  and jsonSurgeryNameSsrl != ''"> and JSON_SURGERY_NAME_SSRL = #{jsonSurgeryNameSsrl}</if>
+            <if test="jsonSurgeryNameSsbw != null  and jsonSurgeryNameSsbw != ''"> and JSON_SURGERY_NAME_SSBW = #{jsonSurgeryNameSsbw}</if>
+            <if test="jsonSurgeryNameSsss != null  and jsonSurgeryNameSsss != ''"> and JSON_SURGERY_NAME_SSSS = #{jsonSurgeryNameSsss}</if>
+            <if test="jsonSurgeryNameSsmc != null  and jsonSurgeryNameSsmc != ''"> and JSON_SURGERY_NAME_SSMC = #{jsonSurgeryNameSsmc}</if>
+            <if test="jsonSurgeryNameSsfw != null  and jsonSurgeryNameSsfw != ''"> and JSON_SURGERY_NAME_SSFW = #{jsonSurgeryNameSsfw}</if>
+            <if test="statusCd != null  and statusCd != ''"> and STATUS_CD = #{statusCd}</if>
+            <if test="yyId != null  and yyId != ''"> and YY_ID = #{yyId}</if>
+            <if test="updateTime != null "> and UPDATE_TIME = #{updateTime}</if>
+            <if test="createTime != null "> and CREATE_TIME = #{createTime}</if>
+            <if test="patientId != null  and patientId != ''"> and PATIENT_ID = #{patientId}</if>
+            <if test="visitSn != null  and visitSn != ''"> and VISIT_SN = #{visitSn}</if>
+            <if test="fkYyId != null  and fkYyId != ''"> and FK_YY_ID = #{fkYyId}</if>
+            <if test="createStaff != null "> and CREATE_STAFF = #{createStaff}</if>
+            <if test="updateStaff != null "> and UPDATE_STAFF = #{updateStaff}</if>
+        </where>
+    </select>
+    
+    <select id="selectBehospSurgeryExtendByBehospSurgeryExtendId" parameterType="Long" resultMap="BehospSurgeryExtendResult">
+        <include refid="selectBehospSurgeryExtendVo"/>
+        where BEHOSP_SURGERY_EXTEND_ID = #{behospSurgeryExtendId}
+    </select>
+        
+    <insert id="insertBehospSurgeryExtend" parameterType="BehospSurgeryExtend">
+        insert into behosp_surgery_extend
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="behospSurgeryExtendId != null">BEHOSP_SURGERY_EXTEND_ID,</if>
+            <if test="startDatetime != null">START_DATETIME,</if>
+            <if test="finishDatetime != null">FINISH_DATETIME,</if>
+            <if test="jsonSurgeryNameSsxz != null">JSON_SURGERY_NAME_SSXZ,</if>
+            <if test="jsonSurgeryNameSsrl != null">JSON_SURGERY_NAME_SSRL,</if>
+            <if test="jsonSurgeryNameSsbw != null">JSON_SURGERY_NAME_SSBW,</if>
+            <if test="jsonSurgeryNameSsss != null">JSON_SURGERY_NAME_SSSS,</if>
+            <if test="jsonSurgeryNameSsmc != null">JSON_SURGERY_NAME_SSMC,</if>
+            <if test="jsonSurgeryNameSsfw != null">JSON_SURGERY_NAME_SSFW,</if>
+            <if test="statusCd != null">STATUS_CD,</if>
+            <if test="yyId != null">YY_ID,</if>
+            <if test="updateTime != null">UPDATE_TIME,</if>
+            <if test="createTime != null">CREATE_TIME,</if>
+            <if test="patientId != null">PATIENT_ID,</if>
+            <if test="visitSn != null">VISIT_SN,</if>
+            <if test="fkYyId != null">FK_YY_ID,</if>
+            <if test="createStaff != null">CREATE_STAFF,</if>
+            <if test="updateStaff != null">UPDATE_STAFF,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="behospSurgeryExtendId != null">#{behospSurgeryExtendId},</if>
+            <if test="startDatetime != null">#{startDatetime},</if>
+            <if test="finishDatetime != null">#{finishDatetime},</if>
+            <if test="jsonSurgeryNameSsxz != null">#{jsonSurgeryNameSsxz},</if>
+            <if test="jsonSurgeryNameSsrl != null">#{jsonSurgeryNameSsrl},</if>
+            <if test="jsonSurgeryNameSsbw != null">#{jsonSurgeryNameSsbw},</if>
+            <if test="jsonSurgeryNameSsss != null">#{jsonSurgeryNameSsss},</if>
+            <if test="jsonSurgeryNameSsmc != null">#{jsonSurgeryNameSsmc},</if>
+            <if test="jsonSurgeryNameSsfw != null">#{jsonSurgeryNameSsfw},</if>
+            <if test="statusCd != null">#{statusCd},</if>
+            <if test="yyId != null">#{yyId},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="patientId != null">#{patientId},</if>
+            <if test="visitSn != null">#{visitSn},</if>
+            <if test="fkYyId != null">#{fkYyId},</if>
+            <if test="createStaff != null">#{createStaff},</if>
+            <if test="updateStaff != null">#{updateStaff},</if>
+         </trim>
+    </insert>
+
+    <update id="updateBehospSurgeryExtend" parameterType="BehospSurgeryExtend">
+        update behosp_surgery_extend
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="startDatetime != null">START_DATETIME = #{startDatetime},</if>
+            <if test="finishDatetime != null">FINISH_DATETIME = #{finishDatetime},</if>
+            <if test="jsonSurgeryNameSsxz != null">JSON_SURGERY_NAME_SSXZ = #{jsonSurgeryNameSsxz},</if>
+            <if test="jsonSurgeryNameSsrl != null">JSON_SURGERY_NAME_SSRL = #{jsonSurgeryNameSsrl},</if>
+            <if test="jsonSurgeryNameSsbw != null">JSON_SURGERY_NAME_SSBW = #{jsonSurgeryNameSsbw},</if>
+            <if test="jsonSurgeryNameSsss != null">JSON_SURGERY_NAME_SSSS = #{jsonSurgeryNameSsss},</if>
+            <if test="jsonSurgeryNameSsmc != null">JSON_SURGERY_NAME_SSMC = #{jsonSurgeryNameSsmc},</if>
+            <if test="jsonSurgeryNameSsfw != null">JSON_SURGERY_NAME_SSFW = #{jsonSurgeryNameSsfw},</if>
+            <if test="statusCd != null">STATUS_CD = #{statusCd},</if>
+            <if test="yyId != null">YY_ID = #{yyId},</if>
+            <if test="updateTime != null">UPDATE_TIME = #{updateTime},</if>
+            <if test="createTime != null">CREATE_TIME = #{createTime},</if>
+            <if test="patientId != null">PATIENT_ID = #{patientId},</if>
+            <if test="visitSn != null">VISIT_SN = #{visitSn},</if>
+            <if test="fkYyId != null">FK_YY_ID = #{fkYyId},</if>
+            <if test="createStaff != null">CREATE_STAFF = #{createStaff},</if>
+            <if test="updateStaff != null">UPDATE_STAFF = #{updateStaff},</if>
+        </trim>
+        where BEHOSP_SURGERY_EXTEND_ID = #{behospSurgeryExtendId}
+    </update>
+
+    <delete id="deleteBehospSurgeryExtendByBehospSurgeryExtendId" parameterType="Long">
+        delete from behosp_surgery_extend where BEHOSP_SURGERY_EXTEND_ID = #{behospSurgeryExtendId}
+    </delete>
+
+    <delete id="deleteBehospSurgeryExtendByBehospSurgeryExtendIds" parameterType="String">
+        delete from behosp_surgery_extend where BEHOSP_SURGERY_EXTEND_ID in 
+        <foreach item="behospSurgeryExtendId" collection="array" open="(" separator="," close=")">
+            #{behospSurgeryExtendId}
+        </foreach>
+    </delete>
+
+</mapper>

@@ -1,0 +1,412 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.org.dsmms.busi.settl.mapper.FollowupInfoMapper">
+    
+    <resultMap type="FollowupInfo" id="FollowupInfoResult">
+        <result property="followupInfoId"  column="FOLLOWUP_INFO_ID" />
+        <result property="patientId"  column="PATIENT_ID" />
+        <result property="NAME"  column="NAME" />
+        <result property="GENDER"  column="GENDER" />
+        <result property="AGE"  column="AGE" />
+        <result property="dateOfBirth"  column="DATE_OF_BIRTH" />
+        <result property="followupSn"  column="FOLLOWUP_SN" />
+        <result property="followupMethod"  column="FOLLOWUP_METHOD" />
+        <result property="firstTreatAge"  column="FIRST_TREAT_AGE" />
+        <result property="firstTreatDatetime"  column="FIRST_TREAT_DATETIME" />
+        <result property="followupPeriod"  column="FOLLOWUP_PERIOD" />
+        <result property="followupDatetime"  column="FOLLOWUP_DATETIME" />
+        <result property="followupStatusCode"  column="FOLLOWUP_STATUS_CODE" />
+        <result property="followupStatus"  column="FOLLOWUP_STATUS" />
+        <result property="healthStatus"  column="HEALTH_STATUS" />
+        <result property="deathDatetime"  column="DEATH_DATETIME" />
+        <result property="causeOfDeath"  column="CAUSE_OF_DEATH" />
+        <result property="recurDatetime"  column="RECUR_DATETIME" />
+        <result property="recurDiagCode"  column="RECUR_DIAG_CODE" />
+        <result property="recurDiagName"  column="RECUR_DIAG_NAME" />
+        <result property="firstRecurMetsDate"  column="FIRST_RECUR_METS_DATE" />
+        <result property="metsDatetime"  column="METS_DATETIME" />
+        <result property="metsSite"  column="METS_SITE" />
+        <result property="metsDiagCode"  column="METS_DIAG_CODE" />
+        <result property="metsDiagName"  column="METS_DIAG_NAME" />
+        <result property="mulpriDiagCode"  column="MULPRI_DIAG_CODE" />
+        <result property="mulpriDiagName"  column="MULPRI_DIAG_NAME" />
+        <result property="followupConclusion"  column="FOLLOWUP_CONCLUSION" />
+        <result property="certificateType"  column="CERTIFICATE_TYPE" />
+        <result property="certificateNo"  column="CERTIFICATE_NO" />
+        <result property="currentAddress"  column="CURRENT_ADDRESS" />
+        <result property="phoneNo"  column="PHONE_NO" />
+        <result property="phoneNo2"  column="PHONE_NO2" />
+        <result property="EMAIL"  column="EMAIL" />
+        <result property="WEIXIN"  column="WEIXIN" />
+        <result property="contactPerson1"  column="CONTACT_PERSON1" />
+        <result property="contactPhoneNo1"  column="CONTACT_PHONE_NO1" />
+        <result property="contactPerson2"  column="CONTACT_PERSON2" />
+        <result property="contactPhoneNo2"  column="CONTACT_PHONE_NO2" />
+        <result property="extendData1"  column="EXTEND_DATA1" />
+        <result property="extendData2"  column="EXTEND_DATA2" />
+        <result property="statusCd"  column="STATUS_CD" />
+        <result property="adverseReaction"  column="ADVERSE_REACTION" />
+        <result property="standardFollowupMethod"  column="STANDARD_FOLLOWUP_METHOD" />
+        <result property="standardFollowupStatus"  column="STANDARD_FOLLOWUP_STATUS" />
+        <result property="standardRecurDiagName"  column="STANDARD_RECUR_DIAG_NAME" />
+        <result property="standardMetsSite"  column="STANDARD_METS_SITE" />
+        <result property="standardVisitType"  column="STANDARD_VISIT_TYPE" />
+        <result property="standardMetsDiagName"  column="STANDARD_METS_DIAG_NAME" />
+        <result property="standardMulpriDiagName"  column="STANDARD_MULPRI_DIAG_NAME" />
+        <result property="standardCertificateType"  column="STANDARD_CERTIFICATE_TYPE" />
+        <result property="standardCurrentAddress"  column="STANDARD_CURRENT_ADDRESS" />
+        <result property="standardAdverseReaction"  column="STANDARD_ADVERSE_REACTION" />
+        <result property="standardGender"  column="STANDARD_GENDER" />
+        <result property="jsonFollowupMethod"  column="JSON_FOLLOWUP_METHOD" />
+        <result property="jsonFollowupStatus"  column="JSON_FOLLOWUP_STATUS" />
+        <result property="jsonRecurDiagName"  column="JSON_RECUR_DIAG_NAME" />
+        <result property="jsonMetsSite"  column="JSON_METS_SITE" />
+        <result property="jsonVisitType"  column="JSON_VISIT_TYPE" />
+        <result property="jsonMetsDiagName"  column="JSON_METS_DIAG_NAME" />
+        <result property="jsonMulpriDiagName"  column="JSON_MULPRI_DIAG_NAME" />
+        <result property="jsonCertificateType"  column="JSON_CERTIFICATE_TYPE" />
+        <result property="jsonCurrentAddressProv"  column="JSON_CURRENT_ADDRESS_PROV" />
+        <result property="jsonCurrentAddressCity"  column="JSON_CURRENT_ADDRESS_CITY" />
+        <result property="jsonCurrentAddressCountry"  column="JSON_CURRENT_ADDRESS_COUNTRY" />
+        <result property="jsonCurrentAddressDetial"  column="JSON_CURRENT_ADDRESS_DETIAL" />
+        <result property="jsonAdverseReaction"  column="JSON_ADVERSE_REACTION" />
+        <result property="jsonGender"  column="JSON_GENDER" />
+        <result property="yyId"  column="YY_ID" />
+        <result property="updateTime"  column="UPDATE_TIME" />
+        <result property="createTime"  column="CREATE_TIME" />
+        <result property="createStaff"  column="CREATE_STAFF" />
+        <result property="updateStaff"  column="UPDATE_STAFF" />
+    </resultMap>
+
+    <sql id="selectFollowupInfoVo">
+        select FOLLOWUP_INFO_ID, PATIENT_ID, NAME, GENDER, AGE, DATE_OF_BIRTH, FOLLOWUP_SN, FOLLOWUP_METHOD, FIRST_TREAT_AGE, FIRST_TREAT_DATETIME, FOLLOWUP_PERIOD, FOLLOWUP_DATETIME, FOLLOWUP_STATUS_CODE, FOLLOWUP_STATUS, HEALTH_STATUS, DEATH_DATETIME, CAUSE_OF_DEATH, RECUR_DATETIME, RECUR_DIAG_CODE, RECUR_DIAG_NAME, FIRST_RECUR_METS_DATE, METS_DATETIME, METS_SITE, METS_DIAG_CODE, METS_DIAG_NAME, MULPRI_DIAG_CODE, MULPRI_DIAG_NAME, FOLLOWUP_CONCLUSION, CERTIFICATE_TYPE, CERTIFICATE_NO, CURRENT_ADDRESS, PHONE_NO, PHONE_NO2, EMAIL, WEIXIN, CONTACT_PERSON1, CONTACT_PHONE_NO1, CONTACT_PERSON2, CONTACT_PHONE_NO2, EXTEND_DATA1, EXTEND_DATA2, STATUS_CD, ADVERSE_REACTION, STANDARD_FOLLOWUP_METHOD, STANDARD_FOLLOWUP_STATUS, STANDARD_RECUR_DIAG_NAME, STANDARD_METS_SITE, STANDARD_VISIT_TYPE, STANDARD_METS_DIAG_NAME, STANDARD_MULPRI_DIAG_NAME, STANDARD_CERTIFICATE_TYPE, STANDARD_CURRENT_ADDRESS, STANDARD_ADVERSE_REACTION, STANDARD_GENDER, JSON_FOLLOWUP_METHOD, JSON_FOLLOWUP_STATUS, JSON_RECUR_DIAG_NAME, JSON_METS_SITE, JSON_VISIT_TYPE, JSON_METS_DIAG_NAME, JSON_MULPRI_DIAG_NAME, JSON_CERTIFICATE_TYPE, JSON_CURRENT_ADDRESS_PROV, JSON_CURRENT_ADDRESS_CITY, JSON_CURRENT_ADDRESS_COUNTRY, JSON_CURRENT_ADDRESS_DETIAL, JSON_ADVERSE_REACTION, JSON_GENDER, YY_ID, UPDATE_TIME, CREATE_TIME, CREATE_STAFF, UPDATE_STAFF from followup_info
+    </sql>
+
+    <select id="selectFollowupInfoList" parameterType="FollowupInfo" resultMap="FollowupInfoResult">
+        <include refid="selectFollowupInfoVo"/>
+        <where>  
+            <if test="patientId != null  and patientId != ''"> and PATIENT_ID = #{patientId}</if>
+            <if test="NAME != null  and NAME != ''"> and NAME like concat('%', #{NAME}, '%')</if>
+            <if test="GENDER != null  and GENDER != ''"> and GENDER = #{GENDER}</if>
+            <if test="AGE != null "> and AGE = #{AGE}</if>
+            <if test="dateOfBirth != null "> and DATE_OF_BIRTH = #{dateOfBirth}</if>
+            <if test="followupSn != null  and followupSn != ''"> and FOLLOWUP_SN = #{followupSn}</if>
+            <if test="followupMethod != null  and followupMethod != ''"> and FOLLOWUP_METHOD = #{followupMethod}</if>
+            <if test="firstTreatAge != null "> and FIRST_TREAT_AGE = #{firstTreatAge}</if>
+            <if test="firstTreatDatetime != null "> and FIRST_TREAT_DATETIME = #{firstTreatDatetime}</if>
+            <if test="followupPeriod != null  and followupPeriod != ''"> and FOLLOWUP_PERIOD = #{followupPeriod}</if>
+            <if test="followupDatetime != null "> and FOLLOWUP_DATETIME = #{followupDatetime}</if>
+            <if test="followupStatusCode != null  and followupStatusCode != ''"> and FOLLOWUP_STATUS_CODE = #{followupStatusCode}</if>
+            <if test="followupStatus != null  and followupStatus != ''"> and FOLLOWUP_STATUS = #{followupStatus}</if>
+            <if test="healthStatus != null  and healthStatus != ''"> and HEALTH_STATUS = #{healthStatus}</if>
+            <if test="deathDatetime != null "> and DEATH_DATETIME = #{deathDatetime}</if>
+            <if test="causeOfDeath != null  and causeOfDeath != ''"> and CAUSE_OF_DEATH = #{causeOfDeath}</if>
+            <if test="recurDatetime != null "> and RECUR_DATETIME = #{recurDatetime}</if>
+            <if test="recurDiagCode != null  and recurDiagCode != ''"> and RECUR_DIAG_CODE = #{recurDiagCode}</if>
+            <if test="recurDiagName != null  and recurDiagName != ''"> and RECUR_DIAG_NAME like concat('%', #{recurDiagName}, '%')</if>
+            <if test="firstRecurMetsDate != null "> and FIRST_RECUR_METS_DATE = #{firstRecurMetsDate}</if>
+            <if test="metsDatetime != null "> and METS_DATETIME = #{metsDatetime}</if>
+            <if test="metsSite != null  and metsSite != ''"> and METS_SITE = #{metsSite}</if>
+            <if test="metsDiagCode != null  and metsDiagCode != ''"> and METS_DIAG_CODE = #{metsDiagCode}</if>
+            <if test="metsDiagName != null  and metsDiagName != ''"> and METS_DIAG_NAME like concat('%', #{metsDiagName}, '%')</if>
+            <if test="mulpriDiagCode != null  and mulpriDiagCode != ''"> and MULPRI_DIAG_CODE = #{mulpriDiagCode}</if>
+            <if test="mulpriDiagName != null  and mulpriDiagName != ''"> and MULPRI_DIAG_NAME like concat('%', #{mulpriDiagName}, '%')</if>
+            <if test="followupConclusion != null  and followupConclusion != ''"> and FOLLOWUP_CONCLUSION = #{followupConclusion}</if>
+            <if test="certificateType != null  and certificateType != ''"> and CERTIFICATE_TYPE = #{certificateType}</if>
+            <if test="certificateNo != null  and certificateNo != ''"> and CERTIFICATE_NO = #{certificateNo}</if>
+            <if test="currentAddress != null  and currentAddress != ''"> and CURRENT_ADDRESS = #{currentAddress}</if>
+            <if test="phoneNo != null  and phoneNo != ''"> and PHONE_NO = #{phoneNo}</if>
+            <if test="phoneNo2 != null  and phoneNo2 != ''"> and PHONE_NO2 = #{phoneNo2}</if>
+            <if test="EMAIL != null  and EMAIL != ''"> and EMAIL = #{EMAIL}</if>
+            <if test="WEIXIN != null  and WEIXIN != ''"> and WEIXIN = #{WEIXIN}</if>
+            <if test="contactPerson1 != null  and contactPerson1 != ''"> and CONTACT_PERSON1 = #{contactPerson1}</if>
+            <if test="contactPhoneNo1 != null  and contactPhoneNo1 != ''"> and CONTACT_PHONE_NO1 = #{contactPhoneNo1}</if>
+            <if test="contactPerson2 != null  and contactPerson2 != ''"> and CONTACT_PERSON2 = #{contactPerson2}</if>
+            <if test="contactPhoneNo2 != null  and contactPhoneNo2 != ''"> and CONTACT_PHONE_NO2 = #{contactPhoneNo2}</if>
+            <if test="extendData1 != null  and extendData1 != ''"> and EXTEND_DATA1 = #{extendData1}</if>
+            <if test="extendData2 != null  and extendData2 != ''"> and EXTEND_DATA2 = #{extendData2}</if>
+            <if test="statusCd != null "> and STATUS_CD = #{statusCd}</if>
+            <if test="adverseReaction != null  and adverseReaction != ''"> and ADVERSE_REACTION = #{adverseReaction}</if>
+            <if test="standardFollowupMethod != null  and standardFollowupMethod != ''"> and STANDARD_FOLLOWUP_METHOD = #{standardFollowupMethod}</if>
+            <if test="standardFollowupStatus != null  and standardFollowupStatus != ''"> and STANDARD_FOLLOWUP_STATUS = #{standardFollowupStatus}</if>
+            <if test="standardRecurDiagName != null  and standardRecurDiagName != ''"> and STANDARD_RECUR_DIAG_NAME like concat('%', #{standardRecurDiagName}, '%')</if>
+            <if test="standardMetsSite != null  and standardMetsSite != ''"> and STANDARD_METS_SITE = #{standardMetsSite}</if>
+            <if test="standardVisitType != null  and standardVisitType != ''"> and STANDARD_VISIT_TYPE = #{standardVisitType}</if>
+            <if test="standardMetsDiagName != null  and standardMetsDiagName != ''"> and STANDARD_METS_DIAG_NAME like concat('%', #{standardMetsDiagName}, '%')</if>
+            <if test="standardMulpriDiagName != null  and standardMulpriDiagName != ''"> and STANDARD_MULPRI_DIAG_NAME like concat('%', #{standardMulpriDiagName}, '%')</if>
+            <if test="standardCertificateType != null  and standardCertificateType != ''"> and STANDARD_CERTIFICATE_TYPE = #{standardCertificateType}</if>
+            <if test="standardCurrentAddress != null  and standardCurrentAddress != ''"> and STANDARD_CURRENT_ADDRESS = #{standardCurrentAddress}</if>
+            <if test="standardAdverseReaction != null  and standardAdverseReaction != ''"> and STANDARD_ADVERSE_REACTION = #{standardAdverseReaction}</if>
+            <if test="standardGender != null  and standardGender != ''"> and STANDARD_GENDER = #{standardGender}</if>
+            <if test="jsonFollowupMethod != null  and jsonFollowupMethod != ''"> and JSON_FOLLOWUP_METHOD = #{jsonFollowupMethod}</if>
+            <if test="jsonFollowupStatus != null  and jsonFollowupStatus != ''"> and JSON_FOLLOWUP_STATUS = #{jsonFollowupStatus}</if>
+            <if test="jsonRecurDiagName != null  and jsonRecurDiagName != ''"> and JSON_RECUR_DIAG_NAME like concat('%', #{jsonRecurDiagName}, '%')</if>
+            <if test="jsonMetsSite != null  and jsonMetsSite != ''"> and JSON_METS_SITE = #{jsonMetsSite}</if>
+            <if test="jsonVisitType != null  and jsonVisitType != ''"> and JSON_VISIT_TYPE = #{jsonVisitType}</if>
+            <if test="jsonMetsDiagName != null  and jsonMetsDiagName != ''"> and JSON_METS_DIAG_NAME like concat('%', #{jsonMetsDiagName}, '%')</if>
+            <if test="jsonMulpriDiagName != null  and jsonMulpriDiagName != ''"> and JSON_MULPRI_DIAG_NAME like concat('%', #{jsonMulpriDiagName}, '%')</if>
+            <if test="jsonCertificateType != null  and jsonCertificateType != ''"> and JSON_CERTIFICATE_TYPE = #{jsonCertificateType}</if>
+            <if test="jsonCurrentAddressProv != null  and jsonCurrentAddressProv != ''"> and JSON_CURRENT_ADDRESS_PROV = #{jsonCurrentAddressProv}</if>
+            <if test="jsonCurrentAddressCity != null  and jsonCurrentAddressCity != ''"> and JSON_CURRENT_ADDRESS_CITY = #{jsonCurrentAddressCity}</if>
+            <if test="jsonCurrentAddressCountry != null  and jsonCurrentAddressCountry != ''"> and JSON_CURRENT_ADDRESS_COUNTRY = #{jsonCurrentAddressCountry}</if>
+            <if test="jsonCurrentAddressDetial != null  and jsonCurrentAddressDetial != ''"> and JSON_CURRENT_ADDRESS_DETIAL = #{jsonCurrentAddressDetial}</if>
+            <if test="jsonAdverseReaction != null  and jsonAdverseReaction != ''"> and JSON_ADVERSE_REACTION = #{jsonAdverseReaction}</if>
+            <if test="jsonGender != null  and jsonGender != ''"> and JSON_GENDER = #{jsonGender}</if>
+            <if test="yyId != null  and yyId != ''"> and YY_ID = #{yyId}</if>
+            <if test="updateTime != null "> and UPDATE_TIME = #{updateTime}</if>
+            <if test="createTime != null "> and CREATE_TIME = #{createTime}</if>
+            <if test="createStaff != null "> and CREATE_STAFF = #{createStaff}</if>
+            <if test="updateStaff != null "> and UPDATE_STAFF = #{updateStaff}</if>
+        </where>
+    </select>
+    
+    <select id="selectFollowupInfoByFollowupInfoId" parameterType="Long" resultMap="FollowupInfoResult">
+        <include refid="selectFollowupInfoVo"/>
+        where FOLLOWUP_INFO_ID = #{followupInfoId}
+    </select>
+        
+    <insert id="insertFollowupInfo" parameterType="FollowupInfo">
+        insert into followup_info
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="followupInfoId != null">FOLLOWUP_INFO_ID,</if>
+            <if test="patientId != null">PATIENT_ID,</if>
+            <if test="NAME != null">NAME,</if>
+            <if test="GENDER != null">GENDER,</if>
+            <if test="AGE != null">AGE,</if>
+            <if test="dateOfBirth != null">DATE_OF_BIRTH,</if>
+            <if test="followupSn != null">FOLLOWUP_SN,</if>
+            <if test="followupMethod != null">FOLLOWUP_METHOD,</if>
+            <if test="firstTreatAge != null">FIRST_TREAT_AGE,</if>
+            <if test="firstTreatDatetime != null">FIRST_TREAT_DATETIME,</if>
+            <if test="followupPeriod != null">FOLLOWUP_PERIOD,</if>
+            <if test="followupDatetime != null">FOLLOWUP_DATETIME,</if>
+            <if test="followupStatusCode != null">FOLLOWUP_STATUS_CODE,</if>
+            <if test="followupStatus != null">FOLLOWUP_STATUS,</if>
+            <if test="healthStatus != null">HEALTH_STATUS,</if>
+            <if test="deathDatetime != null">DEATH_DATETIME,</if>
+            <if test="causeOfDeath != null">CAUSE_OF_DEATH,</if>
+            <if test="recurDatetime != null">RECUR_DATETIME,</if>
+            <if test="recurDiagCode != null">RECUR_DIAG_CODE,</if>
+            <if test="recurDiagName != null">RECUR_DIAG_NAME,</if>
+            <if test="firstRecurMetsDate != null">FIRST_RECUR_METS_DATE,</if>
+            <if test="metsDatetime != null">METS_DATETIME,</if>
+            <if test="metsSite != null">METS_SITE,</if>
+            <if test="metsDiagCode != null">METS_DIAG_CODE,</if>
+            <if test="metsDiagName != null">METS_DIAG_NAME,</if>
+            <if test="mulpriDiagCode != null">MULPRI_DIAG_CODE,</if>
+            <if test="mulpriDiagName != null">MULPRI_DIAG_NAME,</if>
+            <if test="followupConclusion != null">FOLLOWUP_CONCLUSION,</if>
+            <if test="certificateType != null">CERTIFICATE_TYPE,</if>
+            <if test="certificateNo != null">CERTIFICATE_NO,</if>
+            <if test="currentAddress != null">CURRENT_ADDRESS,</if>
+            <if test="phoneNo != null">PHONE_NO,</if>
+            <if test="phoneNo2 != null">PHONE_NO2,</if>
+            <if test="EMAIL != null">EMAIL,</if>
+            <if test="WEIXIN != null">WEIXIN,</if>
+            <if test="contactPerson1 != null">CONTACT_PERSON1,</if>
+            <if test="contactPhoneNo1 != null">CONTACT_PHONE_NO1,</if>
+            <if test="contactPerson2 != null">CONTACT_PERSON2,</if>
+            <if test="contactPhoneNo2 != null">CONTACT_PHONE_NO2,</if>
+            <if test="extendData1 != null">EXTEND_DATA1,</if>
+            <if test="extendData2 != null">EXTEND_DATA2,</if>
+            <if test="statusCd != null">STATUS_CD,</if>
+            <if test="adverseReaction != null">ADVERSE_REACTION,</if>
+            <if test="standardFollowupMethod != null">STANDARD_FOLLOWUP_METHOD,</if>
+            <if test="standardFollowupStatus != null">STANDARD_FOLLOWUP_STATUS,</if>
+            <if test="standardRecurDiagName != null">STANDARD_RECUR_DIAG_NAME,</if>
+            <if test="standardMetsSite != null">STANDARD_METS_SITE,</if>
+            <if test="standardVisitType != null">STANDARD_VISIT_TYPE,</if>
+            <if test="standardMetsDiagName != null">STANDARD_METS_DIAG_NAME,</if>
+            <if test="standardMulpriDiagName != null">STANDARD_MULPRI_DIAG_NAME,</if>
+            <if test="standardCertificateType != null">STANDARD_CERTIFICATE_TYPE,</if>
+            <if test="standardCurrentAddress != null">STANDARD_CURRENT_ADDRESS,</if>
+            <if test="standardAdverseReaction != null">STANDARD_ADVERSE_REACTION,</if>
+            <if test="standardGender != null">STANDARD_GENDER,</if>
+            <if test="jsonFollowupMethod != null">JSON_FOLLOWUP_METHOD,</if>
+            <if test="jsonFollowupStatus != null">JSON_FOLLOWUP_STATUS,</if>
+            <if test="jsonRecurDiagName != null">JSON_RECUR_DIAG_NAME,</if>
+            <if test="jsonMetsSite != null">JSON_METS_SITE,</if>
+            <if test="jsonVisitType != null">JSON_VISIT_TYPE,</if>
+            <if test="jsonMetsDiagName != null">JSON_METS_DIAG_NAME,</if>
+            <if test="jsonMulpriDiagName != null">JSON_MULPRI_DIAG_NAME,</if>
+            <if test="jsonCertificateType != null">JSON_CERTIFICATE_TYPE,</if>
+            <if test="jsonCurrentAddressProv != null">JSON_CURRENT_ADDRESS_PROV,</if>
+            <if test="jsonCurrentAddressCity != null">JSON_CURRENT_ADDRESS_CITY,</if>
+            <if test="jsonCurrentAddressCountry != null">JSON_CURRENT_ADDRESS_COUNTRY,</if>
+            <if test="jsonCurrentAddressDetial != null">JSON_CURRENT_ADDRESS_DETIAL,</if>
+            <if test="jsonAdverseReaction != null">JSON_ADVERSE_REACTION,</if>
+            <if test="jsonGender != null">JSON_GENDER,</if>
+            <if test="yyId != null">YY_ID,</if>
+            <if test="updateTime != null">UPDATE_TIME,</if>
+            <if test="createTime != null">CREATE_TIME,</if>
+            <if test="createStaff != null">CREATE_STAFF,</if>
+            <if test="updateStaff != null">UPDATE_STAFF,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="followupInfoId != null">#{followupInfoId},</if>
+            <if test="patientId != null">#{patientId},</if>
+            <if test="NAME != null">#{NAME},</if>
+            <if test="GENDER != null">#{GENDER},</if>
+            <if test="AGE != null">#{AGE},</if>
+            <if test="dateOfBirth != null">#{dateOfBirth},</if>
+            <if test="followupSn != null">#{followupSn},</if>
+            <if test="followupMethod != null">#{followupMethod},</if>
+            <if test="firstTreatAge != null">#{firstTreatAge},</if>
+            <if test="firstTreatDatetime != null">#{firstTreatDatetime},</if>
+            <if test="followupPeriod != null">#{followupPeriod},</if>
+            <if test="followupDatetime != null">#{followupDatetime},</if>
+            <if test="followupStatusCode != null">#{followupStatusCode},</if>
+            <if test="followupStatus != null">#{followupStatus},</if>
+            <if test="healthStatus != null">#{healthStatus},</if>
+            <if test="deathDatetime != null">#{deathDatetime},</if>
+            <if test="causeOfDeath != null">#{causeOfDeath},</if>
+            <if test="recurDatetime != null">#{recurDatetime},</if>
+            <if test="recurDiagCode != null">#{recurDiagCode},</if>
+            <if test="recurDiagName != null">#{recurDiagName},</if>
+            <if test="firstRecurMetsDate != null">#{firstRecurMetsDate},</if>
+            <if test="metsDatetime != null">#{metsDatetime},</if>
+            <if test="metsSite != null">#{metsSite},</if>
+            <if test="metsDiagCode != null">#{metsDiagCode},</if>
+            <if test="metsDiagName != null">#{metsDiagName},</if>
+            <if test="mulpriDiagCode != null">#{mulpriDiagCode},</if>
+            <if test="mulpriDiagName != null">#{mulpriDiagName},</if>
+            <if test="followupConclusion != null">#{followupConclusion},</if>
+            <if test="certificateType != null">#{certificateType},</if>
+            <if test="certificateNo != null">#{certificateNo},</if>
+            <if test="currentAddress != null">#{currentAddress},</if>
+            <if test="phoneNo != null">#{phoneNo},</if>
+            <if test="phoneNo2 != null">#{phoneNo2},</if>
+            <if test="EMAIL != null">#{EMAIL},</if>
+            <if test="WEIXIN != null">#{WEIXIN},</if>
+            <if test="contactPerson1 != null">#{contactPerson1},</if>
+            <if test="contactPhoneNo1 != null">#{contactPhoneNo1},</if>
+            <if test="contactPerson2 != null">#{contactPerson2},</if>
+            <if test="contactPhoneNo2 != null">#{contactPhoneNo2},</if>
+            <if test="extendData1 != null">#{extendData1},</if>
+            <if test="extendData2 != null">#{extendData2},</if>
+            <if test="statusCd != null">#{statusCd},</if>
+            <if test="adverseReaction != null">#{adverseReaction},</if>
+            <if test="standardFollowupMethod != null">#{standardFollowupMethod},</if>
+            <if test="standardFollowupStatus != null">#{standardFollowupStatus},</if>
+            <if test="standardRecurDiagName != null">#{standardRecurDiagName},</if>
+            <if test="standardMetsSite != null">#{standardMetsSite},</if>
+            <if test="standardVisitType != null">#{standardVisitType},</if>
+            <if test="standardMetsDiagName != null">#{standardMetsDiagName},</if>
+            <if test="standardMulpriDiagName != null">#{standardMulpriDiagName},</if>
+            <if test="standardCertificateType != null">#{standardCertificateType},</if>
+            <if test="standardCurrentAddress != null">#{standardCurrentAddress},</if>
+            <if test="standardAdverseReaction != null">#{standardAdverseReaction},</if>
+            <if test="standardGender != null">#{standardGender},</if>
+            <if test="jsonFollowupMethod != null">#{jsonFollowupMethod},</if>
+            <if test="jsonFollowupStatus != null">#{jsonFollowupStatus},</if>
+            <if test="jsonRecurDiagName != null">#{jsonRecurDiagName},</if>
+            <if test="jsonMetsSite != null">#{jsonMetsSite},</if>
+            <if test="jsonVisitType != null">#{jsonVisitType},</if>
+            <if test="jsonMetsDiagName != null">#{jsonMetsDiagName},</if>
+            <if test="jsonMulpriDiagName != null">#{jsonMulpriDiagName},</if>
+            <if test="jsonCertificateType != null">#{jsonCertificateType},</if>
+            <if test="jsonCurrentAddressProv != null">#{jsonCurrentAddressProv},</if>
+            <if test="jsonCurrentAddressCity != null">#{jsonCurrentAddressCity},</if>
+            <if test="jsonCurrentAddressCountry != null">#{jsonCurrentAddressCountry},</if>
+            <if test="jsonCurrentAddressDetial != null">#{jsonCurrentAddressDetial},</if>
+            <if test="jsonAdverseReaction != null">#{jsonAdverseReaction},</if>
+            <if test="jsonGender != null">#{jsonGender},</if>
+            <if test="yyId != null">#{yyId},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="createStaff != null">#{createStaff},</if>
+            <if test="updateStaff != null">#{updateStaff},</if>
+         </trim>
+    </insert>
+
+    <update id="updateFollowupInfo" parameterType="FollowupInfo">
+        update followup_info
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="patientId != null">PATIENT_ID = #{patientId},</if>
+            <if test="NAME != null">NAME = #{NAME},</if>
+            <if test="GENDER != null">GENDER = #{GENDER},</if>
+            <if test="AGE != null">AGE = #{AGE},</if>
+            <if test="dateOfBirth != null">DATE_OF_BIRTH = #{dateOfBirth},</if>
+            <if test="followupSn != null">FOLLOWUP_SN = #{followupSn},</if>
+            <if test="followupMethod != null">FOLLOWUP_METHOD = #{followupMethod},</if>
+            <if test="firstTreatAge != null">FIRST_TREAT_AGE = #{firstTreatAge},</if>
+            <if test="firstTreatDatetime != null">FIRST_TREAT_DATETIME = #{firstTreatDatetime},</if>
+            <if test="followupPeriod != null">FOLLOWUP_PERIOD = #{followupPeriod},</if>
+            <if test="followupDatetime != null">FOLLOWUP_DATETIME = #{followupDatetime},</if>
+            <if test="followupStatusCode != null">FOLLOWUP_STATUS_CODE = #{followupStatusCode},</if>
+            <if test="followupStatus != null">FOLLOWUP_STATUS = #{followupStatus},</if>
+            <if test="healthStatus != null">HEALTH_STATUS = #{healthStatus},</if>
+            <if test="deathDatetime != null">DEATH_DATETIME = #{deathDatetime},</if>
+            <if test="causeOfDeath != null">CAUSE_OF_DEATH = #{causeOfDeath},</if>
+            <if test="recurDatetime != null">RECUR_DATETIME = #{recurDatetime},</if>
+            <if test="recurDiagCode != null">RECUR_DIAG_CODE = #{recurDiagCode},</if>
+            <if test="recurDiagName != null">RECUR_DIAG_NAME = #{recurDiagName},</if>
+            <if test="firstRecurMetsDate != null">FIRST_RECUR_METS_DATE = #{firstRecurMetsDate},</if>
+            <if test="metsDatetime != null">METS_DATETIME = #{metsDatetime},</if>
+            <if test="metsSite != null">METS_SITE = #{metsSite},</if>
+            <if test="metsDiagCode != null">METS_DIAG_CODE = #{metsDiagCode},</if>
+            <if test="metsDiagName != null">METS_DIAG_NAME = #{metsDiagName},</if>
+            <if test="mulpriDiagCode != null">MULPRI_DIAG_CODE = #{mulpriDiagCode},</if>
+            <if test="mulpriDiagName != null">MULPRI_DIAG_NAME = #{mulpriDiagName},</if>
+            <if test="followupConclusion != null">FOLLOWUP_CONCLUSION = #{followupConclusion},</if>
+            <if test="certificateType != null">CERTIFICATE_TYPE = #{certificateType},</if>
+            <if test="certificateNo != null">CERTIFICATE_NO = #{certificateNo},</if>
+            <if test="currentAddress != null">CURRENT_ADDRESS = #{currentAddress},</if>
+            <if test="phoneNo != null">PHONE_NO = #{phoneNo},</if>
+            <if test="phoneNo2 != null">PHONE_NO2 = #{phoneNo2},</if>
+            <if test="EMAIL != null">EMAIL = #{EMAIL},</if>
+            <if test="WEIXIN != null">WEIXIN = #{WEIXIN},</if>
+            <if test="contactPerson1 != null">CONTACT_PERSON1 = #{contactPerson1},</if>
+            <if test="contactPhoneNo1 != null">CONTACT_PHONE_NO1 = #{contactPhoneNo1},</if>
+            <if test="contactPerson2 != null">CONTACT_PERSON2 = #{contactPerson2},</if>
+            <if test="contactPhoneNo2 != null">CONTACT_PHONE_NO2 = #{contactPhoneNo2},</if>
+            <if test="extendData1 != null">EXTEND_DATA1 = #{extendData1},</if>
+            <if test="extendData2 != null">EXTEND_DATA2 = #{extendData2},</if>
+            <if test="statusCd != null">STATUS_CD = #{statusCd},</if>
+            <if test="adverseReaction != null">ADVERSE_REACTION = #{adverseReaction},</if>
+            <if test="standardFollowupMethod != null">STANDARD_FOLLOWUP_METHOD = #{standardFollowupMethod},</if>
+            <if test="standardFollowupStatus != null">STANDARD_FOLLOWUP_STATUS = #{standardFollowupStatus},</if>
+            <if test="standardRecurDiagName != null">STANDARD_RECUR_DIAG_NAME = #{standardRecurDiagName},</if>
+            <if test="standardMetsSite != null">STANDARD_METS_SITE = #{standardMetsSite},</if>
+            <if test="standardVisitType != null">STANDARD_VISIT_TYPE = #{standardVisitType},</if>
+            <if test="standardMetsDiagName != null">STANDARD_METS_DIAG_NAME = #{standardMetsDiagName},</if>
+            <if test="standardMulpriDiagName != null">STANDARD_MULPRI_DIAG_NAME = #{standardMulpriDiagName},</if>
+            <if test="standardCertificateType != null">STANDARD_CERTIFICATE_TYPE = #{standardCertificateType},</if>
+            <if test="standardCurrentAddress != null">STANDARD_CURRENT_ADDRESS = #{standardCurrentAddress},</if>
+            <if test="standardAdverseReaction != null">STANDARD_ADVERSE_REACTION = #{standardAdverseReaction},</if>
+            <if test="standardGender != null">STANDARD_GENDER = #{standardGender},</if>
+            <if test="jsonFollowupMethod != null">JSON_FOLLOWUP_METHOD = #{jsonFollowupMethod},</if>
+            <if test="jsonFollowupStatus != null">JSON_FOLLOWUP_STATUS = #{jsonFollowupStatus},</if>
+            <if test="jsonRecurDiagName != null">JSON_RECUR_DIAG_NAME = #{jsonRecurDiagName},</if>
+            <if test="jsonMetsSite != null">JSON_METS_SITE = #{jsonMetsSite},</if>
+            <if test="jsonVisitType != null">JSON_VISIT_TYPE = #{jsonVisitType},</if>
+            <if test="jsonMetsDiagName != null">JSON_METS_DIAG_NAME = #{jsonMetsDiagName},</if>
+            <if test="jsonMulpriDiagName != null">JSON_MULPRI_DIAG_NAME = #{jsonMulpriDiagName},</if>
+            <if test="jsonCertificateType != null">JSON_CERTIFICATE_TYPE = #{jsonCertificateType},</if>
+            <if test="jsonCurrentAddressProv != null">JSON_CURRENT_ADDRESS_PROV = #{jsonCurrentAddressProv},</if>
+            <if test="jsonCurrentAddressCity != null">JSON_CURRENT_ADDRESS_CITY = #{jsonCurrentAddressCity},</if>
+            <if test="jsonCurrentAddressCountry != null">JSON_CURRENT_ADDRESS_COUNTRY = #{jsonCurrentAddressCountry},</if>
+            <if test="jsonCurrentAddressDetial != null">JSON_CURRENT_ADDRESS_DETIAL = #{jsonCurrentAddressDetial},</if>
+            <if test="jsonAdverseReaction != null">JSON_ADVERSE_REACTION = #{jsonAdverseReaction},</if>
+            <if test="jsonGender != null">JSON_GENDER = #{jsonGender},</if>
+            <if test="yyId != null">YY_ID = #{yyId},</if>
+            <if test="updateTime != null">UPDATE_TIME = #{updateTime},</if>
+            <if test="createTime != null">CREATE_TIME = #{createTime},</if>
+            <if test="createStaff != null">CREATE_STAFF = #{createStaff},</if>
+            <if test="updateStaff != null">UPDATE_STAFF = #{updateStaff},</if>
+        </trim>
+        where FOLLOWUP_INFO_ID = #{followupInfoId}
+    </update>
+
+    <delete id="deleteFollowupInfoByFollowupInfoId" parameterType="Long">
+        delete from followup_info where FOLLOWUP_INFO_ID = #{followupInfoId}
+    </delete>
+
+    <delete id="deleteFollowupInfoByFollowupInfoIds" parameterType="String">
+        delete from followup_info where FOLLOWUP_INFO_ID in 
+        <foreach item="followupInfoId" collection="array" open="(" separator="," close=")">
+            #{followupInfoId}
+        </foreach>
+    </delete>
+
+</mapper>

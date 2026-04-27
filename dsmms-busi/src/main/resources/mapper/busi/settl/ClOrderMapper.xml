@@ -1,0 +1,537 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.org.dsmms.busi.settl.mapper.ClOrderMapper">
+    
+    <resultMap type="ClOrder" id="ClOrderResult">
+        <result property="clOrderId"  column="CL_ORDER_ID" />
+        <result property="patientId"  column="PATIENT_ID" />
+        <result property="visitSn"  column="VISIT_SN" />
+        <result property="visitType"  column="VISIT_TYPE" />
+        <result property="visitCardNo"  column="VISIT_CARD_NO" />
+        <result property="outpatientNo"  column="OUTPATIENT_NO" />
+        <result property="visitTimes"  column="VISIT_TIMES" />
+        <result property="orderSn"  column="ORDER_SN" />
+        <result property="requestNo"  column="REQUEST_NO" />
+        <result property="orderGivenTime"  column="ORDER_GIVEN_TIME" />
+        <result property="visitDeptCode"  column="VISIT_DEPT_CODE" />
+        <result property="visitDeptName"  column="VISIT_DEPT_NAME" />
+        <result property="orderDeptCode"  column="ORDER_DEPT_CODE" />
+        <result property="orderDeptName"  column="ORDER_DEPT_NAME" />
+        <result property="orderDoctorNo"  column="ORDER_DOCTOR_NO" />
+        <result property="technicalTitle"  column="TECHNICAL_TITLE" />
+        <result property="jobTitle"  column="JOB_TITLE" />
+        <result property="executiveDeptCode"  column="EXECUTIVE_DEPT_CODE" />
+        <result property="executiveDeptName"  column="EXECUTIVE_DEPT_NAME" />
+        <result property="prescriptionClassCode"  column="PRESCRIPTION_CLASS_CODE" />
+        <result property="prescriptionClassName"  column="PRESCRIPTION_CLASS_NAME" />
+        <result property="orderClassCode"  column="ORDER_CLASS_CODE" />
+        <result property="orderClassName"  column="ORDER_CLASS_NAME" />
+        <result property="orderItemCode"  column="ORDER_ITEM_CODE" />
+        <result property="orderItemName"  column="ORDER_ITEM_NAME" />
+        <result property="orderGroupNo"  column="ORDER_GROUP_NO" />
+        <result property="DOSE"  column="DOSE" />
+        <result property="doseUnit"  column="DOSE_UNIT" />
+        <result property="FORM"  column="FORM" />
+        <result property="SPEC"  column="SPEC" />
+        <result property="frequencyCode"  column="FREQUENCY_CODE" />
+        <result property="FREQUENCY"  column="FREQUENCY" />
+        <result property="administrationRoute"  column="ADMINISTRATION_ROUTE" />
+        <result property="liquidConfiguration"  column="LIQUID_CONFIGURATION" />
+        <result property="injectionType"  column="INJECTION_TYPE" />
+        <result property="drugOrder"  column="DRUG_ORDER" />
+        <result property="drugCompatibility"  column="DRUG_COMPATIBILITY" />
+        <result property="infusionDuration"  column="INFUSION_DURATION" />
+        <result property="daysOfMedication"  column="DAYS_OF_MEDICATION" />
+        <result property="totalDose"  column="TOTAL_DOSE" />
+        <result property="totalDoseUnit"  column="TOTAL_DOSE_UNIT" />
+        <result property="numOfOrders"  column="NUM_OF_ORDERS" />
+        <result property="numOfOrdersUnit"  column="NUM_OF_ORDERS_UNIT" />
+        <result property="orderNote"  column="ORDER_NOTE" />
+        <result property="herbalNote"  column="HERBAL_NOTE" />
+        <result property="drugFlag"  column="DRUG_FLAG" />
+        <result property="MANUFAC"  column="MANUFAC" />
+        <result property="tradeName"  column="TRADE_NAME" />
+        <result property="extendData1"  column="EXTEND_DATA1" />
+        <result property="extendData2"  column="EXTEND_DATA2" />
+        <result property="statusCd"  column="STATUS_CD" />
+        <result property="standardVisitDeptName"  column="STANDARD_VISIT_DEPT_NAME" />
+        <result property="standardOrderDeptName"  column="STANDARD_ORDER_DEPT_NAME" />
+        <result property="standardTechnicalTitle"  column="STANDARD_TECHNICAL_TITLE" />
+        <result property="standardJobTitle"  column="STANDARD_JOB_TITLE" />
+        <result property="standardExecutiveDeptName"  column="STANDARD_EXECUTIVE_DEPT_NAME" />
+        <result property="standardPrescriptionClassName"  column="STANDARD_PRESCRIPTION_CLASS_NAME" />
+        <result property="standardOrderClassName"  column="STANDARD_ORDER_CLASS_NAME" />
+        <result property="standardOrderTradeName"  column="STANDARD_ORDER_TRADE_NAME" />
+        <result property="standardOrderGenericName"  column="STANDARD_ORDER_GENERIC_NAME" />
+        <result property="standardOrderActiveIngredient"  column="STANDARD_ORDER_ACTIVE_INGREDIENT" />
+        <result property="standardDoseUnit"  column="STANDARD_DOSE_UNIT" />
+        <result property="standardForm"  column="STANDARD_FORM" />
+        <result property="standardSpec"  column="STANDARD_SPEC" />
+        <result property="standardVisitType"  column="STANDARD_VISIT_TYPE" />
+        <result property="standardFrequency"  column="STANDARD_FREQUENCY" />
+        <result property="standardAdministrationRoute"  column="STANDARD_ADMINISTRATION_ROUTE" />
+        <result property="standardInjectionType"  column="STANDARD_INJECTION_TYPE" />
+        <result property="standardTotalDoseUnit"  column="STANDARD_TOTAL_DOSE_UNIT" />
+        <result property="standardNumOfOrdersUnit"  column="STANDARD_NUM_OF_ORDERS_UNIT" />
+        <result property="standardManufac"  column="STANDARD_MANUFAC" />
+        <result property="standardTradeName"  column="STANDARD_TRADE_NAME" />
+        <result property="jsonVisitDeptName"  column="JSON_VISIT_DEPT_NAME" />
+        <result property="jsonOrderDeptName"  column="JSON_ORDER_DEPT_NAME" />
+        <result property="jsonTechnicalTitle"  column="JSON_TECHNICAL_TITLE" />
+        <result property="jsonJobTitle"  column="JSON_JOB_TITLE" />
+        <result property="jsonExecutiveDeptName"  column="JSON_EXECUTIVE_DEPT_NAME" />
+        <result property="jsonPrescriptionClassName"  column="JSON_PRESCRIPTION_CLASS_NAME" />
+        <result property="jsonOrderClassName"  column="JSON_ORDER_CLASS_NAME" />
+        <result property="jsonOrderTradeName"  column="JSON_ORDER_TRADE_NAME" />
+        <result property="jsonOrderGenericName"  column="JSON_ORDER_GENERIC_NAME" />
+        <result property="jsonOrderActiveIngredient"  column="JSON_ORDER_ACTIVE_INGREDIENT" />
+        <result property="jsonDoseUnit"  column="JSON_DOSE_UNIT" />
+        <result property="jsonForm"  column="JSON_FORM" />
+        <result property="jsonSpec"  column="JSON_SPEC" />
+        <result property="jsonVisitType"  column="JSON_VISIT_TYPE" />
+        <result property="jsonFrequency"  column="JSON_FREQUENCY" />
+        <result property="jsonAdministrationRoute"  column="JSON_ADMINISTRATION_ROUTE" />
+        <result property="jsonInjectionType"  column="JSON_INJECTION_TYPE" />
+        <result property="jsonTotalDoseUnit"  column="JSON_TOTAL_DOSE_UNIT" />
+        <result property="jsonNumOfOrdersUnit"  column="JSON_NUM_OF_ORDERS_UNIT" />
+        <result property="jsonManufac"  column="JSON_MANUFAC" />
+        <result property="jsonTradeName"  column="JSON_TRADE_NAME" />
+        <result property="yyId"  column="YY_ID" />
+        <result property="updateTime"  column="UPDATE_TIME" />
+        <result property="createTime"  column="CREATE_TIME" />
+        <result property="createStaff"  column="CREATE_STAFF" />
+        <result property="updateStaff"  column="UPDATE_STAFF" />
+    </resultMap>
+
+    <sql id="selectClOrderVo">
+        select CL_ORDER_ID, PATIENT_ID, VISIT_SN, VISIT_TYPE, VISIT_CARD_NO, OUTPATIENT_NO, VISIT_TIMES, ORDER_SN, REQUEST_NO, ORDER_GIVEN_TIME, VISIT_DEPT_CODE, VISIT_DEPT_NAME, ORDER_DEPT_CODE, ORDER_DEPT_NAME, ORDER_DOCTOR_NO, TECHNICAL_TITLE, JOB_TITLE, EXECUTIVE_DEPT_CODE, EXECUTIVE_DEPT_NAME, PRESCRIPTION_CLASS_CODE, PRESCRIPTION_CLASS_NAME, ORDER_CLASS_CODE, ORDER_CLASS_NAME, ORDER_ITEM_CODE, ORDER_ITEM_NAME, ORDER_GROUP_NO, DOSE, DOSE_UNIT, FORM, SPEC, FREQUENCY_CODE, FREQUENCY, ADMINISTRATION_ROUTE, LIQUID_CONFIGURATION, INJECTION_TYPE, DRUG_ORDER, DRUG_COMPATIBILITY, INFUSION_DURATION, DAYS_OF_MEDICATION, TOTAL_DOSE, TOTAL_DOSE_UNIT, NUM_OF_ORDERS, NUM_OF_ORDERS_UNIT, ORDER_NOTE, HERBAL_NOTE, DRUG_FLAG, MANUFAC, TRADE_NAME, EXTEND_DATA1, EXTEND_DATA2, STATUS_CD, STANDARD_VISIT_DEPT_NAME, STANDARD_ORDER_DEPT_NAME, STANDARD_TECHNICAL_TITLE, STANDARD_JOB_TITLE, STANDARD_EXECUTIVE_DEPT_NAME, STANDARD_PRESCRIPTION_CLASS_NAME, STANDARD_ORDER_CLASS_NAME, STANDARD_ORDER_TRADE_NAME, STANDARD_ORDER_GENERIC_NAME, STANDARD_ORDER_ACTIVE_INGREDIENT, STANDARD_DOSE_UNIT, STANDARD_FORM, STANDARD_SPEC, STANDARD_VISIT_TYPE, STANDARD_FREQUENCY, STANDARD_ADMINISTRATION_ROUTE, STANDARD_INJECTION_TYPE, STANDARD_TOTAL_DOSE_UNIT, STANDARD_NUM_OF_ORDERS_UNIT, STANDARD_MANUFAC, STANDARD_TRADE_NAME, JSON_VISIT_DEPT_NAME, JSON_ORDER_DEPT_NAME, JSON_TECHNICAL_TITLE, JSON_JOB_TITLE, JSON_EXECUTIVE_DEPT_NAME, JSON_PRESCRIPTION_CLASS_NAME, JSON_ORDER_CLASS_NAME, JSON_ORDER_TRADE_NAME, JSON_ORDER_GENERIC_NAME, JSON_ORDER_ACTIVE_INGREDIENT, JSON_DOSE_UNIT, JSON_FORM, JSON_SPEC, JSON_VISIT_TYPE, JSON_FREQUENCY, JSON_ADMINISTRATION_ROUTE, JSON_INJECTION_TYPE, JSON_TOTAL_DOSE_UNIT, JSON_NUM_OF_ORDERS_UNIT, JSON_MANUFAC, JSON_TRADE_NAME, YY_ID, UPDATE_TIME, CREATE_TIME, CREATE_STAFF, UPDATE_STAFF from cl_order
+    </sql>
+
+    <select id="selectClOrderList" parameterType="ClOrder" resultMap="ClOrderResult">
+        <include refid="selectClOrderVo"/>
+        <where>  
+            <if test="patientId != null  and patientId != ''"> and PATIENT_ID = #{patientId}</if>
+            <if test="visitSn != null  and visitSn != ''"> and VISIT_SN = #{visitSn}</if>
+            <if test="visitType != null  and visitType != ''"> and VISIT_TYPE = #{visitType}</if>
+            <if test="visitCardNo != null  and visitCardNo != ''"> and VISIT_CARD_NO = #{visitCardNo}</if>
+            <if test="outpatientNo != null  and outpatientNo != ''"> and OUTPATIENT_NO = #{outpatientNo}</if>
+            <if test="visitTimes != null "> and VISIT_TIMES = #{visitTimes}</if>
+            <if test="orderSn != null  and orderSn != ''"> and ORDER_SN = #{orderSn}</if>
+            <if test="requestNo != null  and requestNo != ''"> and REQUEST_NO = #{requestNo}</if>
+            <if test="orderGivenTime != null "> and ORDER_GIVEN_TIME = #{orderGivenTime}</if>
+            <if test="visitDeptCode != null  and visitDeptCode != ''"> and VISIT_DEPT_CODE = #{visitDeptCode}</if>
+            <if test="visitDeptName != null  and visitDeptName != ''"> and VISIT_DEPT_NAME like concat('%', #{visitDeptName}, '%')</if>
+            <if test="orderDeptCode != null  and orderDeptCode != ''"> and ORDER_DEPT_CODE = #{orderDeptCode}</if>
+            <if test="orderDeptName != null  and orderDeptName != ''"> and ORDER_DEPT_NAME like concat('%', #{orderDeptName}, '%')</if>
+            <if test="orderDoctorNo != null  and orderDoctorNo != ''"> and ORDER_DOCTOR_NO = #{orderDoctorNo}</if>
+            <if test="technicalTitle != null  and technicalTitle != ''"> and TECHNICAL_TITLE = #{technicalTitle}</if>
+            <if test="jobTitle != null  and jobTitle != ''"> and JOB_TITLE = #{jobTitle}</if>
+            <if test="executiveDeptCode != null  and executiveDeptCode != ''"> and EXECUTIVE_DEPT_CODE = #{executiveDeptCode}</if>
+            <if test="executiveDeptName != null  and executiveDeptName != ''"> and EXECUTIVE_DEPT_NAME like concat('%', #{executiveDeptName}, '%')</if>
+            <if test="prescriptionClassCode != null  and prescriptionClassCode != ''"> and PRESCRIPTION_CLASS_CODE = #{prescriptionClassCode}</if>
+            <if test="prescriptionClassName != null  and prescriptionClassName != ''"> and PRESCRIPTION_CLASS_NAME like concat('%', #{prescriptionClassName}, '%')</if>
+            <if test="orderClassCode != null  and orderClassCode != ''"> and ORDER_CLASS_CODE = #{orderClassCode}</if>
+            <if test="orderClassName != null  and orderClassName != ''"> and ORDER_CLASS_NAME like concat('%', #{orderClassName}, '%')</if>
+            <if test="orderItemCode != null  and orderItemCode != ''"> and ORDER_ITEM_CODE = #{orderItemCode}</if>
+            <if test="orderItemName != null  and orderItemName != ''"> and ORDER_ITEM_NAME like concat('%', #{orderItemName}, '%')</if>
+            <if test="orderGroupNo != null  and orderGroupNo != ''"> and ORDER_GROUP_NO = #{orderGroupNo}</if>
+            <if test="DOSE != null  and DOSE != ''"> and DOSE = #{DOSE}</if>
+            <if test="doseUnit != null  and doseUnit != ''"> and DOSE_UNIT = #{doseUnit}</if>
+            <if test="FORM != null  and FORM != ''"> and FORM = #{FORM}</if>
+            <if test="SPEC != null  and SPEC != ''"> and SPEC = #{SPEC}</if>
+            <if test="frequencyCode != null  and frequencyCode != ''"> and FREQUENCY_CODE = #{frequencyCode}</if>
+            <if test="FREQUENCY != null  and FREQUENCY != ''"> and FREQUENCY = #{FREQUENCY}</if>
+            <if test="administrationRoute != null  and administrationRoute != ''"> and ADMINISTRATION_ROUTE = #{administrationRoute}</if>
+            <if test="liquidConfiguration != null  and liquidConfiguration != ''"> and LIQUID_CONFIGURATION = #{liquidConfiguration}</if>
+            <if test="injectionType != null  and injectionType != ''"> and INJECTION_TYPE = #{injectionType}</if>
+            <if test="drugOrder != null  and drugOrder != ''"> and DRUG_ORDER = #{drugOrder}</if>
+            <if test="drugCompatibility != null  and drugCompatibility != ''"> and DRUG_COMPATIBILITY = #{drugCompatibility}</if>
+            <if test="infusionDuration != null  and infusionDuration != ''"> and INFUSION_DURATION = #{infusionDuration}</if>
+            <if test="daysOfMedication != null "> and DAYS_OF_MEDICATION = #{daysOfMedication}</if>
+            <if test="totalDose != null "> and TOTAL_DOSE = #{totalDose}</if>
+            <if test="totalDoseUnit != null  and totalDoseUnit != ''"> and TOTAL_DOSE_UNIT = #{totalDoseUnit}</if>
+            <if test="numOfOrders != null  and numOfOrders != ''"> and NUM_OF_ORDERS = #{numOfOrders}</if>
+            <if test="numOfOrdersUnit != null  and numOfOrdersUnit != ''"> and NUM_OF_ORDERS_UNIT = #{numOfOrdersUnit}</if>
+            <if test="orderNote != null  and orderNote != ''"> and ORDER_NOTE = #{orderNote}</if>
+            <if test="herbalNote != null  and herbalNote != ''"> and HERBAL_NOTE = #{herbalNote}</if>
+            <if test="drugFlag != null  and drugFlag != ''"> and DRUG_FLAG = #{drugFlag}</if>
+            <if test="MANUFAC != null  and MANUFAC != ''"> and MANUFAC = #{MANUFAC}</if>
+            <if test="tradeName != null  and tradeName != ''"> and TRADE_NAME like concat('%', #{tradeName}, '%')</if>
+            <if test="extendData1 != null  and extendData1 != ''"> and EXTEND_DATA1 = #{extendData1}</if>
+            <if test="extendData2 != null  and extendData2 != ''"> and EXTEND_DATA2 = #{extendData2}</if>
+            <if test="statusCd != null "> and STATUS_CD = #{statusCd}</if>
+            <if test="standardVisitDeptName != null  and standardVisitDeptName != ''"> and STANDARD_VISIT_DEPT_NAME like concat('%', #{standardVisitDeptName}, '%')</if>
+            <if test="standardOrderDeptName != null  and standardOrderDeptName != ''"> and STANDARD_ORDER_DEPT_NAME like concat('%', #{standardOrderDeptName}, '%')</if>
+            <if test="standardTechnicalTitle != null  and standardTechnicalTitle != ''"> and STANDARD_TECHNICAL_TITLE = #{standardTechnicalTitle}</if>
+            <if test="standardJobTitle != null  and standardJobTitle != ''"> and STANDARD_JOB_TITLE = #{standardJobTitle}</if>
+            <if test="standardExecutiveDeptName != null  and standardExecutiveDeptName != ''"> and STANDARD_EXECUTIVE_DEPT_NAME like concat('%', #{standardExecutiveDeptName}, '%')</if>
+            <if test="standardPrescriptionClassName != null  and standardPrescriptionClassName != ''"> and STANDARD_PRESCRIPTION_CLASS_NAME like concat('%', #{standardPrescriptionClassName}, '%')</if>
+            <if test="standardOrderClassName != null  and standardOrderClassName != ''"> and STANDARD_ORDER_CLASS_NAME like concat('%', #{standardOrderClassName}, '%')</if>
+            <if test="standardOrderTradeName != null  and standardOrderTradeName != ''"> and STANDARD_ORDER_TRADE_NAME like concat('%', #{standardOrderTradeName}, '%')</if>
+            <if test="standardOrderGenericName != null  and standardOrderGenericName != ''"> and STANDARD_ORDER_GENERIC_NAME like concat('%', #{standardOrderGenericName}, '%')</if>
+            <if test="standardOrderActiveIngredient != null  and standardOrderActiveIngredient != ''"> and STANDARD_ORDER_ACTIVE_INGREDIENT = #{standardOrderActiveIngredient}</if>
+            <if test="standardDoseUnit != null  and standardDoseUnit != ''"> and STANDARD_DOSE_UNIT = #{standardDoseUnit}</if>
+            <if test="standardForm != null  and standardForm != ''"> and STANDARD_FORM = #{standardForm}</if>
+            <if test="standardSpec != null  and standardSpec != ''"> and STANDARD_SPEC = #{standardSpec}</if>
+            <if test="standardVisitType != null  and standardVisitType != ''"> and STANDARD_VISIT_TYPE = #{standardVisitType}</if>
+            <if test="standardFrequency != null  and standardFrequency != ''"> and STANDARD_FREQUENCY = #{standardFrequency}</if>
+            <if test="standardAdministrationRoute != null  and standardAdministrationRoute != ''"> and STANDARD_ADMINISTRATION_ROUTE = #{standardAdministrationRoute}</if>
+            <if test="standardInjectionType != null  and standardInjectionType != ''"> and STANDARD_INJECTION_TYPE = #{standardInjectionType}</if>
+            <if test="standardTotalDoseUnit != null  and standardTotalDoseUnit != ''"> and STANDARD_TOTAL_DOSE_UNIT = #{standardTotalDoseUnit}</if>
+            <if test="standardNumOfOrdersUnit != null  and standardNumOfOrdersUnit != ''"> and STANDARD_NUM_OF_ORDERS_UNIT = #{standardNumOfOrdersUnit}</if>
+            <if test="standardManufac != null  and standardManufac != ''"> and STANDARD_MANUFAC = #{standardManufac}</if>
+            <if test="standardTradeName != null  and standardTradeName != ''"> and STANDARD_TRADE_NAME like concat('%', #{standardTradeName}, '%')</if>
+            <if test="jsonVisitDeptName != null  and jsonVisitDeptName != ''"> and JSON_VISIT_DEPT_NAME like concat('%', #{jsonVisitDeptName}, '%')</if>
+            <if test="jsonOrderDeptName != null  and jsonOrderDeptName != ''"> and JSON_ORDER_DEPT_NAME like concat('%', #{jsonOrderDeptName}, '%')</if>
+            <if test="jsonTechnicalTitle != null  and jsonTechnicalTitle != ''"> and JSON_TECHNICAL_TITLE = #{jsonTechnicalTitle}</if>
+            <if test="jsonJobTitle != null  and jsonJobTitle != ''"> and JSON_JOB_TITLE = #{jsonJobTitle}</if>
+            <if test="jsonExecutiveDeptName != null  and jsonExecutiveDeptName != ''"> and JSON_EXECUTIVE_DEPT_NAME like concat('%', #{jsonExecutiveDeptName}, '%')</if>
+            <if test="jsonPrescriptionClassName != null  and jsonPrescriptionClassName != ''"> and JSON_PRESCRIPTION_CLASS_NAME like concat('%', #{jsonPrescriptionClassName}, '%')</if>
+            <if test="jsonOrderClassName != null  and jsonOrderClassName != ''"> and JSON_ORDER_CLASS_NAME like concat('%', #{jsonOrderClassName}, '%')</if>
+            <if test="jsonOrderTradeName != null  and jsonOrderTradeName != ''"> and JSON_ORDER_TRADE_NAME like concat('%', #{jsonOrderTradeName}, '%')</if>
+            <if test="jsonOrderGenericName != null  and jsonOrderGenericName != ''"> and JSON_ORDER_GENERIC_NAME like concat('%', #{jsonOrderGenericName}, '%')</if>
+            <if test="jsonOrderActiveIngredient != null  and jsonOrderActiveIngredient != ''"> and JSON_ORDER_ACTIVE_INGREDIENT = #{jsonOrderActiveIngredient}</if>
+            <if test="jsonDoseUnit != null  and jsonDoseUnit != ''"> and JSON_DOSE_UNIT = #{jsonDoseUnit}</if>
+            <if test="jsonForm != null  and jsonForm != ''"> and JSON_FORM = #{jsonForm}</if>
+            <if test="jsonSpec != null  and jsonSpec != ''"> and JSON_SPEC = #{jsonSpec}</if>
+            <if test="jsonVisitType != null  and jsonVisitType != ''"> and JSON_VISIT_TYPE = #{jsonVisitType}</if>
+            <if test="jsonFrequency != null  and jsonFrequency != ''"> and JSON_FREQUENCY = #{jsonFrequency}</if>
+            <if test="jsonAdministrationRoute != null  and jsonAdministrationRoute != ''"> and JSON_ADMINISTRATION_ROUTE = #{jsonAdministrationRoute}</if>
+            <if test="jsonInjectionType != null  and jsonInjectionType != ''"> and JSON_INJECTION_TYPE = #{jsonInjectionType}</if>
+            <if test="jsonTotalDoseUnit != null  and jsonTotalDoseUnit != ''"> and JSON_TOTAL_DOSE_UNIT = #{jsonTotalDoseUnit}</if>
+            <if test="jsonNumOfOrdersUnit != null  and jsonNumOfOrdersUnit != ''"> and JSON_NUM_OF_ORDERS_UNIT = #{jsonNumOfOrdersUnit}</if>
+            <if test="jsonManufac != null  and jsonManufac != ''"> and JSON_MANUFAC = #{jsonManufac}</if>
+            <if test="jsonTradeName != null  and jsonTradeName != ''"> and JSON_TRADE_NAME like concat('%', #{jsonTradeName}, '%')</if>
+            <if test="yyId != null  and yyId != ''"> and YY_ID = #{yyId}</if>
+            <if test="updateTime != null "> and UPDATE_TIME = #{updateTime}</if>
+            <if test="createTime != null "> and CREATE_TIME = #{createTime}</if>
+            <if test="createStaff != null "> and CREATE_STAFF = #{createStaff}</if>
+            <if test="updateStaff != null "> and UPDATE_STAFF = #{updateStaff}</if>
+        </where>
+    </select>
+    
+    <select id="selectClOrderByClOrderId" parameterType="Long" resultMap="ClOrderResult">
+        <include refid="selectClOrderVo"/>
+        where CL_ORDER_ID = #{clOrderId}
+    </select>
+        
+    <insert id="insertClOrder" parameterType="ClOrder">
+        insert into cl_order
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="clOrderId != null">CL_ORDER_ID,</if>
+            <if test="patientId != null">PATIENT_ID,</if>
+            <if test="visitSn != null">VISIT_SN,</if>
+            <if test="visitType != null">VISIT_TYPE,</if>
+            <if test="visitCardNo != null">VISIT_CARD_NO,</if>
+            <if test="outpatientNo != null">OUTPATIENT_NO,</if>
+            <if test="visitTimes != null">VISIT_TIMES,</if>
+            <if test="orderSn != null">ORDER_SN,</if>
+            <if test="requestNo != null">REQUEST_NO,</if>
+            <if test="orderGivenTime != null">ORDER_GIVEN_TIME,</if>
+            <if test="visitDeptCode != null">VISIT_DEPT_CODE,</if>
+            <if test="visitDeptName != null">VISIT_DEPT_NAME,</if>
+            <if test="orderDeptCode != null">ORDER_DEPT_CODE,</if>
+            <if test="orderDeptName != null">ORDER_DEPT_NAME,</if>
+            <if test="orderDoctorNo != null">ORDER_DOCTOR_NO,</if>
+            <if test="technicalTitle != null">TECHNICAL_TITLE,</if>
+            <if test="jobTitle != null">JOB_TITLE,</if>
+            <if test="executiveDeptCode != null">EXECUTIVE_DEPT_CODE,</if>
+            <if test="executiveDeptName != null">EXECUTIVE_DEPT_NAME,</if>
+            <if test="prescriptionClassCode != null">PRESCRIPTION_CLASS_CODE,</if>
+            <if test="prescriptionClassName != null">PRESCRIPTION_CLASS_NAME,</if>
+            <if test="orderClassCode != null">ORDER_CLASS_CODE,</if>
+            <if test="orderClassName != null">ORDER_CLASS_NAME,</if>
+            <if test="orderItemCode != null">ORDER_ITEM_CODE,</if>
+            <if test="orderItemName != null">ORDER_ITEM_NAME,</if>
+            <if test="orderGroupNo != null">ORDER_GROUP_NO,</if>
+            <if test="DOSE != null">DOSE,</if>
+            <if test="doseUnit != null">DOSE_UNIT,</if>
+            <if test="FORM != null">FORM,</if>
+            <if test="SPEC != null">SPEC,</if>
+            <if test="frequencyCode != null">FREQUENCY_CODE,</if>
+            <if test="FREQUENCY != null">FREQUENCY,</if>
+            <if test="administrationRoute != null">ADMINISTRATION_ROUTE,</if>
+            <if test="liquidConfiguration != null">LIQUID_CONFIGURATION,</if>
+            <if test="injectionType != null">INJECTION_TYPE,</if>
+            <if test="drugOrder != null">DRUG_ORDER,</if>
+            <if test="drugCompatibility != null">DRUG_COMPATIBILITY,</if>
+            <if test="infusionDuration != null">INFUSION_DURATION,</if>
+            <if test="daysOfMedication != null">DAYS_OF_MEDICATION,</if>
+            <if test="totalDose != null">TOTAL_DOSE,</if>
+            <if test="totalDoseUnit != null">TOTAL_DOSE_UNIT,</if>
+            <if test="numOfOrders != null">NUM_OF_ORDERS,</if>
+            <if test="numOfOrdersUnit != null">NUM_OF_ORDERS_UNIT,</if>
+            <if test="orderNote != null">ORDER_NOTE,</if>
+            <if test="herbalNote != null">HERBAL_NOTE,</if>
+            <if test="drugFlag != null">DRUG_FLAG,</if>
+            <if test="MANUFAC != null">MANUFAC,</if>
+            <if test="tradeName != null">TRADE_NAME,</if>
+            <if test="extendData1 != null">EXTEND_DATA1,</if>
+            <if test="extendData2 != null">EXTEND_DATA2,</if>
+            <if test="statusCd != null">STATUS_CD,</if>
+            <if test="standardVisitDeptName != null">STANDARD_VISIT_DEPT_NAME,</if>
+            <if test="standardOrderDeptName != null">STANDARD_ORDER_DEPT_NAME,</if>
+            <if test="standardTechnicalTitle != null">STANDARD_TECHNICAL_TITLE,</if>
+            <if test="standardJobTitle != null">STANDARD_JOB_TITLE,</if>
+            <if test="standardExecutiveDeptName != null">STANDARD_EXECUTIVE_DEPT_NAME,</if>
+            <if test="standardPrescriptionClassName != null">STANDARD_PRESCRIPTION_CLASS_NAME,</if>
+            <if test="standardOrderClassName != null">STANDARD_ORDER_CLASS_NAME,</if>
+            <if test="standardOrderTradeName != null">STANDARD_ORDER_TRADE_NAME,</if>
+            <if test="standardOrderGenericName != null">STANDARD_ORDER_GENERIC_NAME,</if>
+            <if test="standardOrderActiveIngredient != null">STANDARD_ORDER_ACTIVE_INGREDIENT,</if>
+            <if test="standardDoseUnit != null">STANDARD_DOSE_UNIT,</if>
+            <if test="standardForm != null">STANDARD_FORM,</if>
+            <if test="standardSpec != null">STANDARD_SPEC,</if>
+            <if test="standardVisitType != null">STANDARD_VISIT_TYPE,</if>
+            <if test="standardFrequency != null">STANDARD_FREQUENCY,</if>
+            <if test="standardAdministrationRoute != null">STANDARD_ADMINISTRATION_ROUTE,</if>
+            <if test="standardInjectionType != null">STANDARD_INJECTION_TYPE,</if>
+            <if test="standardTotalDoseUnit != null">STANDARD_TOTAL_DOSE_UNIT,</if>
+            <if test="standardNumOfOrdersUnit != null">STANDARD_NUM_OF_ORDERS_UNIT,</if>
+            <if test="standardManufac != null">STANDARD_MANUFAC,</if>
+            <if test="standardTradeName != null">STANDARD_TRADE_NAME,</if>
+            <if test="jsonVisitDeptName != null">JSON_VISIT_DEPT_NAME,</if>
+            <if test="jsonOrderDeptName != null">JSON_ORDER_DEPT_NAME,</if>
+            <if test="jsonTechnicalTitle != null">JSON_TECHNICAL_TITLE,</if>
+            <if test="jsonJobTitle != null">JSON_JOB_TITLE,</if>
+            <if test="jsonExecutiveDeptName != null">JSON_EXECUTIVE_DEPT_NAME,</if>
+            <if test="jsonPrescriptionClassName != null">JSON_PRESCRIPTION_CLASS_NAME,</if>
+            <if test="jsonOrderClassName != null">JSON_ORDER_CLASS_NAME,</if>
+            <if test="jsonOrderTradeName != null">JSON_ORDER_TRADE_NAME,</if>
+            <if test="jsonOrderGenericName != null">JSON_ORDER_GENERIC_NAME,</if>
+            <if test="jsonOrderActiveIngredient != null">JSON_ORDER_ACTIVE_INGREDIENT,</if>
+            <if test="jsonDoseUnit != null">JSON_DOSE_UNIT,</if>
+            <if test="jsonForm != null">JSON_FORM,</if>
+            <if test="jsonSpec != null">JSON_SPEC,</if>
+            <if test="jsonVisitType != null">JSON_VISIT_TYPE,</if>
+            <if test="jsonFrequency != null">JSON_FREQUENCY,</if>
+            <if test="jsonAdministrationRoute != null">JSON_ADMINISTRATION_ROUTE,</if>
+            <if test="jsonInjectionType != null">JSON_INJECTION_TYPE,</if>
+            <if test="jsonTotalDoseUnit != null">JSON_TOTAL_DOSE_UNIT,</if>
+            <if test="jsonNumOfOrdersUnit != null">JSON_NUM_OF_ORDERS_UNIT,</if>
+            <if test="jsonManufac != null">JSON_MANUFAC,</if>
+            <if test="jsonTradeName != null">JSON_TRADE_NAME,</if>
+            <if test="yyId != null">YY_ID,</if>
+            <if test="updateTime != null">UPDATE_TIME,</if>
+            <if test="createTime != null">CREATE_TIME,</if>
+            <if test="createStaff != null">CREATE_STAFF,</if>
+            <if test="updateStaff != null">UPDATE_STAFF,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="clOrderId != null">#{clOrderId},</if>
+            <if test="patientId != null">#{patientId},</if>
+            <if test="visitSn != null">#{visitSn},</if>
+            <if test="visitType != null">#{visitType},</if>
+            <if test="visitCardNo != null">#{visitCardNo},</if>
+            <if test="outpatientNo != null">#{outpatientNo},</if>
+            <if test="visitTimes != null">#{visitTimes},</if>
+            <if test="orderSn != null">#{orderSn},</if>
+            <if test="requestNo != null">#{requestNo},</if>
+            <if test="orderGivenTime != null">#{orderGivenTime},</if>
+            <if test="visitDeptCode != null">#{visitDeptCode},</if>
+            <if test="visitDeptName != null">#{visitDeptName},</if>
+            <if test="orderDeptCode != null">#{orderDeptCode},</if>
+            <if test="orderDeptName != null">#{orderDeptName},</if>
+            <if test="orderDoctorNo != null">#{orderDoctorNo},</if>
+            <if test="technicalTitle != null">#{technicalTitle},</if>
+            <if test="jobTitle != null">#{jobTitle},</if>
+            <if test="executiveDeptCode != null">#{executiveDeptCode},</if>
+            <if test="executiveDeptName != null">#{executiveDeptName},</if>
+            <if test="prescriptionClassCode != null">#{prescriptionClassCode},</if>
+            <if test="prescriptionClassName != null">#{prescriptionClassName},</if>
+            <if test="orderClassCode != null">#{orderClassCode},</if>
+            <if test="orderClassName != null">#{orderClassName},</if>
+            <if test="orderItemCode != null">#{orderItemCode},</if>
+            <if test="orderItemName != null">#{orderItemName},</if>
+            <if test="orderGroupNo != null">#{orderGroupNo},</if>
+            <if test="DOSE != null">#{DOSE},</if>
+            <if test="doseUnit != null">#{doseUnit},</if>
+            <if test="FORM != null">#{FORM},</if>
+            <if test="SPEC != null">#{SPEC},</if>
+            <if test="frequencyCode != null">#{frequencyCode},</if>
+            <if test="FREQUENCY != null">#{FREQUENCY},</if>
+            <if test="administrationRoute != null">#{administrationRoute},</if>
+            <if test="liquidConfiguration != null">#{liquidConfiguration},</if>
+            <if test="injectionType != null">#{injectionType},</if>
+            <if test="drugOrder != null">#{drugOrder},</if>
+            <if test="drugCompatibility != null">#{drugCompatibility},</if>
+            <if test="infusionDuration != null">#{infusionDuration},</if>
+            <if test="daysOfMedication != null">#{daysOfMedication},</if>
+            <if test="totalDose != null">#{totalDose},</if>
+            <if test="totalDoseUnit != null">#{totalDoseUnit},</if>
+            <if test="numOfOrders != null">#{numOfOrders},</if>
+            <if test="numOfOrdersUnit != null">#{numOfOrdersUnit},</if>
+            <if test="orderNote != null">#{orderNote},</if>
+            <if test="herbalNote != null">#{herbalNote},</if>
+            <if test="drugFlag != null">#{drugFlag},</if>
+            <if test="MANUFAC != null">#{MANUFAC},</if>
+            <if test="tradeName != null">#{tradeName},</if>
+            <if test="extendData1 != null">#{extendData1},</if>
+            <if test="extendData2 != null">#{extendData2},</if>
+            <if test="statusCd != null">#{statusCd},</if>
+            <if test="standardVisitDeptName != null">#{standardVisitDeptName},</if>
+            <if test="standardOrderDeptName != null">#{standardOrderDeptName},</if>
+            <if test="standardTechnicalTitle != null">#{standardTechnicalTitle},</if>
+            <if test="standardJobTitle != null">#{standardJobTitle},</if>
+            <if test="standardExecutiveDeptName != null">#{standardExecutiveDeptName},</if>
+            <if test="standardPrescriptionClassName != null">#{standardPrescriptionClassName},</if>
+            <if test="standardOrderClassName != null">#{standardOrderClassName},</if>
+            <if test="standardOrderTradeName != null">#{standardOrderTradeName},</if>
+            <if test="standardOrderGenericName != null">#{standardOrderGenericName},</if>
+            <if test="standardOrderActiveIngredient != null">#{standardOrderActiveIngredient},</if>
+            <if test="standardDoseUnit != null">#{standardDoseUnit},</if>
+            <if test="standardForm != null">#{standardForm},</if>
+            <if test="standardSpec != null">#{standardSpec},</if>
+            <if test="standardVisitType != null">#{standardVisitType},</if>
+            <if test="standardFrequency != null">#{standardFrequency},</if>
+            <if test="standardAdministrationRoute != null">#{standardAdministrationRoute},</if>
+            <if test="standardInjectionType != null">#{standardInjectionType},</if>
+            <if test="standardTotalDoseUnit != null">#{standardTotalDoseUnit},</if>
+            <if test="standardNumOfOrdersUnit != null">#{standardNumOfOrdersUnit},</if>
+            <if test="standardManufac != null">#{standardManufac},</if>
+            <if test="standardTradeName != null">#{standardTradeName},</if>
+            <if test="jsonVisitDeptName != null">#{jsonVisitDeptName},</if>
+            <if test="jsonOrderDeptName != null">#{jsonOrderDeptName},</if>
+            <if test="jsonTechnicalTitle != null">#{jsonTechnicalTitle},</if>
+            <if test="jsonJobTitle != null">#{jsonJobTitle},</if>
+            <if test="jsonExecutiveDeptName != null">#{jsonExecutiveDeptName},</if>
+            <if test="jsonPrescriptionClassName != null">#{jsonPrescriptionClassName},</if>
+            <if test="jsonOrderClassName != null">#{jsonOrderClassName},</if>
+            <if test="jsonOrderTradeName != null">#{jsonOrderTradeName},</if>
+            <if test="jsonOrderGenericName != null">#{jsonOrderGenericName},</if>
+            <if test="jsonOrderActiveIngredient != null">#{jsonOrderActiveIngredient},</if>
+            <if test="jsonDoseUnit != null">#{jsonDoseUnit},</if>
+            <if test="jsonForm != null">#{jsonForm},</if>
+            <if test="jsonSpec != null">#{jsonSpec},</if>
+            <if test="jsonVisitType != null">#{jsonVisitType},</if>
+            <if test="jsonFrequency != null">#{jsonFrequency},</if>
+            <if test="jsonAdministrationRoute != null">#{jsonAdministrationRoute},</if>
+            <if test="jsonInjectionType != null">#{jsonInjectionType},</if>
+            <if test="jsonTotalDoseUnit != null">#{jsonTotalDoseUnit},</if>
+            <if test="jsonNumOfOrdersUnit != null">#{jsonNumOfOrdersUnit},</if>
+            <if test="jsonManufac != null">#{jsonManufac},</if>
+            <if test="jsonTradeName != null">#{jsonTradeName},</if>
+            <if test="yyId != null">#{yyId},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="createStaff != null">#{createStaff},</if>
+            <if test="updateStaff != null">#{updateStaff},</if>
+         </trim>
+    </insert>
+
+    <update id="updateClOrder" parameterType="ClOrder">
+        update cl_order
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="patientId != null">PATIENT_ID = #{patientId},</if>
+            <if test="visitSn != null">VISIT_SN = #{visitSn},</if>
+            <if test="visitType != null">VISIT_TYPE = #{visitType},</if>
+            <if test="visitCardNo != null">VISIT_CARD_NO = #{visitCardNo},</if>
+            <if test="outpatientNo != null">OUTPATIENT_NO = #{outpatientNo},</if>
+            <if test="visitTimes != null">VISIT_TIMES = #{visitTimes},</if>
+            <if test="orderSn != null">ORDER_SN = #{orderSn},</if>
+            <if test="requestNo != null">REQUEST_NO = #{requestNo},</if>
+            <if test="orderGivenTime != null">ORDER_GIVEN_TIME = #{orderGivenTime},</if>
+            <if test="visitDeptCode != null">VISIT_DEPT_CODE = #{visitDeptCode},</if>
+            <if test="visitDeptName != null">VISIT_DEPT_NAME = #{visitDeptName},</if>
+            <if test="orderDeptCode != null">ORDER_DEPT_CODE = #{orderDeptCode},</if>
+            <if test="orderDeptName != null">ORDER_DEPT_NAME = #{orderDeptName},</if>
+            <if test="orderDoctorNo != null">ORDER_DOCTOR_NO = #{orderDoctorNo},</if>
+            <if test="technicalTitle != null">TECHNICAL_TITLE = #{technicalTitle},</if>
+            <if test="jobTitle != null">JOB_TITLE = #{jobTitle},</if>
+            <if test="executiveDeptCode != null">EXECUTIVE_DEPT_CODE = #{executiveDeptCode},</if>
+            <if test="executiveDeptName != null">EXECUTIVE_DEPT_NAME = #{executiveDeptName},</if>
+            <if test="prescriptionClassCode != null">PRESCRIPTION_CLASS_CODE = #{prescriptionClassCode},</if>
+            <if test="prescriptionClassName != null">PRESCRIPTION_CLASS_NAME = #{prescriptionClassName},</if>
+            <if test="orderClassCode != null">ORDER_CLASS_CODE = #{orderClassCode},</if>
+            <if test="orderClassName != null">ORDER_CLASS_NAME = #{orderClassName},</if>
+            <if test="orderItemCode != null">ORDER_ITEM_CODE = #{orderItemCode},</if>
+            <if test="orderItemName != null">ORDER_ITEM_NAME = #{orderItemName},</if>
+            <if test="orderGroupNo != null">ORDER_GROUP_NO = #{orderGroupNo},</if>
+            <if test="DOSE != null">DOSE = #{DOSE},</if>
+            <if test="doseUnit != null">DOSE_UNIT = #{doseUnit},</if>
+            <if test="FORM != null">FORM = #{FORM},</if>
+            <if test="SPEC != null">SPEC = #{SPEC},</if>
+            <if test="frequencyCode != null">FREQUENCY_CODE = #{frequencyCode},</if>
+            <if test="FREQUENCY != null">FREQUENCY = #{FREQUENCY},</if>
+            <if test="administrationRoute != null">ADMINISTRATION_ROUTE = #{administrationRoute},</if>
+            <if test="liquidConfiguration != null">LIQUID_CONFIGURATION = #{liquidConfiguration},</if>
+            <if test="injectionType != null">INJECTION_TYPE = #{injectionType},</if>
+            <if test="drugOrder != null">DRUG_ORDER = #{drugOrder},</if>
+            <if test="drugCompatibility != null">DRUG_COMPATIBILITY = #{drugCompatibility},</if>
+            <if test="infusionDuration != null">INFUSION_DURATION = #{infusionDuration},</if>
+            <if test="daysOfMedication != null">DAYS_OF_MEDICATION = #{daysOfMedication},</if>
+            <if test="totalDose != null">TOTAL_DOSE = #{totalDose},</if>
+            <if test="totalDoseUnit != null">TOTAL_DOSE_UNIT = #{totalDoseUnit},</if>
+            <if test="numOfOrders != null">NUM_OF_ORDERS = #{numOfOrders},</if>
+            <if test="numOfOrdersUnit != null">NUM_OF_ORDERS_UNIT = #{numOfOrdersUnit},</if>
+            <if test="orderNote != null">ORDER_NOTE = #{orderNote},</if>
+            <if test="herbalNote != null">HERBAL_NOTE = #{herbalNote},</if>
+            <if test="drugFlag != null">DRUG_FLAG = #{drugFlag},</if>
+            <if test="MANUFAC != null">MANUFAC = #{MANUFAC},</if>
+            <if test="tradeName != null">TRADE_NAME = #{tradeName},</if>
+            <if test="extendData1 != null">EXTEND_DATA1 = #{extendData1},</if>
+            <if test="extendData2 != null">EXTEND_DATA2 = #{extendData2},</if>
+            <if test="statusCd != null">STATUS_CD = #{statusCd},</if>
+            <if test="standardVisitDeptName != null">STANDARD_VISIT_DEPT_NAME = #{standardVisitDeptName},</if>
+            <if test="standardOrderDeptName != null">STANDARD_ORDER_DEPT_NAME = #{standardOrderDeptName},</if>
+            <if test="standardTechnicalTitle != null">STANDARD_TECHNICAL_TITLE = #{standardTechnicalTitle},</if>
+            <if test="standardJobTitle != null">STANDARD_JOB_TITLE = #{standardJobTitle},</if>
+            <if test="standardExecutiveDeptName != null">STANDARD_EXECUTIVE_DEPT_NAME = #{standardExecutiveDeptName},</if>
+            <if test="standardPrescriptionClassName != null">STANDARD_PRESCRIPTION_CLASS_NAME = #{standardPrescriptionClassName},</if>
+            <if test="standardOrderClassName != null">STANDARD_ORDER_CLASS_NAME = #{standardOrderClassName},</if>
+            <if test="standardOrderTradeName != null">STANDARD_ORDER_TRADE_NAME = #{standardOrderTradeName},</if>
+            <if test="standardOrderGenericName != null">STANDARD_ORDER_GENERIC_NAME = #{standardOrderGenericName},</if>
+            <if test="standardOrderActiveIngredient != null">STANDARD_ORDER_ACTIVE_INGREDIENT = #{standardOrderActiveIngredient},</if>
+            <if test="standardDoseUnit != null">STANDARD_DOSE_UNIT = #{standardDoseUnit},</if>
+            <if test="standardForm != null">STANDARD_FORM = #{standardForm},</if>
+            <if test="standardSpec != null">STANDARD_SPEC = #{standardSpec},</if>
+            <if test="standardVisitType != null">STANDARD_VISIT_TYPE = #{standardVisitType},</if>
+            <if test="standardFrequency != null">STANDARD_FREQUENCY = #{standardFrequency},</if>
+            <if test="standardAdministrationRoute != null">STANDARD_ADMINISTRATION_ROUTE = #{standardAdministrationRoute},</if>
+            <if test="standardInjectionType != null">STANDARD_INJECTION_TYPE = #{standardInjectionType},</if>
+            <if test="standardTotalDoseUnit != null">STANDARD_TOTAL_DOSE_UNIT = #{standardTotalDoseUnit},</if>
+            <if test="standardNumOfOrdersUnit != null">STANDARD_NUM_OF_ORDERS_UNIT = #{standardNumOfOrdersUnit},</if>
+            <if test="standardManufac != null">STANDARD_MANUFAC = #{standardManufac},</if>
+            <if test="standardTradeName != null">STANDARD_TRADE_NAME = #{standardTradeName},</if>
+            <if test="jsonVisitDeptName != null">JSON_VISIT_DEPT_NAME = #{jsonVisitDeptName},</if>
+            <if test="jsonOrderDeptName != null">JSON_ORDER_DEPT_NAME = #{jsonOrderDeptName},</if>
+            <if test="jsonTechnicalTitle != null">JSON_TECHNICAL_TITLE = #{jsonTechnicalTitle},</if>
+            <if test="jsonJobTitle != null">JSON_JOB_TITLE = #{jsonJobTitle},</if>
+            <if test="jsonExecutiveDeptName != null">JSON_EXECUTIVE_DEPT_NAME = #{jsonExecutiveDeptName},</if>
+            <if test="jsonPrescriptionClassName != null">JSON_PRESCRIPTION_CLASS_NAME = #{jsonPrescriptionClassName},</if>
+            <if test="jsonOrderClassName != null">JSON_ORDER_CLASS_NAME = #{jsonOrderClassName},</if>
+            <if test="jsonOrderTradeName != null">JSON_ORDER_TRADE_NAME = #{jsonOrderTradeName},</if>
+            <if test="jsonOrderGenericName != null">JSON_ORDER_GENERIC_NAME = #{jsonOrderGenericName},</if>
+            <if test="jsonOrderActiveIngredient != null">JSON_ORDER_ACTIVE_INGREDIENT = #{jsonOrderActiveIngredient},</if>
+            <if test="jsonDoseUnit != null">JSON_DOSE_UNIT = #{jsonDoseUnit},</if>
+            <if test="jsonForm != null">JSON_FORM = #{jsonForm},</if>
+            <if test="jsonSpec != null">JSON_SPEC = #{jsonSpec},</if>
+            <if test="jsonVisitType != null">JSON_VISIT_TYPE = #{jsonVisitType},</if>
+            <if test="jsonFrequency != null">JSON_FREQUENCY = #{jsonFrequency},</if>
+            <if test="jsonAdministrationRoute != null">JSON_ADMINISTRATION_ROUTE = #{jsonAdministrationRoute},</if>
+            <if test="jsonInjectionType != null">JSON_INJECTION_TYPE = #{jsonInjectionType},</if>
+            <if test="jsonTotalDoseUnit != null">JSON_TOTAL_DOSE_UNIT = #{jsonTotalDoseUnit},</if>
+            <if test="jsonNumOfOrdersUnit != null">JSON_NUM_OF_ORDERS_UNIT = #{jsonNumOfOrdersUnit},</if>
+            <if test="jsonManufac != null">JSON_MANUFAC = #{jsonManufac},</if>
+            <if test="jsonTradeName != null">JSON_TRADE_NAME = #{jsonTradeName},</if>
+            <if test="yyId != null">YY_ID = #{yyId},</if>
+            <if test="updateTime != null">UPDATE_TIME = #{updateTime},</if>
+            <if test="createTime != null">CREATE_TIME = #{createTime},</if>
+            <if test="createStaff != null">CREATE_STAFF = #{createStaff},</if>
+            <if test="updateStaff != null">UPDATE_STAFF = #{updateStaff},</if>
+        </trim>
+        where CL_ORDER_ID = #{clOrderId}
+    </update>
+
+    <delete id="deleteClOrderByClOrderId" parameterType="Long">
+        delete from cl_order where CL_ORDER_ID = #{clOrderId}
+    </delete>
+
+    <delete id="deleteClOrderByClOrderIds" parameterType="String">
+        delete from cl_order where CL_ORDER_ID in 
+        <foreach item="clOrderId" collection="array" open="(" separator="," close=")">
+            #{clOrderId}
+        </foreach>
+    </delete>
+
+</mapper>

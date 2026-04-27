@@ -1,0 +1,44 @@
+package com.org.dsmms.busi.homepage.vo.audit.problem;
+
+import io.swagger.annotations.ApiModel;
+import io.swagger.annotations.ApiModelProperty;
+import lombok.Data;
+
+/**
+ * @author 不知名小卒
+ * @create 2023-06-19 13:19
+ * @Describe
+ */
+@Data
+@ApiModel("违规名称问题列表")
+public class VerifAuditIllegalNameListVo {
+    //违规规则代码
+    @ApiModelProperty("违规规则代码")
+    private String illegalCode;
+    @ApiModelProperty("违规规则名称")
+    //违规规则名称
+    private String illegalName;
+    @ApiModelProperty("违规病例数")
+    //违规病例数
+    private Integer illegalNumber;
+    @ApiModelProperty("违规病例占比")
+    //违规病例占比
+    private Double illegalProportion;
+    @ApiModelProperty("上期违规病例数")
+    //上期违规病例数
+    private Integer lastIllegalNumber;
+    @ApiModelProperty("上期违规病例占比")
+    //上期违规病例占比
+    private Double lastIllegalProportion;
+    @ApiModelProperty("一级分类代码")
+    //一级分类
+    private String firstTypeCode;
+    @ApiModelProperty("一级分类名称")
+    private String firstTypeName;
+    @ApiModelProperty("二级分类代码")
+    //二级分类
+    private String secondTypeCode;
+    @ApiModelProperty("二级分类名称")
+
+    private String secondTypeName;
+}

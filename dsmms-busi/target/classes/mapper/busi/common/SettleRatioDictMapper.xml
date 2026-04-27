@@ -1,0 +1,198 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.org.dsmms.busi.common.mapper.SettleRatioDictMapper">
+
+    <resultMap type="SettleRatioDict" id="SettleRatioDictResult">
+        <result property="settleRatioDictId" column="SETTLE_RATIO_DICT_ID"/>
+        <result property="settleDictId" column="SETTLE_DICT_ID"/>
+        <result property="settleCode" column="SETTLE_CODE"/>
+        <result property="settleRatioType" column="SETTLE_RATIO_TYPE"/>
+        <result property="settleRatio" column="SETTLE_RATIO"/>
+        <result property="settleRatioNd" column="SETTLE_RATIO_ND"/>
+        <result property="settleRatioYear" column="SETTLE_RATIO_YEAR"/>
+        <result property="settleRatioMonth" column="SETTLE_RATIO_MONTH"/>
+        <result property="funcTypeDictId" column="FUNC_TYPE_DICT_ID"/>
+        <result property="fundTypeCode" column="FUND_TYPE_CODE"/>
+        <result property="statusCd" column="STATUS_CD"/>
+        <result property="createStaff" column="CREATE_STAFF"/>
+        <result property="createDate" column="CREATE_DATE"/>
+        <result property="updateDate" column="UPDATE_DATE"/>
+        <result property="updateStaff" column="UPDATE_STAFF"/>
+        <result property="remark" column="REMARK"/>
+    </resultMap>
+
+    <sql id="selectSettleRatioDictVo">
+        select SETTLE_RATIO_DICT_ID,
+               SETTLE_DICT_ID,
+               SETTLE_CODE,
+               SETTLE_RATIO_TYPE,
+               SETTLE_RATIO,
+               SETTLE_RATIO_ND,
+               SETTLE_RATIO_YEAR,
+               SETTLE_RATIO_MONTH,
+               FUNC_TYPE_DICT_ID,
+               FUND_TYPE_CODE,
+               STATUS_CD,
+               CREATE_STAFF,
+               CREATE_DATE,
+               UPDATE_DATE,
+               UPDATE_STAFF,
+               REMARK
+        from settle_ratio_dict
+    </sql>
+
+    <select id="selectSettleRatioDictList" parameterType="SettleRatioDict" resultMap="SettleRatioDictResult">
+        <include refid="selectSettleRatioDictVo"/>
+        <where>
+            <if test="settleDictId != null ">and SETTLE_DICT_ID = #{settleDictId}</if>
+            <if test="settleCode != null  and settleCode != ''">and SETTLE_CODE = #{settleCode}</if>
+            <if test="settleRatioType != null  and settleRatioType != ''">and SETTLE_RATIO_TYPE = #{settleRatioType}
+            </if>
+            <if test="settleRatio != null  and settleRatio != ''">and SETTLE_RATIO = #{settleRatio}</if>
+            <if test="settleRatioNd != null  and settleRatioNd != ''">and SETTLE_RATIO_ND = #{settleRatioNd}</if>
+            <if test="settleRatioYear != null  and settleRatioYear != ''">and SETTLE_RATIO_YEAR = #{settleRatioYear}
+            </if>
+            <if test="settleRatioMonth != null  and settleRatioMonth != ''">and SETTLE_RATIO_MONTH =
+                #{settleRatioMonth}
+            </if>
+            <if test="funcTypeDictId != null ">and FUNC_TYPE_DICT_ID = #{funcTypeDictId}</if>
+            <if test="fundTypeCode != null  and fundTypeCode != ''">and FUND_TYPE_CODE = #{fundTypeCode}</if>
+            <if test="statusCd != null  and statusCd != ''">and STATUS_CD = #{statusCd}</if>
+            <if test="createStaff != null  and createStaff != ''">and CREATE_STAFF = #{createStaff}</if>
+            <if test="createDate != null ">and CREATE_DATE = #{createDate}</if>
+            <if test="updateDate != null ">and UPDATE_DATE = #{updateDate}</if>
+            <if test="updateStaff != null  and updateStaff != ''">and UPDATE_STAFF = #{updateStaff}</if>
+            <if test="remark != null  and remark != ''">and REMARK = #{remark}</if>
+
+        </where>
+    </select>
+
+    <select id="selectSettleRatioDictBySettleRatioDictId" parameterType="Long" resultMap="SettleRatioDictResult">
+        <include refid="selectSettleRatioDictVo"/>
+        where SETTLE_RATIO_DICT_ID = #{settleRatioDictId}
+    </select>
+    <select id="selectAllYear" resultType="java.lang.String">
+        select distinct SETTLE_RATIO_YEAR
+        from settle_ratio_dict
+    </select>
+
+    <insert id="insertSettleRatioDict" parameterType="SettleRatioDict" useGeneratedKeys="true"
+            keyProperty="settleRatioDictId">
+        insert into settle_ratio_dict
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="settleDictId != null">SETTLE_DICT_ID,</if>
+            <if test="settleCode != null">SETTLE_CODE,</if>
+            <if test="settleRatioType != null">SETTLE_RATIO_TYPE,</if>
+            <if test="settleRatio != null">SETTLE_RATIO,</if>
+            <if test="settleRatioNd != null">SETTLE_RATIO_ND,</if>
+            <if test="settleRatioYear != null">SETTLE_RATIO_YEAR,</if>
+            <if test="settleRatioMonth != null">SETTLE_RATIO_MONTH,</if>
+            <if test="funcTypeDictId != null">FUNC_TYPE_DICT_ID,</if>
+            <if test="fundTypeCode != null">FUND_TYPE_CODE,</if>
+            <if test="statusCd != null">STATUS_CD,</if>
+            <if test="createStaff != null">CREATE_STAFF,</if>
+            <if test="createDate != null">CREATE_DATE,</if>
+            <if test="updateDate != null">UPDATE_DATE,</if>
+            <if test="updateStaff != null">UPDATE_STAFF,</if>
+            <if test="remark != null">REMARK,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="settleDictId != null">#{settleDictId},</if>
+            <if test="settleCode != null">#{settleCode},</if>
+            <if test="settleRatioType != null">#{settleRatioType},</if>
+            <if test="settleRatio != null">#{settleRatio},</if>
+            <if test="settleRatioNd != null">#{settleRatioNd},</if>
+            <if test="settleRatioYear != null">#{settleRatioYear},</if>
+            <if test="settleRatioMonth != null">#{settleRatioMonth},</if>
+            <if test="funcTypeDictId != null">#{funcTypeDictId},</if>
+            <if test="fundTypeCode != null">#{fundTypeCode},</if>
+            <if test="statusCd != null">#{statusCd},</if>
+            <if test="createStaff != null">#{createStaff},</if>
+            <if test="createDate != null">#{createDate},</if>
+            <if test="updateDate != null">#{updateDate},</if>
+            <if test="updateStaff != null">#{updateStaff},</if>
+            <if test="remark != null">#{REMARK},</if>
+        </trim>
+    </insert>
+    <insert id="insertSettleRatioDicts">
+        insert into settle_ratio_dict
+        (SETTLE_DICT_ID,
+        SETTLE_CODE,
+        SETTLE_RATIO_TYPE,
+        SETTLE_RATIO,
+        SETTLE_RATIO_ND,
+        SETTLE_RATIO_YEAR,
+        SETTLE_RATIO_MONTH,
+        FUNC_TYPE_DICT_ID,
+        FUND_TYPE_CODE,
+        STATUS_CD,
+        CREATE_STAFF,
+        CREATE_DATE,
+        UPDATE_DATE,
+        UPDATE_STAFF,
+        REMARK)
+        values
+        <foreach item="settleDict" collection="list" separator=",">
+            (
+            #{settleDict.settleDictId},
+            #{settleDict.settleCode},
+            #{settleDict.settleRatioType},
+            #{settleDict.settleRatio},
+            #{settleDict.settleRatioNd},
+            #{settleDict.settleRatioYear},
+            #{settleDict.settleRatioMonth},
+            #{settleDict.funcTypeDictId},
+            #{settleDict.fundTypeCode},
+            #{settleDict.statusCd},
+            #{settleDict.createStaff},
+            #{settleDict.createDate},
+            #{settleDict.updateDate},
+            #{settleDict.updateStaff},
+            #{settleDict.remark}
+            )
+        </foreach>
+
+    </insert>
+
+    <update id="updateSettleRatioDict" parameterType="SettleRatioDict">
+        update settle_ratio_dict
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="settleDictId != null">SETTLE_DICT_ID = #{settleDictId},</if>
+            <if test="settleCode != null">SETTLE_CODE = #{settleCode},</if>
+            <if test="settleRatioType != null">SETTLE_RATIO_TYPE = #{settleRatioType},</if>
+            <if test="settleRatio != null">SETTLE_RATIO = #{settleRatio},</if>
+            <if test="settleRatioNd != null">SETTLE_RATIO_ND = #{settleRatioNd},</if>
+            <if test="settleRatioYear != null">SETTLE_RATIO_YEAR = #{settleRatioYear},</if>
+            <if test="settleRatioMonth != null">SETTLE_RATIO_MONTH = #{settleRatioMonth},</if>
+            <if test="funcTypeDictId != null">FUNC_TYPE_DICT_ID = #{funcTypeDictId},</if>
+            <if test="fundTypeCode != null">FUND_TYPE_CODE = #{fundTypeCode},</if>
+            <if test="statusCd != null">STATUS_CD = #{statusCd},</if>
+            <if test="createStaff != null">CREATE_STAFF = #{createStaff},</if>
+            <if test="createDate != null">CREATE_DATE = #{createDate},</if>
+            <if test="updateDate != null">UPDATE_DATE = #{updateDate},</if>
+            <if test="updateStaff != null">UPDATE_STAFF = #{updateStaff},</if>
+            <if test="remark != null">REMARK = #{REMARK},</if>
+        </trim>
+        where SETTLE_RATIO_DICT_ID = #{settleRatioDictId}
+    </update>
+
+    <delete id="deleteSettleRatioDictBySettleRatioDictId" parameterType="Long">
+        delete
+        from settle_ratio_dict
+        where SETTLE_RATIO_DICT_ID = #{settleRatioDictId}
+    </delete>
+
+    <delete id="deleteSettleRatioDictBySettleRatioDictIds" parameterType="String">
+        delete from settle_ratio_dict where SETTLE_RATIO_DICT_ID in
+        <foreach item="settleRatioDictId" collection="array" open="(" separator="," close=")">
+            #{settleRatioDictId}
+        </foreach>
+    </delete>
+    <delete id="deleteSettleRatioBySameFundAndSettle">
+        delete
+        from settle_ratio_dict
+        where FUND_TYPE_CODE = #{fundTypeCode}
+          and SETTLE_CODE = #{fundTypeCode}
+    </delete>
+
+</mapper>

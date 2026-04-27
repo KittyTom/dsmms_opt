@@ -1,0 +1,166 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.org.dsmms.busi.common.mapper.OperationDictMapper">
+
+    <resultMap type="OperationDict" id="OperationDictResult">
+        <result property="operationDictId" column="OPERATION_DICT_ID"/>
+        <result property="operationCode" column="OPERATION_CODE"/>
+        <result property="operationName" column="OPERATION_NAME"/>
+        <result property="dataVersionCode" column="DATA_VERSION_CODE"/>
+        <result property="dataVersionName" column="DATA_VERSION_NAME"/>
+        <result property="operTypeCode" column="OPER_TYPE_CODE"/>
+        <result property="operTypeName" column="OPER_TYPE_NAME"/>
+        <result property="yyId" column="YY_ID"/>
+        <result property="statusCd" column="STATUS_CD"/>
+        <result property="createStaff" column="CREATE_STAFF"/>
+        <result property="createDate" column="CREATE_DATE"/>
+        <result property="updateDate" column="UPDATE_DATE"/>
+        <result property="updateStaff" column="UPDATE_STAFF"/>
+        <result property="remark" column="REMARK"/>
+    </resultMap>
+
+    <sql id="selectOperationDictVo">
+        select OPERATION_DICT_ID,
+               OPERATION_CODE,
+               OPERATION_NAME,
+               DATA_VERSION_CODE,
+               DATA_VERSION_NAME,
+               OPER_TYPE_CODE,
+               OPER_TYPE_NAME,
+               YY_ID,
+               STATUS_CD,
+               CREATE_STAFF,
+               CREATE_DATE,
+               UPDATE_DATE,
+               UPDATE_STAFF,
+               REMARK
+        from operation_dict
+    </sql>
+
+    <select id="selectOperationDictList" parameterType="OperationDict" resultMap="OperationDictResult">
+        <include refid="selectOperationDictVo"/>
+        <where>
+            <if test="operationCode != null  and operationCode != ''">and OPERATION_CODE = #{operationCode}</if>
+            <if test="operationName != null  and operationName != ''">and OPERATION_NAME like concat('%',
+                #{operationName}, '%')
+            </if>
+            <if test="dataVersionCode != null  and dataVersionCode != ''">and DATA_VERSION_CODE = #{dataVersionCode}
+            </if>
+            <if test="dataVersionName != null  and dataVersionName != ''">and DATA_VERSION_NAME like concat('%',
+                #{dataVersionName}, '%')
+            </if>
+            <if test="operTypeCode != null  and operTypeCode != ''">and OPER_TYPE_CODE = #{operTypeCode}</if>
+            <if test="operTypeName != null  and operTypeName != ''">and OPER_TYPE_NAME like concat('%', #{operTypeName},
+                '%')
+            </if>
+            <if test="yyId != null  and yyId != ''">and YY_ID = #{yyId}</if>
+            <if test="statusCd != null  and statusCd != ''">and STATUS_CD = #{statusCd}</if>
+            <if test="createStaff != null  and createStaff != ''">and CREATE_STAFF = #{createStaff}</if>
+            <if test="createDate != null ">and CREATE_DATE = #{createDate}</if>
+            <if test="updateDate != null ">and UPDATE_DATE = #{updateDate}</if>
+            <if test="updateStaff != null ">and UPDATE_STAFF = #{updateStaff}</if>
+            <if test="remark != null  and remark != ''">and REMARK = #{remark}</if>
+        </where>
+    </select>
+
+    <select id="selectOperationDictByOperationDictId" parameterType="Long" resultMap="OperationDictResult">
+        <include refid="selectOperationDictVo"/>
+        where OPERATION_DICT_ID = #{operationDictId}
+    </select>
+    <select id="selectByCodeAndName" resultMap="OperationDictResult">
+        <include refid="selectOperationDictVo"/>
+        <where>
+            <!--            <if test="operationCode != null  and operationCode != ''">and OPERATION_CODE like concat('%',-->
+            <!--                #{operationCode}, '%')-->
+            <!--            </if>-->
+            <!--            <if test="operationName != null  and operationName != ''">and OPERATION_NAME like concat('%',-->
+            <!--                #{operationName}, '%')-->
+            <!--            </if>-->
+            <if test="operationCode != null  and operationCode != ''">and OPERATION_CODE = #{operationCode}
+            </if>
+            <if test="operationName != null  and operationName != ''">and OPERATION_NAME =
+                #{operationName}
+            </if>
+        </where>
+    </select>
+    <select id="selectByOperCodeList" resultMap="OperationDictResult">
+        <include refid="selectOperationDictVo"/>
+        where OPERATION_CODE in
+        <foreach collection="array" item="operCode" close=")" open="(" separator=",">
+            #{operCode}
+        </foreach>
+    </select>
+    <insert id="insertOperationDict" parameterType="OperationDict" useGeneratedKeys="true"
+            keyProperty="operationDictId">
+        insert into operation_dict
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="operationCode != null">OPERATION_CODE,</if>
+            <if test="operationName != null">OPERATION_NAME,</if>
+            <if test="dataVersionCode != null">DATA_VERSION_CODE,</if>
+            <if test="dataVersionName != null">DATA_VERSION_NAME,</if>
+            <if test="operTypeCode != null">OPER_TYPE_CODE,</if>
+            <if test="operTypeName != null">OPER_TYPE_NAME,</if>
+            <if test="yyId != null">YY_ID,</if>
+            <if test="statusCd != null">STATUS_CD,</if>
+            <if test="createStaff != null">CREATE_STAFF,</if>
+            <if test="createDate != null">CREATE_DATE,</if>
+            <if test="updateDate != null">UPDATE_DATE,</if>
+            <if test="updateStaff != null">UPDATE_STAFF,</if>
+            <if test="remark != null">REMARK,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="operationCode != null">#{operationCode},</if>
+            <if test="operationName != null">#{operationName},</if>
+            <if test="dataVersionCode != null">#{dataVersionCode},</if>
+            <if test="dataVersionName != null">#{dataVersionName},</if>
+            <if test="operTypeCode != null">#{operTypeCode},</if>
+            <if test="operTypeName != null">#{operTypeName},</if>
+            <if test="yyId != null">#{yyId},</if>
+            <if test="statusCd != null">#{statusCd},</if>
+            <if test="createStaff != null">#{createStaff},</if>
+            <if test="createDate != null">#{createDate},</if>
+            <if test="updateDate != null">#{updateDate},</if>
+            <if test="updateStaff != null">#{updateStaff},</if>
+            <if test="remark != null">#{REMARK},</if>
+        </trim>
+    </insert>
+
+    <update id="updateOperationDict" parameterType="OperationDict">
+        update operation_dict
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="operationCode != null">OPERATION_CODE = #{operationCode},</if>
+            <if test="operationName != null">OPERATION_NAME = #{operationName},</if>
+            <if test="dataVersionCode != null">DATA_VERSION_CODE = #{dataVersionCode},</if>
+            <if test="dataVersionName != null">DATA_VERSION_NAME = #{dataVersionName},</if>
+            <if test="operTypeCode != null">OPER_TYPE_CODE = #{operTypeCode},</if>
+            <if test="operTypeName != null">OPER_TYPE_NAME = #{operTypeName},</if>
+            <if test="yyId != null">YY_ID = #{yyId},</if>
+            <if test="statusCd != null">STATUS_CD = #{statusCd},</if>
+            <if test="createStaff != null">CREATE_STAFF = #{createStaff},</if>
+            <if test="createDate != null">CREATE_DATE = #{createDate},</if>
+            <if test="updateDate != null">UPDATE_DATE = #{updateDate},</if>
+            <if test="updateStaff != null">UPDATE_STAFF = #{updateStaff},</if>
+            <if test="remark != null">REMARK = #{REMARK},</if>
+        </trim>
+        where OPERATION_DICT_ID = #{operationDictId}
+    </update>
+    <update id="updateOperationDictByCodeAndName" parameterType="OperationDict">
+        update operation_dict
+        set OPER_TYPE_CODE = "标准手术集"
+        where OPERATION_CODE = #{operationCode}
+          and OPERATION_NAME = #{operationName}
+    </update>
+    <delete id="deleteOperationDictByOperationDictId" parameterType="Long">
+        delete
+        from operation_dict
+        where OPERATION_DICT_ID = #{operationDictId}
+    </delete>
+
+    <delete id="deleteOperationDictByOperationDictIds" parameterType="String">
+        delete from operation_dict where OPERATION_DICT_ID in
+        <foreach item="operationDictId" collection="array" open="(" separator="," close=")">
+            #{operationDictId}
+        </foreach>
+    </delete>
+
+</mapper>

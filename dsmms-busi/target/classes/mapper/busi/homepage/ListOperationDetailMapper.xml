@@ -1,0 +1,188 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.org.dsmms.busi.homepage.mapper.ListOperationDetailMapper">
+
+    <resultMap type="ListOperationDetail" id="ListOperationDetailResult">
+        <result property="listOperationDetailId" column="LIST_OPERATION_DETAIL_ID"/>
+        <result property="listOperationId" column="LIST_OPERATION_ID"/>
+        <result property="admissionNo" column="ADMISSION_NO"/>
+        <result property="operationCode" column="OPERATION_CODE"/>
+        <result property="operationName" column="OPERATION_NAME"/>
+        <result property="operationLevel" column="OPERATION_LEVEL"/>
+        <result property="operationIncisionClass" column="OPERATION_INCISION_CLASS"/>
+        <result property="operationHealClass" column="OPERATION_HEAL_CLASS"/>
+        <result property="operationNo" column="OPERATION_NO"/>
+        <result property="isMajorIden" column="IS_MAJOR_IDEN"/>
+        <result property="createStaff" column="CREATE_STAFF"/>
+        <result property="createDate" column="CREATE_DATE"/>
+        <result property="operationRecordNo" column="OPERATION_RECORD_NO"/>
+        <result property="yyId" column="YY_ID"/>
+        <result property="statusCd" column="STATUS_CD"/>
+        <result property="patientId" column="PATIENT_ID"/>
+        <result property="visitSn" column="VISIT_SN"/>
+        <result property="updateDate" column="UPDATE_DATE"/>
+        <result property="updateStaff" column="UPDATE_STAFF"/>
+    </resultMap>
+
+    <sql id="selectListOperationDetailVo">
+        select LIST_OPERATION_DETAIL_ID,
+               LIST_OPERATION_ID,
+               ADMISSION_NO,
+               OPERATION_CODE,
+               OPERATION_NAME,
+               OPERATION_LEVEL,
+               OPERATION_INCISION_CLASS,
+               OPERATION_HEAL_CLASS,
+               OPERATION_NO,
+               IS_MAJOR_IDEN,
+               CREATE_STAFF,
+               CREATE_DATE,
+               OPERATION_RECORD_NO,
+               YY_ID,
+               STATUS_CD,
+               PATIENT_ID,
+               VISIT_SN,
+               UPDATE_DATE,
+               UPDATE_STAFF
+        from list_operation_detail
+    </sql>
+
+    <select id="selectListOperationDetailList" parameterType="ListOperationDetail"
+            resultMap="ListOperationDetailResult">
+        <include refid="selectListOperationDetailVo"/>
+        <where>
+            <if test="listOperationId != null ">and LIST_OPERATION_ID = #{listOperationId}</if>
+            <if test="admissionNo != null  and admissionNo != ''">and ADMISSION_NO = #{admissionNo}</if>
+            <if test="operationCode != null  and operationCode != ''">and OPERATION_CODE = #{operationCode}</if>
+            <if test="operationName != null  and operationName != ''">and OPERATION_NAME like concat('%',
+                #{operationName}, '%')
+            </if>
+            <if test="operationLevel != null  and operationLevel != ''">and OPERATION_LEVEL = #{operationLevel}</if>
+            <if test="operationIncisionClass != null  and operationIncisionClass != ''">and OPERATION_INCISION_CLASS =
+                #{operationIncisionClass}
+            </if>
+            <if test="operationHealClass != null  and operationHealClass != ''">and OPERATION_HEAL_CLASS =
+                #{operationHealClass}
+            </if>
+            <if test="operationNo != null  and operationNo != ''">and OPERATION_NO = #{operationNo}</if>
+            <if test="isMajorIden != null  and isMajorIden != ''">and IS_MAJOR_IDEN = #{isMajorIden}</if>
+            <if test="createStaff != null  and createStaff != ''">and CREATE_STAFF = #{createStaff}</if>
+            <if test="createDate != null ">and CREATE_DATE = #{createDate}</if>
+            <if test="operationRecordNo != null  and operationRecordNo != ''">and OPERATION_RECORD_NO =
+                #{operationRecordNo}
+            </if>
+            <if test="yyId != null  and yyId != ''">and YY_ID = #{yyId}</if>
+            <if test="statusCd != null  and statusCd != ''">and STATUS_CD = #{statusCd}</if>
+            <if test="patientId != null  and patientId != ''">and PATIENT_ID = #{patientId}</if>
+            <if test="visitSn != null  and visitSn != ''">and VISIT_SN = #{visitSn}</if>
+            <if test="updateDate != null ">and UPDATE_DATE = #{updateDate}</if>
+            <if test="updateStaff != null ">and UPDATE_STAFF = #{updateStaff}</if>
+        </where>
+    </select>
+
+    <select id="selectListOperationDetailByListOperationDetailId" parameterType="Long"
+            resultMap="ListOperationDetailResult">
+        <include refid="selectListOperationDetailVo"/>
+        where LIST_OPERATION_DETAIL_ID = #{listOperationDetailId}
+    </select>
+    <select id="selectListOperationDetailByHomePageIdANDAdmissionNo"
+            resultMap="ListOperationDetailResult">
+        <include refid="selectListOperationDetailVo"/>
+        where ADMISSION_NO=#{admissionNo}
+    </select>
+    <select id="selectAllMainOperDetailList"
+            resultMap="ListOperationDetailResult">
+        <include refid="selectListOperationDetailVo"/>
+        WHERE is_Major_Iden=1
+    </select>
+
+    <insert id="insertListOperationDetail" parameterType="ListOperationDetail">
+        insert into list_operation_detail
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="listOperationDetailId != null">LIST_OPERATION_DETAIL_ID,</if>
+            <if test="listOperationId != null">LIST_OPERATION_ID,</if>
+            <if test="admissionNo != null">ADMISSION_NO,</if>
+            <if test="operationCode != null">OPERATION_CODE,</if>
+            <if test="operationName != null">OPERATION_NAME,</if>
+            <if test="operationLevel != null">OPERATION_LEVEL,</if>
+            <if test="operationIncisionClass != null">OPERATION_INCISION_CLASS,</if>
+            <if test="operationHealClass != null">OPERATION_HEAL_CLASS,</if>
+            <if test="operationNo != null">OPERATION_NO,</if>
+            <if test="isMajorIden != null">IS_MAJOR_IDEN,</if>
+            <if test="createStaff != null">CREATE_STAFF,</if>
+            <if test="createDate != null">CREATE_DATE,</if>
+            <if test="operationRecordNo != null">OPERATION_RECORD_NO,</if>
+            <if test="yyId != null">YY_ID,</if>
+            <if test="statusCd != null">STATUS_CD,</if>
+            <if test="patientId != null">PATIENT_ID,</if>
+            <if test="visitSn != null">VISIT_SN,</if>
+            <if test="updateDate != null">UPDATE_DATE,</if>
+            <if test="updateStaff != null">UPDATE_STAFF,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="listOperationDetailId != null">#{listOperationDetailId},</if>
+            <if test="listOperationId != null">#{listOperationId},</if>
+            <if test="admissionNo != null">#{admissionNo},</if>
+            <if test="operationCode != null">#{operationCode},</if>
+            <if test="operationName != null">#{operationName},</if>
+            <if test="operationLevel != null">#{operationLevel},</if>
+            <if test="operationIncisionClass != null">#{operationIncisionClass},</if>
+            <if test="operationHealClass != null">#{operationHealClass},</if>
+            <if test="operationNo != null">#{operationNo},</if>
+            <if test="isMajorIden != null">#{isMajorIden},</if>
+            <if test="createStaff != null">#{createStaff},</if>
+            <if test="createDate != null">#{createDate},</if>
+            <if test="operationRecordNo != null">#{operationRecordNo},</if>
+            <if test="yyId != null">#{yyId},</if>
+            <if test="statusCd != null">#{statusCd},</if>
+            <if test="patientId != null">#{patientId},</if>
+            <if test="visitSn != null">#{visitSn},</if>
+            <if test="updateDate != null">#{updateDate},</if>
+            <if test="updateStaff != null">#{updateStaff},</if>
+        </trim>
+    </insert>
+
+    <update id="updateListOperationDetail" parameterType="ListOperationDetail">
+        update list_operation_detail
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="listOperationId != null">LIST_OPERATION_ID = #{listOperationId},</if>
+            <if test="admissionNo != null">ADMISSION_NO = #{admissionNo},</if>
+            <if test="operationCode != null">OPERATION_CODE = #{operationCode},</if>
+            <if test="operationName != null">OPERATION_NAME = #{operationName},</if>
+            <if test="operationLevel != null">OPERATION_LEVEL = #{operationLevel},</if>
+            <if test="operationIncisionClass != null">OPERATION_INCISION_CLASS = #{operationIncisionClass},</if>
+            <if test="operationHealClass != null">OPERATION_HEAL_CLASS = #{operationHealClass},</if>
+            <if test="operationNo != null">OPERATION_NO = #{operationNo},</if>
+            <if test="isMajorIden != null">IS_MAJOR_IDEN = #{isMajorIden},</if>
+            <if test="createStaff != null">CREATE_STAFF = #{createStaff},</if>
+            <if test="createDate != null">CREATE_DATE = #{createDate},</if>
+            <if test="operationRecordNo != null">OPERATION_RECORD_NO = #{operationRecordNo},</if>
+            <if test="yyId != null">YY_ID = #{yyId},</if>
+            <if test="statusCd != null">STATUS_CD = #{statusCd},</if>
+            <if test="patientId != null">PATIENT_ID = #{patientId},</if>
+            <if test="visitSn != null">VISIT_SN = #{visitSn},</if>
+            <if test="updateDate != null">UPDATE_DATE = #{updateDate},</if>
+            <if test="updateStaff != null">UPDATE_STAFF = #{updateStaff},</if>
+        </trim>
+        where LIST_OPERATION_DETAIL_ID = #{listOperationDetailId}
+    </update>
+
+    <delete id="deleteListOperationDetailByListOperationDetailId" parameterType="Long">
+        delete
+        from list_operation_detail
+        where LIST_OPERATION_DETAIL_ID = #{listOperationDetailId}
+    </delete>
+
+    <delete id="deleteListOperationDetailByListOperationDetailIds" parameterType="String">
+        delete from list_operation_detail where LIST_OPERATION_DETAIL_ID in
+        <foreach item="listOperationDetailId" collection="array" open="(" separator="," close=")">
+            #{listOperationDetailId}
+        </foreach>
+    </delete>
+    <delete id="deleteListOperationDetailByAdmissionNo">
+        delete
+        from list_operation_detail
+        where ADMISSION_NO = #{admissionNo}
+    </delete>
+
+</mapper>

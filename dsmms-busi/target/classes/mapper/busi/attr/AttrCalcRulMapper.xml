@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.org.dsmms.busi.attr.mapper.AttrCalcRulMapper">
+    
+    <resultMap type="AttrCalcRul" id="AttrCalcRulResult">
+        <result property="attrCalcRulId"  column="ATTR_CALC_RUL_ID" />
+        <result property="objType"  column="OBJ_TYPE" />
+        <result property="objId"  column="OBJ_ID" />
+        <result property="applyRegionId"  column="APPLY_REGION_ID" />
+        <result property="condType"  column="COND_TYPE" />
+        <result property="condExpId"  column="COND_EXP_ID" />
+        <result property="resultType"  column="RESULT_TYPE" />
+        <result property="result"  column="RESULT" />
+        <result property="resultExpId"  column="RESULT_EXP_ID" />
+        <result property="remark"  column="REMARK" />
+        <result property="statusCd"  column="STATUS_CD" />
+        <result property="statusDate"  column="STATUS_DATE" />
+        <result property="createStaff"  column="CREATE_STAFF" />
+        <result property="createDate"  column="CREATE_DATE" />
+        <result property="updateStaff"  column="UPDATE_STAFF" />
+        <result property="updateDate"  column="UPDATE_DATE" />
+    </resultMap>
+
+    <sql id="selectAttrCalcRulVo">
+        select ATTR_CALC_RUL_ID, OBJ_TYPE, OBJ_ID, APPLY_REGION_ID, COND_TYPE, COND_EXP_ID, RESULT_TYPE, RESULT, RESULT_EXP_ID, REMARK, STATUS_CD, STATUS_DATE, CREATE_STAFF, CREATE_DATE, UPDATE_STAFF, UPDATE_DATE from attr_calc_rul
+    </sql>
+
+    <select id="selectAttrCalcRulList" parameterType="AttrCalcRul" resultMap="AttrCalcRulResult">
+        <include refid="selectAttrCalcRulVo"/>
+        <where>  
+            <if test="objType != null  and objType != ''"> and OBJ_TYPE = #{objType}</if>
+            <if test="objId != null "> and OBJ_ID = #{objId}</if>
+            <if test="applyRegionId != null "> and APPLY_REGION_ID = #{applyRegionId}</if>
+            <if test="condType != null  and condType != ''"> and COND_TYPE = #{condType}</if>
+            <if test="condExpId != null "> and COND_EXP_ID = #{condExpId}</if>
+            <if test="resultType != null  and resultType != ''"> and RESULT_TYPE = #{resultType}</if>
+            <if test="RESULT != null  and RESULT != ''"> and RESULT = #{RESULT}</if>
+            <if test="resultExpId != null "> and RESULT_EXP_ID = #{resultExpId}</if>
+            <if test="remark != null  and remark != ''"> and REMARK = #{remark}</if>
+            <if test="statusCd != null  and statusCd != ''"> and STATUS_CD = #{statusCd}</if>
+            <if test="statusDate != null "> and STATUS_DATE = #{statusDate}</if>
+            <if test="createStaff != null "> and CREATE_STAFF = #{createStaff}</if>
+            <if test="createDate != null "> and CREATE_DATE = #{createDate}</if>
+            <if test="updateStaff != null "> and UPDATE_STAFF = #{updateStaff}</if>
+            <if test="updateDate != null "> and UPDATE_DATE = #{updateDate}</if>
+        </where>
+    </select>
+    
+    <select id="selectAttrCalcRulByAttrCalcRulId" parameterType="Long" resultMap="AttrCalcRulResult">
+        <include refid="selectAttrCalcRulVo"/>
+        where ATTR_CALC_RUL_ID = #{attrCalcRulId}
+    </select>
+        
+    <insert id="insertAttrCalcRul" parameterType="AttrCalcRul">
+        insert into attr_calc_rul
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="attrCalcRulId != null">ATTR_CALC_RUL_ID,</if>
+            <if test="objType != null and objType != ''">OBJ_TYPE,</if>
+            <if test="objId != null">OBJ_ID,</if>
+            <if test="applyRegionId != null">APPLY_REGION_ID,</if>
+            <if test="condType != null">COND_TYPE,</if>
+            <if test="condExpId != null">COND_EXP_ID,</if>
+            <if test="resultType != null">RESULT_TYPE,</if>
+            <if test="RESULT != null">RESULT,</if>
+            <if test="resultExpId != null">RESULT_EXP_ID,</if>
+            <if test="remark != null">REMARK,</if>
+            <if test="statusCd != null and statusCd != ''">STATUS_CD,</if>
+            <if test="statusDate != null">STATUS_DATE,</if>
+            <if test="createStaff != null">CREATE_STAFF,</if>
+            <if test="createDate != null">CREATE_DATE,</if>
+            <if test="updateStaff != null">UPDATE_STAFF,</if>
+            <if test="updateDate != null">UPDATE_DATE,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="attrCalcRulId != null">#{attrCalcRulId},</if>
+            <if test="objType != null and objType != ''">#{objType},</if>
+            <if test="objId != null">#{objId},</if>
+            <if test="applyRegionId != null">#{applyRegionId},</if>
+            <if test="condType != null">#{condType},</if>
+            <if test="condExpId != null">#{condExpId},</if>
+            <if test="resultType != null">#{resultType},</if>
+            <if test="RESULT != null">#{RESULT},</if>
+            <if test="resultExpId != null">#{resultExpId},</if>
+            <if test="remark != null">#{remark},</if>
+            <if test="statusCd != null and statusCd != ''">#{statusCd},</if>
+            <if test="statusDate != null">#{statusDate},</if>
+            <if test="createStaff != null">#{createStaff},</if>
+            <if test="createDate != null">#{createDate},</if>
+            <if test="updateStaff != null">#{updateStaff},</if>
+            <if test="updateDate != null">#{updateDate},</if>
+         </trim>
+    </insert>
+
+    <update id="updateAttrCalcRul" parameterType="AttrCalcRul">
+        update attr_calc_rul
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="objType != null and objType != ''">OBJ_TYPE = #{objType},</if>
+            <if test="objId != null">OBJ_ID = #{objId},</if>
+            <if test="applyRegionId != null">APPLY_REGION_ID = #{applyRegionId},</if>
+            <if test="condType != null">COND_TYPE = #{condType},</if>
+            <if test="condExpId != null">COND_EXP_ID = #{condExpId},</if>
+            <if test="resultType != null">RESULT_TYPE = #{resultType},</if>
+            <if test="RESULT != null">RESULT = #{RESULT},</if>
+            <if test="resultExpId != null">RESULT_EXP_ID = #{resultExpId},</if>
+            <if test="remark != null">REMARK = #{remark},</if>
+            <if test="statusCd != null and statusCd != ''">STATUS_CD = #{statusCd},</if>
+            <if test="statusDate != null">STATUS_DATE = #{statusDate},</if>
+            <if test="createStaff != null">CREATE_STAFF = #{createStaff},</if>
+            <if test="createDate != null">CREATE_DATE = #{createDate},</if>
+            <if test="updateStaff != null">UPDATE_STAFF = #{updateStaff},</if>
+            <if test="updateDate != null">UPDATE_DATE = #{updateDate},</if>
+        </trim>
+        where ATTR_CALC_RUL_ID = #{attrCalcRulId}
+    </update>
+
+    <delete id="deleteAttrCalcRulByAttrCalcRulId" parameterType="Long">
+        delete from attr_calc_rul where ATTR_CALC_RUL_ID = #{attrCalcRulId}
+    </delete>
+
+    <delete id="deleteAttrCalcRulByAttrCalcRulIds" parameterType="String">
+        delete from attr_calc_rul where ATTR_CALC_RUL_ID in 
+        <foreach item="attrCalcRulId" collection="array" open="(" separator="," close=")">
+            #{attrCalcRulId}
+        </foreach>
+    </delete>
+
+</mapper>

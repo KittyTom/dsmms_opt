@@ -1,0 +1,232 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.org.dsmms.busi.homepage.mapper.HomepageDiagnosisMapper">
+
+    <resultMap type="HomepageDiagnosis" id="HomepageDiagnosisResult">
+        <result property="homepageDiagnosisId" column="HOMEPAGE_DIAGNOSIS_ID"/>
+        <result property="admissionNo" column="ADMISSION_NO"/>
+        <result property="diseaseCode" column="DISEASE_CODE"/>
+        <result property="diseaseName" column="DISEASE_NAME"/>
+        <result property="imdeptStateCode" column="IMDEPT_STATE_CODE"/>
+        <result property="imdeptStateName" column="IMDEPT_STATE_NAME"/>
+        <result property="maindiagFlag" column="MAINDIAG_FLAG"/>
+        <result property="damageCode" column="DAMAGE_CODE"/>
+        <result property="damageName" column="DAMAGE_NAME"/>
+        <result property="autopsy" column="AUTOPSY"/>
+        <result property="pathologyDiagCode" column="PATHOLOGY_DIAG_CODE"/>
+        <result property="pathologyDiagName" column="PATHOLOGY_DIAG_NAME"/>
+        <result property="pathologyNo" column="PATHOLOGY_NO"/>
+        <result property="pathologyDiagStandard" column="PATHOLOGY_DIAG_STANDARD"/>
+        <result property="backCode" column="BACK_CODE"/>
+        <result property="backCodeSt" column="BACK_CODE_ST"/>
+        <result property="backCodeNd" column="BACK_CODE_ND"/>
+        <result property="backCodeRd" column="BACK_CODE_RD"/>
+        <result property="createDate" column="CREATE_DATE"/>
+        <result property="statusDate" column="STATUS_DATE"/>
+        <result property="updateDate" column="UPDATE_DATE"/>
+        <result property="createStaff" column="CREATE_STAFF"/>
+        <result property="updateStaff" column="UPDATE_STAFF"/>
+        <result property="remark" column="REMARK"/>
+    </resultMap>
+
+    <sql id="selectHomepageDiagnosisVo">
+        select HOMEPAGE_DIAGNOSIS_ID,
+               ADMISSION_NO,
+               DISEASE_CODE,
+               DISEASE_NAME,
+               IMDEPT_STATE_CODE,
+               IMDEPT_STATE_NAME,
+               MAINDIAG_FLAG,
+               DAMAGE_CODE,
+               DAMAGE_NAME,
+               AUTOPSY,
+               PATHOLOGY_DIAG_CODE,
+               PATHOLOGY_DIAG_NAME,
+               PATHOLOGY_NO,
+               PATHOLOGY_DIAG_STANDARD,
+               BACK_CODE,
+               BACK_CODE_ST,
+               BACK_CODE_ND,
+               BACK_CODE_RD,
+               CREATE_DATE,
+               STATUS_DATE,
+               UPDATE_DATE,
+               CREATE_STAFF,
+               UPDATE_STAFF,
+               REMARK
+        from homepage_diagnosis
+    </sql>
+
+    <select id="selectHomepageDiagnosisList" parameterType="HomepageDiagnosis" resultMap="HomepageDiagnosisResult">
+        <include refid="selectHomepageDiagnosisVo"/>
+        <where>
+            <if test="admissionNo != null  and admissionNo != ''">and ADMISSION_NO = #{admissionNo}</if>
+            <if test="diseaseCode != null  and diseaseCode != ''">and DISEASE_CODE = #{diseaseCode}</if>
+            <if test="diseaseName != null  and diseaseName != ''">and DISEASE_NAME like concat('%',
+                #{diseaseName},'%')
+            </if>
+            <if test="imdeptStateCode != null  and imdeptStateCode != ''">and IMDEPT_STATE_CODE = #{imdeptStateCode}
+            </if>
+            <if test="imdeptStateName != null  and imdeptStateName != ''">and IMDEPT_STATE_NAME like
+                concat('%',#{imdeptStateName}, '%')
+            </if>
+            <if test="maindiagFlag != null  and maindiagFlag != ''">and MAINDIAG_FLAG = #{maindiagFlag}</if>
+            <if test="damageCode != null  and damageCode != ''">and DAMAGE_CODE = #{damageCode}</if>
+            <if test="damageName != null  and damageName != ''">and DAMAGE_NAME like concat('%', #{damageName}, '%')
+            </if>
+            <if test="autopsy != null  and autopsy != ''">and AUTOPSY = #{autopsy}</if>
+            <if test="pathologyDiagCode != null  and pathologyDiagCode != ''">and PATHOLOGY_DIAG_CODE
+                =#{pathologyDiagCode}
+            </if>
+            <if test="pathologyDiagName != null  and pathologyDiagName != ''">and PATHOLOGY_DIAG_NAME like concat('%',
+                #{pathologyDiagName}, '%')
+            </if>
+            <if test="pathologyNo != null  and pathologyNo != ''">and PATHOLOGY_NO = #{pathologyNo}</if>
+            <if test="pathologyDiagStandard != null  and pathologyDiagStandard != ''">and PATHOLOGY_DIAG_STANDARD =
+                #{pathologyDiagStandard}
+            </if>
+            <if test="backCode != null  and backCode != ''">and BACK_CODE = #{backCode}</if>
+            <if test="backCodeSt != null  and backCodeSt != ''">and BACK_CODE_ST = #{backCodeSt}</if>
+            <if test="backCodeNd != null  and backCodeNd != ''">and BACK_CODE_ND = #{backCodeNd}</if>
+            <if test="backCodeRd != null  and backCodeRd != ''">and BACK_CODE_RD = #{backCodeRd}</if>
+            <if test="createDate != null ">and CREATE_DATE = #{createDate}</if>
+            <if test="statusDate != null ">and STATUS_DATE = #{statusDate}</if>
+            <if test="updateDate != null ">and UPDATE_DATE = #{updateDate}</if>
+            <if test="createStaff != null  and createStaff != ''">and CREATE_STAFF = #{createStaff}</if>
+            <if test="updateStaff != null  and updateStaff != ''">and UPDATE_STAFF = #{updateStaff}</if>
+            <if test="remark != null  and remark != ''">and REMARK = #{remark}</if>
+        </where>
+    </select>
+
+    <select id="selectHomepageDiagnosisByHomepageDiagnosisId" parameterType="Long" resultMap="HomepageDiagnosisResult">
+        <include refid="selectHomepageDiagnosisVo"/>
+        where HOMEPAGE_DIAGNOSIS_ID = #{homepageDiagnosisId}
+    </select>
+
+    <insert id="insertHomepageDiagnosis" parameterType="HomepageDiagnosis" useGeneratedKeys="true"
+            keyProperty="homepageDiagnosisId">
+        insert into homepage_diagnosis
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="admissionNo != null and admissionNo != ''">ADMISSION_NO,</if>
+            <if test="diseaseCode != null">DISEASE_CODE,</if>
+            <if test="diseaseName != null">DISEASE_NAME,</if>
+            <if test="imdeptStateCode != null">IMDEPT_STATE_CODE,</if>
+            <if test="imdeptStateName != null">IMDEPT_STATE_NAME,</if>
+            <if test="maindiagFlag != null">MAINDIAG_FLAG,</if>
+            <if test="damageCode != null">DAMAGE_CODE,</if>
+            <if test="damageName != null">DAMAGE_NAME,</if>
+            <if test="autopsy != null">AUTOPSY,</if>
+            <if test="pathologyDiagCode != null">PATHOLOGY_DIAG_CODE,</if>
+            <if test="pathologyDiagName != null">PATHOLOGY_DIAG_NAME,</if>
+            <if test="pathologyNo != null">PATHOLOGY_NO,</if>
+            <if test="pathologyDiagStandard != null">PATHOLOGY_DIAG_STANDARD,</if>
+            <if test="backCode != null">BACK_CODE,</if>
+            <if test="backCodeSt != null">BACK_CODE_ST,</if>
+            <if test="backCodeNd != null">BACK_CODE_ND,</if>
+            <if test="backCodeRd != null">BACK_CODE_RD,</if>
+            <if test="createDate != null">CREATE_DATE,</if>
+            <if test="statusDate != null">STATUS_DATE,</if>
+            <if test="updateDate != null">UPDATE_DATE,</if>
+            <if test="createStaff != null">CREATE_STAFF,</if>
+            <if test="updateStaff != null">UPDATE_STAFF,</if>
+            <if test="remark != null">REMARK,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="admissionNo != null and admissionNo != ''">#{admissionNo},</if>
+            <if test="diseaseCode != null">#{diseaseCode},</if>
+            <if test="diseaseName != null">#{diseaseName},</if>
+            <if test="imdeptStateCode != null">#{imdeptStateCode},</if>
+            <if test="imdeptStateName != null">#{imdeptStateName},</if>
+            <if test="maindiagFlag != null">#{maindiagFlag},</if>
+            <if test="damageCode != null">#{damageCode},</if>
+            <if test="damageName != null">#{damageName},</if>
+            <if test="autopsy != null">#{autopsy},</if>
+            <if test="pathologyDiagCode != null">#{pathologyDiagCode},</if>
+            <if test="pathologyDiagName != null">#{pathologyDiagName},</if>
+            <if test="pathologyNo != null">#{pathologyNo},</if>
+            <if test="pathologyDiagStandard != null">#{pathologyDiagStandard},</if>
+            <if test="backCode != null">#{backCode},</if>
+            <if test="backCodeSt != null">#{backCodeSt},</if>
+            <if test="backCodeNd != null">#{backCodeNd},</if>
+            <if test="backCodeRd != null">#{backCodeRd},</if>
+            <if test="createDate != null">#{createDate},</if>
+            <if test="statusDate != null">#{statusDate},</if>
+            <if test="updateDate != null">#{updateDate},</if>
+            <if test="createStaff != null">#{createStaff},</if>
+            <if test="updateStaff != null">#{updateStaff},</if>
+            <if test="remark != null">#{remark},</if>
+        </trim>
+    </insert>
+
+    <update id="updateHomepageDiagnosis" parameterType="HomepageDiagnosis">
+        update homepage_diagnosis
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="admissionNo != null and admissionNo != ''">ADMISSION_NO = #{admissionNo},</if>
+            <if test="diseaseCode != null">DISEASE_CODE = #{diseaseCode},</if>
+            <if test="diseaseName != null">DISEASE_NAME = #{diseaseName},</if>
+            <if test="imdeptStateCode != null">IMDEPT_STATE_CODE = #{imdeptStateCode},</if>
+            <if test="imdeptStateName != null">IMDEPT_STATE_NAME = #{imdeptStateName},</if>
+            <if test="maindiagFlag != null">MAINDIAG_FLAG = #{maindiagFlag},</if>
+            <if test="damageCode != null">DAMAGE_CODE = #{damageCode},</if>
+            <if test="damageName != null">DAMAGE_NAME = #{damageName},</if>
+            <if test="autopsy != null">AUTOPSY = #{autopsy},</if>
+            <if test="pathologyDiagCode != null">PATHOLOGY_DIAG_CODE = #{pathologyDiagCode},</if>
+            <if test="pathologyDiagName != null">PATHOLOGY_DIAG_NAME = #{pathologyDiagName},</if>
+            <if test="pathologyNo != null">PATHOLOGY_NO = #{pathologyNo},</if>
+            <if test="pathologyDiagStandard != null">PATHOLOGY_DIAG_STANDARD = #{pathologyDiagStandard},</if>
+            <if test="backCode != null">BACK_CODE = #{backCode},</if>
+            <if test="backCodeSt != null">BACK_CODE_ST = #{backCodeSt},</if>
+            <if test="backCodeNd != null">BACK_CODE_ND = #{backCodeNd},</if>
+            <if test="backCodeRd != null">BACK_CODE_RD = #{backCodeRd},</if>
+            <if test="createDate != null">CREATE_DATE = #{createDate},</if>
+            <if test="statusDate != null">STATUS_DATE = #{statusDate},</if>
+            <if test="updateDate != null">UPDATE_DATE = #{updateDate},</if>
+            <if test="createStaff != null">CREATE_STAFF = #{createStaff},</if>
+            <if test="updateStaff != null">UPDATE_STAFF = #{updateStaff},</if>
+            <if test="remark != null">REMARK = #{remark},</if>
+        </trim>
+        where HOMEPAGE_DIAGNOSIS_ID = #{homepageDiagnosisId}
+    </update>
+    <update id="updateHomepageDiagnosisByAdmission">
+        update homepage_diagnosis
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="diseaseCode != null">DISEASE_CODE = #{diseaseCode},</if>
+            <if test="diseaseName != null">DISEASE_NAME = #{diseaseName},</if>
+            <if test="imdeptStateCode != null">IMDEPT_STATE_CODE = #{imdeptStateCode},</if>
+            <if test="imdeptStateName != null">IMDEPT_STATE_NAME = #{imdeptStateName},</if>
+            <if test="maindiagFlag != null">MAINDIAG_FLAG = #{maindiagFlag},</if>
+            <if test="damageCode != null">DAMAGE_CODE = #{damageCode},</if>
+            <if test="damageName != null">DAMAGE_NAME = #{damageName},</if>
+            <if test="autopsy != null">AUTOPSY = #{autopsy},</if>
+            <if test="pathologyDiagCode != null">PATHOLOGY_DIAG_CODE = #{pathologyDiagCode},</if>
+            <if test="pathologyDiagName != null">PATHOLOGY_DIAG_NAME = #{pathologyDiagName},</if>
+            <if test="pathologyNo != null">PATHOLOGY_NO = #{pathologyNo},</if>
+            <if test="pathologyDiagStandard != null">PATHOLOGY_DIAG_STANDARD = #{pathologyDiagStandard},</if>
+            <if test="backCode != null">BACK_CODE = #{backCode},</if>
+            <if test="backCodeSt != null">BACK_CODE_ST = #{backCodeSt},</if>
+            <if test="backCodeNd != null">BACK_CODE_ND = #{backCodeNd},</if>
+            <if test="backCodeRd != null">BACK_CODE_RD = #{backCodeRd},</if>
+            <if test="createDate != null">CREATE_DATE = #{createDate},</if>
+            <if test="statusDate != null">STATUS_DATE = #{statusDate},</if>
+            <if test="updateDate != null">UPDATE_DATE = #{updateDate},</if>
+            <if test="createStaff != null">CREATE_STAFF = #{createStaff},</if>
+            <if test="updateStaff != null">UPDATE_STAFF = #{updateStaff},</if>
+            <if test="remark != null">REMARK = #{remark},</if>
+        </trim>
+        where ADMISSION_NO = #{admissionNo}
+    </update>
+
+    <delete id="deleteHomepageDiagnosisByHomepageDiagnosisId" parameterType="Long">
+        delete
+        from homepage_diagnosis
+        where HOMEPAGE_DIAGNOSIS_ID = #{homepageDiagnosisId}
+    </delete>
+
+    <delete id="deleteHomepageDiagnosisByHomepageDiagnosisIds" parameterType="String">
+        delete from homepage_diagnosis where HOMEPAGE_DIAGNOSIS_ID in
+        <foreach item="homepageDiagnosisId" collection="array" open="(" separator="," close=")">
+            #{homepageDiagnosisId}
+        </foreach>
+    </delete>
+
+</mapper>

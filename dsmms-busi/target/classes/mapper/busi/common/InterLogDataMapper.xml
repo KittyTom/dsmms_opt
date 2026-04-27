@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.org.dsmms.busi.common.mapper.InterLogDataMapper">
+
+    <resultMap type="InterLogData" id="InterLogDataResult">
+        <result property="interLogId" column="INTER_LOG_ID"/>
+        <result property="paramContent" column="PARAM_CONTENT"/>
+        <result property="resultContent" column="RESULT_CONTENT"/>
+    </resultMap>
+
+    <sql id="selectInterLogDataVo">
+        select INTER_LOG_ID, PARAM_CONTENT, RESULT_CONTENT
+        from inter_log_data
+    </sql>
+
+    <select id="selectInterLogDataList" parameterType="InterLogData" resultMap="InterLogDataResult">
+        <include refid="selectInterLogDataVo"/>
+        <where>
+            <if test="paramContent != null  and paramContent != ''">and PARAM_CONTENT = #{paramContent}</if>
+            <if test="resultContent != null  and resultContent != ''">and RESULT_CONTENT = #{resultContent}</if>
+        </where>
+    </select>
+
+    <select id="selectInterLogDataByInterLogId" parameterType="Long" resultMap="InterLogDataResult">
+        <include refid="selectInterLogDataVo"/>
+        where INTER_LOG_ID = #{interLogId}
+    </select>
+
+    <insert id="insertInterLogData" parameterType="InterLogData">
+        insert into inter_log_data
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="interLogId != null">INTER_LOG_ID,</if>
+            <if test="paramContent != null">PARAM_CONTENT,</if>
+            <if test="resultContent != null">RESULT_CONTENT,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="interLogId != null">#{interLogId},</if>
+            <if test="paramContent != null">#{paramContent},</if>
+            <if test="resultContent != null">#{resultContent},</if>
+        </trim>
+    </insert>
+
+    <update id="updateInterLogData" parameterType="InterLogData">
+        update inter_log_data
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="paramContent != null">PARAM_CONTENT = #{paramContent},</if>
+            <if test="resultContent != null">RESULT_CONTENT = #{resultContent},</if>
+        </trim>
+        where INTER_LOG_ID = #{interLogId}
+    </update>
+
+    <delete id="deleteInterLogDataByInterLogId" parameterType="Long">
+        delete
+        from inter_log_data
+        where INTER_LOG_ID = #{interLogId}
+    </delete>
+
+    <delete id="deleteInterLogDataByInterLogIds" parameterType="String">
+        delete from inter_log_data where INTER_LOG_ID in
+        <foreach item="interLogId" collection="array" open="(" separator="," close=")">
+            #{interLogId}
+        </foreach>
+    </delete>
+
+</mapper>

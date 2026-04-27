@@ -1,0 +1,242 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.org.dsmms.busi.kc.mapper.Kc24Mapper">
+    
+    <resultMap type="Kc24" id="Kc24Result">
+        <result property="kc24Id"  column="kc24_id" />
+        <result property="akc190"  column="akc190" />
+        <result property="akb020"  column="akb020" />
+        <result property="akb021"  column="akb021" />
+        <result property="aab301"  column="aab301" />
+        <result property="aac001"  column="aac001" />
+        <result property="aac002"  column="aac002" />
+        <result property="aka105"  column="aka105" />
+        <result property="akc264"  column="akc264" />
+        <result property="ake089"  column="ake089" />
+        <result property="ake039"  column="ake039" />
+        <result property="akc254"  column="akc254" />
+        <result property="ake029"  column="ake029" />
+        <result property="ake035"  column="ake035" />
+        <result property="ake026"  column="ake026" />
+        <result property="akc253"  column="akc253" />
+        <result property="ake072"  column="ake072" />
+        <result property="aaz217"  column="aaz217" />
+        <result property="bkn633"  column="bkn633" />
+        <result property="batnumer"  column="batnumer" />
+        <result property="rykbdm"  column="rykbdm" />
+        <result property="rykbmc"  column="rykbmc" />
+        <result property="cykbdm"  column="cykbdm" />
+        <result property="cykbmc"  column="cykbmc" />
+        <result property="akc194"  column="akc194" />
+        <result property="sbmtTmstmp"  column="sbmt_tmstmp" />
+        <result property="aae100"  column="aae100" />
+        <result property="yyscsj"  column="yyscsj" />
+        <result property="sjzyts"  column="sjzyts" />
+        <result property="aae140"  column="aae140" />
+        <result property="dataType"  column="data_type" />
+        <result property="delayFlag"  column="delay_flag" />
+        <result property="statusCd"  column="STATUS_CD" />
+        <result property="createDate"  column="CREATE_DATE" />
+        <result property="statusDate"  column="STATUS_DATE" />
+        <result property="updateDate"  column="UPDATE_DATE" />
+        <result property="createStaff"  column="CREATE_STAFF" />
+        <result property="updateStaff"  column="UPDATE_STAFF" />
+        <result property="remark"  column="REMARK" />
+    </resultMap>
+
+    <sql id="selectKc24Vo">
+        select kc24_id, akc190, akb020, akb021, aab301, aac001, aac002, aka105, akc264, ake089, ake039, akc254, ake029, ake035, ake026, akc253, ake072, aaz217, bkn633, batnumer, rykbdm, rykbmc, cykbdm, cykbmc, akc194, sbmt_tmstmp, aae100, yyscsj, sjzyts, aae140, data_type, delay_flag, STATUS_CD, CREATE_DATE, STATUS_DATE, UPDATE_DATE, CREATE_STAFF, UPDATE_STAFF, REMARK from kc24
+    </sql>
+
+    <select id="selectKc24List" parameterType="Kc24" resultMap="Kc24Result">
+        <include refid="selectKc24Vo"/>
+        <where>  
+            <if test="akc190 != null  and akc190 != ''"> and akc190 = #{akc190}</if>
+            <if test="akb020 != null  and akb020 != ''"> and akb020 = #{akb020}</if>
+            <if test="akb021 != null  and akb021 != ''"> and akb021 = #{akb021}</if>
+            <if test="aab301 != null  and aab301 != ''"> and aab301 = #{aab301}</if>
+            <if test="aac001 != null  and aac001 != ''"> and aac001 = #{aac001}</if>
+            <if test="aac002 != null  and aac002 != ''"> and aac002 = #{aac002}</if>
+            <if test="aka105 != null  and aka105 != ''"> and aka105 = #{aka105}</if>
+            <if test="akc264 != null "> and akc264 = #{akc264}</if>
+            <if test="ake089 != null "> and ake089 = #{ake089}</if>
+            <if test="ake039 != null "> and ake039 = #{ake039}</if>
+            <if test="akc254 != null "> and akc254 = #{akc254}</if>
+            <if test="ake029 != null "> and ake029 = #{ake029}</if>
+            <if test="ake035 != null "> and ake035 = #{ake035}</if>
+            <if test="ake026 != null "> and ake026 = #{ake026}</if>
+            <if test="akc253 != null "> and akc253 = #{akc253}</if>
+            <if test="ake072 != null "> and ake072 = #{ake072}</if>
+            <if test="aaz217 != null  and aaz217 != ''"> and aaz217 = #{aaz217}</if>
+            <if test="bkn633 != null "> and bkn633 = #{bkn633}</if>
+            <if test="batnumer != null  and batnumer != ''"> and batnumer = #{batnumer}</if>
+            <if test="rykbdm != null  and rykbdm != ''"> and rykbdm = #{rykbdm}</if>
+            <if test="rykbmc != null  and rykbmc != ''"> and rykbmc = #{rykbmc}</if>
+            <if test="cykbdm != null  and cykbdm != ''"> and cykbdm = #{cykbdm}</if>
+            <if test="cykbmc != null  and cykbmc != ''"> and cykbmc = #{cykbmc}</if>
+            <if test="akc194 != null "> and akc194 = #{akc194}</if>
+            <if test="sbmtTmstmp != null "> and sbmt_tmstmp = #{sbmtTmstmp}</if>
+            <if test="aae100 != null "> and aae100 = #{aae100}</if>
+            <if test="yyscsj != null "> and yyscsj = #{yyscsj}</if>
+            <if test="sjzyts != null "> and sjzyts = #{sjzyts}</if>
+            <if test="aae140 != null  and aae140 != ''"> and aae140 = #{aae140}</if>
+            <if test="dataType != null  and dataType != ''"> and data_type = #{dataType}</if>
+            <if test="delayFlag != null  and delayFlag != ''"> and delay_flag = #{delayFlag}</if>
+            <if test="statusCd != null  and statusCd != ''"> and STATUS_CD = #{statusCd}</if>
+            <if test="createDate != null "> and CREATE_DATE = #{createDate}</if>
+            <if test="statusDate != null "> and STATUS_DATE = #{statusDate}</if>
+            <if test="updateDate != null "> and UPDATE_DATE = #{updateDate}</if>
+            <if test="createStaff != null "> and CREATE_STAFF = #{createStaff}</if>
+            <if test="updateStaff != null "> and UPDATE_STAFF = #{updateStaff}</if>
+            <if test="remark != null  and remark != ''"> and REMARK = #{remark}</if>
+        </where>
+    </select>
+    
+    <select id="selectKc24ByKc24Id" parameterType="Long" resultMap="Kc24Result">
+        <include refid="selectKc24Vo"/>
+        where kc24_id = #{kc24Id}
+    </select>
+        
+    <insert id="insertKc24" parameterType="Kc24">
+        insert into kc24
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="kc24Id != null">kc24_id,</if>
+            <if test="akc190 != null and akc190 != ''">akc190,</if>
+            <if test="akb020 != null and akb020 != ''">akb020,</if>
+            <if test="akb021 != null and akb021 != ''">akb021,</if>
+            <if test="aab301 != null and aab301 != ''">aab301,</if>
+            <if test="aac001 != null and aac001 != ''">aac001,</if>
+            <if test="aac002 != null and aac002 != ''">aac002,</if>
+            <if test="aka105 != null and aka105 != ''">aka105,</if>
+            <if test="akc264 != null">akc264,</if>
+            <if test="ake089 != null">ake089,</if>
+            <if test="ake039 != null">ake039,</if>
+            <if test="akc254 != null">akc254,</if>
+            <if test="ake029 != null">ake029,</if>
+            <if test="ake035 != null">ake035,</if>
+            <if test="ake026 != null">ake026,</if>
+            <if test="akc253 != null">akc253,</if>
+            <if test="ake072 != null">ake072,</if>
+            <if test="aaz217 != null and aaz217 != ''">aaz217,</if>
+            <if test="bkn633 != null">bkn633,</if>
+            <if test="batnumer != null and batnumer != ''">batnumer,</if>
+            <if test="rykbdm != null and rykbdm != ''">rykbdm,</if>
+            <if test="rykbmc != null and rykbmc != ''">rykbmc,</if>
+            <if test="cykbdm != null and cykbdm != ''">cykbdm,</if>
+            <if test="cykbmc != null and cykbmc != ''">cykbmc,</if>
+            <if test="akc194 != null">akc194,</if>
+            <if test="sbmtTmstmp != null">sbmt_tmstmp,</if>
+            <if test="aae100 != null">aae100,</if>
+            <if test="yyscsj != null">yyscsj,</if>
+            <if test="sjzyts != null">sjzyts,</if>
+            <if test="aae140 != null">aae140,</if>
+            <if test="dataType != null">data_type,</if>
+            <if test="delayFlag != null">delay_flag,</if>
+            <if test="statusCd != null and statusCd != ''">STATUS_CD,</if>
+            <if test="createDate != null">CREATE_DATE,</if>
+            <if test="statusDate != null">STATUS_DATE,</if>
+            <if test="updateDate != null">UPDATE_DATE,</if>
+            <if test="createStaff != null">CREATE_STAFF,</if>
+            <if test="updateStaff != null">UPDATE_STAFF,</if>
+            <if test="remark != null">REMARK,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="kc24Id != null">#{kc24Id},</if>
+            <if test="akc190 != null and akc190 != ''">#{akc190},</if>
+            <if test="akb020 != null and akb020 != ''">#{akb020},</if>
+            <if test="akb021 != null and akb021 != ''">#{akb021},</if>
+            <if test="aab301 != null and aab301 != ''">#{aab301},</if>
+            <if test="aac001 != null and aac001 != ''">#{aac001},</if>
+            <if test="aac002 != null and aac002 != ''">#{aac002},</if>
+            <if test="aka105 != null and aka105 != ''">#{aka105},</if>
+            <if test="akc264 != null">#{akc264},</if>
+            <if test="ake089 != null">#{ake089},</if>
+            <if test="ake039 != null">#{ake039},</if>
+            <if test="akc254 != null">#{akc254},</if>
+            <if test="ake029 != null">#{ake029},</if>
+            <if test="ake035 != null">#{ake035},</if>
+            <if test="ake026 != null">#{ake026},</if>
+            <if test="akc253 != null">#{akc253},</if>
+            <if test="ake072 != null">#{ake072},</if>
+            <if test="aaz217 != null and aaz217 != ''">#{aaz217},</if>
+            <if test="bkn633 != null">#{bkn633},</if>
+            <if test="batnumer != null and batnumer != ''">#{batnumer},</if>
+            <if test="rykbdm != null and rykbdm != ''">#{rykbdm},</if>
+            <if test="rykbmc != null and rykbmc != ''">#{rykbmc},</if>
+            <if test="cykbdm != null and cykbdm != ''">#{cykbdm},</if>
+            <if test="cykbmc != null and cykbmc != ''">#{cykbmc},</if>
+            <if test="akc194 != null">#{akc194},</if>
+            <if test="sbmtTmstmp != null">#{sbmtTmstmp},</if>
+            <if test="aae100 != null">#{aae100},</if>
+            <if test="yyscsj != null">#{yyscsj},</if>
+            <if test="sjzyts != null">#{sjzyts},</if>
+            <if test="aae140 != null">#{aae140},</if>
+            <if test="dataType != null">#{dataType},</if>
+            <if test="delayFlag != null">#{delayFlag},</if>
+            <if test="statusCd != null and statusCd != ''">#{statusCd},</if>
+            <if test="createDate != null">#{createDate},</if>
+            <if test="statusDate != null">#{statusDate},</if>
+            <if test="updateDate != null">#{updateDate},</if>
+            <if test="createStaff != null">#{createStaff},</if>
+            <if test="updateStaff != null">#{updateStaff},</if>
+            <if test="remark != null">#{REMARK},</if>
+         </trim>
+    </insert>
+
+    <update id="updateKc24" parameterType="Kc24">
+        update kc24
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="akc190 != null and akc190 != ''">akc190 = #{akc190},</if>
+            <if test="akb020 != null and akb020 != ''">akb020 = #{akb020},</if>
+            <if test="akb021 != null and akb021 != ''">akb021 = #{akb021},</if>
+            <if test="aab301 != null and aab301 != ''">aab301 = #{aab301},</if>
+            <if test="aac001 != null and aac001 != ''">aac001 = #{aac001},</if>
+            <if test="aac002 != null and aac002 != ''">aac002 = #{aac002},</if>
+            <if test="aka105 != null and aka105 != ''">aka105 = #{aka105},</if>
+            <if test="akc264 != null">akc264 = #{akc264},</if>
+            <if test="ake089 != null">ake089 = #{ake089},</if>
+            <if test="ake039 != null">ake039 = #{ake039},</if>
+            <if test="akc254 != null">akc254 = #{akc254},</if>
+            <if test="ake029 != null">ake029 = #{ake029},</if>
+            <if test="ake035 != null">ake035 = #{ake035},</if>
+            <if test="ake026 != null">ake026 = #{ake026},</if>
+            <if test="akc253 != null">akc253 = #{akc253},</if>
+            <if test="ake072 != null">ake072 = #{ake072},</if>
+            <if test="aaz217 != null and aaz217 != ''">aaz217 = #{aaz217},</if>
+            <if test="bkn633 != null">bkn633 = #{bkn633},</if>
+            <if test="batnumer != null and batnumer != ''">batnumer = #{batnumer},</if>
+            <if test="rykbdm != null and rykbdm != ''">rykbdm = #{rykbdm},</if>
+            <if test="rykbmc != null and rykbmc != ''">rykbmc = #{rykbmc},</if>
+            <if test="cykbdm != null and cykbdm != ''">cykbdm = #{cykbdm},</if>
+            <if test="cykbmc != null and cykbmc != ''">cykbmc = #{cykbmc},</if>
+            <if test="akc194 != null">akc194 = #{akc194},</if>
+            <if test="sbmtTmstmp != null">sbmt_tmstmp = #{sbmtTmstmp},</if>
+            <if test="aae100 != null">aae100 = #{aae100},</if>
+            <if test="yyscsj != null">yyscsj = #{yyscsj},</if>
+            <if test="sjzyts != null">sjzyts = #{sjzyts},</if>
+            <if test="aae140 != null">aae140 = #{aae140},</if>
+            <if test="dataType != null">data_type = #{dataType},</if>
+            <if test="delayFlag != null">delay_flag = #{delayFlag},</if>
+            <if test="statusCd != null and statusCd != ''">STATUS_CD = #{statusCd},</if>
+            <if test="createDate != null">CREATE_DATE = #{createDate},</if>
+            <if test="statusDate != null">STATUS_DATE = #{statusDate},</if>
+            <if test="updateDate != null">UPDATE_DATE = #{updateDate},</if>
+            <if test="createStaff != null">CREATE_STAFF = #{createStaff},</if>
+            <if test="updateStaff != null">UPDATE_STAFF = #{updateStaff},</if>
+            <if test="remark != null">REMARK = #{REMARK},</if>
+        </trim>
+        where kc24_id = #{kc24Id}
+    </update>
+
+    <delete id="deleteKc24ByKc24Id" parameterType="Long">
+        delete from kc24 where kc24_id = #{kc24Id}
+    </delete>
+
+    <delete id="deleteKc24ByKc24Ids" parameterType="String">
+        delete from kc24 where kc24_id in 
+        <foreach item="kc24Id" collection="array" open="(" separator="," close=")">
+            #{kc24Id}
+        </foreach>
+    </delete>
+
+</mapper>

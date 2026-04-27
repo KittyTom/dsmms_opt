@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.org.dsmms.busi.common.mapper.SettleGrouperRelMapper">
+
+    <resultMap type="SettleGrouperRel" id="SettleGrouperRelResult">
+        <result property="settleGrouperRelId"  column="SETTLE_GROUPER_REL_ID" />
+        <result property="settleDictId"  column="SETTLE_DICT_ID" />
+        <result property="grouperDictId"  column="GROUPER_DICT_ID" />
+        <result property="statusCd"  column="STATUS_CD" />
+        <result property="createStaff"  column="CREATE_STAFF" />
+        <result property="createDate"  column="CREATE_DATE" />
+        <result property="updateDate"  column="UPDATE_DATE" />
+        <result property="updateStaff"  column="UPDATE_STAFF" />
+        <result property="remark"  column="remark" />
+    </resultMap>
+
+    <sql id="selectSettleGrouperRelVo">
+        select SETTLE_GROUPER_REL_ID, SETTLE_DICT_ID, GROUPER_DICT_ID, STATUS_CD, CREATE_STAFF, CREATE_DATE, UPDATE_DATE, UPDATE_STAFF, REMARK from settle_grouper_rel
+    </sql>
+
+    <select id="selectSettleGrouperRelList" parameterType="SettleGrouperRel" resultMap="SettleGrouperRelResult">
+        <include refid="selectSettleGrouperRelVo"/>
+        <where>
+            <if test="settleDictId != null "> and SETTLE_DICT_ID = #{settleDictId}</if>
+            <if test="grouperDictId != null "> and GROUPER_DICT_ID = #{grouperDictId}</if>
+            <if test="statusCd != null  and statusCd != ''"> and STATUS_CD = #{statusCd}</if>
+            <if test="createStaff != null  and createStaff != ''"> and CREATE_STAFF = #{createStaff}</if>
+            <if test="createDate != null "> and CREATE_DATE = #{createDate}</if>
+            <if test="updateDate != null "> and UPDATE_DATE = #{updateDate}</if>
+            <if test="updateStaff != null  and updateStaff != ''"> and UPDATE_STAFF = #{updateStaff}</if>
+            <if test="remark != null  and remark != ''"> and REMARK = #{remark}</if>
+        </where>
+    </select>
+
+    <select id="selectSettleGrouperRelBySettleGrouperRelId" parameterType="Long" resultMap="SettleGrouperRelResult">
+        <include refid="selectSettleGrouperRelVo"/>
+        where SETTLE_GROUPER_REL_ID = #{settleGrouperRelId}
+    </select>
+
+    <insert id="insertSettleGrouperRel" parameterType="SettleGrouperRel" useGeneratedKeys="true" keyProperty="settleGrouperRelId">
+        insert into settle_grouper_rel
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="settleDictId != null">SETTLE_DICT_ID,</if>
+            <if test="grouperDictId != null">GROUPER_DICT_ID,</if>
+            <if test="statusCd != null">STATUS_CD,</if>
+            <if test="createStaff != null">CREATE_STAFF,</if>
+            <if test="createDate != null">CREATE_DATE,</if>
+            <if test="updateDate != null">UPDATE_DATE,</if>
+            <if test="updateStaff != null">UPDATE_STAFF,</if>
+            <if test="remark != null">REMARK,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="settleDictId != null">#{settleDictId},</if>
+            <if test="grouperDictId != null">#{grouperDictId},</if>
+            <if test="statusCd != null">#{statusCd},</if>
+            <if test="createStaff != null">#{createStaff},</if>
+            <if test="createDate != null">#{createDate},</if>
+            <if test="updateDate != null">#{updateDate},</if>
+            <if test="updateStaff != null">#{updateStaff},</if>
+            <if test="remark != null">#{REMARK},</if>
+         </trim>
+    </insert>
+
+    <update id="updateSettleGrouperRel" parameterType="SettleGrouperRel">
+        update settle_grouper_rel
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="settleDictId != null">SETTLE_DICT_ID = #{settleDictId},</if>
+            <if test="grouperDictId != null">GROUPER_DICT_ID = #{grouperDictId},</if>
+            <if test="statusCd != null">STATUS_CD = #{statusCd},</if>
+            <if test="createStaff != null">CREATE_STAFF = #{createStaff},</if>
+            <if test="createDate != null">CREATE_DATE = #{createDate},</if>
+            <if test="updateDate != null">UPDATE_DATE = #{updateDate},</if>
+            <if test="updateStaff != null">UPDATE_STAFF = #{updateStaff},</if>
+            <if test="remark != null">REMARK = #{REMARK},</if>
+        </trim>
+        where SETTLE_GROUPER_REL_ID = #{settleGrouperRelId}
+    </update>
+
+    <delete id="deleteSettleGrouperRelBySettleGrouperRelId" parameterType="Long">
+        delete from settle_grouper_rel where SETTLE_GROUPER_REL_ID = #{settleGrouperRelId}
+    </delete>
+
+    <delete id="deleteSettleGrouperRelBySettleGrouperRelIds" parameterType="String">
+        delete from settle_grouper_rel where SETTLE_GROUPER_REL_ID in
+        <foreach item="settleGrouperRelId" collection="array" open="(" separator="," close=")">
+            #{settleGrouperRelId}
+        </foreach>
+    </delete>
+    <delete id="deleteSettleGrouperRelByGroupeId">
+        delete from settle_grouper_rel where GROUPER_DICT_ID=#{groupDictId}
+    </delete>
+
+</mapper>

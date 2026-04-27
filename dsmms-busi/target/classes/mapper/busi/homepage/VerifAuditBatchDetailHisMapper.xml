@@ -1,0 +1,260 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.org.dsmms.busi.homepage.mapper.VerifAuditBatchDetailHisMapper">
+
+    <resultMap type="VerifAuditBatchDetailHis" id="VerifAuditBatchDetailHisResult">
+        <result property="verifAuditBatchDetailHisId"  column="VERIF_AUDIT_BATCH_DETAIL_HIS_ID" />
+        <result property="verifAuditBatchDetailId"  column="VERIF_AUDIT_BATCH_DETAIL_ID" />
+        <result property="verifAuditBatchId"  column="VERIF_AUDIT_BATCH_ID" />
+        <result property="objId"  column="OBJ_ID" />
+        <result property="objNbr"  column="OBJ_NBR" />
+        <result property="objOtherId"  column="OBJ_OTHER_ID" />
+        <result property="objOtherNbr"  column="OBJ_OTHER_NBR" />
+        <result property="verifAuditRuleDictId"  column="VERIF_AUDIT_RULE_DICT_ID" />
+        <result property="verifAuditRuleDictCode"  column="VERIF_AUDIT_RULE_DICT_CODE" />
+        <result property="verifAuditRuleDictName"  column="VERIF_AUDIT_RULE_DICT_NAME" />
+        <result property="auditColumnCode"  column="AUDIT_COLUMN_CODE" />
+        <result property="auditColumnName"  column="AUDIT_COLUMN_NAME" />
+        <result property="auditColumnNumber"  column="AUDIT_COLUMN_NUMBER" />
+        <result property="firstAuditTypeCode"  column="FIRST_AUDIT_TYPE_CODE" />
+        <result property="firstAuditTypeName"  column="FIRST_AUDIT_TYPE_NAME" />
+        <result property="secondAuditTypeCode"  column="SECOND_AUDIT_TYPE_CODE" />
+        <result property="secondAuditTypeName"  column="SECOND_AUDIT_TYPE_NAME" />
+        <result property="illegalAmount"  column="ILLEGAL_AMOUNT" />
+        <result property="auditMsg"  column="AUDIT_MSG" />
+        <result property="auditPursuant"  column="AUDIT_PURSUANT" />
+        <result property="hipaymtdCode"  column="HIPAYMTD_CODE" />
+        <result property="hipaymtdName"  column="HIPAYMTD_NAME" />
+        <result property="usePositionCode"  column="USE_POSITION_CODE" />
+        <result property="usePositionName"  column="USE_POSITION_NAME" />
+        <result property="auditCureTypeCode"  column="AUDIT_CURE_TYPE_CODE" />
+        <result property="auditCureTypeName"  column="AUDIT_CURE_TYPE_NAME" />
+        <result property="statisPeriodOutpatientCode"  column="STATIS_PERIOD_OUTPATIENT_CODE" />
+        <result property="statisPeriodOutpatientName"  column="STATIS_PERIOD_OUTPATIENT_NAME" />
+        <result property="statisPeriodInpatientCode"  column="STATIS_PERIOD_INPATIENT_CODE" />
+        <result property="statisPeriodInpatientName"  column="STATIS_PERIOD_INPATIENT_NAME" />
+        <result property="auditNatureCode"  column="AUDIT_NATURE_CODE" />
+        <result property="auditNatureName"  column="AUDIT_NATURE_NAME" />
+        <result property="showSort"  column="SHOW_SORT" />
+        <result property="promptMessage" column="PROMPT_MESSAGE"/>
+        <result property="statusCd"  column="STATUS_CD" />
+        <result property="createStaff"  column="CREATE_STAFF" />
+        <result property="updateStaff"  column="UPDATE_STAFF" />
+        <result property="createDate"  column="CREATE_DATE" />
+        <result property="statusDate"  column="STATUS_DATE" />
+        <result property="updateDate"  column="UPDATE_DATE" />
+        <result property="remark"  column="REMARK" />
+        <result property="dumpDate"  column="DUMP_DATE" />
+        <result property="dumpStaff"  column="DUMP_STAFF" />
+    </resultMap>
+
+    <sql id="selectVerifAuditBatchDetailHisVo">
+        select VERIF_AUDIT_BATCH_DETAIL_HIS_ID, VERIF_AUDIT_BATCH_DETAIL_ID, VERIF_AUDIT_BATCH_ID, OBJ_ID, OBJ_NBR, OBJ_OTHER_ID, OBJ_OTHER_NBR, VERIF_AUDIT_RULE_DICT_ID, VERIF_AUDIT_RULE_DICT_CODE, VERIF_AUDIT_RULE_DICT_NAME,PROMPT_MESSAGE, AUDIT_COLUMN_CODE, AUDIT_COLUMN_NAME, AUDIT_COLUMN_NUMBER, FIRST_AUDIT_TYPE_CODE, FIRST_AUDIT_TYPE_NAME, SECOND_AUDIT_TYPE_CODE, SECOND_AUDIT_TYPE_NAME, ILLEGAL_AMOUNT, AUDIT_MSG, AUDIT_PURSUANT, HIPAYMTD_CODE, HIPAYMTD_NAME, USE_POSITION_CODE, USE_POSITION_NAME, AUDIT_CURE_TYPE_CODE, AUDIT_CURE_TYPE_NAME, STATIS_PERIOD_OUTPATIENT_CODE, STATIS_PERIOD_OUTPATIENT_NAME, STATIS_PERIOD_INPATIENT_CODE, STATIS_PERIOD_INPATIENT_NAME, AUDIT_NATURE_CODE, AUDIT_NATURE_NAME, SHOW_SORT, STATUS_CD, CREATE_STAFF, UPDATE_STAFF, CREATE_DATE, STATUS_DATE, UPDATE_DATE, REMARK, DUMP_DATE, DUMP_STAFF from verif_audit_batch_detail_his
+    </sql>
+
+    <select id="selectVerifAuditBatchDetailHisList" parameterType="VerifAuditBatchDetailHis" resultMap="VerifAuditBatchDetailHisResult">
+        <include refid="selectVerifAuditBatchDetailHisVo"/>
+        <where>
+            <if test="verifAuditBatchDetailId != null "> and VERIF_AUDIT_BATCH_DETAIL_ID = #{verifAuditBatchDetailId}</if>
+            <if test="verifAuditBatchId != null "> and VERIF_AUDIT_BATCH_ID = #{verifAuditBatchId}</if>
+            <if test="objId != null  and objId != ''"> and OBJ_ID = #{objId}</if>
+            <if test="objNbr != null  and objNbr != ''"> and OBJ_NBR = #{objNbr}</if>
+            <if test="objOtherId != null  and objOtherId != ''"> and OBJ_OTHER_ID = #{objOtherId}</if>
+            <if test="objOtherNbr != null  and objOtherNbr != ''"> and OBJ_OTHER_NBR = #{objOtherNbr}</if>
+            <if test="verifAuditRuleDictId != null "> and VERIF_AUDIT_RULE_DICT_ID = #{verifAuditRuleDictId}</if>
+            <if test="verifAuditRuleDictCode != null  and verifAuditRuleDictCode != ''"> and VERIF_AUDIT_RULE_DICT_CODE = #{verifAuditRuleDictCode}</if>
+            <if test="verifAuditRuleDictName != null  and verifAuditRuleDictName != ''"> and VERIF_AUDIT_RULE_DICT_NAME like concat('%', #{verifAuditRuleDictName}, '%')</if>
+            <if test="auditColumnCode != null  and auditColumnCode != ''"> and AUDIT_COLUMN_CODE = #{auditColumnCode}</if>
+            <if test="auditColumnName != null  and auditColumnName != ''"> and AUDIT_COLUMN_NAME like concat('%', #{auditColumnName}, '%')</if>
+            <if test="auditColumnNumber != null  and auditColumnNumber != ''"> and AUDIT_COLUMN_NUMBER = #{auditColumnNumber}</if>
+            <if test="firstAuditTypeCode != null  and firstAuditTypeCode != ''"> and FIRST_AUDIT_TYPE_CODE = #{firstAuditTypeCode}</if>
+            <if test="firstAuditTypeName != null  and firstAuditTypeName != ''"> and FIRST_AUDIT_TYPE_NAME like concat('%', #{firstAuditTypeName}, '%')</if>
+            <if test="secondAuditTypeCode != null  and secondAuditTypeCode != ''"> and SECOND_AUDIT_TYPE_CODE = #{secondAuditTypeCode}</if>
+            <if test="secondAuditTypeName != null  and secondAuditTypeName != ''"> and SECOND_AUDIT_TYPE_NAME like concat('%', #{secondAuditTypeName}, '%')</if>
+            <if test="illegalAmount != null "> and ILLEGAL_AMOUNT = #{illegalAmount}</if>
+            <if test="auditMsg != null  and auditMsg != ''"> and AUDIT_MSG = #{auditMsg}</if>
+            <if test="auditPursuant != null  and auditPursuant != ''"> and AUDIT_PURSUANT = #{auditPursuant}</if>
+            <if test="hipaymtdCode != null  and hipaymtdCode != ''"> and HIPAYMTD_CODE = #{hipaymtdCode}</if>
+            <if test="hipaymtdName != null  and hipaymtdName != ''"> and HIPAYMTD_NAME like concat('%', #{hipaymtdName}, '%')</if>
+            <if test="usePositionCode != null  and usePositionCode != ''"> and USE_POSITION_CODE = #{usePositionCode}</if>
+            <if test="usePositionName != null  and usePositionName != ''"> and USE_POSITION_NAME like concat('%', #{usePositionName}, '%')</if>
+            <if test="auditCureTypeCode != null  and auditCureTypeCode != ''"> and AUDIT_CURE_TYPE_CODE = #{auditCureTypeCode}</if>
+            <if test="auditCureTypeName != null  and auditCureTypeName != ''"> and AUDIT_CURE_TYPE_NAME like concat('%', #{auditCureTypeName}, '%')</if>
+            <if test="statisPeriodOutpatientCode != null  and statisPeriodOutpatientCode != ''"> and STATIS_PERIOD_OUTPATIENT_CODE = #{statisPeriodOutpatientCode}</if>
+            <if test="statisPeriodOutpatientName != null  and statisPeriodOutpatientName != ''"> and STATIS_PERIOD_OUTPATIENT_NAME like concat('%', #{statisPeriodOutpatientName}, '%')</if>
+            <if test="statisPeriodInpatientCode != null  and statisPeriodInpatientCode != ''"> and STATIS_PERIOD_INPATIENT_CODE = #{statisPeriodInpatientCode}</if>
+            <if test="statisPeriodInpatientName != null  and statisPeriodInpatientName != ''"> and STATIS_PERIOD_INPATIENT_NAME like concat('%', #{statisPeriodInpatientName}, '%')</if>
+            <if test="auditNatureCode != null  and auditNatureCode != ''"> and AUDIT_NATURE_CODE = #{auditNatureCode}</if>
+            <if test="auditNatureName != null  and auditNatureName != ''"> and AUDIT_NATURE_NAME like concat('%', #{auditNatureName}, '%')</if>
+            <if test="promptMessage != null  and promptMessage != ''">and PROMPT_MESSAGE = #{promptMessage}</if>
+            <if test="showSort != null "> and SHOW_SORT = #{showSort}</if>
+            <if test="statusCd != null  and statusCd != ''"> and STATUS_CD = #{statusCd}</if>
+            <if test="createStaff != null  and createStaff != ''"> and CREATE_STAFF = #{createStaff}</if>
+            <if test="updateStaff != null  and updateStaff != ''"> and UPDATE_STAFF = #{updateStaff}</if>
+            <if test="createDate != null "> and CREATE_DATE = #{createDate}</if>
+            <if test="statusDate != null "> and STATUS_DATE = #{statusDate}</if>
+            <if test="updateDate != null "> and UPDATE_DATE = #{updateDate}</if>
+            <if test="remark != null  and remark != ''"> and REMARK = #{remark}</if>
+            <if test="dumpDate != null "> and DUMP_DATE = #{dumpDate}</if>
+            <if test="dumpStaff != null  and dumpStaff != ''"> and DUMP_STAFF = #{dumpStaff}</if>
+        </where>
+    </select>
+
+    <select id="selectVerifAuditBatchDetailHisByVerifAuditBatchDetailHisId" parameterType="Long" resultMap="VerifAuditBatchDetailHisResult">
+        <include refid="selectVerifAuditBatchDetailHisVo"/>
+        where VERIF_AUDIT_BATCH_DETAIL_HIS_ID = #{verifAuditBatchDetailHisId}
+    </select>
+
+    <insert id="insertVerifAuditBatchDetailHis" parameterType="VerifAuditBatchDetailHis" useGeneratedKeys="true" keyProperty="verifAuditBatchDetailHisId">
+        insert into verif_audit_batch_detail_his
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="verifAuditBatchDetailId != null">VERIF_AUDIT_BATCH_DETAIL_ID,</if>
+            <if test="verifAuditBatchId != null">VERIF_AUDIT_BATCH_ID,</if>
+            <if test="objId != null and objId != ''">OBJ_ID,</if>
+            <if test="objNbr != null and objNbr != ''">OBJ_NBR,</if>
+            <if test="objOtherId != null and objOtherId != ''">OBJ_OTHER_ID,</if>
+            <if test="objOtherNbr != null and objOtherNbr != ''">OBJ_OTHER_NBR,</if>
+            <if test="verifAuditRuleDictId != null">VERIF_AUDIT_RULE_DICT_ID,</if>
+            <if test="verifAuditRuleDictCode != null">VERIF_AUDIT_RULE_DICT_CODE,</if>
+            <if test="verifAuditRuleDictName != null">VERIF_AUDIT_RULE_DICT_NAME,</if>
+            <if test="auditColumnCode != null">AUDIT_COLUMN_CODE,</if>
+            <if test="auditColumnName != null">AUDIT_COLUMN_NAME,</if>
+            <if test="auditColumnNumber != null">AUDIT_COLUMN_NUMBER,</if>
+            <if test="firstAuditTypeCode != null">FIRST_AUDIT_TYPE_CODE,</if>
+            <if test="firstAuditTypeName != null">FIRST_AUDIT_TYPE_NAME,</if>
+            <if test="secondAuditTypeCode != null">SECOND_AUDIT_TYPE_CODE,</if>
+            <if test="secondAuditTypeName != null">SECOND_AUDIT_TYPE_NAME,</if>
+            <if test="illegalAmount != null">ILLEGAL_AMOUNT,</if>
+            <if test="auditMsg != null">AUDIT_MSG,</if>
+            <if test="auditPursuant != null">AUDIT_PURSUANT,</if>
+            <if test="hipaymtdCode != null">HIPAYMTD_CODE,</if>
+            <if test="hipaymtdName != null">HIPAYMTD_NAME,</if>
+            <if test="usePositionCode != null">USE_POSITION_CODE,</if>
+            <if test="usePositionName != null">USE_POSITION_NAME,</if>
+            <if test="auditCureTypeCode != null">AUDIT_CURE_TYPE_CODE,</if>
+            <if test="auditCureTypeName != null">AUDIT_CURE_TYPE_NAME,</if>
+            <if test="statisPeriodOutpatientCode != null">STATIS_PERIOD_OUTPATIENT_CODE,</if>
+            <if test="statisPeriodOutpatientName != null">STATIS_PERIOD_OUTPATIENT_NAME,</if>
+            <if test="statisPeriodInpatientCode != null">STATIS_PERIOD_INPATIENT_CODE,</if>
+            <if test="statisPeriodInpatientName != null">STATIS_PERIOD_INPATIENT_NAME,</if>
+            <if test="auditNatureCode != null">AUDIT_NATURE_CODE,</if>
+            <if test="auditNatureName != null">AUDIT_NATURE_NAME,</if>
+            <if test="promptMessage != null"> PROMPT_MESSAGE,</if>
+            <if test="showSort != null">SHOW_SORT,</if>
+            <if test="statusCd != null and statusCd != ''">STATUS_CD,</if>
+            <if test="createStaff != null">CREATE_STAFF,</if>
+            <if test="updateStaff != null">UPDATE_STAFF,</if>
+            <if test="createDate != null">CREATE_DATE,</if>
+            <if test="statusDate != null">STATUS_DATE,</if>
+            <if test="updateDate != null">UPDATE_DATE,</if>
+            <if test="remark != null">REMARK,</if>
+            <if test="dumpDate != null">DUMP_DATE,</if>
+            <if test="dumpStaff != null">DUMP_STAFF,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="verifAuditBatchDetailId != null">#{verifAuditBatchDetailId},</if>
+            <if test="verifAuditBatchId != null">#{verifAuditBatchId},</if>
+            <if test="objId != null and objId != ''">#{objId},</if>
+            <if test="objNbr != null and objNbr != ''">#{objNbr},</if>
+            <if test="objOtherId != null and objOtherId != ''">#{objOtherId},</if>
+            <if test="objOtherNbr != null and objOtherNbr != ''">#{objOtherNbr},</if>
+            <if test="verifAuditRuleDictId != null">#{verifAuditRuleDictId},</if>
+            <if test="verifAuditRuleDictCode != null">#{verifAuditRuleDictCode},</if>
+            <if test="verifAuditRuleDictName != null">#{verifAuditRuleDictName},</if>
+            <if test="auditColumnCode != null">#{auditColumnCode},</if>
+            <if test="auditColumnName != null">#{auditColumnName},</if>
+            <if test="auditColumnNumber != null">#{auditColumnNumber},</if>
+            <if test="firstAuditTypeCode != null">#{firstAuditTypeCode},</if>
+            <if test="firstAuditTypeName != null">#{firstAuditTypeName},</if>
+            <if test="secondAuditTypeCode != null">#{secondAuditTypeCode},</if>
+            <if test="secondAuditTypeName != null">#{secondAuditTypeName},</if>
+            <if test="illegalAmount != null">#{illegalAmount},</if>
+            <if test="auditMsg != null">#{auditMsg},</if>
+            <if test="auditPursuant != null">#{auditPursuant},</if>
+            <if test="hipaymtdCode != null">#{hipaymtdCode},</if>
+            <if test="hipaymtdName != null">#{hipaymtdName},</if>
+            <if test="usePositionCode != null">#{usePositionCode},</if>
+            <if test="usePositionName != null">#{usePositionName},</if>
+            <if test="auditCureTypeCode != null">#{auditCureTypeCode},</if>
+            <if test="auditCureTypeName != null">#{auditCureTypeName},</if>
+            <if test="statisPeriodOutpatientCode != null">#{statisPeriodOutpatientCode},</if>
+            <if test="statisPeriodOutpatientName != null">#{statisPeriodOutpatientName},</if>
+            <if test="statisPeriodInpatientCode != null">#{statisPeriodInpatientCode},</if>
+            <if test="statisPeriodInpatientName != null">#{statisPeriodInpatientName},</if>
+            <if test="auditNatureCode != null">#{auditNatureCode},</if>
+            <if test="auditNatureName != null">#{auditNatureName},</if>
+            <if test="promptMessage != null">#{promptMessage},</if>
+            <if test="showSort != null">#{showSort},</if>
+            <if test="statusCd != null and statusCd != ''">#{statusCd},</if>
+            <if test="createStaff != null">#{createStaff},</if>
+            <if test="updateStaff != null">#{updateStaff},</if>
+            <if test="createDate != null">#{createDate},</if>
+            <if test="statusDate != null">#{statusDate},</if>
+            <if test="updateDate != null">#{updateDate},</if>
+            <if test="remark != null">#{remark},</if>
+            <if test="dumpDate != null">#{dumpDate},</if>
+            <if test="dumpStaff != null">#{dumpStaff},</if>
+         </trim>
+    </insert>
+
+    <update id="updateVerifAuditBatchDetailHis" parameterType="VerifAuditBatchDetailHis">
+        update verif_audit_batch_detail_his
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="verifAuditBatchDetailId != null">VERIF_AUDIT_BATCH_DETAIL_ID = #{verifAuditBatchDetailId},</if>
+            <if test="verifAuditBatchId != null">VERIF_AUDIT_BATCH_ID = #{verifAuditBatchId},</if>
+            <if test="objId != null and objId != ''">OBJ_ID = #{objId},</if>
+            <if test="objNbr != null and objNbr != ''">OBJ_NBR = #{objNbr},</if>
+            <if test="objOtherId != null and objOtherId != ''">OBJ_OTHER_ID = #{objOtherId},</if>
+            <if test="objOtherNbr != null and objOtherNbr != ''">OBJ_OTHER_NBR = #{objOtherNbr},</if>
+            <if test="verifAuditRuleDictId != null">VERIF_AUDIT_RULE_DICT_ID = #{verifAuditRuleDictId},</if>
+            <if test="verifAuditRuleDictCode != null">VERIF_AUDIT_RULE_DICT_CODE = #{verifAuditRuleDictCode},</if>
+            <if test="verifAuditRuleDictName != null">VERIF_AUDIT_RULE_DICT_NAME = #{verifAuditRuleDictName},</if>
+            <if test="auditColumnCode != null">AUDIT_COLUMN_CODE = #{auditColumnCode},</if>
+            <if test="auditColumnName != null">AUDIT_COLUMN_NAME = #{auditColumnName},</if>
+            <if test="auditColumnNumber != null">AUDIT_COLUMN_NUMBER = #{auditColumnNumber},</if>
+            <if test="firstAuditTypeCode != null">FIRST_AUDIT_TYPE_CODE = #{firstAuditTypeCode},</if>
+            <if test="firstAuditTypeName != null">FIRST_AUDIT_TYPE_NAME = #{firstAuditTypeName},</if>
+            <if test="secondAuditTypeCode != null">SECOND_AUDIT_TYPE_CODE = #{secondAuditTypeCode},</if>
+            <if test="secondAuditTypeName != null">SECOND_AUDIT_TYPE_NAME = #{secondAuditTypeName},</if>
+            <if test="illegalAmount != null">ILLEGAL_AMOUNT = #{illegalAmount},</if>
+            <if test="auditMsg != null">AUDIT_MSG = #{auditMsg},</if>
+            <if test="auditPursuant != null">AUDIT_PURSUANT = #{auditPursuant},</if>
+            <if test="hipaymtdCode != null">HIPAYMTD_CODE = #{hipaymtdCode},</if>
+            <if test="hipaymtdName != null">HIPAYMTD_NAME = #{hipaymtdName},</if>
+            <if test="usePositionCode != null">USE_POSITION_CODE = #{usePositionCode},</if>
+            <if test="usePositionName != null">USE_POSITION_NAME = #{usePositionName},</if>
+            <if test="auditCureTypeCode != null">AUDIT_CURE_TYPE_CODE = #{auditCureTypeCode},</if>
+            <if test="auditCureTypeName != null">AUDIT_CURE_TYPE_NAME = #{auditCureTypeName},</if>
+            <if test="statisPeriodOutpatientCode != null">STATIS_PERIOD_OUTPATIENT_CODE = #{statisPeriodOutpatientCode},</if>
+            <if test="statisPeriodOutpatientName != null">STATIS_PERIOD_OUTPATIENT_NAME = #{statisPeriodOutpatientName},</if>
+            <if test="statisPeriodInpatientCode != null">STATIS_PERIOD_INPATIENT_CODE = #{statisPeriodInpatientCode},</if>
+            <if test="statisPeriodInpatientName != null">STATIS_PERIOD_INPATIENT_NAME = #{statisPeriodInpatientName},</if>
+            <if test="auditNatureCode != null">AUDIT_NATURE_CODE = #{auditNatureCode},</if>
+            <if test="auditNatureName != null">AUDIT_NATURE_NAME = #{auditNatureName},</if>
+            <if test="promptMessage != null">PROMPT_MESSAGE = #{promptMessage},</if>
+            <if test="showSort != null">SHOW_SORT = #{showSort},</if>
+            <if test="statusCd != null and statusCd != ''">STATUS_CD = #{statusCd},</if>
+            <if test="createStaff != null">CREATE_STAFF = #{createStaff},</if>
+            <if test="updateStaff != null">UPDATE_STAFF = #{updateStaff},</if>
+            <if test="createDate != null">CREATE_DATE = #{createDate},</if>
+            <if test="statusDate != null">STATUS_DATE = #{statusDate},</if>
+            <if test="updateDate != null">UPDATE_DATE = #{updateDate},</if>
+            <if test="remark != null">REMARK = #{remark},</if>
+            <if test="dumpDate != null">DUMP_DATE = #{dumpDate},</if>
+            <if test="dumpStaff != null">DUMP_STAFF = #{dumpStaff},</if>
+        </trim>
+        where VERIF_AUDIT_BATCH_DETAIL_HIS_ID = #{verifAuditBatchDetailHisId}
+    </update>
+
+    <delete id="deleteVerifAuditBatchDetailHisByVerifAuditBatchDetailHisId" parameterType="Long">
+        delete from verif_audit_batch_detail_his where VERIF_AUDIT_BATCH_DETAIL_HIS_ID = #{verifAuditBatchDetailHisId}
+    </delete>
+
+    <delete id="deleteVerifAuditBatchDetailHisByVerifAuditBatchDetailHisIds" parameterType="String">
+        delete from verif_audit_batch_detail_his where VERIF_AUDIT_BATCH_DETAIL_HIS_ID in
+        <foreach item="verifAuditBatchDetailHisId" collection="array" open="(" separator="," close=")">
+            #{verifAuditBatchDetailHisId}
+        </foreach>
+    </delete>
+
+</mapper>

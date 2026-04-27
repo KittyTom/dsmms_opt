@@ -1,0 +1,659 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.org.dsmms.busi.homepage.mapper.VerifAuditBatchMapper">
+
+    <resultMap type="VerifAuditBatch" id="VerifAuditBatchResult">
+        <result property="verifAuditBatchId" column="VERIF_AUDIT_BATCH_ID"/>
+        <result property="objId" column="OBJ_ID"/>
+        <result property="objNbr" column="OBJ_NBR"/>
+        <result property="objOtherId" column="OBJ_OTHER_ID"/>
+        <result property="objOtherNbr" column="OBJ_OTHER_NBR"/>
+        <result property="deptId" column="DEPT_ID"/>
+        <result property="deptCode" column="DEPT_CODE"/>
+        <result property="deptName" column="DEPT_NAME"/>
+        <result property="billDate" column="BILL_DATE"/>
+        <result property="isDischarge" column="IS_DISCHARGE"/>
+        <result property="dischargeDate" column="DISCHARGE_DATE"/>
+        <result property="totalAmount" column="TOTAL_AMOUNT"/>
+        <result property="isIllegal" column="IS_ILLEGAL"/>
+        <result property="totalAmountIllegal" column="TOTAL_AMOUNT_ILLEGAL"/>
+        <result property="doctorCode" column="DOCTOR_CODE"/>
+        <result property="doctorName" column="DOCTOR_NAME"/>
+        <result property="phaseCode" column="PHASE_CODE"/>
+        <result property="phaseName" column="PHASE_NAME"/>
+        <result property="statusCd" column="STATUS_CD"/>
+        <result property="createStaff" column="CREATE_STAFF"/>
+        <result property="updateStaff" column="UPDATE_STAFF"/>
+        <result property="createDate" column="CREATE_DATE"/>
+        <result property="statusDate" column="STATUS_DATE"/>
+        <result property="updateDate" column="UPDATE_DATE"/>
+        <result property="remark" column="REMARK"/>
+    </resultMap>
+    <resultMap type="VerifAuditBatch" id="VerifAuditBatchResultAndDetail">
+        <id property="verifAuditBatchId" column="VERIF_AUDIT_BATCH_ID"/>
+        <result property="objId" column="OBJ_ID"/>
+        <result property="objNbr" column="OBJ_NBR"/>
+        <result property="objOtherId" column="OBJ_OTHER_ID"/>
+        <result property="objOtherNbr" column="OBJ_OTHER_NBR"/>
+        <result property="deptId" column="DEPT_ID"/>
+        <result property="deptCode" column="DEPT_CODE"/>
+        <result property="deptName" column="DEPT_NAME"/>
+        <result property="billDate" column="BILL_DATE"/>
+        <result property="isDischarge" column="IS_DISCHARGE"/>
+        <result property="dischargeDate" column="DISCHARGE_DATE"/>
+        <result property="totalAmount" column="TOTAL_AMOUNT"/>
+        <result property="isIllegal" column="IS_ILLEGAL"/>
+        <result property="totalAmountIllegal" column="TOTAL_AMOUNT_ILLEGAL"/>
+        <result property="doctorCode" column="DOCTOR_CODE"/>
+        <result property="doctorName" column="DOCTOR_NAME"/>
+        <result property="phaseCode" column="PHASE_CODE"/>
+        <result property="phaseName" column="PHASE_NAME"/>
+        <result property="statusCd" column="STATUS_CD"/>
+        <result property="createStaff" column="CREATE_STAFF"/>
+        <result property="updateStaff" column="UPDATE_STAFF"/>
+        <result property="createDate" column="CREATE_DATE"/>
+        <result property="statusDate" column="STATUS_DATE"/>
+        <result property="updateDate" column="UPDATE_DATE"/>
+        <result property="remark" column="REMARK"/>
+        <collection property="verifAuditBatchDetailList"
+                    ofType="com.org.dsmms.busi.homepage.domain.VerifAuditBatchDetail">
+            <id property="verifAuditBatchDetailId" column="VERIF_AUDIT_BATCH_DETAIL_ID"/>
+            <result property="verifAuditBatchId" column="VERIF_AUDIT_BATCH_ID"/>
+            <result property="objId" column="OBJ_ID"/>
+            <result property="objNbr" column="OBJ_NBR"/>
+            <result property="objOtherId" column="OBJ_OTHER_ID"/>
+            <result property="objOtherNbr" column="OBJ_OTHER_NBR"/>
+            <result property="verifAuditRuleDictId" column="VERIF_AUDIT_RULE_DICT_ID"/>
+            <result property="verifAuditRuleDictCode" column="VERIF_AUDIT_RULE_DICT_CODE"/>
+            <result property="verifAuditRuleDictName" column="VERIF_AUDIT_RULE_DICT_NAME"/>
+            <result property="auditColumnCode" column="AUDIT_COLUMN_CODE"/>
+            <result property="auditColumnName" column="AUDIT_COLUMN_NAME"/>
+            <result property="auditColumnNumber" column="AUDIT_COLUMN_NUMBER"/>
+            <result property="firstAuditTypeCode" column="FIRST_AUDIT_TYPE_CODE"/>
+            <result property="firstAuditTypeName" column="FIRST_AUDIT_TYPE_NAME"/>
+            <result property="secondAuditTypeCode" column="SECOND_AUDIT_TYPE_CODE"/>
+            <result property="secondAuditTypeName" column="SECOND_AUDIT_TYPE_NAME"/>
+            <result property="illegalAmount" column="ILLEGAL_AMOUNT"/>
+            <result property="auditMsg" column="AUDIT_MSG"/>
+            <result property="auditPursuant" column="AUDIT_PURSUANT"/>
+            <result property="hipaymtdCode" column="HIPAYMTD_CODE"/>
+            <result property="hipaymtdName" column="HIPAYMTD_NAME"/>
+            <result property="usePositionCode" column="USE_POSITION_CODE"/>
+            <result property="usePositionName" column="USE_POSITION_NAME"/>
+            <result property="auditCureTypeCode" column="AUDIT_CURE_TYPE_CODE"/>
+            <result property="auditCureTypeName" column="AUDIT_CURE_TYPE_NAME"/>
+            <result property="statisPeriodOutpatientCode" column="STATIS_PERIOD_OUTPATIENT_CODE"/>
+            <result property="statisPeriodOutpatientName" column="STATIS_PERIOD_OUTPATIENT_NAME"/>
+            <result property="statisPeriodInpatientCode" column="STATIS_PERIOD_INPATIENT_CODE"/>
+            <result property="statisPeriodInpatientName" column="STATIS_PERIOD_INPATIENT_NAME"/>
+            <result property="auditNatureCode" column="AUDIT_NATURE_CODE"/>
+            <result property="auditNatureName" column="AUDIT_NATURE_NAME"/>
+            <result property="showSort" column="SHOW_SORT"/>
+            <result property="statusCd" column="STATUS_CD"/>
+            <result property="createStaff" column="CREATE_STAFF"/>
+            <result property="updateStaff" column="UPDATE_STAFF"/>
+            <result property="createDate" column="CREATE_DATE"/>
+            <result property="statusDate" column="STATUS_DATE"/>
+            <result property="updateDate" column="UPDATE_DATE"/>
+            <result property="remark" column="REMARK"/>
+        </collection>
+    </resultMap>
+    <resultMap type="VerifAuditBatch" id="VerifAuditBatchResultAndDetailAndDip">
+        <id property="verifAuditBatchId" column="VERIF_AUDIT_BATCH_ID"/>
+        <result property="objId" column="OBJ_ID"/>
+        <result property="objNbr" column="OBJ_NBR"/>
+        <result property="objOtherId" column="OBJ_OTHER_ID"/>
+        <result property="objOtherNbr" column="OBJ_OTHER_NBR"/>
+        <result property="deptId" column="DEPT_ID"/>
+        <result property="deptCode" column="DEPT_CODE"/>
+        <result property="deptName" column="DEPT_NAME"/>
+        <result property="billDate" column="BILL_DATE"/>
+        <result property="isDischarge" column="IS_DISCHARGE"/>
+        <result property="dischargeDate" column="DISCHARGE_DATE"/>
+        <result property="totalAmount" column="TOTAL_AMOUNT"/>
+        <result property="isIllegal" column="IS_ILLEGAL"/>
+        <result property="totalAmountIllegal" column="TOTAL_AMOUNT_ILLEGAL"/>
+        <result property="doctorCode" column="DOCTOR_CODE"/>
+        <result property="doctorName" column="DOCTOR_NAME"/>
+        <result property="phaseCode" column="PHASE_CODE"/>
+        <result property="phaseName" column="PHASE_NAME"/>
+        <result property="statusCd" column="STATUS_CD"/>
+        <result property="createStaff" column="CREATE_STAFF"/>
+        <result property="updateStaff" column="UPDATE_STAFF"/>
+        <result property="createDate" column="CREATE_DATE"/>
+        <result property="statusDate" column="STATUS_DATE"/>
+        <result property="updateDate" column="UPDATE_DATE"/>
+        <result property="remark" column="REMARK"/>
+        <association property="homePageDipLotInfo" javaType="com.org.dsmms.busi.dip.domain.HomePageDipLotInfo">
+            <id property="homePageDipLotInfoId" column="HOME_PAGE_DIP_LOT_INFO_ID"/>
+            <result property="serialNo" column="SERIAL_NO"/>
+            <result property="diagCode" column="DIAG_CODE"/>
+            <result property="diagName" column="DIAG_NAME"/>
+            <result property="operCode" column="OPER_CODE"/>
+            <result property="operName" column="OPER_NAME"/>
+            <result property="calcWeight" column="CALC_WEIGHT"/>
+            <result property="diagType" column="DIAG_TYPE"/>
+            <result property="diagTypeName" column="DIAG_TYPE_NAME"/>
+            <result property="priorityLevel" column="PRIORITY_LEVEL"/>
+            <result property="basicFlag" column="BASIC_FLAG"/>
+            <result property="dipDiseCode" column="DIP_DISE_CODE"/>
+            <result property="dipDiseName" column="DIP_DISE_NAME"/>
+            <result property="settleRw" column="SETTLE_RW"/>
+            <result property="levelRw" column="LEVEL_RW"/>
+            <result property="settleLevel" column="SETTLE_LEVEL"/>
+            <result property="payLevel" column="PAY_LEVEL"/>
+            <result property="diffRatio" column="DIFF_RATIO"/>
+            <result property="topRateLevel" column="TOP_RATE_LEVEL"/>
+            <result property="bottomRateLevel" column="BOTTOM_RATE_LEVEL"/>
+            <result property="hospDayAv" column="HOSP_DAY_AV"/>
+            <result property="riskLevel" column="RISK_LEVEL"/>
+            <result property="riskLevelName" column="RISK_LEVEL_NAME"/>
+            <result property="totalAmount" column="TOTAL_AMOUNT"/>
+            <result property="groupPoolOfIncome" column="GROUP_POOL_OF_INCOME"/>
+            <result property="oldPoolOfIncome" column="OLD_POOL_OF_INCOME"/>
+            <result property="poolOfIncomeChange" column="POOL_OF_INCOME_CHANGE"/>
+            <result property="dataVersion" column="DATA_VERSION"/>
+            <result property="settCode" column="SETT_CODE"/>
+            <result property="settName" column="SETT_NAME"/>
+            <result property="payMethodCode" column="PAY_METHOD_CODE"/>
+            <result property="payMethodName" column="PAY_METHOD_NAME"/>
+            <result property="ctlgIdRd" column="CTLG_ID_RD"/>
+            <result property="ctlgCodeRd" column="CTLG_CODE_RD"/>
+            <result property="ctlgNameRd" column="CTLG_NAME_RD"/>
+            <result property="ctlgIdRdn" column="CTLG_ID_RDN"/>
+            <result property="ctlgCodeRdn" column="CTLG_CODE_RDN"/>
+            <result property="ctlgNameRdn" column="CTLG_NAME_RDN"/>
+            <result property="medicalHomePageId" column="MEDICAL_HOME_PAGE_ID"/>
+            <result property="admissionNo" column="ADMISSION_NO"/>
+            <result property="medicalRecordId" column="MEDICAL_RECORD_ID"/>
+            <result property="hospitalizedNo" column="HOSPITALIZED_NO"/>
+            <result property="hospitalId" column="HOSPITAL_ID"/>
+            <result property="hospitalName" column="HOSPITAL_NAME"/>
+            <result property="patientId" column="PATIENT_ID"/>
+            <result property="patientIdno" column="PATIENT_IDNO"/>
+            <result property="patientName" column="PATIENT_NAME"/>
+            <result property="patientGender" column="PATIENT_GENDER"/>
+            <result property="inBedNo" column="IN_BED_NO"/>
+            <result property="outBedNo" column="OUT_BED_NO"/>
+            <result property="imdeptCode" column="IMDEPT_CODE"/>
+            <result property="transferdeptCode" column="TRANSFERDEPT_CODE"/>
+            <result property="deptCode" column="DEPT_CODE"/>
+            <result property="doctorGroupCode" column="DOCTOR_GROUP_CODE"/>
+            <result property="doctorGroupName" column="DOCTOR_GROUP_NAME"/>
+            <result property="doctorCode" column="DOCTOR_CODE"/>
+            <result property="statusCd" column="STATUS_CD"/>
+            <result property="updateDate" column="UPDATE_DATE"/>
+            <result property="createDate" column="CREATE_DATE"/>
+            <result property="createStaff" column="CREATE_STAFF"/>
+            <result property="updateStaff" column="UPDATE_STAFF"/>
+        </association>
+        <collection property="verifAuditBatchDetailList"
+                    ofType="com.org.dsmms.busi.homepage.domain.VerifAuditBatchDetail">
+            <id property="verifAuditBatchDetailId" column="VERIF_AUDIT_BATCH_DETAIL_ID"/>
+            <result property="verifAuditBatchId" column="VERIF_AUDIT_BATCH_ID"/>
+            <result property="objId" column="OBJ_ID"/>
+            <result property="objNbr" column="OBJ_NBR"/>
+            <result property="objOtherId" column="OBJ_OTHER_ID"/>
+            <result property="objOtherNbr" column="OBJ_OTHER_NBR"/>
+            <result property="verifAuditRuleDictId" column="VERIF_AUDIT_RULE_DICT_ID"/>
+            <result property="verifAuditRuleDictCode" column="VERIF_AUDIT_RULE_DICT_CODE"/>
+            <result property="verifAuditRuleDictName" column="VERIF_AUDIT_RULE_DICT_NAME"/>
+            <result property="auditColumnCode" column="AUDIT_COLUMN_CODE"/>
+            <result property="auditColumnName" column="AUDIT_COLUMN_NAME"/>
+            <result property="auditColumnNumber" column="AUDIT_COLUMN_NUMBER"/>
+            <result property="firstAuditTypeCode" column="FIRST_AUDIT_TYPE_CODE"/>
+            <result property="firstAuditTypeName" column="FIRST_AUDIT_TYPE_NAME"/>
+            <result property="secondAuditTypeCode" column="SECOND_AUDIT_TYPE_CODE"/>
+            <result property="secondAuditTypeName" column="SECOND_AUDIT_TYPE_NAME"/>
+            <result property="illegalAmount" column="ILLEGAL_AMOUNT"/>
+            <result property="auditMsg" column="AUDIT_MSG"/>
+            <result property="auditPursuant" column="AUDIT_PURSUANT"/>
+            <result property="hipaymtdCode" column="HIPAYMTD_CODE"/>
+            <result property="hipaymtdName" column="HIPAYMTD_NAME"/>
+            <result property="usePositionCode" column="USE_POSITION_CODE"/>
+            <result property="usePositionName" column="USE_POSITION_NAME"/>
+            <result property="auditCureTypeCode" column="AUDIT_CURE_TYPE_CODE"/>
+            <result property="auditCureTypeName" column="AUDIT_CURE_TYPE_NAME"/>
+            <result property="statisPeriodOutpatientCode" column="STATIS_PERIOD_OUTPATIENT_CODE"/>
+            <result property="statisPeriodOutpatientName" column="STATIS_PERIOD_OUTPATIENT_NAME"/>
+            <result property="statisPeriodInpatientCode" column="STATIS_PERIOD_INPATIENT_CODE"/>
+            <result property="statisPeriodInpatientName" column="STATIS_PERIOD_INPATIENT_NAME"/>
+            <result property="auditNatureCode" column="AUDIT_NATURE_CODE"/>
+            <result property="auditNatureName" column="AUDIT_NATURE_NAME"/>
+            <result property="showSort" column="SHOW_SORT"/>
+            <result property="statusCd" column="STATUS_CD"/>
+            <result property="createStaff" column="CREATE_STAFF"/>
+            <result property="updateStaff" column="UPDATE_STAFF"/>
+            <result property="createDate" column="CREATE_DATE"/>
+            <result property="statusDate" column="STATUS_DATE"/>
+            <result property="updateDate" column="UPDATE_DATE"/>
+            <result property="remark" column="REMARK"/>
+        </collection>
+    </resultMap>
+    <resultMap type="VerifAuditBatch" id="VerifAuditBatchResultAndDetailAndDrg">
+        <id property="verifAuditBatchId" column="VERIF_AUDIT_BATCH_ID"/>
+        <result property="objId" column="OBJ_ID"/>
+        <result property="objNbr" column="OBJ_NBR"/>
+        <result property="objOtherId" column="OBJ_OTHER_ID"/>
+        <result property="objOtherNbr" column="OBJ_OTHER_NBR"/>
+        <result property="deptId" column="DEPT_ID"/>
+        <result property="deptCode" column="DEPT_CODE"/>
+        <result property="deptName" column="DEPT_NAME"/>
+        <result property="billDate" column="BILL_DATE"/>
+        <result property="isDischarge" column="IS_DISCHARGE"/>
+        <result property="dischargeDate" column="DISCHARGE_DATE"/>
+        <result property="totalAmount" column="TOTAL_AMOUNT"/>
+        <result property="isIllegal" column="IS_ILLEGAL"/>
+        <result property="totalAmountIllegal" column="TOTAL_AMOUNT_ILLEGAL"/>
+        <result property="doctorCode" column="DOCTOR_CODE"/>
+        <result property="doctorName" column="DOCTOR_NAME"/>
+        <result property="phaseCode" column="PHASE_CODE"/>
+        <result property="phaseName" column="PHASE_NAME"/>
+        <result property="statusCd" column="STATUS_CD"/>
+        <result property="createStaff" column="CREATE_STAFF"/>
+        <result property="updateStaff" column="UPDATE_STAFF"/>
+        <result property="createDate" column="CREATE_DATE"/>
+        <result property="statusDate" column="STATUS_DATE"/>
+        <result property="updateDate" column="UPDATE_DATE"/>
+        <result property="remark" column="REMARK"/>
+        <association property="homePageDrgLotInfo" javaType="com.org.dsmms.busi.drg.domain.HomePageDrgLotInfo">
+            <id property="homePageDrgLotInfoId" column="home_page_drg_lot_info_id"/>
+            <result property="serialNo" column="SERIAL_NO"/>
+            <result property="diagCode" column="DIAG_CODE"/>
+            <result property="diagName" column="DIAG_NAME"/>
+            <result property="operCode" column="OPER_CODE"/>
+            <result property="operName" column="OPER_NAME"/>
+            <result property="calcWeight" column="CALC_WEIGHT"/>
+            <result property="diagType" column="DIAG_TYPE"/>
+            <result property="diagTypeName" column="DIAG_TYPE_NAME"/>
+            <result property="priorityLevel" column="PRIORITY_LEVEL"/>
+            <result property="basicFlag" column="BASIC_FLAG"/>
+            <result property="drgDiseCode" column="DRG_DISE_CODE"/>
+            <result property="drgDiseName" column="DRG_DISE_NAME"/>
+            <result property="settleRw" column="SETTLE_RW"/>
+            <result property="levelRw" column="LEVEL_RW"/>
+            <result property="settleLevel" column="SETTLE_LEVEL"/>
+            <result property="payLevel" column="PAY_LEVEL"/>
+            <result property="diffRatio" column="DIFF_RATIO"/>
+            <result property="topRateLevel" column="TOP_RATE_LEVEL"/>
+            <result property="bottomRateLevel" column="BOTTOM_RATE_LEVEL"/>
+            <result property="hospDayAv" column="HOSP_DAY_AV"/>
+            <result property="riskLevel" column="RISK_LEVEL"/>
+            <result property="riskLevelName" column="RISK_LEVEL_NAME"/>
+            <result property="totalAmount" column="TOTAL_AMOUNT"/>
+            <result property="groupPoolOfIncome" column="GROUP_POOL_OF_INCOME"/>
+            <result property="oldPoolOfIncome" column="OLD_POOL_OF_INCOME"/>
+            <result property="poolOfIncomeChange" column="POOL_OF_INCOME_CHANGE"/>
+            <result property="dataVersion" column="DATA_VERSION"/>
+            <result property="settCode" column="SETT_CODE"/>
+            <result property="settName" column="SETT_NAME"/>
+            <result property="payMethodCode" column="PAY_METHOD_CODE"/>
+            <result property="payMethodName" column="PAY_METHOD_NAME"/>
+            <result property="ctlgIdRd" column="CTLG_ID_RD"/>
+            <result property="ctlgCodeRd" column="CTLG_CODE_RD"/>
+            <result property="ctlgNameRd" column="CTLG_NAME_RD"/>
+            <result property="ctlgIdRdn" column="CTLG_ID_RDN"/>
+            <result property="ctlgCodeRdn" column="CTLG_CODE_RDN"/>
+            <result property="ctlgNameRdn" column="CTLG_NAME_RDN"/>
+            <result property="medicalHomePageId" column="MEDICAL_HOME_PAGE_ID"/>
+            <result property="admissionNo" column="ADMISSION_NO"/>
+            <result property="medicalRecordId" column="MEDICAL_RECORD_ID"/>
+            <result property="hospitalizedNo" column="HOSPITALIZED_NO"/>
+            <result property="hospitalId" column="HOSPITAL_ID"/>
+            <result property="hospitalName" column="HOSPITAL_NAME"/>
+            <result property="patientId" column="PATIENT_ID"/>
+            <result property="patientIdno" column="PATIENT_IDNO"/>
+            <result property="patientName" column="PATIENT_NAME"/>
+            <result property="patientGender" column="PATIENT_GENDER"/>
+            <result property="inBedNo" column="IN_BED_NO"/>
+            <result property="outBedNo" column="OUT_BED_NO"/>
+            <result property="imdeptCode" column="IMDEPT_CODE"/>
+            <result property="transferdeptCode" column="TRANSFERDEPT_CODE"/>
+            <result property="deptCode" column="DEPT_CODE"/>
+            <result property="doctorGroupCode" column="DOCTOR_GROUP_CODE"/>
+            <result property="doctorGroupName" column="DOCTOR_GROUP_NAME"/>
+            <result property="doctorCode" column="DOCTOR_CODE"/>
+            <result property="statusCd" column="STATUS_CD"/>
+            <result property="updateDate" column="UPDATE_DATE"/>
+            <result property="createDate" column="CREATE_DATE"/>
+            <result property="createStaff" column="CREATE_STAFF"/>
+            <result property="updateStaff" column="UPDATE_STAFF"/>
+        </association>
+        <collection property="verifAuditBatchDetailList"
+                    ofType="com.org.dsmms.busi.homepage.domain.VerifAuditBatchDetail">
+            <id property="verifAuditBatchDetailId" column="VERIF_AUDIT_BATCH_DETAIL_ID"/>
+            <result property="verifAuditBatchId" column="VERIF_AUDIT_BATCH_ID"/>
+            <result property="objId" column="OBJ_ID"/>
+            <result property="objNbr" column="OBJ_NBR"/>
+            <result property="objOtherId" column="OBJ_OTHER_ID"/>
+            <result property="objOtherNbr" column="OBJ_OTHER_NBR"/>
+            <result property="verifAuditRuleDictId" column="VERIF_AUDIT_RULE_DICT_ID"/>
+            <result property="verifAuditRuleDictCode" column="VERIF_AUDIT_RULE_DICT_CODE"/>
+            <result property="verifAuditRuleDictName" column="VERIF_AUDIT_RULE_DICT_NAME"/>
+            <result property="auditColumnCode" column="AUDIT_COLUMN_CODE"/>
+            <result property="auditColumnName" column="AUDIT_COLUMN_NAME"/>
+            <result property="auditColumnNumber" column="AUDIT_COLUMN_NUMBER"/>
+            <result property="firstAuditTypeCode" column="FIRST_AUDIT_TYPE_CODE"/>
+            <result property="firstAuditTypeName" column="FIRST_AUDIT_TYPE_NAME"/>
+            <result property="secondAuditTypeCode" column="SECOND_AUDIT_TYPE_CODE"/>
+            <result property="secondAuditTypeName" column="SECOND_AUDIT_TYPE_NAME"/>
+            <result property="illegalAmount" column="ILLEGAL_AMOUNT"/>
+            <result property="auditMsg" column="AUDIT_MSG"/>
+            <result property="auditPursuant" column="AUDIT_PURSUANT"/>
+            <result property="hipaymtdCode" column="HIPAYMTD_CODE"/>
+            <result property="hipaymtdName" column="HIPAYMTD_NAME"/>
+            <result property="usePositionCode" column="USE_POSITION_CODE"/>
+            <result property="usePositionName" column="USE_POSITION_NAME"/>
+            <result property="auditCureTypeCode" column="AUDIT_CURE_TYPE_CODE"/>
+            <result property="auditCureTypeName" column="AUDIT_CURE_TYPE_NAME"/>
+            <result property="statisPeriodOutpatientCode" column="STATIS_PERIOD_OUTPATIENT_CODE"/>
+            <result property="statisPeriodOutpatientName" column="STATIS_PERIOD_OUTPATIENT_NAME"/>
+            <result property="statisPeriodInpatientCode" column="STATIS_PERIOD_INPATIENT_CODE"/>
+            <result property="statisPeriodInpatientName" column="STATIS_PERIOD_INPATIENT_NAME"/>
+            <result property="auditNatureCode" column="AUDIT_NATURE_CODE"/>
+            <result property="auditNatureName" column="AUDIT_NATURE_NAME"/>
+            <result property="showSort" column="SHOW_SORT"/>
+            <result property="statusCd" column="STATUS_CD"/>
+            <result property="createStaff" column="CREATE_STAFF"/>
+            <result property="updateStaff" column="UPDATE_STAFF"/>
+            <result property="createDate" column="CREATE_DATE"/>
+            <result property="statusDate" column="STATUS_DATE"/>
+            <result property="updateDate" column="UPDATE_DATE"/>
+            <result property="remark" column="REMARK"/>
+        </collection>
+    </resultMap>
+    <resultMap id="HomepageProblemAnalyseRecordVoMap"
+               type="com.org.dsmms.busi.homepage.vo.HomepageProblemAnalyseRecordVo">
+        <result property="admissionNo" column="OBJ_OTHER_ID"/>
+        <result property="medicalHomePageId" column="MEDICAL_HOME_PAGE_ID"/>
+        <result property="medicalRecordId" column="MEDICAL_RECORD_ID"/>
+        <result property="deptCode" column="DEPT_CODE"/>
+        <result property="deptName" column="DEPT_NAME"/>
+        <result property="isMajorIden" column="IS_MAJOR_IDEN"/>
+        <result property="doctorCode" column="DOCTOR_CODE"/>
+        <result property="doctorName" column="DOCTOR_NAME"/>
+        <result property="dischargeDate" column="DISCHARGE_DATE"/>
+        <result property="mainDiagCode" column="DIAGNOSIS_CODE"/>
+        <result property="mainDiagName" column="DIAGNOSIS_NAME"/>
+        <result property="mainOperationCode" column="OPERATION_CODE"/>
+        <result property="mainOperationName" column="OPERATION_NAME"/>
+        <result property="score" column="VERIF_BATCH_SCORE"/>
+    </resultMap>
+    <sql id="selectVerifAuditBatchVo">
+        select VERIF_AUDIT_BATCH_ID,
+               OBJ_ID,
+               OBJ_NBR,
+               OBJ_OTHER_ID,
+               OBJ_OTHER_NBR,
+               DEPT_ID,
+               DEPT_CODE,
+               DEPT_NAME,
+               BILL_DATE,
+               IS_DISCHARGE,
+               DISCHARGE_DATE,
+               TOTAL_AMOUNT,
+               IS_ILLEGAL,
+               TOTAL_AMOUNT_ILLEGAL,
+               DOCTOR_CODE,
+               DOCTOR_NAME,
+               PHASE_CODE,
+               PHASE_NAME,
+               STATUS_CD,
+               CREATE_STAFF,
+               UPDATE_STAFF,
+               CREATE_DATE,
+               STATUS_DATE,
+               UPDATE_DATE,
+               REMARK
+        from verif_audit_batch
+    </sql>
+
+    <select id="selectVerifAuditBatchList" parameterType="VerifAuditBatch" resultMap="VerifAuditBatchResult">
+        <include refid="selectVerifAuditBatchVo"/>
+        <where>
+            <if test="objId != null  and objId != ''">and OBJ_ID = #{objId}</if>
+            <if test="objNbr != null  and objNbr != ''">and OBJ_NBR = #{objNbr}</if>
+            <if test="objOtherId != null  and objOtherId != ''">and OBJ_OTHER_ID = #{objOtherId}</if>
+            <if test="objOtherNbr != null  and objOtherNbr != ''">and OBJ_OTHER_NBR = #{objOtherNbr}</if>
+            <if test="deptId != null ">and DEPT_ID = #{deptId}</if>
+            <if test="deptCode != null  and deptCode != ''">and DEPT_CODE = #{deptCode}</if>
+            <if test="deptName != null  and deptName != ''">and DEPT_NAME like concat('%', #{deptName}, '%')</if>
+            <if test="billDate != null ">and BILL_DATE = #{billDate}</if>
+            <if test="isDischarge != null  and isDischarge != ''">and IS_DISCHARGE = #{isDischarge}</if>
+            <if test="dischargeDate != null ">and DISCHARGE_DATE = #{dischargeDate}</if>
+            <if test="totalAmount != null ">and TOTAL_AMOUNT = #{totalAmount}</if>
+            <if test="isIllegal != null  and isIllegal != ''">and IS_ILLEGAL = #{isIllegal}</if>
+            <if test="totalAmountIllegal != null ">and TOTAL_AMOUNT_ILLEGAL = #{totalAmountIllegal}</if>
+            <if test="doctorCode != null  and doctorCode != ''">and DOCTOR_CODE = #{doctorCode}</if>
+            <if test="doctorName != null  and doctorName != ''">and DOCTOR_NAME like concat('%', #{doctorName}, '%')
+            </if>
+            <if test="phaseCode != null  and phaseCode != ''">and PHASE_CODE = #{phaseCode}</if>
+            <if test="phaseName != null  and phaseName != ''">and PHASE_NAME like concat('%', #{phaseName}, '%')</if>
+            <if test="statusCd != null  and statusCd != ''">and STATUS_CD = #{statusCd}</if>
+            <if test="createStaff != null  and createStaff != ''">and CREATE_STAFF = #{createStaff}</if>
+            <if test="updateStaff != null  and updateStaff != ''">and UPDATE_STAFF = #{updateStaff}</if>
+            <if test="createDate != null ">and CREATE_DATE = #{createDate}</if>
+            <if test="statusDate != null ">and STATUS_DATE = #{statusDate}</if>
+            <if test="updateDate != null ">and UPDATE_DATE = #{updateDate}</if>
+            <if test="remark != null  and remark != ''">and REMARK = #{remark}</if>
+        </where>
+    </select>
+
+    <select id="selectVerifAuditBatchByVerifAuditBatchId" parameterType="Long" resultMap="VerifAuditBatchResult">
+        <include refid="selectVerifAuditBatchVo"/>
+        where VERIF_AUDIT_BATCH_ID = #{verifAuditBatchId}
+    </select>
+    <select id="selectVerifAuditBatchListAndDetail"
+            resultMap="VerifAuditBatchResultAndDetail">
+        SELECT ba.*, de.*
+        FROM `verif_audit_batch` ba
+        LEFT JOIN `verif_audit_batch_detail` de
+        ON de.`VERIF_AUDIT_BATCH_ID` = ba.`VERIF_AUDIT_BATCH_ID`
+        where ba.status_cd='1000'
+        <if test="billDate != null">and DATE_FORMAT(ba.BILL_DATE, '%Y-%m-%d') BETWEEN #{billDate} And
+            #{billDateNew}
+        </if>
+        <if test="dischargeDate != null ">and DATE_FORMAT(ba.DISCHARGE_DATE, '%Y-%m-%d') BETWEEN #{dischargeDate}
+            And #{dischargeDateNew}
+        </if>
+        <if test="deptId != null ">and ba.DEPT_ID = #{deptId}</if>
+    </select>
+    <select id="selectVerifAuditBatchListAndDetailAndDip"
+            resultMap="VerifAuditBatchResultAndDetailAndDip">
+        SELECT ba.*, dip.*, de.*
+        FROM `verif_audit_batch` ba
+        LEFT JOIN `home_page_dip_lot_info` dip
+        ON dip.`ADMISSION_NO` = ba.`OBJ_OTHER_NBR`
+        LEFT JOIN `verif_audit_batch_detail` de
+        ON ba.`VERIF_AUDIT_BATCH_ID` = de.`VERIF_AUDIT_BATCH_ID`
+        where ba.IS_ILLEGAL='1000' and ba.status_cd='1000'
+        <if test="illegalCode != null ">and de.`VERIF_AUDIT_RULE_DICT_CODE` = #{illegalCode}</if>
+        <if test="billDate != null">and DATE_FORMAT(ba.BILL_DATE, '%Y-%m-%d') BETWEEN #{billDate} And #{billDateNew}
+        </if>
+        <if test="dischargeDate != null ">and DATE_FORMAT(ba.DISCHARGE_DATE, '%Y-%m-%d') BETWEEN #{dischargeDate}
+            And #{dischargeDateNew}
+        </if>
+        <if test="deptId != null ">and ba.DEPT_ID = #{deptId}</if>
+    </select>
+    <select id="selectVerifAuditBatchListAndDetailAndDrg"
+            resultMap="VerifAuditBatchResultAndDetailAndDrg">
+        SELECT ba.*, drg.*, de.*
+        FROM `verif_audit_batch` ba
+        LEFT JOIN `home_page_drg_lot_info` drg
+        ON drg.`ADMISSION_NO` = ba.`OBJ_OTHER_NBR`
+        LEFT JOIN `verif_audit_batch_detail` de
+        ON ba.`VERIF_AUDIT_BATCH_ID` = de.`VERIF_AUDIT_BATCH_ID`
+        where ba.IS_ILLEGAL='1000' and ba.status_cd='1000'
+        <if test="illegalCode != null ">and de.`VERIF_AUDIT_RULE_DICT_CODE` = #{illegalCode}</if>
+        <if test="billDate != null">and DATE_FORMAT(ba.BILL_DATE, '%Y-%m-%d') BETWEEN #{billDate} And
+            #{billDateNew}
+        </if>
+        <if test="dischargeDate != null ">and DATE_FORMAT(ba.DISCHARGE_DATE, '%Y-%m-%d') BETWEEN #{dischargeDate}
+            And #{dischargeDateNew}
+        </if>
+        <if test="deptId != null ">and ba.DEPT_ID = #{deptId}</if>
+
+    </select>
+    <select id="selectDischargeDate" resultType="java.util.Date">
+        SELECT DISCAHRGE_DATE
+        FROM `verif_audit_batch` ba
+        where ba.status_cd = '1000'
+    </select>
+    <select id="selectBillDate" resultType="java.util.Date">
+        SELECT BILL_DATE
+        FROM `verif_audit_batch` ba
+        where ba.status_cd = '1000'
+    </select>
+    <select id="selectAuditProblemAnalyse" resultType="java.util.Map">
+        SELECT any_value(detail.`VERIF_AUDIT_RULE_DICT_NAME`) AS tipsMsg ,any_value(detail.`VERIF_AUDIT_RULE_DICT_ID`)
+        AS
+        ruleDictNbr,any_value(COUNT(detail.`VERIF_AUDIT_RULE_DICT_ID`)) number
+        FROM `verif_audit_batch` verif
+        LEFT JOIN `verif_audit_batch_detail` detail
+        ON verif.`VERIF_AUDIT_BATCH_ID`=detail.`VERIF_AUDIT_BATCH_ID`
+        LEFT JOIN medical_home_page home
+        ON home.admission_no=verif.`OBJ_OTHER_ID`
+        WHERE home.status_cd = '2000'
+        <if test="deptCode != null  and deptCode != ''">and home.DEPT_CODE = #{deptCode}</if>
+        <if test="deptName != null  and deptName != ''">and home.DEPT_NAME = #{deptName}</if>
+        <if test="date != null  and date != ''">and DATE_FORMAT(home.BILL_DATE, '%Y-%m-%d') BETWEEN #{date} And
+            #{dateNew}
+        </if>
+        GROUP BY detail.`VERIF_AUDIT_RULE_DICT_ID`
+    </select>
+    <select id="selectVerifAuditBatchByRuleDictNbr"
+            resultMap="HomepageProblemAnalyseRecordVoMap">
+        SELECT v.OBJ_OTHER_ID,
+        home.MEDICAL_HOME_PAGE_ID,
+        home.DEPT_CODE,
+        home.`MEDICAL_RECORD_ID`,
+        home.`DEPT_NAME`,
+        home.`DOCTOR_CODE`,
+        home.`DOCTOR_NAME`,
+        home.`DISCHARGE_DATE`,
+        oper.`IS_MAJOR_IDEN`,
+        diag.`DIAGNOSIS_CODE`,
+        diag.`DIAGNOSIS_NAME`,
+        oper.`OPERATION_CODE`,
+        oper.`OPERATION_NAME`
+        FROM verif_audit_batch v
+        LEFT JOIN verif_audit_batch_detail d
+        ON v.VERIF_AUDIT_BATCH_ID = d.VERIF_AUDIT_BATCH_ID
+        LEFT JOIN `medical_home_page` home
+        ON v.`OBJ_OTHER_ID`=home.`ADMISSION_NO`
+        LEFT JOIN `list_operation_detail` oper
+        ON oper.`ADMISSION_NO`=v.`OBJ_OTHER_ID`
+        LEFT JOIN homepage_diagnosis_extend diag
+        ON diag.`ADMISSION_NO` = v.`OBJ_OTHER_ID`
+        where home.STATUS_CD = '2000'
+        AND d.`VERIF_AUDIT_RULE_DICT_ID`=#{ruleDictNbr}
+        AND diag.MAINDIAG_FLAG='1'
+        AND (oper.`IS_MAJOR_IDEN` ='1' OR oper.`IS_MAJOR_IDEN` IS NULL)
+        <if test="deptCode != null  and deptCode != ''">and home.DEPT_CODE = #{deptCode}</if>
+        <if test="deptName != null  and deptName != ''">and home.DEPT_NAME = #{deptName}</if>
+        <if test="date != null  and date != ''">and DATE_FORMAT(home.BILL_DATE, '%Y-%m-%d') BETWEEN #{date} And
+            #{dateNew}
+        </if>
+    </select>
+    <insert id="insertVerifAuditBatch" parameterType="VerifAuditBatch" useGeneratedKeys="true"
+            keyProperty="verifAuditBatchId">
+        insert into verif_audit_batch
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="objId != null and objId != ''">OBJ_ID,</if>
+            <if test="objNbr != null and objNbr != ''">OBJ_NBR,</if>
+            <if test="objOtherId != null and objOtherId != ''">OBJ_OTHER_ID,</if>
+            <if test="objOtherNbr != null and objOtherNbr != ''">OBJ_OTHER_NBR,</if>
+            <if test="deptId != null">DEPT_ID,</if>
+            <if test="deptCode != null and deptCode != ''">DEPT_CODE,</if>
+            <if test="deptName != null and deptName != ''">DEPT_NAME,</if>
+            <if test="billDate != null">BILL_DATE,</if>
+            <if test="isDischarge != null and isDischarge != ''">IS_DISCHARGE,</if>
+            <if test="dischargeDate != null">DISCHARGE_DATE,</if>
+            <if test="totalAmount != null">TOTAL_AMOUNT,</if>
+            <if test="isIllegal != null and isIllegal != ''">IS_ILLEGAL,</if>
+            <if test="totalAmountIllegal != null">TOTAL_AMOUNT_ILLEGAL,</if>
+            <if test="doctorCode != null">DOCTOR_CODE,</if>
+            <if test="doctorName != null">DOCTOR_NAME,</if>
+            <if test="phaseCode != null">PHASE_CODE,</if>
+            <if test="phaseName != null">PHASE_NAME,</if>
+            <if test="statusCd != null and statusCd != ''">STATUS_CD,</if>
+            <if test="createStaff != null">CREATE_STAFF,</if>
+            <if test="updateStaff != null">UPDATE_STAFF,</if>
+            <if test="createDate != null">CREATE_DATE,</if>
+            <if test="statusDate != null">STATUS_DATE,</if>
+            <if test="updateDate != null">UPDATE_DATE,</if>
+            <if test="remark != null">REMARK,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="objId != null and objId != ''">#{objId},</if>
+            <if test="objNbr != null and objNbr != ''">#{objNbr},</if>
+            <if test="objOtherId != null and objOtherId != ''">#{objOtherId},</if>
+            <if test="objOtherNbr != null and objOtherNbr != ''">#{objOtherNbr},</if>
+            <if test="deptId != null">#{deptId},</if>
+            <if test="deptCode != null and deptCode != ''">#{deptCode},</if>
+            <if test="deptName != null and deptName != ''">#{deptName},</if>
+            <if test="billDate != null">#{billDate},</if>
+            <if test="isDischarge != null and isDischarge != ''">#{isDischarge},</if>
+            <if test="dischargeDate != null">#{dischargeDate},</if>
+            <if test="totalAmount != null">#{totalAmount},</if>
+            <if test="isIllegal != null and isIllegal != ''">#{isIllegal},</if>
+            <if test="totalAmountIllegal != null">#{totalAmountIllegal},</if>
+            <if test="doctorCode != null">#{doctorCode},</if>
+            <if test="doctorName != null">#{doctorName},</if>
+            <if test="phaseCode != null">#{phaseCode},</if>
+            <if test="phaseName != null">#{phaseName},</if>
+            <if test="statusCd != null and statusCd != ''">#{statusCd},</if>
+            <if test="createStaff != null">#{createStaff},</if>
+            <if test="updateStaff != null">#{updateStaff},</if>
+            <if test="createDate != null">#{createDate},</if>
+            <if test="statusDate != null">#{statusDate},</if>
+            <if test="updateDate != null">#{updateDate},</if>
+            <if test="remark != null">#{remark},</if>
+        </trim>
+    </insert>
+
+    <update id="updateVerifAuditBatch" parameterType="VerifAuditBatch">
+        update verif_audit_batch
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="objId != null and objId != ''">OBJ_ID = #{objId},</if>
+            <if test="objNbr != null and objNbr != ''">OBJ_NBR = #{objNbr},</if>
+            <if test="objOtherId != null and objOtherId != ''">OBJ_OTHER_ID = #{objOtherId},</if>
+            <if test="objOtherNbr != null and objOtherNbr != ''">OBJ_OTHER_NBR = #{objOtherNbr},</if>
+            <if test="deptId != null">DEPT_ID = #{deptId},</if>
+            <if test="deptCode != null and deptCode != ''">DEPT_CODE = #{deptCode},</if>
+            <if test="deptName != null and deptName != ''">DEPT_NAME = #{deptName},</if>
+            <if test="billDate != null">BILL_DATE = #{billDate},</if>
+            <if test="isDischarge != null and isDischarge != ''">IS_DISCHARGE = #{isDischarge},</if>
+            <if test="dischargeDate != null">DISCHARGE_DATE = #{dischargeDate},</if>
+            <if test="totalAmount != null">TOTAL_AMOUNT = #{totalAmount},</if>
+            <if test="isIllegal != null and isIllegal != ''">IS_ILLEGAL = #{isIllegal},</if>
+            <if test="totalAmountIllegal != null">TOTAL_AMOUNT_ILLEGAL = #{totalAmountIllegal},</if>
+            <if test="doctorCode != null">DOCTOR_CODE = #{doctorCode},</if>
+            <if test="doctorName != null">DOCTOR_NAME = #{doctorName},</if>
+            <if test="phaseCode != null">PHASE_CODE = #{phaseCode},</if>
+            <if test="phaseName != null">PHASE_NAME = #{phaseName},</if>
+            <if test="statusCd != null and statusCd != ''">STATUS_CD = #{statusCd},</if>
+            <if test="createStaff != null">CREATE_STAFF = #{createStaff},</if>
+            <if test="updateStaff != null">UPDATE_STAFF = #{updateStaff},</if>
+            <if test="createDate != null">CREATE_DATE = #{createDate},</if>
+            <if test="statusDate != null">STATUS_DATE = #{statusDate},</if>
+            <if test="updateDate != null">UPDATE_DATE = #{updateDate},</if>
+            <if test="remark != null">REMARK = #{remark},</if>
+        </trim>
+        where VERIF_AUDIT_BATCH_ID = #{verifAuditBatchId}
+    </update>
+
+    <delete id="deleteVerifAuditBatchByVerifAuditBatchId" parameterType="Long">
+        delete
+        from verif_audit_batch
+        where VERIF_AUDIT_BATCH_ID = #{verifAuditBatchId}
+    </delete>
+
+    <delete id="deleteVerifAuditBatchByVerifAuditBatchIds" parameterType="String">
+        delete from verif_audit_batch where VERIF_AUDIT_BATCH_ID in
+        <foreach item="verifAuditBatchId" collection="array" open="(" separator="," close=")">
+            #{verifAuditBatchId}
+        </foreach>
+    </delete>
+
+</mapper>

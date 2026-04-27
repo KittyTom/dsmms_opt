@@ -1,0 +1,288 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.org.dsmms.busi.homepage.mapper.VerifCodeBatchMapper">
+
+    <resultMap type="VerifCodeBatch" id="VerifCodeBatchResult">
+        <result property="verifCodeBatchId" column="VERIF_CODE_BATCH_ID"/>
+        <result property="objId" column="OBJ_ID"/>
+        <result property="objNbr" column="OBJ_NBR"/>
+        <result property="objOtherId" column="OBJ_OTHER_ID"/>
+        <result property="objOtherNbr" column="OBJ_OTHER_NBR"/>
+        <result property="verifCodeRuleDictId" column="VERIF_CODE_RULE_DICT_ID"/>
+        <result property="mainTipsMsg" column="MAIN_TIPS_MSG"/>
+        <result property="mainVerifWrongType" column="MAIN_VERIF_WRONG_TYPE"/>
+        <result property="mainVerifWrongName" column="MAIN_VERIF_WRONG_NAME"/>
+        <result property="deptCode" column="DEPT_CODE"/>
+        <result property="deptName" column="DEPT_NAME"/>
+        <result property="billDate" column="BILL_DATE"/>
+        <result property="mainDiagCode" column="MAIN_DIAG_CODE"/>
+        <result property="mainDiagName" column="MAIN_DIAG_NAME"/>
+        <result property="otherDiagCode" column="OTHER_DIAG_CODE"/>
+        <result property="otherDiagName" column="OTHER_DIAG_NAME"/>
+        <result property="operCode" column="OPER_CODE"/>
+        <result property="operName" column="OPER_NAME"/>
+        <result property="itemCount" column="ITEM_COUNT"/>
+        <result property="verifValue" column="VERIF_VALUE"/>
+        <result property="verifValueType" column="VERIF_VALUE_TYPE"/>
+        <result property="phaseCode" column="PHASE_CODE"/>
+        <result property="phaseName" column="PHASE_NAME"/>
+        <result property="statusCd" column="STATUS_CD"/>
+        <result property="createStaff" column="CREATE_STAFF"/>
+        <result property="updateStaff" column="UPDATE_STAFF"/>
+        <result property="createDate" column="CREATE_DATE"/>
+        <result property="statusDate" column="STATUS_DATE"/>
+        <result property="updateDate" column="UPDATE_DATE"/>
+        <result property="remark" column="REMARK"/>
+    </resultMap>
+
+    <resultMap id="HomepageProblemAnalyseRecordVoMap"
+               type="com.org.dsmms.busi.homepage.vo.HomepageProblemAnalyseRecordVo">
+        <result property="admissionNo" column="OBJ_OTHER_ID"/>
+        <result property="medicalHomePageId" column="MEDICAL_HOME_PAGE_ID"/>
+        <result property="medicalRecordId" column="MEDICAL_RECORD_ID"/>
+        <result property="deptCode" column="DEPT_CODE"/>
+        <result property="deptName" column="DEPT_NAME"/>
+        <result property="isMajorIden" column="IS_MAJOR_IDEN"/>
+        <result property="doctorCode" column="DOCTOR_CODE"/>
+        <result property="doctorName" column="DOCTOR_NAME"/>
+        <result property="dischargeDate" column="DISCHARGE_DATE"/>
+        <result property="mainDiagCode" column="DIAGNOSIS_NAME"/>
+        <result property="mainDiagName" column="DIAGNOSIS_CODE"/>
+        <result property="mainOperationCode" column="OPERATION_CODE"/>
+        <result property="mainOperationName" column="OPERATION_NAME"/>
+        <result property="score" column="VERIF_BATCH_SCORE"/>
+    </resultMap>
+
+    <sql id="selectVerifCodeBatchVo">
+        select VERIF_CODE_BATCH_ID,
+               OBJ_ID,
+               OBJ_NBR,
+               OBJ_OTHER_ID,
+               OBJ_OTHER_NBR,
+               VERIF_CODE_RULE_DICT_ID,
+               MAIN_TIPS_MSG,
+               MAIN_VERIF_WRONG_TYPE,
+               MAIN_VERIF_WRONG_NAME,
+               DEPT_CODE,
+               DEPT_NAME,
+               BILL_DATE,
+               MAIN_DIAG_CODE,
+               MAIN_DIAG_NAME,
+               OTHER_DIAG_CODE,
+               OTHER_DIAG_NAME,
+               OPER_CODE,
+               OPER_NAME,
+               ITEM_COUNT,
+               VERIF_VALUE,
+               VERIF_VALUE_TYPE,
+               PHASE_CODE,
+               PHASE_NAME,
+               STATUS_CD,
+               CREATE_STAFF,
+               UPDATE_STAFF,
+               CREATE_DATE,
+               STATUS_DATE,
+               UPDATE_DATE,
+               REMARK
+        from verif_code_batch
+    </sql>
+
+    <select id="selectVerifCodeBatchList" parameterType="VerifCodeBatch" resultMap="VerifCodeBatchResult">
+        <include refid="selectVerifCodeBatchVo"/>
+        <where>
+            <if test="objId != null  and objId != ''">and OBJ_ID = #{objId}</if>
+            <if test="objNbr != null  and objNbr != ''">and OBJ_NBR = #{objNbr}</if>
+            <if test="objOtherId != null  and objOtherId != ''">and OBJ_OTHER_ID = #{objOtherId}</if>
+            <if test="objOtherNbr != null  and objOtherNbr != ''">and OBJ_OTHER_NBR = #{objOtherNbr}</if>
+            <if test="verifCodeRuleDictId != null ">and VERIF_CODE_RULE_DICT_ID = #{verifCodeRuleDictId}</if>
+            <if test="mainTipsMsg != null  and mainTipsMsg != ''">and MAIN_TIPS_MSG = #{mainTipsMsg}</if>
+            <if test="mainVerifWrongType != null  and mainVerifWrongType != ''">and MAIN_VERIF_WRONG_TYPE =
+                #{mainVerifWrongType}
+            </if>
+            <if test="mainVerifWrongName != null  and mainVerifWrongName != ''">and MAIN_VERIF_WRONG_NAME like
+                concat('%', #{mainVerifWrongName}, '%')
+            </if>
+            <if test="deptCode != null  and deptCode != ''">and DEPT_CODE = #{deptCode}</if>
+            <if test="deptName != null  and deptName != ''">and DEPT_NAME like concat('%', #{deptName}, '%')</if>
+            <if test="billDate != null ">and BILL_DATE = #{billDate}</if>
+            <if test="mainDiagCode != null  and mainDiagCode != ''">and MAIN_DIAG_CODE = #{mainDiagCode}</if>
+            <if test="mainDiagName != null  and mainDiagName != ''">and MAIN_DIAG_NAME like concat('%', #{mainDiagName},
+                '%')
+            </if>
+            <if test="otherDiagCode != null  and otherDiagCode != ''">and OTHER_DIAG_CODE = #{otherDiagCode}</if>
+            <if test="otherDiagName != null  and otherDiagName != ''">and OTHER_DIAG_NAME like concat('%',
+                #{otherDiagName}, '%')
+            </if>
+            <if test="operCode != null  and operCode != ''">and OPER_CODE = #{operCode}</if>
+            <if test="operName != null  and operName != ''">and OPER_NAME like concat('%', #{operName}, '%')</if>
+            <if test="itemCount != null ">and ITEM_COUNT = #{itemCount}</if>
+            <if test="verifValue != null  and verifValue != ''">and VERIF_VALUE = #{verifValue}</if>
+            <if test="verifValueType != null  and verifValueType != ''">and VERIF_VALUE_TYPE = #{verifValueType}</if>
+            <if test="phaseCode != null  and phaseCode != ''">and PHASE_CODE = #{phaseCode}</if>
+            <if test="phaseName != null  and phaseName != ''">and PHASE_NAME like concat('%', #{phaseName}, '%')</if>
+            <if test="statusCd != null  and statusCd != ''">and STATUS_CD = #{statusCd}</if>
+            <if test="createStaff != null  and createStaff != ''">and CREATE_STAFF = #{createStaff}</if>
+            <if test="updateStaff != null  and updateStaff != ''">and UPDATE_STAFF = #{updateStaff}</if>
+            <if test="createDate != null ">and CREATE_DATE = #{createDate}</if>
+            <if test="statusDate != null ">and STATUS_DATE = #{statusDate}</if>
+            <if test="updateDate != null ">and UPDATE_DATE = #{updateDate}</if>
+            <if test="remark != null  and remark != ''">and REMARK = #{remark}</if>
+        </where>
+    </select>
+
+    <select id="selectVerifCodeBatchByVerifCodeBatchId" parameterType="Long" resultMap="VerifCodeBatchResult">
+        <include refid="selectVerifCodeBatchVo"/>
+        where VERIF_CODE_BATCH_ID = #{verifCodeBatchId}
+    </select>
+    <select id="selectVerifCodeBatchByRuleDictNbr"
+            resultMap="HomepageProblemAnalyseRecordVoMap">
+        SELECT v.OBJ_OTHER_ID,
+        home.MEDICAL_HOME_PAGE_ID,
+        home.DEPT_CODE,
+        home.`MEDICAL_RECORD_ID`,
+        home.`DEPT_NAME`,
+        home.`DOCTOR_CODE`,
+        home.`DOCTOR_NAME`,
+        home.`DISCHARGE_DATE`,
+        oper.`IS_MAJOR_IDEN`,
+        diag.`DIAGNOSIS_CODE`,
+        diag.`DIAGNOSIS_NAME`,
+        oper.`OPERATION_CODE`,
+        oper.`OPERATION_NAME`
+        FROM verif_code_batch v
+        LEFT JOIN verif_code_batch_detail d
+        ON v.VERIF_CODE_BATCH_ID = d.VERIF_CODE_BATCH_ID
+        LEFT JOIN `medical_home_page` home
+        ON v.`OBJ_OTHER_ID`=home.`ADMISSION_NO`
+        LEFT JOIN `list_operation_detail` oper
+        ON oper.`ADMISSION_NO`=v.`OBJ_OTHER_ID`
+        LEFT JOIN homepage_diagnosis_extend diag
+        ON diag.`ADMISSION_NO` = v.`OBJ_OTHER_ID`
+        where home.STATUS_CD = '2000'
+        AND d.`VERIF_CODE_RULE_DICT_ID`=#{ruleDictNbr}
+        AND diag.MAINDIAG_FLAG='1'
+        AND (oper.`IS_MAJOR_IDEN` ='1' OR oper.`IS_MAJOR_IDEN` IS NULL)
+        <if test="deptCode != null  and deptCode != ''">and home.DEPT_CODE = #{deptCode}</if>
+        <if test="deptName != null  and deptName != ''">and home.DEPT_NAME = #{deptName}</if>
+        <if test="date != null  and date != ''">and DATE_FORMAT(home.BILL_DATE, '%Y-%m-%d') BETWEEN #{date} And
+            #{dateNew}
+        </if>
+    </select>
+
+    <insert id="insertVerifCodeBatch" parameterType="VerifCodeBatch" useGeneratedKeys="true"
+            keyProperty="verifCodeBatchId">
+        insert into verif_code_batch
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="objId != null and objId != ''">OBJ_ID,</if>
+            <if test="objNbr != null and objNbr != ''">OBJ_NBR,</if>
+            <if test="objOtherId != null and objOtherId != ''">OBJ_OTHER_ID,</if>
+            <if test="objOtherNbr != null and objOtherNbr != ''">OBJ_OTHER_NBR,</if>
+            <if test="verifCodeRuleDictId != null">VERIF_CODE_RULE_DICT_ID,</if>
+            <if test="mainTipsMsg != null">MAIN_TIPS_MSG,</if>
+            <if test="mainVerifWrongType != null">MAIN_VERIF_WRONG_TYPE,</if>
+            <if test="mainVerifWrongName != null">MAIN_VERIF_WRONG_NAME,</if>
+            <if test="deptCode != null and deptCode != ''">DEPT_CODE,</if>
+            <if test="deptName != null and deptName != ''">DEPT_NAME,</if>
+            <if test="billDate != null">BILL_DATE,</if>
+            <if test="mainDiagCode != null">MAIN_DIAG_CODE,</if>
+            <if test="mainDiagName != null">MAIN_DIAG_NAME,</if>
+            <if test="otherDiagCode != null">OTHER_DIAG_CODE,</if>
+            <if test="otherDiagName != null">OTHER_DIAG_NAME,</if>
+            <if test="operCode != null">OPER_CODE,</if>
+            <if test="operName != null">OPER_NAME,</if>
+            <if test="itemCount != null">ITEM_COUNT,</if>
+            <if test="verifValue != null">VERIF_VALUE,</if>
+            <if test="verifValueType != null">VERIF_VALUE_TYPE,</if>
+            <if test="phaseCode != null">PHASE_CODE,</if>
+            <if test="phaseName != null">PHASE_NAME,</if>
+            <if test="statusCd != null and statusCd != ''">STATUS_CD,</if>
+            <if test="createStaff != null">CREATE_STAFF,</if>
+            <if test="updateStaff != null">UPDATE_STAFF,</if>
+            <if test="createDate != null">CREATE_DATE,</if>
+            <if test="statusDate != null">STATUS_DATE,</if>
+            <if test="updateDate != null">UPDATE_DATE,</if>
+            <if test="remark != null">REMARK,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="objId != null and objId != ''">#{objId},</if>
+            <if test="objNbr != null and objNbr != ''">#{objNbr},</if>
+            <if test="objOtherId != null and objOtherId != ''">#{objOtherId},</if>
+            <if test="objOtherNbr != null and objOtherNbr != ''">#{objOtherNbr},</if>
+            <if test="verifCodeRuleDictId != null">#{verifCodeRuleDictId},</if>
+            <if test="mainTipsMsg != null">#{mainTipsMsg},</if>
+            <if test="mainVerifWrongType != null">#{mainVerifWrongType},</if>
+            <if test="mainVerifWrongName != null">#{mainVerifWrongName},</if>
+            <if test="deptCode != null and deptCode != ''">#{deptCode},</if>
+            <if test="deptName != null and deptName != ''">#{deptName},</if>
+            <if test="billDate != null">#{billDate},</if>
+            <if test="mainDiagCode != null">#{mainDiagCode},</if>
+            <if test="mainDiagName != null">#{mainDiagName},</if>
+            <if test="otherDiagCode != null">#{otherDiagCode},</if>
+            <if test="otherDiagName != null">#{otherDiagName},</if>
+            <if test="operCode != null">#{operCode},</if>
+            <if test="operName != null">#{operName},</if>
+            <if test="itemCount != null">#{itemCount},</if>
+            <if test="verifValue != null">#{verifValue},</if>
+            <if test="verifValueType != null">#{verifValueType},</if>
+            <if test="phaseCode != null">#{phaseCode},</if>
+            <if test="phaseName != null">#{phaseName},</if>
+            <if test="statusCd != null and statusCd != ''">#{statusCd},</if>
+            <if test="createStaff != null">#{createStaff},</if>
+            <if test="updateStaff != null">#{updateStaff},</if>
+            <if test="createDate != null">#{createDate},</if>
+            <if test="statusDate != null">#{statusDate},</if>
+            <if test="updateDate != null">#{updateDate},</if>
+            <if test="remark != null">#{remark},</if>
+        </trim>
+    </insert>
+
+    <update id="updateVerifCodeBatch" parameterType="VerifCodeBatch">
+        update verif_code_batch
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="objId != null and objId != ''">OBJ_ID = #{objId},</if>
+            <if test="objNbr != null and objNbr != ''">OBJ_NBR = #{objNbr},</if>
+            <if test="objOtherId != null and objOtherId != ''">OBJ_OTHER_ID = #{objOtherId},</if>
+            <if test="objOtherNbr != null and objOtherNbr != ''">OBJ_OTHER_NBR = #{objOtherNbr},</if>
+            <if test="verifCodeRuleDictId != null">VERIF_CODE_RULE_DICT_ID = #{verifCodeRuleDictId},</if>
+            <if test="mainTipsMsg != null">MAIN_TIPS_MSG = #{mainTipsMsg},</if>
+            <if test="mainVerifWrongType != null">MAIN_VERIF_WRONG_TYPE = #{mainVerifWrongType},</if>
+            <if test="mainVerifWrongName != null">MAIN_VERIF_WRONG_NAME = #{mainVerifWrongName},</if>
+            <if test="deptCode != null and deptCode != ''">DEPT_CODE = #{deptCode},</if>
+            <if test="deptName != null and deptName != ''">DEPT_NAME = #{deptName},</if>
+            <if test="billDate != null">BILL_DATE = #{billDate},</if>
+            <if test="mainDiagCode != null">MAIN_DIAG_CODE = #{mainDiagCode},</if>
+            <if test="mainDiagName != null">MAIN_DIAG_NAME = #{mainDiagName},</if>
+            <if test="otherDiagCode != null">OTHER_DIAG_CODE = #{otherDiagCode},</if>
+            <if test="otherDiagName != null">OTHER_DIAG_NAME = #{otherDiagName},</if>
+            <if test="operCode != null">OPER_CODE = #{operCode},</if>
+            <if test="operName != null">OPER_NAME = #{operName},</if>
+            <if test="itemCount != null">ITEM_COUNT = #{itemCount},</if>
+            <if test="verifValue != null">VERIF_VALUE = #{verifValue},</if>
+            <if test="verifValueType != null">VERIF_VALUE_TYPE = #{verifValueType},</if>
+            <if test="phaseCode != null">PHASE_CODE = #{phaseCode},</if>
+            <if test="phaseName != null">PHASE_NAME = #{phaseName},</if>
+            <if test="statusCd != null and statusCd != ''">STATUS_CD = #{statusCd},</if>
+            <if test="createStaff != null">CREATE_STAFF = #{createStaff},</if>
+            <if test="updateStaff != null">UPDATE_STAFF = #{updateStaff},</if>
+            <if test="createDate != null">CREATE_DATE = #{createDate},</if>
+            <if test="statusDate != null">STATUS_DATE = #{statusDate},</if>
+            <if test="updateDate != null">UPDATE_DATE = #{updateDate},</if>
+            <if test="remark != null">REMARK = #{remark},</if>
+        </trim>
+        where VERIF_CODE_BATCH_ID = #{verifCodeBatchId}
+    </update>
+
+    <delete id="deleteVerifCodeBatchByVerifCodeBatchId" parameterType="Long">
+        delete
+        from verif_code_batch
+        where VERIF_CODE_BATCH_ID = #{verifCodeBatchId}
+    </delete>
+
+    <delete id="deleteVerifCodeBatchByVerifCodeBatchIds" parameterType="String">
+        delete from verif_code_batch where VERIF_CODE_BATCH_ID in
+        <foreach item="verifCodeBatchId" collection="array" open="(" separator="," close=")">
+            #{verifCodeBatchId}
+        </foreach>
+    </delete>
+
+</mapper>

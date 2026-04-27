@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.org.dsmms.busi.homepage.mapper.VerifAuditDetailExtMapper">
+    
+    <resultMap type="VerifAuditDetailExt" id="VerifAuditDetailExtResult">
+        <result property="verifAuditDetailExtId"  column="VERIF_AUDIT_DETAIL_EXT_ID" />
+        <result property="verifAuditBatchDetailId"  column="VERIF_AUDIT_BATCH_DETAIL_ID" />
+        <result property="auditColumnCode"  column="AUDIT_COLUMN_CODE" />
+        <result property="auditColumnName"  column="AUDIT_COLUMN_NAME" />
+        <result property="auditColumnNumber"  column="AUDIT_COLUMN_NUMBER" />
+        <result property="backCode"  column="BACK_CODE" />
+        <result property="backCodeSt"  column="BACK_CODE_ST" />
+        <result property="backCodeNd"  column="BACK_CODE_ND" />
+        <result property="backCodeRd"  column="BACK_CODE_RD" />
+        <result property="backCodeTh"  column="BACK_CODE_TH" />
+        <result property="illegalAmount"  column="ILLEGAL_AMOUNT" />
+        <result property="statusCd"  column="STATUS_CD" />
+        <result property="createStaff"  column="CREATE_STAFF" />
+        <result property="updateStaff"  column="UPDATE_STAFF" />
+        <result property="createDate"  column="CREATE_DATE" />
+        <result property="statusDate"  column="STATUS_DATE" />
+        <result property="updateDate"  column="UPDATE_DATE" />
+        <result property="remark"  column="REMARK" />
+    </resultMap>
+
+    <sql id="selectVerifAuditDetailExtVo">
+        select VERIF_AUDIT_DETAIL_EXT_ID, VERIF_AUDIT_BATCH_DETAIL_ID, AUDIT_COLUMN_CODE, AUDIT_COLUMN_NAME, AUDIT_COLUMN_NUMBER, BACK_CODE, BACK_CODE_ST, BACK_CODE_ND, BACK_CODE_RD, BACK_CODE_TH, ILLEGAL_AMOUNT, STATUS_CD, CREATE_STAFF, UPDATE_STAFF, CREATE_DATE, STATUS_DATE, UPDATE_DATE, REMARK from verif_audit_detail_ext
+    </sql>
+
+    <select id="selectVerifAuditDetailExtList" parameterType="VerifAuditDetailExt" resultMap="VerifAuditDetailExtResult">
+        <include refid="selectVerifAuditDetailExtVo"/>
+        <where>  
+            <if test="verifAuditBatchDetailId != null "> and VERIF_AUDIT_BATCH_DETAIL_ID = #{verifAuditBatchDetailId}</if>
+            <if test="auditColumnCode != null  and auditColumnCode != ''"> and AUDIT_COLUMN_CODE = #{auditColumnCode}</if>
+            <if test="auditColumnName != null  and auditColumnName != ''"> and AUDIT_COLUMN_NAME like concat('%', #{auditColumnName}, '%')</if>
+            <if test="auditColumnNumber != null  and auditColumnNumber != ''"> and AUDIT_COLUMN_NUMBER = #{auditColumnNumber}</if>
+            <if test="backCode != null  and backCode != ''"> and BACK_CODE = #{backCode}</if>
+            <if test="backCodeSt != null  and backCodeSt != ''"> and BACK_CODE_ST = #{backCodeSt}</if>
+            <if test="backCodeNd != null  and backCodeNd != ''"> and BACK_CODE_ND = #{backCodeNd}</if>
+            <if test="backCodeRd != null  and backCodeRd != ''"> and BACK_CODE_RD = #{backCodeRd}</if>
+            <if test="backCodeTh != null  and backCodeTh != ''"> and BACK_CODE_TH = #{backCodeTh}</if>
+            <if test="illegalAmount != null "> and ILLEGAL_AMOUNT = #{illegalAmount}</if>
+            <if test="statusCd != null  and statusCd != ''"> and STATUS_CD = #{statusCd}</if>
+            <if test="createStaff != null  and createStaff != ''"> and CREATE_STAFF = #{createStaff}</if>
+            <if test="updateStaff != null  and updateStaff != ''"> and UPDATE_STAFF = #{updateStaff}</if>
+            <if test="createDate != null "> and CREATE_DATE = #{createDate}</if>
+            <if test="statusDate != null "> and STATUS_DATE = #{statusDate}</if>
+            <if test="updateDate != null "> and UPDATE_DATE = #{updateDate}</if>
+            <if test="remark != null  and remark != ''"> and REMARK = #{remark}</if>
+        </where>
+    </select>
+    
+    <select id="selectVerifAuditDetailExtByVerifAuditDetailExtId" parameterType="Long" resultMap="VerifAuditDetailExtResult">
+        <include refid="selectVerifAuditDetailExtVo"/>
+        where VERIF_AUDIT_DETAIL_EXT_ID = #{verifAuditDetailExtId}
+    </select>
+        
+    <insert id="insertVerifAuditDetailExt" parameterType="VerifAuditDetailExt" useGeneratedKeys="true" keyProperty="verifAuditDetailExtId">
+        insert into verif_audit_detail_ext
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="verifAuditBatchDetailId != null">VERIF_AUDIT_BATCH_DETAIL_ID,</if>
+            <if test="auditColumnCode != null">AUDIT_COLUMN_CODE,</if>
+            <if test="auditColumnName != null">AUDIT_COLUMN_NAME,</if>
+            <if test="auditColumnNumber != null">AUDIT_COLUMN_NUMBER,</if>
+            <if test="backCode != null">BACK_CODE,</if>
+            <if test="backCodeSt != null">BACK_CODE_ST,</if>
+            <if test="backCodeNd != null">BACK_CODE_ND,</if>
+            <if test="backCodeRd != null">BACK_CODE_RD,</if>
+            <if test="backCodeTh != null">BACK_CODE_TH,</if>
+            <if test="illegalAmount != null">ILLEGAL_AMOUNT,</if>
+            <if test="statusCd != null and statusCd != ''">STATUS_CD,</if>
+            <if test="createStaff != null">CREATE_STAFF,</if>
+            <if test="updateStaff != null">UPDATE_STAFF,</if>
+            <if test="createDate != null">CREATE_DATE,</if>
+            <if test="statusDate != null">STATUS_DATE,</if>
+            <if test="updateDate != null">UPDATE_DATE,</if>
+            <if test="remark != null">REMARK,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="verifAuditBatchDetailId != null">#{verifAuditBatchDetailId},</if>
+            <if test="auditColumnCode != null">#{auditColumnCode},</if>
+            <if test="auditColumnName != null">#{auditColumnName},</if>
+            <if test="auditColumnNumber != null">#{auditColumnNumber},</if>
+            <if test="backCode != null">#{backCode},</if>
+            <if test="backCodeSt != null">#{backCodeSt},</if>
+            <if test="backCodeNd != null">#{backCodeNd},</if>
+            <if test="backCodeRd != null">#{backCodeRd},</if>
+            <if test="backCodeTh != null">#{backCodeTh},</if>
+            <if test="illegalAmount != null">#{illegalAmount},</if>
+            <if test="statusCd != null and statusCd != ''">#{statusCd},</if>
+            <if test="createStaff != null">#{createStaff},</if>
+            <if test="updateStaff != null">#{updateStaff},</if>
+            <if test="createDate != null">#{createDate},</if>
+            <if test="statusDate != null">#{statusDate},</if>
+            <if test="updateDate != null">#{updateDate},</if>
+            <if test="remark != null">#{remark},</if>
+         </trim>
+    </insert>
+
+    <update id="updateVerifAuditDetailExt" parameterType="VerifAuditDetailExt">
+        update verif_audit_detail_ext
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="verifAuditBatchDetailId != null">VERIF_AUDIT_BATCH_DETAIL_ID = #{verifAuditBatchDetailId},</if>
+            <if test="auditColumnCode != null">AUDIT_COLUMN_CODE = #{auditColumnCode},</if>
+            <if test="auditColumnName != null">AUDIT_COLUMN_NAME = #{auditColumnName},</if>
+            <if test="auditColumnNumber != null">AUDIT_COLUMN_NUMBER = #{auditColumnNumber},</if>
+            <if test="backCode != null">BACK_CODE = #{backCode},</if>
+            <if test="backCodeSt != null">BACK_CODE_ST = #{backCodeSt},</if>
+            <if test="backCodeNd != null">BACK_CODE_ND = #{backCodeNd},</if>
+            <if test="backCodeRd != null">BACK_CODE_RD = #{backCodeRd},</if>
+            <if test="backCodeTh != null">BACK_CODE_TH = #{backCodeTh},</if>
+            <if test="illegalAmount != null">ILLEGAL_AMOUNT = #{illegalAmount},</if>
+            <if test="statusCd != null and statusCd != ''">STATUS_CD = #{statusCd},</if>
+            <if test="createStaff != null">CREATE_STAFF = #{createStaff},</if>
+            <if test="updateStaff != null">UPDATE_STAFF = #{updateStaff},</if>
+            <if test="createDate != null">CREATE_DATE = #{createDate},</if>
+            <if test="statusDate != null">STATUS_DATE = #{statusDate},</if>
+            <if test="updateDate != null">UPDATE_DATE = #{updateDate},</if>
+            <if test="remark != null">REMARK = #{remark},</if>
+        </trim>
+        where VERIF_AUDIT_DETAIL_EXT_ID = #{verifAuditDetailExtId}
+    </update>
+
+    <delete id="deleteVerifAuditDetailExtByVerifAuditDetailExtId" parameterType="Long">
+        delete from verif_audit_detail_ext where VERIF_AUDIT_DETAIL_EXT_ID = #{verifAuditDetailExtId}
+    </delete>
+
+    <delete id="deleteVerifAuditDetailExtByVerifAuditDetailExtIds" parameterType="String">
+        delete from verif_audit_detail_ext where VERIF_AUDIT_DETAIL_EXT_ID in 
+        <foreach item="verifAuditDetailExtId" collection="array" open="(" separator="," close=")">
+            #{verifAuditDetailExtId}
+        </foreach>
+    </delete>
+
+</mapper>

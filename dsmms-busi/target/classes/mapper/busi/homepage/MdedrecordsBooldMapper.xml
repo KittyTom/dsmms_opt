@@ -1,0 +1,211 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.org.dsmms.busi.homepage.mapper.MdedrecordsBooldMapper">
+
+    <resultMap type="MdedrecordsBoold" id="MdedrecordsBooldResult">
+        <result property="mdedrecordsBooldId" column="MDEDRECORDS_BOOLD_ID"/>
+        <result property="mdedrecordsInfoId" column="MDEDRECORDS_INFO_ID"/>
+        <result property="medicalHomePageId" column="MEDICAL_HOME_PAGE_ID"/>
+        <result property="admissionNo" column="ADMISSION_NO"/>
+        <result property="hbsagName" column="HBSAG_NAME"/>
+        <result property="hcvName" column="HCV_NAME"/>
+        <result property="hivName" column="HIV_NAME"/>
+        <result property="ptrName" column="PTR_NAME"/>
+        <result property="ptrCode" column="PTR_CODE"/>
+        <result property="rbc" column="RBC"/>
+        <result property="rbcName" column="RBC_NAME"/>
+        <result property="plt" column="PLT"/>
+        <result property="plasma" column="PLASMA"/>
+        <result property="wholeBlood" column="WHOLE_BLOOD"/>
+        <result property="autoBloodTrans" column="AUTO_BLOOD_TRANS"/>
+        <result property="respiratorTime" column="RESPIRATOR_TIME"/>
+        <result property="transfuseType" column="TRANSFUSE_TYPE"/>
+        <result property="transfuseNumbers" column="TRANSFUSE_NUMBERS"/>
+        <result property="transfuseUnit" column="TRANSFUSE_UNIT"/>
+        <result property="transSort" column="TRANS_SORT"/>
+        <result property="createDate" column="CREATE_DATE"/>
+        <result property="statusDate" column="STATUS_DATE"/>
+        <result property="updateDate" column="UPDATE_DATE"/>
+        <result property="createStaff" column="CREATE_STAFF"/>
+        <result property="updateStaff" column="UPDATE_STAFF"/>
+        <result property="remark" column="REMARK"/>
+    </resultMap>
+
+    <sql id="selectMdedrecordsBooldVo">
+        select MDEDRECORDS_BOOLD_ID,
+               MDEDRECORDS_INFO_ID,
+               MEDICAL_HOME_PAGE_ID,
+               ADMISSION_NO,
+               HBSAG_NAME,
+               HCV_NAME,
+               HIV_NAME,
+               PTR_NAME,
+               PTR_CODE,
+               RBC,
+               RBC_NAME,
+               PLT,
+               PLASMA,
+               WHOLE_BLOOD,
+               AUTO_BLOOD_TRANS,
+               RESPIRATOR_TIME,
+               TRANSFUSE_TYPE,
+               TRANSFUSE_NUMBERS,
+               TRANSFUSE_UNIT,
+               TRANS_SORT,
+               CREATE_DATE,
+               STATUS_DATE,
+               UPDATE_DATE,
+               CREATE_STAFF,
+               UPDATE_STAFF,
+               REMARK
+        from mdedrecords_boold
+    </sql>
+
+    <select id="selectMdedrecordsBooldList" parameterType="MdedrecordsBoold" resultMap="MdedrecordsBooldResult">
+        <include refid="selectMdedrecordsBooldVo"/>
+        <where>
+            <if test="mdedrecordsInfoId != null ">and MDEDRECORDS_INFO_ID = #{mdedrecordsInfoId}</if>
+            <if test="medicalHomePageId != null ">and MEDICAL_HOME_PAGE_ID = #{medicalHomePageId}</if>
+            <if test="admissionNo != null  and admissionNo != ''">and ADMISSION_NO = #{admissionNo}</if>
+            <if test="hbsagName != null  and hbsagName != ''">and HBSAG_NAME like concat('%', #{hbsagName}, '%')</if>
+            <if test="hcvName != null  and hcvName != ''">and HCV_NAME like concat('%', #{hcvName}, '%')</if>
+            <if test="hivName != null  and hivName != ''">and HIV_NAME like concat('%', #{hivName}, '%')</if>
+            <if test="ptrName != null  and ptrName != ''">and PTR_NAME like concat('%', #{ptrName}, '%')</if>
+            <if test="ptrCode != null  and ptrCode != ''">and PTR_CODE = #{ptrCode}</if>
+            <if test="rbc != null  and rbc != ''">and RBC = #{rbc}</if>
+            <if test="rbcName != null  and rbcName != ''">and RBC_NAME like concat('%', #{rbcName}, '%')</if>
+            <if test="plt != null  and plt != ''">and PLT = #{plt}</if>
+            <if test="plasma != null  and plasma != ''">and PLASMA = #{plasma}</if>
+            <if test="wholeBlood != null  and wholeBlood != ''">and WHOLE_BLOOD = #{wholeBlood}</if>
+            <if test="autoBloodTrans != null  and autoBloodTrans != ''">and AUTO_BLOOD_TRANS = #{autoBloodTrans}</if>
+            <if test="respiratorTime != null  and respiratorTime != ''">and RESPIRATOR_TIME = #{respiratorTime}</if>
+            <if test="transfuseType != null  and transfuseType != ''">and TRANSFUSE_TYPE = #{transfuseType}</if>
+            <if test="transfuseNumbers != null  and transfuseNumbers != ''">and TRANSFUSE_NUMBERS =
+                #{transfuseNumbers}
+            </if>
+            <if test="transfuseUnit != null  and transfuseUnit != ''">and TRANSFUSE_UNIT = #{transfuseUnit}</if>
+            <if test="transSort != null ">and TRANS_SORT = #{transSort}</if>
+            <if test="createDate != null ">and CREATE_DATE = #{createDate}</if>
+            <if test="statusDate != null ">and STATUS_DATE = #{statusDate}</if>
+            <if test="updateDate != null ">and UPDATE_DATE = #{updateDate}</if>
+            <if test="createStaff != null  and createStaff != ''">and CREATE_STAFF = #{createStaff}</if>
+            <if test="updateStaff != null  and updateStaff != ''">and UPDATE_STAFF = #{updateStaff}</if>
+            <if test="remark != null  and remark != ''">and REMARK = #{remark}</if>
+        </where>
+    </select>
+
+    <select id="selectMdedrecordsBooldByMdedrecordsBooldId" parameterType="Long" resultMap="MdedrecordsBooldResult">
+        <include refid="selectMdedrecordsBooldVo"/>
+        where MDEDRECORDS_BOOLD_ID = #{mdedrecordsBooldId}
+    </select>
+
+    <insert id="insertMdedrecordsBoold" parameterType="MdedrecordsBoold" useGeneratedKeys="true"
+            keyProperty="mdedrecordsBooldId">
+        insert into mdedrecords_boold
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="mdedrecordsInfoId != null">MDEDRECORDS_INFO_ID,</if>
+            <if test="medicalHomePageId != null">MEDICAL_HOME_PAGE_ID,</if>
+            <if test="admissionNo != null">ADMISSION_NO,</if>
+            <if test="hbsagName != null">HBSAG_NAME,</if>
+            <if test="hcvName != null">HCV_NAME,</if>
+            <if test="hivName != null">HIV_NAME,</if>
+            <if test="ptrName != null">PTR_NAME,</if>
+            <if test="ptrCode != null">PTR_CODE,</if>
+            <if test="rbc != null">RBC,</if>
+            <if test="rbcName != null">RBC_NAME,</if>
+            <if test="plt != null">PLT,</if>
+            <if test="plasma != null">PLASMA,</if>
+            <if test="wholeBlood != null">WHOLE_BLOOD,</if>
+            <if test="autoBloodTrans != null">AUTO_BLOOD_TRANS,</if>
+            <if test="respiratorTime != null">RESPIRATOR_TIME,</if>
+            <if test="transfuseType != null">TRANSFUSE_TYPE,</if>
+            <if test="transfuseNumbers != null">TRANSFUSE_NUMBERS,</if>
+            <if test="transfuseUnit != null">TRANSFUSE_UNIT,</if>
+            <if test="transSort != null">TRANS_SORT,</if>
+            <if test="createDate != null">CREATE_DATE,</if>
+            <if test="statusDate != null">STATUS_DATE,</if>
+            <if test="updateDate != null">UPDATE_DATE,</if>
+            <if test="createStaff != null">CREATE_STAFF,</if>
+            <if test="updateStaff != null">UPDATE_STAFF,</if>
+            <if test="remark != null">REMARK,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="mdedrecordsInfoId != null">#{mdedrecordsInfoId},</if>
+            <if test="medicalHomePageId != null">#{medicalHomePageId},</if>
+            <if test="admissionNo != null">#{admissionNo},</if>
+            <if test="hbsagName != null">#{hbsagName},</if>
+            <if test="hcvName != null">#{hcvName},</if>
+            <if test="hivName != null">#{hivName},</if>
+            <if test="ptrName != null">#{ptrName},</if>
+            <if test="ptrCode != null">#{ptrCode},</if>
+            <if test="rbc != null">#{rbc},</if>
+            <if test="rbcName != null">#{rbcName},</if>
+            <if test="plt != null">#{plt},</if>
+            <if test="plasma != null">#{plasma},</if>
+            <if test="wholeBlood != null">#{wholeBlood},</if>
+            <if test="autoBloodTrans != null">#{autoBloodTrans},</if>
+            <if test="respiratorTime != null">#{respiratorTime},</if>
+            <if test="transfuseType != null">#{transfuseType},</if>
+            <if test="transfuseNumbers != null">#{transfuseNumbers},</if>
+            <if test="transfuseUnit != null">#{transfuseUnit},</if>
+            <if test="transSort != null">#{transSort},</if>
+            <if test="createDate != null">#{createDate},</if>
+            <if test="statusDate != null">#{statusDate},</if>
+            <if test="updateDate != null">#{updateDate},</if>
+            <if test="createStaff != null">#{createStaff},</if>
+            <if test="updateStaff != null">#{updateStaff},</if>
+            <if test="remark != null">#{remark},</if>
+        </trim>
+    </insert>
+
+    <update id="updateMdedrecordsBoold" parameterType="MdedrecordsBoold">
+        update mdedrecords_boold
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="mdedrecordsInfoId != null">MDEDRECORDS_INFO_ID = #{mdedrecordsInfoId},</if>
+            <if test="medicalHomePageId != null">MEDICAL_HOME_PAGE_ID = #{medicalHomePageId},</if>
+            <if test="admissionNo != null">ADMISSION_NO = #{admissionNo},</if>
+            <if test="hbsagName != null">HBSAG_NAME = #{hbsagName},</if>
+            <if test="hcvName != null">HCV_NAME = #{hcvName},</if>
+            <if test="hivName != null">HIV_NAME = #{hivName},</if>
+            <if test="ptrName != null">PTR_NAME = #{ptrName},</if>
+            <if test="ptrCode != null">PTR_CODE = #{ptrCode},</if>
+            <if test="rbc != null">RBC = #{rbc},</if>
+            <if test="rbcName != null">RBC_NAME = #{rbcName},</if>
+            <if test="plt != null">PLT = #{plt},</if>
+            <if test="plasma != null">PLASMA = #{plasma},</if>
+            <if test="wholeBlood != null">WHOLE_BLOOD = #{wholeBlood},</if>
+            <if test="autoBloodTrans != null">AUTO_BLOOD_TRANS = #{autoBloodTrans},</if>
+            <if test="respiratorTime != null">RESPIRATOR_TIME = #{respiratorTime},</if>
+            <if test="transfuseType != null">TRANSFUSE_TYPE = #{transfuseType},</if>
+            <if test="transfuseNumbers != null">TRANSFUSE_NUMBERS = #{transfuseNumbers},</if>
+            <if test="transfuseUnit != null">TRANSFUSE_UNIT = #{transfuseUnit},</if>
+            <if test="transSort != null">TRANS_SORT = #{transSort},</if>
+            <if test="createDate != null">CREATE_DATE = #{createDate},</if>
+            <if test="statusDate != null">STATUS_DATE = #{statusDate},</if>
+            <if test="updateDate != null">UPDATE_DATE = #{updateDate},</if>
+            <if test="createStaff != null">CREATE_STAFF = #{createStaff},</if>
+            <if test="updateStaff != null">UPDATE_STAFF = #{updateStaff},</if>
+            <if test="remark != null">REMARK = #{remark},</if>
+        </trim>
+        where MDEDRECORDS_BOOLD_ID = #{mdedrecordsBooldId}
+    </update>
+
+    <delete id="deleteMdedrecordsBooldByMdedrecordsBooldId" parameterType="Long">
+        delete
+        from mdedrecords_boold
+        where MDEDRECORDS_BOOLD_ID = #{mdedrecordsBooldId}
+    </delete>
+
+    <delete id="deleteMdedrecordsBooldByMdedrecordsBooldIds" parameterType="String">
+        delete from mdedrecords_boold where MDEDRECORDS_BOOLD_ID in
+        <foreach item="mdedrecordsBooldId" collection="array" open="(" separator="," close=")">
+            #{mdedrecordsBooldId}
+        </foreach>
+    </delete>
+    <delete id="deleteMdedrecordsBooldByAdmissionNo">
+        delete
+        from mdedrecords_boold
+        where ADMISSION_NO = #{admissionNo}
+    </delete>
+
+</mapper>

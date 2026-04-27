@@ -1,0 +1,185 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.org.dsmms.busi.homepage.mapper.VerifAuditBatchHisMapper">
+    
+    <resultMap type="VerifAuditBatchHis" id="VerifAuditBatchHisResult">
+        <result property="verifAuditBatchHisId"  column="VERIF_AUDIT_BATCH_HIS_ID" />
+        <result property="verifAuditBatchId"  column="VERIF_AUDIT_BATCH_ID" />
+        <result property="objId"  column="OBJ_ID" />
+        <result property="objNbr"  column="OBJ_NBR" />
+        <result property="objOtherId"  column="OBJ_OTHER_ID" />
+        <result property="objOtherNbr"  column="OBJ_OTHER_NBR" />
+        <result property="deptId"  column="DEPT_ID" />
+        <result property="deptCode"  column="DEPT_CODE" />
+        <result property="deptName"  column="DEPT_NAME" />
+        <result property="billDate"  column="BILL_DATE" />
+        <result property="isDischarge"  column="IS_DISCHARGE" />
+        <result property="dischargeDate"  column="DISCHARGE_DATE" />
+        <result property="totalAmount"  column="TOTAL_AMOUNT" />
+        <result property="isIllegal"  column="IS_ILLEGAL" />
+        <result property="totalAmountIllegal"  column="TOTAL_AMOUNT_ILLEGAL" />
+        <result property="doctorCode"  column="DOCTOR_CODE" />
+        <result property="doctorName"  column="DOCTOR_NAME" />
+        <result property="phaseCode"  column="PHASE_CODE" />
+        <result property="phaseName"  column="PHASE_NAME" />
+        <result property="statusCd"  column="STATUS_CD" />
+        <result property="createStaff"  column="CREATE_STAFF" />
+        <result property="updateStaff"  column="UPDATE_STAFF" />
+        <result property="createDate"  column="CREATE_DATE" />
+        <result property="statusDate"  column="STATUS_DATE" />
+        <result property="updateDate"  column="UPDATE_DATE" />
+        <result property="remark"  column="REMARK" />
+        <result property="dumpDate"  column="DUMP_DATE" />
+        <result property="dumpStaff"  column="DUMP_STAFF" />
+    </resultMap>
+
+    <sql id="selectVerifAuditBatchHisVo">
+        select VERIF_AUDIT_BATCH_HIS_ID, VERIF_AUDIT_BATCH_ID, OBJ_ID, OBJ_NBR, OBJ_OTHER_ID, OBJ_OTHER_NBR, DEPT_ID, DEPT_CODE, DEPT_NAME, BILL_DATE, IS_DISCHARGE, DISCHARGE_DATE, TOTAL_AMOUNT, IS_ILLEGAL, TOTAL_AMOUNT_ILLEGAL, DOCTOR_CODE, DOCTOR_NAME, PHASE_CODE, PHASE_NAME, STATUS_CD, CREATE_STAFF, UPDATE_STAFF, CREATE_DATE, STATUS_DATE, UPDATE_DATE, REMARK, DUMP_DATE, DUMP_STAFF from verif_audit_batch_his
+    </sql>
+
+    <select id="selectVerifAuditBatchHisList" parameterType="VerifAuditBatchHis" resultMap="VerifAuditBatchHisResult">
+        <include refid="selectVerifAuditBatchHisVo"/>
+        <where>  
+            <if test="verifAuditBatchId != null "> and VERIF_AUDIT_BATCH_ID = #{verifAuditBatchId}</if>
+            <if test="objId != null  and objId != ''"> and OBJ_ID = #{objId}</if>
+            <if test="objNbr != null  and objNbr != ''"> and OBJ_NBR = #{objNbr}</if>
+            <if test="objOtherId != null  and objOtherId != ''"> and OBJ_OTHER_ID = #{objOtherId}</if>
+            <if test="objOtherNbr != null  and objOtherNbr != ''"> and OBJ_OTHER_NBR = #{objOtherNbr}</if>
+            <if test="deptId != null "> and DEPT_ID = #{deptId}</if>
+            <if test="deptCode != null  and deptCode != ''"> and DEPT_CODE = #{deptCode}</if>
+            <if test="deptName != null  and deptName != ''"> and DEPT_NAME like concat('%', #{deptName}, '%')</if>
+            <if test="billDate != null "> and BILL_DATE = #{billDate}</if>
+            <if test="isDischarge != null  and isDischarge != ''"> and IS_DISCHARGE = #{isDischarge}</if>
+            <if test="dischargeDate != null "> and DISCHARGE_DATE = #{dischargeDate}</if>
+            <if test="totalAmount != null "> and TOTAL_AMOUNT = #{totalAmount}</if>
+            <if test="isIllegal != null  and isIllegal != ''"> and IS_ILLEGAL = #{isIllegal}</if>
+            <if test="totalAmountIllegal != null "> and TOTAL_AMOUNT_ILLEGAL = #{totalAmountIllegal}</if>
+            <if test="doctorCode != null  and doctorCode != ''"> and DOCTOR_CODE = #{doctorCode}</if>
+            <if test="doctorName != null  and doctorName != ''"> and DOCTOR_NAME like concat('%', #{doctorName}, '%')</if>
+            <if test="phaseCode != null  and phaseCode != ''"> and PHASE_CODE = #{phaseCode}</if>
+            <if test="phaseName != null  and phaseName != ''"> and PHASE_NAME like concat('%', #{phaseName}, '%')</if>
+            <if test="statusCd != null  and statusCd != ''"> and STATUS_CD = #{statusCd}</if>
+            <if test="createStaff != null  and createStaff != ''"> and CREATE_STAFF = #{createStaff}</if>
+            <if test="updateStaff != null  and updateStaff != ''"> and UPDATE_STAFF = #{updateStaff}</if>
+            <if test="createDate != null "> and CREATE_DATE = #{createDate}</if>
+            <if test="statusDate != null "> and STATUS_DATE = #{statusDate}</if>
+            <if test="updateDate != null "> and UPDATE_DATE = #{updateDate}</if>
+            <if test="remark != null  and remark != ''"> and REMARK = #{remark}</if>
+            <if test="dumpDate != null "> and DUMP_DATE = #{dumpDate}</if>
+            <if test="dumpStaff != null  and dumpStaff != ''"> and DUMP_STAFF = #{dumpStaff}</if>
+        </where>
+    </select>
+    
+    <select id="selectVerifAuditBatchHisByVerifAuditBatchHisId" parameterType="Long" resultMap="VerifAuditBatchHisResult">
+        <include refid="selectVerifAuditBatchHisVo"/>
+        where VERIF_AUDIT_BATCH_HIS_ID = #{verifAuditBatchHisId}
+    </select>
+        
+    <insert id="insertVerifAuditBatchHis" parameterType="VerifAuditBatchHis" useGeneratedKeys="true" keyProperty="verifAuditBatchHisId">
+        insert into verif_audit_batch_his
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="verifAuditBatchId != null">VERIF_AUDIT_BATCH_ID,</if>
+            <if test="objId != null and objId != ''">OBJ_ID,</if>
+            <if test="objNbr != null and objNbr != ''">OBJ_NBR,</if>
+            <if test="objOtherId != null and objOtherId != ''">OBJ_OTHER_ID,</if>
+            <if test="objOtherNbr != null and objOtherNbr != ''">OBJ_OTHER_NBR,</if>
+            <if test="deptId != null">DEPT_ID,</if>
+            <if test="deptCode != null and deptCode != ''">DEPT_CODE,</if>
+            <if test="deptName != null and deptName != ''">DEPT_NAME,</if>
+            <if test="billDate != null">BILL_DATE,</if>
+            <if test="isDischarge != null and isDischarge != ''">IS_DISCHARGE,</if>
+            <if test="dischargeDate != null">DISCHARGE_DATE,</if>
+            <if test="totalAmount != null">TOTAL_AMOUNT,</if>
+            <if test="isIllegal != null and isIllegal != ''">IS_ILLEGAL,</if>
+            <if test="totalAmountIllegal != null">TOTAL_AMOUNT_ILLEGAL,</if>
+            <if test="doctorCode != null">DOCTOR_CODE,</if>
+            <if test="doctorName != null">DOCTOR_NAME,</if>
+            <if test="phaseCode != null">PHASE_CODE,</if>
+            <if test="phaseName != null">PHASE_NAME,</if>
+            <if test="statusCd != null and statusCd != ''">STATUS_CD,</if>
+            <if test="createStaff != null">CREATE_STAFF,</if>
+            <if test="updateStaff != null">UPDATE_STAFF,</if>
+            <if test="createDate != null">CREATE_DATE,</if>
+            <if test="statusDate != null">STATUS_DATE,</if>
+            <if test="updateDate != null">UPDATE_DATE,</if>
+            <if test="remark != null">REMARK,</if>
+            <if test="dumpDate != null">DUMP_DATE,</if>
+            <if test="dumpStaff != null">DUMP_STAFF,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="verifAuditBatchId != null">#{verifAuditBatchId},</if>
+            <if test="objId != null and objId != ''">#{objId},</if>
+            <if test="objNbr != null and objNbr != ''">#{objNbr},</if>
+            <if test="objOtherId != null and objOtherId != ''">#{objOtherId},</if>
+            <if test="objOtherNbr != null and objOtherNbr != ''">#{objOtherNbr},</if>
+            <if test="deptId != null">#{deptId},</if>
+            <if test="deptCode != null and deptCode != ''">#{deptCode},</if>
+            <if test="deptName != null and deptName != ''">#{deptName},</if>
+            <if test="billDate != null">#{billDate},</if>
+            <if test="isDischarge != null and isDischarge != ''">#{isDischarge},</if>
+            <if test="dischargeDate != null">#{dischargeDate},</if>
+            <if test="totalAmount != null">#{totalAmount},</if>
+            <if test="isIllegal != null and isIllegal != ''">#{isIllegal},</if>
+            <if test="totalAmountIllegal != null">#{totalAmountIllegal},</if>
+            <if test="doctorCode != null">#{doctorCode},</if>
+            <if test="doctorName != null">#{doctorName},</if>
+            <if test="phaseCode != null">#{phaseCode},</if>
+            <if test="phaseName != null">#{phaseName},</if>
+            <if test="statusCd != null and statusCd != ''">#{statusCd},</if>
+            <if test="createStaff != null">#{createStaff},</if>
+            <if test="updateStaff != null">#{updateStaff},</if>
+            <if test="createDate != null">#{createDate},</if>
+            <if test="statusDate != null">#{statusDate},</if>
+            <if test="updateDate != null">#{updateDate},</if>
+            <if test="remark != null">#{remark},</if>
+            <if test="dumpDate != null">#{dumpDate},</if>
+            <if test="dumpStaff != null">#{dumpStaff},</if>
+         </trim>
+    </insert>
+
+    <update id="updateVerifAuditBatchHis" parameterType="VerifAuditBatchHis">
+        update verif_audit_batch_his
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="verifAuditBatchId != null">VERIF_AUDIT_BATCH_ID = #{verifAuditBatchId},</if>
+            <if test="objId != null and objId != ''">OBJ_ID = #{objId},</if>
+            <if test="objNbr != null and objNbr != ''">OBJ_NBR = #{objNbr},</if>
+            <if test="objOtherId != null and objOtherId != ''">OBJ_OTHER_ID = #{objOtherId},</if>
+            <if test="objOtherNbr != null and objOtherNbr != ''">OBJ_OTHER_NBR = #{objOtherNbr},</if>
+            <if test="deptId != null">DEPT_ID = #{deptId},</if>
+            <if test="deptCode != null and deptCode != ''">DEPT_CODE = #{deptCode},</if>
+            <if test="deptName != null and deptName != ''">DEPT_NAME = #{deptName},</if>
+            <if test="billDate != null">BILL_DATE = #{billDate},</if>
+            <if test="isDischarge != null and isDischarge != ''">IS_DISCHARGE = #{isDischarge},</if>
+            <if test="dischargeDate != null">DISCHARGE_DATE = #{dischargeDate},</if>
+            <if test="totalAmount != null">TOTAL_AMOUNT = #{totalAmount},</if>
+            <if test="isIllegal != null and isIllegal != ''">IS_ILLEGAL = #{isIllegal},</if>
+            <if test="totalAmountIllegal != null">TOTAL_AMOUNT_ILLEGAL = #{totalAmountIllegal},</if>
+            <if test="doctorCode != null">DOCTOR_CODE = #{doctorCode},</if>
+            <if test="doctorName != null">DOCTOR_NAME = #{doctorName},</if>
+            <if test="phaseCode != null">PHASE_CODE = #{phaseCode},</if>
+            <if test="phaseName != null">PHASE_NAME = #{phaseName},</if>
+            <if test="statusCd != null and statusCd != ''">STATUS_CD = #{statusCd},</if>
+            <if test="createStaff != null">CREATE_STAFF = #{createStaff},</if>
+            <if test="updateStaff != null">UPDATE_STAFF = #{updateStaff},</if>
+            <if test="createDate != null">CREATE_DATE = #{createDate},</if>
+            <if test="statusDate != null">STATUS_DATE = #{statusDate},</if>
+            <if test="updateDate != null">UPDATE_DATE = #{updateDate},</if>
+            <if test="remark != null">REMARK = #{remark},</if>
+            <if test="dumpDate != null">DUMP_DATE = #{dumpDate},</if>
+            <if test="dumpStaff != null">DUMP_STAFF = #{dumpStaff},</if>
+        </trim>
+        where VERIF_AUDIT_BATCH_HIS_ID = #{verifAuditBatchHisId}
+    </update>
+
+    <delete id="deleteVerifAuditBatchHisByVerifAuditBatchHisId" parameterType="Long">
+        delete from verif_audit_batch_his where VERIF_AUDIT_BATCH_HIS_ID = #{verifAuditBatchHisId}
+    </delete>
+
+    <delete id="deleteVerifAuditBatchHisByVerifAuditBatchHisIds" parameterType="String">
+        delete from verif_audit_batch_his where VERIF_AUDIT_BATCH_HIS_ID in 
+        <foreach item="verifAuditBatchHisId" collection="array" open="(" separator="," close=")">
+            #{verifAuditBatchHisId}
+        </foreach>
+    </delete>
+
+</mapper>

@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.org.dsmms.busi.attr.mapper.AttrValueMapper">
+
+    <resultMap type="AttrValue" id="AttrValueResult">
+        <result property="attrValueId" column="ATTR_VALUE_ID"/>
+        <result property="attrId" column="ATTR_ID"/>
+        <result property="attrValueName" column="ATTR_VALUE_NAME"/>
+        <result property="attrValueDesc" column="ATTR_VALUE_DESC"/>
+        <result property="createDate" column="CREATE_DATE"/>
+        <result property="statusDate" column="STATUS_DATE"/>
+        <result property="attrValue" column="ATTR_VALUE"/>
+        <result property="statusCd" column="STATUS_CD"/>
+        <result property="updateDate" column="UPDATE_DATE"/>
+        <result property="createStaff" column="CREATE_STAFF"/>
+        <result property="updateStaff" column="UPDATE_STAFF"/>
+        <result property="attrValueSort" column="attr_value_sort"/>
+        <result property="remark" column="REMARK"/>
+        <result property="extAttrValueId" column="EXT_ATTR_VALUE_ID"/>
+        <result property="grpAttrValueNbr" column="GRP_ATTR_VALUE_NBR"/>
+    </resultMap>
+
+    <sql id="selectAttrValueVo">
+        select ATTR_VALUE_ID,
+               ATTR_ID,
+               ATTR_VALUE_NAME,
+               ATTR_VALUE_DESC,
+               CREATE_DATE,
+               STATUS_DATE,
+               ATTR_VALUE,
+               STATUS_CD,
+               UPDATE_DATE,
+               CREATE_STAFF,
+               UPDATE_STAFF,
+               attr_value_sort,
+               REMARK,
+               EXT_ATTR_VALUE_ID,
+               GRP_ATTR_VALUE_NBR
+        from attr_value
+    </sql>
+
+    <select id="selectAttrValueList" parameterType="AttrValue" resultMap="AttrValueResult">
+        <include refid="selectAttrValueVo"/>
+        <where>
+            <if test="attrId != null ">and ATTR_ID = #{attrId}</if>
+            <if test="attrValueName != null  and attrValueName != ''">and ATTR_VALUE_NAME like concat('%',
+                #{attrValueName}, '%')
+            </if>
+            <if test="attrValueDesc != null  and attrValueDesc != ''">and ATTR_VALUE_DESC = #{attrValueDesc}</if>
+            <if test="createDate != null ">and CREATE_DATE = #{createDate}</if>
+            <if test="statusDate != null ">and STATUS_DATE = #{statusDate}</if>
+            <if test="attrValue != null  and attrValue != ''">and ATTR_VALUE = #{attrValue}</if>
+            <if test="statusCd != null  and statusCd != ''">and STATUS_CD = #{statusCd}</if>
+            <if test="updateDate != null ">and UPDATE_DATE = #{updateDate}</if>
+            <if test="createStaff != null ">and CREATE_STAFF = #{createStaff}</if>
+            <if test="updateStaff != null ">and UPDATE_STAFF = #{updateStaff}</if>
+            <if test="attrValueSort != null ">and attr_value_sort = #{attrValueSort}</if>
+            <if test="remark != null  and remark != ''">and REMARK = #{remark}</if>
+            <if test="extAttrValueId != null  and extAttrValueId != ''">and EXT_ATTR_VALUE_ID = #{extAttrValueId}</if>
+            <if test="grpAttrValueNbr != null  and grpAttrValueNbr != ''">and GRP_ATTR_VALUE_NBR = #{grpAttrValueNbr}
+            </if>
+            order by attr_value_sort
+        </where>
+    </select>
+
+    <select id="selectAttrValueByAttrValueId" parameterType="Long" resultMap="AttrValueResult">
+        <include refid="selectAttrValueVo"/>
+        where ATTR_VALUE_ID = #{attrValueId}
+    </select>
+    <select id="selectAttrValueByAttrId" resultMap="AttrValueResult">
+        <include refid="selectAttrValueVo"/>
+        where ATTR_ID=#{attrId}
+    </select>
+    <select id="selectBykeshi" resultMap="AttrValueResult">
+        <include refid="selectAttrValueVo"/>
+        WHERE ATTR_VALUE_DESC LIKE "%科%"
+    </select>
+    <select id="selectInsurAndOprCode" resultType="java.lang.String">
+        SELECT ATTR_VALUE
+        FROM `attr_value`
+        WHERE attr_id = '202306180271'
+          AND attr_value_name LIKE "%"#{name}"%"
+    </select>
+
+    <insert id="insertAttrValue" parameterType="AttrValue">
+        insert into attr_value
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="attrValueId != null">ATTR_VALUE_ID,</if>
+            <if test="attrId != null">ATTR_ID,</if>
+            <if test="attrValueName != null">ATTR_VALUE_NAME,</if>
+            <if test="attrValueDesc != null and attrValueDesc != ''">ATTR_VALUE_DESC,</if>
+            <if test="createDate != null">CREATE_DATE,</if>
+            <if test="statusDate != null">STATUS_DATE,</if>
+            <if test="attrValue != null">ATTR_VALUE,</if>
+            <if test="statusCd != null and statusCd != ''">STATUS_CD,</if>
+            <if test="updateDate != null">UPDATE_DATE,</if>
+            <if test="createStaff != null">CREATE_STAFF,</if>
+            <if test="updateStaff != null">UPDATE_STAFF,</if>
+            <if test="attrValueSort != null">attr_value_sort,</if>
+            <if test="remark != null">REMARK,</if>
+            <if test="extAttrValueId != null">EXT_ATTR_VALUE_ID,</if>
+            <if test="grpAttrValueNbr != null">GRP_ATTR_VALUE_NBR,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="attrValueId != null">#{attrValueId},</if>
+            <if test="attrId != null">#{attrId},</if>
+            <if test="attrValueName != null">#{attrValueName},</if>
+            <if test="attrValueDesc != null and attrValueDesc != ''">#{attrValueDesc},</if>
+            <if test="createDate != null">#{createDate},</if>
+            <if test="statusDate != null">#{statusDate},</if>
+            <if test="attrValue != null">#{attrValue},</if>
+            <if test="statusCd != null and statusCd != ''">#{statusCd},</if>
+            <if test="updateDate != null">#{updateDate},</if>
+            <if test="createStaff != null">#{createStaff},</if>
+            <if test="updateStaff != null">#{updateStaff},</if>
+            <if test="attrValueSort != null">#{attrValueSort},</if>
+            <if test="remark != null">#{remark},</if>
+            <if test="extAttrValueId != null">#{extAttrValueId},</if>
+            <if test="grpAttrValueNbr != null">#{grpAttrValueNbr},</if>
+        </trim>
+    </insert>
+
+    <update id="updateAttrValue" parameterType="AttrValue">
+        update attr_value
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="attrId != null">ATTR_ID = #{attrId},</if>
+            <if test="attrValueName != null">ATTR_VALUE_NAME = #{attrValueName},</if>
+            <if test="attrValueDesc != null and attrValueDesc != ''">ATTR_VALUE_DESC = #{attrValueDesc},</if>
+            <if test="createDate != null">CREATE_DATE = #{createDate},</if>
+            <if test="statusDate != null">STATUS_DATE = #{statusDate},</if>
+            <if test="attrValue != null">ATTR_VALUE = #{attrValue},</if>
+            <if test="statusCd != null and statusCd != ''">STATUS_CD = #{statusCd},</if>
+            <if test="updateDate != null">UPDATE_DATE = #{updateDate},</if>
+            <if test="createStaff != null">CREATE_STAFF = #{createStaff},</if>
+            <if test="updateStaff != null">UPDATE_STAFF = #{updateStaff},</if>
+            <if test="attrValueSort != null">attr_value_sort = #{attrValueSort},</if>
+            <if test="remark != null">REMARK = #{remark},</if>
+            <if test="extAttrValueId != null">EXT_ATTR_VALUE_ID = #{extAttrValueId},</if>
+            <if test="grpAttrValueNbr != null">GRP_ATTR_VALUE_NBR = #{grpAttrValueNbr},</if>
+        </trim>
+        where ATTR_VALUE_ID = #{attrValueId}
+    </update>
+
+    <delete id="deleteAttrValueByAttrValueId" parameterType="Long">
+        delete
+        from attr_value
+        where ATTR_VALUE_ID = #{attrValueId}
+    </delete>
+
+    <delete id="deleteAttrValueByAttrValueIds" parameterType="String">
+        delete from attr_value where ATTR_VALUE_ID in
+        <foreach item="attrValueId" collection="array" open="(" separator="," close=")">
+            #{attrValueId}
+        </foreach>
+    </delete>
+
+</mapper>

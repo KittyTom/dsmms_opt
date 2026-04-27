@@ -1,0 +1,257 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.org.dsmms.busi.settl.mapper.MdedrecordsInfoMapper">
+    
+    <resultMap type="MdedrecordsInfo" id="MdedrecordsInfoResult">
+        <result property="mdedrecordsInfoId"  column="MDEDRECORDS_INFO_ID" />
+        <result property="patientId"  column="PATIENT_ID" />
+        <result property="jsonMzdZyzd"  column="JSON_MZD_ZYZD" />
+        <result property="visitSn"  column="VISIT_SN" />
+        <result property="BALB"  column="BALB" />
+        <result property="medicalOrgCode"  column="MEDICAL_ORG_CODE" />
+        <result property="medicalOrgName"  column="MEDICAL_ORG_NAME" />
+        <result property="baNo"  column="BA_NO" />
+        <result property="USERNAME"  column="USERNAME" />
+        <result property="inHospChannel"  column="IN_HOSP_CHANNEL" />
+        <result property="ZLLB"  column="ZLLB" />
+        <result property="RYSJ"  column="RYSJ" />
+        <result property="rysjS"  column="RYSJ_S" />
+        <result property="RYKB"  column="RYKB" />
+        <result property="RYHOSPROOM"  column="RYHOSPROOM" />
+        <result property="transferKb"  column="TRANSFER_KB" />
+        <result property="CYSJ"  column="CYSJ" />
+        <result property="cysjS"  column="CYSJ_S" />
+        <result property="CYKB"  column="CYKB" />
+        <result property="CYHOSPROOM"  column="CYHOSPROOM" />
+        <result property="ACTUALZYDAY"  column="ACTUALZYDAY" />
+        <result property="mzdZyzd"  column="MZD_ZYZD" />
+        <result property="JBDM"  column="JBDM" />
+        <result property="treatmentCode"  column="TREATMENT_CODE" />
+        <result property="treatmentName"  column="TREATMENT_NAME" />
+        <result property="SSLCLJ"  column="SSLCLJ" />
+        <result property="ZYYJ"  column="ZYYJ" />
+        <result property="ZYZLSB"  column="ZYZLSB" />
+        <result property="ZYZLJS"  column="ZYZLJS" />
+        <result property="BZSH"  column="BZSH" />
+        <result property="damageCode"  column="DAMAGE_CODE" />
+        <result property="damageName"  column="DAMAGE_NAME" />
+        <result property="daytimeOperFalg"  column="DAYTIME_OPER_FALG" />
+        <result property="ryState"  column="RY_STATE" />
+        <result property="ryDiagCode"  column="RY_DIAG_CODE" />
+        <result property="ryDiagName"  column="RY_DIAG_NAME" />
+        <result property="ryDiagnosisTime"  column="RY_DIAGNOSIS_TIME" />
+        <result property="statusCd"  column="STATUS_CD" />
+        <result property="createDate"  column="CREATE_DATE" />
+        <result property="updateDate"  column="UPDATE_DATE" />
+        <result property="createStaff"  column="CREATE_STAFF" />
+        <result property="updateStaff"  column="UPDATE_STAFF" />
+    </resultMap>
+
+    <sql id="selectMdedrecordsInfoVo">
+        select MDEDRECORDS_INFO_ID, PATIENT_ID, JSON_MZD_ZYZD, VISIT_SN, BALB, MEDICAL_ORG_CODE, MEDICAL_ORG_NAME, BA_NO, USERNAME, IN_HOSP_CHANNEL, ZLLB, RYSJ, RYSJ_S, RYKB, RYHOSPROOM, TRANSFER_KB, CYSJ, CYSJ_S, CYKB, CYHOSPROOM, ACTUALZYDAY, MZD_ZYZD, JBDM, TREATMENT_CODE, TREATMENT_NAME, SSLCLJ, ZYYJ, ZYZLSB, ZYZLJS, BZSH, DAMAGE_CODE, DAMAGE_NAME, DAYTIME_OPER_FALG, RY_STATE, RY_DIAG_CODE, RY_DIAG_NAME, RY_DIAGNOSIS_TIME, STATUS_CD, CREATE_DATE, UPDATE_DATE, CREATE_STAFF, UPDATE_STAFF from mdedrecords_info
+    </sql>
+
+    <select id="selectMdedrecordsInfoList" parameterType="MdedrecordsInfo" resultMap="MdedrecordsInfoResult">
+        <include refid="selectMdedrecordsInfoVo"/>
+        <where>  
+            <if test="patientId != null  and patientId != ''"> and PATIENT_ID = #{patientId}</if>
+            <if test="jsonMzdZyzd != null  and jsonMzdZyzd != ''"> and JSON_MZD_ZYZD = #{jsonMzdZyzd}</if>
+            <if test="visitSn != null  and visitSn != ''"> and VISIT_SN = #{visitSn}</if>
+            <if test="BALB != null  and BALB != ''"> and BALB = #{BALB}</if>
+            <if test="medicalOrgCode != null  and medicalOrgCode != ''"> and MEDICAL_ORG_CODE = #{medicalOrgCode}</if>
+            <if test="medicalOrgName != null  and medicalOrgName != ''"> and MEDICAL_ORG_NAME like concat('%', #{medicalOrgName}, '%')</if>
+            <if test="baNo != null  and baNo != ''"> and BA_NO = #{baNo}</if>
+            <if test="USERNAME != null  and USERNAME != ''"> and USERNAME like concat('%', #{USERNAME}, '%')</if>
+            <if test="inHospChannel != null  and inHospChannel != ''"> and IN_HOSP_CHANNEL = #{inHospChannel}</if>
+            <if test="ZLLB != null  and ZLLB != ''"> and ZLLB = #{ZLLB}</if>
+            <if test="RYSJ != null "> and RYSJ = #{RYSJ}</if>
+            <if test="rysjS != null  and rysjS != ''"> and RYSJ_S = #{rysjS}</if>
+            <if test="RYKB != null  and RYKB != ''"> and RYKB = #{RYKB}</if>
+            <if test="RYHOSPROOM != null  and RYHOSPROOM != ''"> and RYHOSPROOM = #{RYHOSPROOM}</if>
+            <if test="transferKb != null  and transferKb != ''"> and TRANSFER_KB = #{transferKb}</if>
+            <if test="CYSJ != null "> and CYSJ = #{CYSJ}</if>
+            <if test="cysjS != null  and cysjS != ''"> and CYSJ_S = #{cysjS}</if>
+            <if test="CYKB != null  and CYKB != ''"> and CYKB = #{CYKB}</if>
+            <if test="CYHOSPROOM != null  and CYHOSPROOM != ''"> and CYHOSPROOM = #{CYHOSPROOM}</if>
+            <if test="ACTUALZYDAY != null "> and ACTUALZYDAY = #{ACTUALZYDAY}</if>
+            <if test="mzdZyzd != null  and mzdZyzd != ''"> and MZD_ZYZD = #{mzdZyzd}</if>
+            <if test="JBDM != null  and JBDM != ''"> and JBDM = #{JBDM}</if>
+            <if test="treatmentCode != null  and treatmentCode != ''"> and TREATMENT_CODE = #{treatmentCode}</if>
+            <if test="treatmentName != null  and treatmentName != ''"> and TREATMENT_NAME like concat('%', #{treatmentName}, '%')</if>
+            <if test="SSLCLJ != null  and SSLCLJ != ''"> and SSLCLJ = #{SSLCLJ}</if>
+            <if test="ZYYJ != null  and ZYYJ != ''"> and ZYYJ = #{ZYYJ}</if>
+            <if test="ZYZLSB != null  and ZYZLSB != ''"> and ZYZLSB = #{ZYZLSB}</if>
+            <if test="ZYZLJS != null  and ZYZLJS != ''"> and ZYZLJS = #{ZYZLJS}</if>
+            <if test="BZSH != null  and BZSH != ''"> and BZSH = #{BZSH}</if>
+            <if test="damageCode != null  and damageCode != ''"> and DAMAGE_CODE = #{damageCode}</if>
+            <if test="damageName != null  and damageName != ''"> and DAMAGE_NAME like concat('%', #{damageName}, '%')</if>
+            <if test="daytimeOperFalg != null  and daytimeOperFalg != ''"> and DAYTIME_OPER_FALG = #{daytimeOperFalg}</if>
+            <if test="ryState != null  and ryState != ''"> and RY_STATE = #{ryState}</if>
+            <if test="ryDiagCode != null  and ryDiagCode != ''"> and RY_DIAG_CODE = #{ryDiagCode}</if>
+            <if test="ryDiagName != null  and ryDiagName != ''"> and RY_DIAG_NAME like concat('%', #{ryDiagName}, '%')</if>
+            <if test="ryDiagnosisTime != null  and ryDiagnosisTime != ''"> and RY_DIAGNOSIS_TIME = #{ryDiagnosisTime}</if>
+            <if test="statusCd != null  and statusCd != ''"> and STATUS_CD = #{statusCd}</if>
+            <if test="createDate != null "> and CREATE_DATE = #{createDate}</if>
+            <if test="updateDate != null "> and UPDATE_DATE = #{updateDate}</if>
+            <if test="createStaff != null "> and CREATE_STAFF = #{createStaff}</if>
+            <if test="updateStaff != null "> and UPDATE_STAFF = #{updateStaff}</if>
+        </where>
+    </select>
+    
+    <select id="selectMdedrecordsInfoByMdedrecordsInfoId" parameterType="Long" resultMap="MdedrecordsInfoResult">
+        <include refid="selectMdedrecordsInfoVo"/>
+        where MDEDRECORDS_INFO_ID = #{mdedrecordsInfoId}
+    </select>
+        
+    <insert id="insertMdedrecordsInfo" parameterType="MdedrecordsInfo">
+        insert into mdedrecords_info
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="mdedrecordsInfoId != null">MDEDRECORDS_INFO_ID,</if>
+            <if test="patientId != null">PATIENT_ID,</if>
+            <if test="jsonMzdZyzd != null">JSON_MZD_ZYZD,</if>
+            <if test="visitSn != null">VISIT_SN,</if>
+            <if test="BALB != null">BALB,</if>
+            <if test="medicalOrgCode != null">MEDICAL_ORG_CODE,</if>
+            <if test="medicalOrgName != null">MEDICAL_ORG_NAME,</if>
+            <if test="baNo != null">BA_NO,</if>
+            <if test="USERNAME != null">USERNAME,</if>
+            <if test="inHospChannel != null">IN_HOSP_CHANNEL,</if>
+            <if test="ZLLB != null">ZLLB,</if>
+            <if test="RYSJ != null">RYSJ,</if>
+            <if test="rysjS != null">RYSJ_S,</if>
+            <if test="RYKB != null">RYKB,</if>
+            <if test="RYHOSPROOM != null">RYHOSPROOM,</if>
+            <if test="transferKb != null">TRANSFER_KB,</if>
+            <if test="CYSJ != null">CYSJ,</if>
+            <if test="cysjS != null">CYSJ_S,</if>
+            <if test="CYKB != null">CYKB,</if>
+            <if test="CYHOSPROOM != null">CYHOSPROOM,</if>
+            <if test="ACTUALZYDAY != null">ACTUALZYDAY,</if>
+            <if test="mzdZyzd != null">MZD_ZYZD,</if>
+            <if test="JBDM != null">JBDM,</if>
+            <if test="treatmentCode != null">TREATMENT_CODE,</if>
+            <if test="treatmentName != null">TREATMENT_NAME,</if>
+            <if test="SSLCLJ != null">SSLCLJ,</if>
+            <if test="ZYYJ != null">ZYYJ,</if>
+            <if test="ZYZLSB != null">ZYZLSB,</if>
+            <if test="ZYZLJS != null">ZYZLJS,</if>
+            <if test="BZSH != null">BZSH,</if>
+            <if test="damageCode != null">DAMAGE_CODE,</if>
+            <if test="damageName != null">DAMAGE_NAME,</if>
+            <if test="daytimeOperFalg != null">DAYTIME_OPER_FALG,</if>
+            <if test="ryState != null">RY_STATE,</if>
+            <if test="ryDiagCode != null">RY_DIAG_CODE,</if>
+            <if test="ryDiagName != null">RY_DIAG_NAME,</if>
+            <if test="ryDiagnosisTime != null">RY_DIAGNOSIS_TIME,</if>
+            <if test="statusCd != null">STATUS_CD,</if>
+            <if test="createDate != null">CREATE_DATE,</if>
+            <if test="updateDate != null">UPDATE_DATE,</if>
+            <if test="createStaff != null">CREATE_STAFF,</if>
+            <if test="updateStaff != null">UPDATE_STAFF,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="mdedrecordsInfoId != null">#{mdedrecordsInfoId},</if>
+            <if test="patientId != null">#{patientId},</if>
+            <if test="jsonMzdZyzd != null">#{jsonMzdZyzd},</if>
+            <if test="visitSn != null">#{visitSn},</if>
+            <if test="BALB != null">#{BALB},</if>
+            <if test="medicalOrgCode != null">#{medicalOrgCode},</if>
+            <if test="medicalOrgName != null">#{medicalOrgName},</if>
+            <if test="baNo != null">#{baNo},</if>
+            <if test="USERNAME != null">#{USERNAME},</if>
+            <if test="inHospChannel != null">#{inHospChannel},</if>
+            <if test="ZLLB != null">#{ZLLB},</if>
+            <if test="RYSJ != null">#{RYSJ},</if>
+            <if test="rysjS != null">#{rysjS},</if>
+            <if test="RYKB != null">#{RYKB},</if>
+            <if test="RYHOSPROOM != null">#{RYHOSPROOM},</if>
+            <if test="transferKb != null">#{transferKb},</if>
+            <if test="CYSJ != null">#{CYSJ},</if>
+            <if test="cysjS != null">#{cysjS},</if>
+            <if test="CYKB != null">#{CYKB},</if>
+            <if test="CYHOSPROOM != null">#{CYHOSPROOM},</if>
+            <if test="ACTUALZYDAY != null">#{ACTUALZYDAY},</if>
+            <if test="mzdZyzd != null">#{mzdZyzd},</if>
+            <if test="JBDM != null">#{JBDM},</if>
+            <if test="treatmentCode != null">#{treatmentCode},</if>
+            <if test="treatmentName != null">#{treatmentName},</if>
+            <if test="SSLCLJ != null">#{SSLCLJ},</if>
+            <if test="ZYYJ != null">#{ZYYJ},</if>
+            <if test="ZYZLSB != null">#{ZYZLSB},</if>
+            <if test="ZYZLJS != null">#{ZYZLJS},</if>
+            <if test="BZSH != null">#{BZSH},</if>
+            <if test="damageCode != null">#{damageCode},</if>
+            <if test="damageName != null">#{damageName},</if>
+            <if test="daytimeOperFalg != null">#{daytimeOperFalg},</if>
+            <if test="ryState != null">#{ryState},</if>
+            <if test="ryDiagCode != null">#{ryDiagCode},</if>
+            <if test="ryDiagName != null">#{ryDiagName},</if>
+            <if test="ryDiagnosisTime != null">#{ryDiagnosisTime},</if>
+            <if test="statusCd != null">#{statusCd},</if>
+            <if test="createDate != null">#{createDate},</if>
+            <if test="updateDate != null">#{updateDate},</if>
+            <if test="createStaff != null">#{createStaff},</if>
+            <if test="updateStaff != null">#{updateStaff},</if>
+         </trim>
+    </insert>
+
+    <update id="updateMdedrecordsInfo" parameterType="MdedrecordsInfo">
+        update mdedrecords_info
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="patientId != null">PATIENT_ID = #{patientId},</if>
+            <if test="jsonMzdZyzd != null">JSON_MZD_ZYZD = #{jsonMzdZyzd},</if>
+            <if test="visitSn != null">VISIT_SN = #{visitSn},</if>
+            <if test="BALB != null">BALB = #{BALB},</if>
+            <if test="medicalOrgCode != null">MEDICAL_ORG_CODE = #{medicalOrgCode},</if>
+            <if test="medicalOrgName != null">MEDICAL_ORG_NAME = #{medicalOrgName},</if>
+            <if test="baNo != null">BA_NO = #{baNo},</if>
+            <if test="USERNAME != null">USERNAME = #{USERNAME},</if>
+            <if test="inHospChannel != null">IN_HOSP_CHANNEL = #{inHospChannel},</if>
+            <if test="ZLLB != null">ZLLB = #{ZLLB},</if>
+            <if test="RYSJ != null">RYSJ = #{RYSJ},</if>
+            <if test="rysjS != null">RYSJ_S = #{rysjS},</if>
+            <if test="RYKB != null">RYKB = #{RYKB},</if>
+            <if test="RYHOSPROOM != null">RYHOSPROOM = #{RYHOSPROOM},</if>
+            <if test="transferKb != null">TRANSFER_KB = #{transferKb},</if>
+            <if test="CYSJ != null">CYSJ = #{CYSJ},</if>
+            <if test="cysjS != null">CYSJ_S = #{cysjS},</if>
+            <if test="CYKB != null">CYKB = #{CYKB},</if>
+            <if test="CYHOSPROOM != null">CYHOSPROOM = #{CYHOSPROOM},</if>
+            <if test="ACTUALZYDAY != null">ACTUALZYDAY = #{ACTUALZYDAY},</if>
+            <if test="mzdZyzd != null">MZD_ZYZD = #{mzdZyzd},</if>
+            <if test="JBDM != null">JBDM = #{JBDM},</if>
+            <if test="treatmentCode != null">TREATMENT_CODE = #{treatmentCode},</if>
+            <if test="treatmentName != null">TREATMENT_NAME = #{treatmentName},</if>
+            <if test="SSLCLJ != null">SSLCLJ = #{SSLCLJ},</if>
+            <if test="ZYYJ != null">ZYYJ = #{ZYYJ},</if>
+            <if test="ZYZLSB != null">ZYZLSB = #{ZYZLSB},</if>
+            <if test="ZYZLJS != null">ZYZLJS = #{ZYZLJS},</if>
+            <if test="BZSH != null">BZSH = #{BZSH},</if>
+            <if test="damageCode != null">DAMAGE_CODE = #{damageCode},</if>
+            <if test="damageName != null">DAMAGE_NAME = #{damageName},</if>
+            <if test="daytimeOperFalg != null">DAYTIME_OPER_FALG = #{daytimeOperFalg},</if>
+            <if test="ryState != null">RY_STATE = #{ryState},</if>
+            <if test="ryDiagCode != null">RY_DIAG_CODE = #{ryDiagCode},</if>
+            <if test="ryDiagName != null">RY_DIAG_NAME = #{ryDiagName},</if>
+            <if test="ryDiagnosisTime != null">RY_DIAGNOSIS_TIME = #{ryDiagnosisTime},</if>
+            <if test="statusCd != null">STATUS_CD = #{statusCd},</if>
+            <if test="createDate != null">CREATE_DATE = #{createDate},</if>
+            <if test="updateDate != null">UPDATE_DATE = #{updateDate},</if>
+            <if test="createStaff != null">CREATE_STAFF = #{createStaff},</if>
+            <if test="updateStaff != null">UPDATE_STAFF = #{updateStaff},</if>
+        </trim>
+        where MDEDRECORDS_INFO_ID = #{mdedrecordsInfoId}
+    </update>
+
+    <delete id="deleteMdedrecordsInfoByMdedrecordsInfoId" parameterType="Long">
+        delete from mdedrecords_info where MDEDRECORDS_INFO_ID = #{mdedrecordsInfoId}
+    </delete>
+
+    <delete id="deleteMdedrecordsInfoByMdedrecordsInfoIds" parameterType="String">
+        delete from mdedrecords_info where MDEDRECORDS_INFO_ID in 
+        <foreach item="mdedrecordsInfoId" collection="array" open="(" separator="," close=")">
+            #{mdedrecordsInfoId}
+        </foreach>
+    </delete>
+
+</mapper>

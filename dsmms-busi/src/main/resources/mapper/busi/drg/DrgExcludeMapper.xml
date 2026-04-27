@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.org.dsmms.busi.drg.mapper.DrgExcludeMapper">
+
+    <resultMap type="DrgExclude" id="DrgExcludeResult">
+        <result property="drgExcludeId" column="DRG_EXCLUDE_ID"/>
+        <result property="excludeExcludeTableId" column="EXCLUDE_EXCLUDE_TABLE_ID"/>
+        <result property="excludeOperCode" column="EXCLUDE_OPER_CODE"/>
+        <result property="excludeOperName" column="EXCLUDE_OPER_NAME"/>
+        <result property="statusCd" column="STATUS_CD"/>
+        <result property="createStaff" column="CREATE_STAFF"/>
+        <result property="createDate" column="CREATE_DATE"/>
+        <result property="updateDate" column="UPDATE_DATE"/>
+        <result property="updateStaff" column="UPDATE_STAFF"/>
+        <result property="remark" column="REMARK"/>
+    </resultMap>
+
+    <sql id="selectDrgExcludeVo">
+        select DRG_EXCLUDE_ID,
+               EXCLUDE_EXCLUDE_TABLE_ID,
+               EXCLUDE_OPER_CODE,
+               EXCLUDE_OPER_NAME,
+               STATUS_CD,
+               CREATE_STAFF,
+               CREATE_DATE,
+               UPDATE_DATE,
+               UPDATE_STAFF,
+               REMARK
+        from drg_exclude
+    </sql>
+
+    <select id="selectDrgExcludeList" parameterType="DrgExclude" resultMap="DrgExcludeResult">
+        <include refid="selectDrgExcludeVo"/>
+        <where>
+            <if test="excludeExcludeTableId != null  and excludeExcludeTableId != ''">and EXCLUDE_EXCLUDE_TABLE_ID =
+                #{excludeExcludeTableId}
+            </if>
+            <if test="excludeOperCode != null  and excludeOperCode != ''">and EXCLUDE_OPER_CODE = #{excludeOperCode}
+            </if>
+            <if test="excludeOperName != null  and excludeOperName != ''">and EXCLUDE_OPER_NAME like concat('%',
+                #{excludeOperName}, '%')
+            </if>
+            <if test="statusCd != null  and statusCd != ''">and STATUS_CD = #{statusCd}</if>
+            <if test="createStaff != null  and createStaff != ''">and CREATE_STAFF = #{createStaff}</if>
+            <if test="createDate != null ">and CREATE_DATE = #{createDate}</if>
+            <if test="updateDate != null ">and UPDATE_DATE = #{updateDate}</if>
+            <if test="updateStaff != null  and updateStaff != ''">and UPDATE_STAFF = #{updateStaff}</if>
+            <if test="remark != null  and remark != ''">and REMARK = #{remark}</if>
+        </where>
+    </select>
+
+    <select id="selectDrgExcludeByDrgExcludeId" parameterType="Long" resultMap="DrgExcludeResult">
+        <include refid="selectDrgExcludeVo"/>
+        where DRG_EXCLUDE_ID = #{drgExcludeId}
+    </select>
+
+    <insert id="insertDrgExclude" parameterType="DrgExclude" useGeneratedKeys="true" keyProperty="drgExcludeId">
+        insert into drg_exclude
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="excludeExcludeTableId != null">EXCLUDE_EXCLUDE_TABLE_ID,</if>
+            <if test="excludeOperCode != null">EXCLUDE_OPER_CODE,</if>
+            <if test="excludeOperName != null">EXCLUDE_OPER_NAME,</if>
+            <if test="statusCd != null and statusCd != ''">STATUS_CD,</if>
+            <if test="createStaff != null">CREATE_STAFF,</if>
+            <if test="createDate != null">CREATE_DATE,</if>
+            <if test="updateDate != null">UPDATE_DATE,</if>
+            <if test="updateStaff != null">UPDATE_STAFF,</if>
+            <if test="remark != null">REMARK,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="excludeExcludeTableId != null">#{excludeExcludeTableId},</if>
+            <if test="excludeOperCode != null">#{excludeOperCode},</if>
+            <if test="excludeOperName != null">#{excludeOperName},</if>
+            <if test="statusCd != null and statusCd != ''">#{statusCd},</if>
+            <if test="createStaff != null">#{createStaff},</if>
+            <if test="createDate != null">#{createDate},</if>
+            <if test="updateDate != null">#{updateDate},</if>
+            <if test="updateStaff != null">#{updateStaff},</if>
+            <if test="remark != null">#{REMARK},</if>
+        </trim>
+    </insert>
+    <insert id="insertDrgExcludes">
+        insert into drg_exclude
+        (
+        EXCLUDE_EXCLUDE_TABLE_ID,
+        EXCLUDE_OPER_CODE,
+        EXCLUDE_OPER_NAME,
+        STATUS_CD,
+        CREATE_STAFF,
+        CREATE_DATE,
+        UPDATE_DATE,
+        UPDATE_STAFF,
+        REMARK
+        )
+        values
+        <foreach collection="list" separator="," item="exclude">(
+            #{exclude.excludeExcludeTableId},
+            #{exclude.excludeOperCode},
+            #{exclude.excludeOperName},
+            #{exclude.statusCd},
+            #{exclude.createStaff},
+            #{exclude.createDate},
+            #{exclude.updateDate},
+            #{exclude.updateStaff},
+            #{exclude.remark}
+            )
+        </foreach>
+    </insert>
+
+    <update id="updateDrgExclude" parameterType="DrgExclude">
+        update drg_exclude
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="excludeExcludeTableId != null">EXCLUDE_EXCLUDE_TABLE_ID = #{excludeExcludeTableId},</if>
+            <if test="excludeOperCode != null">EXCLUDE_OPER_CODE = #{excludeOperCode},</if>
+            <if test="excludeOperName != null">EXCLUDE_OPER_NAME = #{excludeOperName},</if>
+            <if test="statusCd != null and statusCd != ''">STATUS_CD = #{statusCd},</if>
+            <if test="createStaff != null">CREATE_STAFF = #{createStaff},</if>
+            <if test="createDate != null">CREATE_DATE = #{createDate},</if>
+            <if test="updateDate != null">UPDATE_DATE = #{updateDate},</if>
+            <if test="updateStaff != null">UPDATE_STAFF = #{updateStaff},</if>
+            <if test="remark != null">REMARK = #{REMARK},</if>
+        </trim>
+        where DRG_EXCLUDE_ID = #{drgExcludeId}
+    </update>
+
+    <delete id="deleteDrgExcludeByDrgExcludeId" parameterType="Long">
+        delete
+        from drg_exclude
+        where DRG_EXCLUDE_ID = #{drgExcludeId}
+    </delete>
+
+    <delete id="deleteDrgExcludeByDrgExcludeIds" parameterType="String">
+        delete from drg_exclude where DRG_EXCLUDE_ID in
+        <foreach item="drgExcludeId" collection="array" open="(" separator="," close=")">
+            #{drgExcludeId}
+        </foreach>
+    </delete>
+
+</mapper>

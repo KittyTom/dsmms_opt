@@ -1,0 +1,287 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.org.dsmms.busi.settl.mapper.ClinicRtInfoMapper">
+    
+    <resultMap type="ClinicRtInfo" id="ClinicRtInfoResult">
+        <result property="clinicRtInfoId"  column="CLINIC_RT_INFO_ID" />
+        <result property="patientId"  column="PATIENT_ID" />
+        <result property="visitSn"  column="VISIT_SN" />
+        <result property="visitType"  column="VISIT_TYPE" />
+        <result property="visitCardNo"  column="VISIT_CARD_NO" />
+        <result property="outpatientNo"  column="OUTPATIENT_NO" />
+        <result property="visitTimes"  column="VISIT_TIMES" />
+        <result property="medicalRecordNo"  column="MEDICAL_RECORD_NO" />
+        <result property="inpatientNo"  column="INPATIENT_NO" />
+        <result property="hospitalizationTimes"  column="HOSPITALIZATION_TIMES" />
+        <result property="NAME"  column="NAME" />
+        <result property="GENDER"  column="GENDER" />
+        <result property="AGE"  column="AGE" />
+        <result property="dateOfBirth"  column="DATE_OF_BIRTH" />
+        <result property="radioSn"  column="RADIO_SN" />
+        <result property="courseSn"  column="COURSE_SN" />
+        <result property="radioStartTime"  column="RADIO_START_TIME" />
+        <result property="radioEndTime"  column="RADIO_END_TIME" />
+        <result property="radioTech"  column="RADIO_TECH" />
+        <result property="radioSite"  column="RADIO_SITE" />
+        <result property="targetVolume"  column="TARGET_VOLUME" />
+        <result property="presDays"  column="PRES_DAYS" />
+        <result property="presTotalDose"  column="PRES_TOTAL_DOSE" />
+        <result property="presRadioCount"  column="PRES_RADIO_COUNT" />
+        <result property="radioSingleDose"  column="RADIO_SINGLE_DOSE" />
+        <result property="synChemoMark"  column="SYN_CHEMO_MARK" />
+        <result property="synChemoScheme"  column="SYN_CHEMO_SCHEME" />
+        <result property="synOtherSchemeMark"  column="SYN_OTHER_SCHEME_MARK" />
+        <result property="synOtherScheme"  column="SYN_OTHER_SCHEME" />
+        <result property="effectEvalTime"  column="EFFECT_EVAL_TIME" />
+        <result property="effectEval"  column="EFFECT_EVAL" />
+        <result property="adverseDrugReaction"  column="ADVERSE_DRUG_REACTION" />
+        <result property="extendData1"  column="EXTEND_DATA1" />
+        <result property="extendData2"  column="EXTEND_DATA2" />
+        <result property="statusCd"  column="STATUS_CD" />
+        <result property="therapeuticPurposes"  column="THERAPEUTIC_PURPOSES" />
+        <result property="standardGender"  column="STANDARD_GENDER" />
+        <result property="standardRadioSite"  column="STANDARD_RADIO_SITE" />
+        <result property="standardVisitType"  column="STANDARD_VISIT_TYPE" />
+        <result property="jsonGender"  column="JSON_GENDER" />
+        <result property="jsonRadioSite"  column="JSON_RADIO_SITE" />
+        <result property="jsonVisitType"  column="JSON_VISIT_TYPE" />
+        <result property="jsonAdverseDrugReaction"  column="JSON_ADVERSE_DRUG_REACTION" />
+        <result property="yyId"  column="YY_ID" />
+        <result property="updateTime"  column="UPDATE_TIME" />
+        <result property="createTime"  column="CREATE_TIME" />
+        <result property="createStaff"  column="CREATE_STAFF" />
+        <result property="updateStaff"  column="UPDATE_STAFF" />
+    </resultMap>
+
+    <sql id="selectClinicRtInfoVo">
+        select CLINIC_RT_INFO_ID, PATIENT_ID, VISIT_SN, VISIT_TYPE, VISIT_CARD_NO, OUTPATIENT_NO, VISIT_TIMES, MEDICAL_RECORD_NO, INPATIENT_NO, HOSPITALIZATION_TIMES, NAME, GENDER, AGE, DATE_OF_BIRTH, RADIO_SN, COURSE_SN, RADIO_START_TIME, RADIO_END_TIME, RADIO_TECH, RADIO_SITE, TARGET_VOLUME, PRES_DAYS, PRES_TOTAL_DOSE, PRES_RADIO_COUNT, RADIO_SINGLE_DOSE, SYN_CHEMO_MARK, SYN_CHEMO_SCHEME, SYN_OTHER_SCHEME_MARK, SYN_OTHER_SCHEME, EFFECT_EVAL_TIME, EFFECT_EVAL, ADVERSE_DRUG_REACTION, EXTEND_DATA1, EXTEND_DATA2, STATUS_CD, THERAPEUTIC_PURPOSES, STANDARD_GENDER, STANDARD_RADIO_SITE, STANDARD_VISIT_TYPE, JSON_GENDER, JSON_RADIO_SITE, JSON_VISIT_TYPE, JSON_ADVERSE_DRUG_REACTION, YY_ID, UPDATE_TIME, CREATE_TIME, CREATE_STAFF, UPDATE_STAFF from clinic_rt_info
+    </sql>
+
+    <select id="selectClinicRtInfoList" parameterType="ClinicRtInfo" resultMap="ClinicRtInfoResult">
+        <include refid="selectClinicRtInfoVo"/>
+        <where>  
+            <if test="patientId != null  and patientId != ''"> and PATIENT_ID = #{patientId}</if>
+            <if test="visitSn != null  and visitSn != ''"> and VISIT_SN = #{visitSn}</if>
+            <if test="visitType != null  and visitType != ''"> and VISIT_TYPE = #{visitType}</if>
+            <if test="visitCardNo != null  and visitCardNo != ''"> and VISIT_CARD_NO = #{visitCardNo}</if>
+            <if test="outpatientNo != null  and outpatientNo != ''"> and OUTPATIENT_NO = #{outpatientNo}</if>
+            <if test="visitTimes != null "> and VISIT_TIMES = #{visitTimes}</if>
+            <if test="medicalRecordNo != null  and medicalRecordNo != ''"> and MEDICAL_RECORD_NO = #{medicalRecordNo}</if>
+            <if test="inpatientNo != null  and inpatientNo != ''"> and INPATIENT_NO = #{inpatientNo}</if>
+            <if test="hospitalizationTimes != null  and hospitalizationTimes != ''"> and HOSPITALIZATION_TIMES = #{hospitalizationTimes}</if>
+            <if test="NAME != null  and NAME != ''"> and NAME like concat('%', #{NAME}, '%')</if>
+            <if test="GENDER != null  and GENDER != ''"> and GENDER = #{GENDER}</if>
+            <if test="AGE != null "> and AGE = #{AGE}</if>
+            <if test="dateOfBirth != null "> and DATE_OF_BIRTH = #{dateOfBirth}</if>
+            <if test="radioSn != null  and radioSn != ''"> and RADIO_SN = #{radioSn}</if>
+            <if test="courseSn != null  and courseSn != ''"> and COURSE_SN = #{courseSn}</if>
+            <if test="radioStartTime != null "> and RADIO_START_TIME = #{radioStartTime}</if>
+            <if test="radioEndTime != null "> and RADIO_END_TIME = #{radioEndTime}</if>
+            <if test="radioTech != null  and radioTech != ''"> and RADIO_TECH = #{radioTech}</if>
+            <if test="radioSite != null  and radioSite != ''"> and RADIO_SITE = #{radioSite}</if>
+            <if test="targetVolume != null  and targetVolume != ''"> and TARGET_VOLUME = #{targetVolume}</if>
+            <if test="presDays != null "> and PRES_DAYS = #{presDays}</if>
+            <if test="presTotalDose != null  and presTotalDose != ''"> and PRES_TOTAL_DOSE = #{presTotalDose}</if>
+            <if test="presRadioCount != null "> and PRES_RADIO_COUNT = #{presRadioCount}</if>
+            <if test="radioSingleDose != null  and radioSingleDose != ''"> and RADIO_SINGLE_DOSE = #{radioSingleDose}</if>
+            <if test="synChemoMark != null  and synChemoMark != ''"> and SYN_CHEMO_MARK = #{synChemoMark}</if>
+            <if test="synChemoScheme != null  and synChemoScheme != ''"> and SYN_CHEMO_SCHEME = #{synChemoScheme}</if>
+            <if test="synOtherSchemeMark != null  and synOtherSchemeMark != ''"> and SYN_OTHER_SCHEME_MARK = #{synOtherSchemeMark}</if>
+            <if test="synOtherScheme != null  and synOtherScheme != ''"> and SYN_OTHER_SCHEME = #{synOtherScheme}</if>
+            <if test="effectEvalTime != null "> and EFFECT_EVAL_TIME = #{effectEvalTime}</if>
+            <if test="effectEval != null  and effectEval != ''"> and EFFECT_EVAL = #{effectEval}</if>
+            <if test="adverseDrugReaction != null  and adverseDrugReaction != ''"> and ADVERSE_DRUG_REACTION = #{adverseDrugReaction}</if>
+            <if test="extendData1 != null  and extendData1 != ''"> and EXTEND_DATA1 = #{extendData1}</if>
+            <if test="extendData2 != null  and extendData2 != ''"> and EXTEND_DATA2 = #{extendData2}</if>
+            <if test="statusCd != null "> and STATUS_CD = #{statusCd}</if>
+            <if test="therapeuticPurposes != null  and therapeuticPurposes != ''"> and THERAPEUTIC_PURPOSES = #{therapeuticPurposes}</if>
+            <if test="standardGender != null  and standardGender != ''"> and STANDARD_GENDER = #{standardGender}</if>
+            <if test="standardRadioSite != null  and standardRadioSite != ''"> and STANDARD_RADIO_SITE = #{standardRadioSite}</if>
+            <if test="standardVisitType != null  and standardVisitType != ''"> and STANDARD_VISIT_TYPE = #{standardVisitType}</if>
+            <if test="jsonGender != null  and jsonGender != ''"> and JSON_GENDER = #{jsonGender}</if>
+            <if test="jsonRadioSite != null  and jsonRadioSite != ''"> and JSON_RADIO_SITE = #{jsonRadioSite}</if>
+            <if test="jsonVisitType != null  and jsonVisitType != ''"> and JSON_VISIT_TYPE = #{jsonVisitType}</if>
+            <if test="jsonAdverseDrugReaction != null  and jsonAdverseDrugReaction != ''"> and JSON_ADVERSE_DRUG_REACTION = #{jsonAdverseDrugReaction}</if>
+            <if test="yyId != null  and yyId != ''"> and YY_ID = #{yyId}</if>
+            <if test="updateTime != null "> and UPDATE_TIME = #{updateTime}</if>
+            <if test="createTime != null "> and CREATE_TIME = #{createTime}</if>
+            <if test="createStaff != null "> and CREATE_STAFF = #{createStaff}</if>
+            <if test="updateStaff != null "> and UPDATE_STAFF = #{updateStaff}</if>
+        </where>
+    </select>
+    
+    <select id="selectClinicRtInfoByClinicRtInfoId" parameterType="Long" resultMap="ClinicRtInfoResult">
+        <include refid="selectClinicRtInfoVo"/>
+        where CLINIC_RT_INFO_ID = #{clinicRtInfoId}
+    </select>
+        
+    <insert id="insertClinicRtInfo" parameterType="ClinicRtInfo">
+        insert into clinic_rt_info
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="clinicRtInfoId != null">CLINIC_RT_INFO_ID,</if>
+            <if test="patientId != null">PATIENT_ID,</if>
+            <if test="visitSn != null">VISIT_SN,</if>
+            <if test="visitType != null">VISIT_TYPE,</if>
+            <if test="visitCardNo != null">VISIT_CARD_NO,</if>
+            <if test="outpatientNo != null">OUTPATIENT_NO,</if>
+            <if test="visitTimes != null">VISIT_TIMES,</if>
+            <if test="medicalRecordNo != null">MEDICAL_RECORD_NO,</if>
+            <if test="inpatientNo != null">INPATIENT_NO,</if>
+            <if test="hospitalizationTimes != null">HOSPITALIZATION_TIMES,</if>
+            <if test="NAME != null">NAME,</if>
+            <if test="GENDER != null">GENDER,</if>
+            <if test="AGE != null">AGE,</if>
+            <if test="dateOfBirth != null">DATE_OF_BIRTH,</if>
+            <if test="radioSn != null">RADIO_SN,</if>
+            <if test="courseSn != null">COURSE_SN,</if>
+            <if test="radioStartTime != null">RADIO_START_TIME,</if>
+            <if test="radioEndTime != null">RADIO_END_TIME,</if>
+            <if test="radioTech != null">RADIO_TECH,</if>
+            <if test="radioSite != null">RADIO_SITE,</if>
+            <if test="targetVolume != null">TARGET_VOLUME,</if>
+            <if test="presDays != null">PRES_DAYS,</if>
+            <if test="presTotalDose != null">PRES_TOTAL_DOSE,</if>
+            <if test="presRadioCount != null">PRES_RADIO_COUNT,</if>
+            <if test="radioSingleDose != null">RADIO_SINGLE_DOSE,</if>
+            <if test="synChemoMark != null">SYN_CHEMO_MARK,</if>
+            <if test="synChemoScheme != null">SYN_CHEMO_SCHEME,</if>
+            <if test="synOtherSchemeMark != null">SYN_OTHER_SCHEME_MARK,</if>
+            <if test="synOtherScheme != null">SYN_OTHER_SCHEME,</if>
+            <if test="effectEvalTime != null">EFFECT_EVAL_TIME,</if>
+            <if test="effectEval != null">EFFECT_EVAL,</if>
+            <if test="adverseDrugReaction != null">ADVERSE_DRUG_REACTION,</if>
+            <if test="extendData1 != null">EXTEND_DATA1,</if>
+            <if test="extendData2 != null">EXTEND_DATA2,</if>
+            <if test="statusCd != null">STATUS_CD,</if>
+            <if test="therapeuticPurposes != null">THERAPEUTIC_PURPOSES,</if>
+            <if test="standardGender != null">STANDARD_GENDER,</if>
+            <if test="standardRadioSite != null">STANDARD_RADIO_SITE,</if>
+            <if test="standardVisitType != null">STANDARD_VISIT_TYPE,</if>
+            <if test="jsonGender != null">JSON_GENDER,</if>
+            <if test="jsonRadioSite != null">JSON_RADIO_SITE,</if>
+            <if test="jsonVisitType != null">JSON_VISIT_TYPE,</if>
+            <if test="jsonAdverseDrugReaction != null">JSON_ADVERSE_DRUG_REACTION,</if>
+            <if test="yyId != null">YY_ID,</if>
+            <if test="updateTime != null">UPDATE_TIME,</if>
+            <if test="createTime != null">CREATE_TIME,</if>
+            <if test="createStaff != null">CREATE_STAFF,</if>
+            <if test="updateStaff != null">UPDATE_STAFF,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="clinicRtInfoId != null">#{clinicRtInfoId},</if>
+            <if test="patientId != null">#{patientId},</if>
+            <if test="visitSn != null">#{visitSn},</if>
+            <if test="visitType != null">#{visitType},</if>
+            <if test="visitCardNo != null">#{visitCardNo},</if>
+            <if test="outpatientNo != null">#{outpatientNo},</if>
+            <if test="visitTimes != null">#{visitTimes},</if>
+            <if test="medicalRecordNo != null">#{medicalRecordNo},</if>
+            <if test="inpatientNo != null">#{inpatientNo},</if>
+            <if test="hospitalizationTimes != null">#{hospitalizationTimes},</if>
+            <if test="NAME != null">#{NAME},</if>
+            <if test="GENDER != null">#{GENDER},</if>
+            <if test="AGE != null">#{AGE},</if>
+            <if test="dateOfBirth != null">#{dateOfBirth},</if>
+            <if test="radioSn != null">#{radioSn},</if>
+            <if test="courseSn != null">#{courseSn},</if>
+            <if test="radioStartTime != null">#{radioStartTime},</if>
+            <if test="radioEndTime != null">#{radioEndTime},</if>
+            <if test="radioTech != null">#{radioTech},</if>
+            <if test="radioSite != null">#{radioSite},</if>
+            <if test="targetVolume != null">#{targetVolume},</if>
+            <if test="presDays != null">#{presDays},</if>
+            <if test="presTotalDose != null">#{presTotalDose},</if>
+            <if test="presRadioCount != null">#{presRadioCount},</if>
+            <if test="radioSingleDose != null">#{radioSingleDose},</if>
+            <if test="synChemoMark != null">#{synChemoMark},</if>
+            <if test="synChemoScheme != null">#{synChemoScheme},</if>
+            <if test="synOtherSchemeMark != null">#{synOtherSchemeMark},</if>
+            <if test="synOtherScheme != null">#{synOtherScheme},</if>
+            <if test="effectEvalTime != null">#{effectEvalTime},</if>
+            <if test="effectEval != null">#{effectEval},</if>
+            <if test="adverseDrugReaction != null">#{adverseDrugReaction},</if>
+            <if test="extendData1 != null">#{extendData1},</if>
+            <if test="extendData2 != null">#{extendData2},</if>
+            <if test="statusCd != null">#{statusCd},</if>
+            <if test="therapeuticPurposes != null">#{therapeuticPurposes},</if>
+            <if test="standardGender != null">#{standardGender},</if>
+            <if test="standardRadioSite != null">#{standardRadioSite},</if>
+            <if test="standardVisitType != null">#{standardVisitType},</if>
+            <if test="jsonGender != null">#{jsonGender},</if>
+            <if test="jsonRadioSite != null">#{jsonRadioSite},</if>
+            <if test="jsonVisitType != null">#{jsonVisitType},</if>
+            <if test="jsonAdverseDrugReaction != null">#{jsonAdverseDrugReaction},</if>
+            <if test="yyId != null">#{yyId},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="createStaff != null">#{createStaff},</if>
+            <if test="updateStaff != null">#{updateStaff},</if>
+         </trim>
+    </insert>
+
+    <update id="updateClinicRtInfo" parameterType="ClinicRtInfo">
+        update clinic_rt_info
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="patientId != null">PATIENT_ID = #{patientId},</if>
+            <if test="visitSn != null">VISIT_SN = #{visitSn},</if>
+            <if test="visitType != null">VISIT_TYPE = #{visitType},</if>
+            <if test="visitCardNo != null">VISIT_CARD_NO = #{visitCardNo},</if>
+            <if test="outpatientNo != null">OUTPATIENT_NO = #{outpatientNo},</if>
+            <if test="visitTimes != null">VISIT_TIMES = #{visitTimes},</if>
+            <if test="medicalRecordNo != null">MEDICAL_RECORD_NO = #{medicalRecordNo},</if>
+            <if test="inpatientNo != null">INPATIENT_NO = #{inpatientNo},</if>
+            <if test="hospitalizationTimes != null">HOSPITALIZATION_TIMES = #{hospitalizationTimes},</if>
+            <if test="NAME != null">NAME = #{NAME},</if>
+            <if test="GENDER != null">GENDER = #{GENDER},</if>
+            <if test="AGE != null">AGE = #{AGE},</if>
+            <if test="dateOfBirth != null">DATE_OF_BIRTH = #{dateOfBirth},</if>
+            <if test="radioSn != null">RADIO_SN = #{radioSn},</if>
+            <if test="courseSn != null">COURSE_SN = #{courseSn},</if>
+            <if test="radioStartTime != null">RADIO_START_TIME = #{radioStartTime},</if>
+            <if test="radioEndTime != null">RADIO_END_TIME = #{radioEndTime},</if>
+            <if test="radioTech != null">RADIO_TECH = #{radioTech},</if>
+            <if test="radioSite != null">RADIO_SITE = #{radioSite},</if>
+            <if test="targetVolume != null">TARGET_VOLUME = #{targetVolume},</if>
+            <if test="presDays != null">PRES_DAYS = #{presDays},</if>
+            <if test="presTotalDose != null">PRES_TOTAL_DOSE = #{presTotalDose},</if>
+            <if test="presRadioCount != null">PRES_RADIO_COUNT = #{presRadioCount},</if>
+            <if test="radioSingleDose != null">RADIO_SINGLE_DOSE = #{radioSingleDose},</if>
+            <if test="synChemoMark != null">SYN_CHEMO_MARK = #{synChemoMark},</if>
+            <if test="synChemoScheme != null">SYN_CHEMO_SCHEME = #{synChemoScheme},</if>
+            <if test="synOtherSchemeMark != null">SYN_OTHER_SCHEME_MARK = #{synOtherSchemeMark},</if>
+            <if test="synOtherScheme != null">SYN_OTHER_SCHEME = #{synOtherScheme},</if>
+            <if test="effectEvalTime != null">EFFECT_EVAL_TIME = #{effectEvalTime},</if>
+            <if test="effectEval != null">EFFECT_EVAL = #{effectEval},</if>
+            <if test="adverseDrugReaction != null">ADVERSE_DRUG_REACTION = #{adverseDrugReaction},</if>
+            <if test="extendData1 != null">EXTEND_DATA1 = #{extendData1},</if>
+            <if test="extendData2 != null">EXTEND_DATA2 = #{extendData2},</if>
+            <if test="statusCd != null">STATUS_CD = #{statusCd},</if>
+            <if test="therapeuticPurposes != null">THERAPEUTIC_PURPOSES = #{therapeuticPurposes},</if>
+            <if test="standardGender != null">STANDARD_GENDER = #{standardGender},</if>
+            <if test="standardRadioSite != null">STANDARD_RADIO_SITE = #{standardRadioSite},</if>
+            <if test="standardVisitType != null">STANDARD_VISIT_TYPE = #{standardVisitType},</if>
+            <if test="jsonGender != null">JSON_GENDER = #{jsonGender},</if>
+            <if test="jsonRadioSite != null">JSON_RADIO_SITE = #{jsonRadioSite},</if>
+            <if test="jsonVisitType != null">JSON_VISIT_TYPE = #{jsonVisitType},</if>
+            <if test="jsonAdverseDrugReaction != null">JSON_ADVERSE_DRUG_REACTION = #{jsonAdverseDrugReaction},</if>
+            <if test="yyId != null">YY_ID = #{yyId},</if>
+            <if test="updateTime != null">UPDATE_TIME = #{updateTime},</if>
+            <if test="createTime != null">CREATE_TIME = #{createTime},</if>
+            <if test="createStaff != null">CREATE_STAFF = #{createStaff},</if>
+            <if test="updateStaff != null">UPDATE_STAFF = #{updateStaff},</if>
+        </trim>
+        where CLINIC_RT_INFO_ID = #{clinicRtInfoId}
+    </update>
+
+    <delete id="deleteClinicRtInfoByClinicRtInfoId" parameterType="Long">
+        delete from clinic_rt_info where CLINIC_RT_INFO_ID = #{clinicRtInfoId}
+    </delete>
+
+    <delete id="deleteClinicRtInfoByClinicRtInfoIds" parameterType="String">
+        delete from clinic_rt_info where CLINIC_RT_INFO_ID in 
+        <foreach item="clinicRtInfoId" collection="array" open="(" separator="," close=")">
+            #{clinicRtInfoId}
+        </foreach>
+    </delete>
+
+</mapper>

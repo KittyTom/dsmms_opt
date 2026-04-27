@@ -1,0 +1,167 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.org.dsmms.busi.homepage.mapper.MdedrecordsDischargeMapper">
+
+    <resultMap type="MdedrecordsDischarge" id="MdedrecordsDischargeResult">
+        <result property="mdedrecordsDischargeId" column="MDEDRECORDS_DISCHARGE_ID"/>
+        <result property="mdedrecordsInfoId" column="MDEDRECORDS_INFO_ID"/>
+        <result property="medicalHomePageId" column="MEDICAL_HOME_PAGE_ID"/>
+        <result property="admissionNo" column="ADMISSION_NO"/>
+        <result property="dscgDaysRinpFlag" column="DSCG_DAYS_RINP_FLAG"/>
+        <result property="rinpPup" column="RINP_PUP"/>
+        <result property="dscgWay" column="DSCG_WAY"/>
+        <result property="wsyJgmc" column="WSY_JGMC"/>
+        <result property="townsJgmc" column="TOWNS_JGMC"/>
+        <result property="acpOptinsName" column="ACP_OPTINS_NAME"/>
+        <result property="acpOptinsCode" column="ACP_OPTINS_CODE"/>
+        <result property="statusCd" column="STATUS_CD"/>
+        <result property="createDate" column="CREATE_DATE"/>
+        <result property="statusDate" column="STATUS_DATE"/>
+        <result property="updateDate" column="UPDATE_DATE"/>
+        <result property="createStaff" column="CREATE_STAFF"/>
+        <result property="updateStaff" column="UPDATE_STAFF"/>
+        <result property="remark" column="REMARK"/>
+    </resultMap>
+
+    <sql id="selectMdedrecordsDischargeVo">
+        select MDEDRECORDS_DISCHARGE_ID,
+               MDEDRECORDS_INFO_ID,
+               MEDICAL_HOME_PAGE_ID,
+               ADMISSION_NO,
+               DSCG_DAYS_RINP_FLAG,
+               RINP_PUP,
+               DSCG_WAY,
+               WSY_JGMC,
+               TOWNS_JGMC,
+               ACP_OPTINS_NAME,
+               ACP_OPTINS_CODE,
+               STATUS_CD,
+               CREATE_DATE,
+               STATUS_DATE,
+               UPDATE_DATE,
+               CREATE_STAFF,
+               UPDATE_STAFF,
+               REMARK
+        from mdedrecords_discharge
+    </sql>
+
+    <select id="selectMdedrecordsDischargeList" parameterType="MdedrecordsDischarge"
+            resultMap="MdedrecordsDischargeResult">
+        <include refid="selectMdedrecordsDischargeVo"/>
+        <where>
+            <if test="mdedrecordsInfoId != null ">and MDEDRECORDS_INFO_ID = #{mdedrecordsInfoId}</if>
+            <if test="medicalHomePageId != null ">and MEDICAL_HOME_PAGE_ID = #{medicalHomePageId}</if>
+            <if test="admissionNo != null  and admissionNo != ''">and ADMISSION_NO = #{admissionNo}</if>
+            <if test="dscgDaysRinpFlag != null  and dscgDaysRinpFlag != ''">and DSCG_DAYS_RINP_FLAG =
+                #{dscgDaysRinpFlag}
+            </if>
+            <if test="rinpPup != null  and rinpPup != ''">and RINP_PUP = #{rinpPup}</if>
+            <if test="dscgWay != null  and dscgWay != ''">and DSCG_WAY = #{dscgWay}</if>
+            <if test="wsyJgmc != null  and wsyJgmc != ''">and WSY_JGMC = #{wsyJgmc}</if>
+            <if test="townsJgmc != null  and townsJgmc != ''">and TOWNS_JGMC = #{townsJgmc}</if>
+            <if test="acpOptinsName != null  and acpOptinsName != ''">and ACP_OPTINS_NAME like concat('%',
+                #{acpOptinsName}, '%')
+            </if>
+            <if test="acpOptinsCode != null  and acpOptinsCode != ''">and ACP_OPTINS_CODE = #{acpOptinsCode}</if>
+            <if test="statusCd != null  and statusCd != ''">and STATUS_CD = #{statusCd}</if>
+            <if test="createDate != null ">and CREATE_DATE = #{createDate}</if>
+            <if test="statusDate != null ">and STATUS_DATE = #{statusDate}</if>
+            <if test="updateDate != null ">and UPDATE_DATE = #{updateDate}</if>
+            <if test="createStaff != null  and createStaff != ''">and CREATE_STAFF = #{createStaff}</if>
+            <if test="updateStaff != null  and updateStaff != ''">and UPDATE_STAFF = #{updateStaff}</if>
+            <if test="remark != null  and remark != ''">and REMARK = #{remark}</if>
+        </where>
+    </select>
+
+    <select id="selectMdedrecordsDischargeByMdedrecordsDischargeId" parameterType="Long"
+            resultMap="MdedrecordsDischargeResult">
+        <include refid="selectMdedrecordsDischargeVo"/>
+        where MDEDRECORDS_DISCHARGE_ID = #{mdedrecordsDischargeId}
+    </select>
+
+    <insert id="insertMdedrecordsDischarge" parameterType="MdedrecordsDischarge" useGeneratedKeys="true"
+            keyProperty="mdedrecordsDischargeId">
+        insert into mdedrecords_discharge
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="mdedrecordsInfoId != null">MDEDRECORDS_INFO_ID,</if>
+            <if test="medicalHomePageId != null">MEDICAL_HOME_PAGE_ID,</if>
+            <if test="admissionNo != null">ADMISSION_NO,</if>
+            <if test="dscgDaysRinpFlag != null">DSCG_DAYS_RINP_FLAG,</if>
+            <if test="rinpPup != null">RINP_PUP,</if>
+            <if test="dscgWay != null">DSCG_WAY,</if>
+            <if test="wsyJgmc != null">WSY_JGMC,</if>
+            <if test="townsJgmc != null">TOWNS_JGMC,</if>
+            <if test="acpOptinsName != null">ACP_OPTINS_NAME,</if>
+            <if test="acpOptinsCode != null">ACP_OPTINS_CODE,</if>
+            <if test="statusCd != null">STATUS_CD,</if>
+            <if test="createDate != null">CREATE_DATE,</if>
+            <if test="statusDate != null">STATUS_DATE,</if>
+            <if test="updateDate != null">UPDATE_DATE,</if>
+            <if test="createStaff != null">CREATE_STAFF,</if>
+            <if test="updateStaff != null">UPDATE_STAFF,</if>
+            <if test="remark != null">REMARK,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="mdedrecordsInfoId != null">#{mdedrecordsInfoId},</if>
+            <if test="medicalHomePageId != null">#{medicalHomePageId},</if>
+            <if test="admissionNo != null">#{admissionNo},</if>
+            <if test="dscgDaysRinpFlag != null">#{dscgDaysRinpFlag},</if>
+            <if test="rinpPup != null">#{rinpPup},</if>
+            <if test="dscgWay != null">#{dscgWay},</if>
+            <if test="wsyJgmc != null">#{wsyJgmc},</if>
+            <if test="townsJgmc != null">#{townsJgmc},</if>
+            <if test="acpOptinsName != null">#{acpOptinsName},</if>
+            <if test="acpOptinsCode != null">#{acpOptinsCode},</if>
+            <if test="statusCd != null">#{statusCd},</if>
+            <if test="createDate != null">#{createDate},</if>
+            <if test="statusDate != null">#{statusDate},</if>
+            <if test="updateDate != null">#{updateDate},</if>
+            <if test="createStaff != null">#{createStaff},</if>
+            <if test="updateStaff != null">#{updateStaff},</if>
+            <if test="remark != null">#{remark},</if>
+        </trim>
+    </insert>
+
+    <update id="updateMdedrecordsDischarge" parameterType="MdedrecordsDischarge">
+        update mdedrecords_discharge
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="mdedrecordsInfoId != null">MDEDRECORDS_INFO_ID = #{mdedrecordsInfoId},</if>
+            <if test="medicalHomePageId != null">MEDICAL_HOME_PAGE_ID = #{medicalHomePageId},</if>
+            <if test="admissionNo != null">ADMISSION_NO = #{admissionNo},</if>
+            <if test="dscgDaysRinpFlag != null">DSCG_DAYS_RINP_FLAG = #{dscgDaysRinpFlag},</if>
+            <if test="rinpPup != null">RINP_PUP = #{rinpPup},</if>
+            <if test="dscgWay != null">DSCG_WAY = #{dscgWay},</if>
+            <if test="wsyJgmc != null">WSY_JGMC = #{wsyJgmc},</if>
+            <if test="townsJgmc != null">TOWNS_JGMC = #{townsJgmc},</if>
+            <if test="acpOptinsName != null">ACP_OPTINS_NAME = #{acpOptinsName},</if>
+            <if test="acpOptinsCode != null">ACP_OPTINS_CODE = #{acpOptinsCode},</if>
+            <if test="statusCd != null">STATUS_CD = #{statusCd},</if>
+            <if test="createDate != null">CREATE_DATE = #{createDate},</if>
+            <if test="statusDate != null">STATUS_DATE = #{statusDate},</if>
+            <if test="updateDate != null">UPDATE_DATE = #{updateDate},</if>
+            <if test="createStaff != null">CREATE_STAFF = #{createStaff},</if>
+            <if test="updateStaff != null">UPDATE_STAFF = #{updateStaff},</if>
+            <if test="remark != null">REMARK = #{remark},</if>
+        </trim>
+        where MDEDRECORDS_DISCHARGE_ID = #{mdedrecordsDischargeId}
+    </update>
+
+    <delete id="deleteMdedrecordsDischargeByMdedrecordsDischargeId" parameterType="Long">
+        delete
+        from mdedrecords_discharge
+        where MDEDRECORDS_DISCHARGE_ID = #{mdedrecordsDischargeId}
+    </delete>
+
+    <delete id="deleteMdedrecordsDischargeByMdedrecordsDischargeIds" parameterType="String">
+        delete from mdedrecords_discharge where MDEDRECORDS_DISCHARGE_ID in
+        <foreach item="mdedrecordsDischargeId" collection="array" open="(" separator="," close=")">
+            #{mdedrecordsDischargeId}
+        </foreach>
+    </delete>
+    <delete id="deleteMdedrecordsDischargeByAdmissionNo">
+        delete
+        from mdedrecords_discharge
+        where ADMISSION_NO = #{admissionNo}
+    </delete>
+
+</mapper>

@@ -1,0 +1,170 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.org.dsmms.busi.homepage.mapper.VerifAuditColumnRelMapper">
+    
+    <resultMap type="VerifAuditColumnRel" id="VerifAuditColumnRelResult">
+        <result property="verifAuditColumnRelId"  column="VERIF_AUDIT_COLUMN_REL_ID" />
+        <result property="verifAuditRuleDictId"  column="VERIF_AUDIT_RULE_DICT_ID" />
+        <result property="ruleDictNbr"  column="RULE_DICT_NBR" />
+        <result property="verifColumnName"  column="VERIF_COLUMN_NAME" />
+        <result property="relColumnSt"  column="REL_COLUMN_ST" />
+        <result property="relType"  column="REL_TYPE" />
+        <result property="ruleCloumnType"  column="RULE_CLOUMN_TYPE" />
+        <result property="rangeAttrId"  column="RANGE_ATTR_ID" />
+        <result property="rangeAttrNbr"  column="RANGE_ATTR_NBR" />
+        <result property="rangeNotStr"  column="RANGE_NOT_STR" />
+        <result property="rangeNotStrType"  column="RANGE_NOT_STR_TYPE" />
+        <result property="rangeNeedStr"  column="RANGE_NEED_STR" />
+        <result property="columnValueType"  column="COLUMN_VALUE_TYPE" />
+        <result property="columnValueTarget"  column="COLUMN_VALUE_TARGET" />
+        <result property="columnValueRelation"  column="COLUMN_VALUE_RELATION" />
+        <result property="statisPeriodCode"  column="STATIS_PERIOD_CODE" />
+        <result property="statisPeriodName"  column="STATIS_PERIOD_NAME" />
+        <result property="showSort"  column="SHOW_SORT" />
+        <result property="statusCd"  column="STATUS_CD" />
+        <result property="createStaff"  column="CREATE_STAFF" />
+        <result property="updateStaff"  column="UPDATE_STAFF" />
+        <result property="createDate"  column="CREATE_DATE" />
+        <result property="statusDate"  column="STATUS_DATE" />
+        <result property="updateDate"  column="UPDATE_DATE" />
+        <result property="remark"  column="REMARK" />
+    </resultMap>
+
+    <sql id="selectVerifAuditColumnRelVo">
+        select VERIF_AUDIT_COLUMN_REL_ID, VERIF_AUDIT_RULE_DICT_ID, RULE_DICT_NBR, VERIF_COLUMN_NAME, REL_COLUMN_ST, REL_TYPE, RULE_CLOUMN_TYPE, RANGE_ATTR_ID, RANGE_ATTR_NBR, RANGE_NOT_STR, RANGE_NOT_STR_TYPE, RANGE_NEED_STR, COLUMN_VALUE_TYPE, COLUMN_VALUE_TARGET, COLUMN_VALUE_RELATION, STATIS_PERIOD_CODE, STATIS_PERIOD_NAME, SHOW_SORT, STATUS_CD, CREATE_STAFF, UPDATE_STAFF, CREATE_DATE, STATUS_DATE, UPDATE_DATE, REMARK from verif_audit_column_rel
+    </sql>
+
+    <select id="selectVerifAuditColumnRelList" parameterType="VerifAuditColumnRel" resultMap="VerifAuditColumnRelResult">
+        <include refid="selectVerifAuditColumnRelVo"/>
+        <where>  
+            <if test="verifAuditRuleDictId != null "> and VERIF_AUDIT_RULE_DICT_ID = #{verifAuditRuleDictId}</if>
+            <if test="ruleDictNbr != null  and ruleDictNbr != ''"> and RULE_DICT_NBR = #{ruleDictNbr}</if>
+            <if test="verifColumnName != null  and verifColumnName != ''"> and VERIF_COLUMN_NAME like concat('%', #{verifColumnName}, '%')</if>
+            <if test="relColumnSt != null  and relColumnSt != ''"> and REL_COLUMN_ST = #{relColumnSt}</if>
+            <if test="relType != null  and relType != ''"> and REL_TYPE = #{relType}</if>
+            <if test="ruleCloumnType != null  and ruleCloumnType != ''"> and RULE_CLOUMN_TYPE = #{ruleCloumnType}</if>
+            <if test="rangeAttrId != null "> and RANGE_ATTR_ID = #{rangeAttrId}</if>
+            <if test="rangeAttrNbr != null  and rangeAttrNbr != ''"> and RANGE_ATTR_NBR = #{rangeAttrNbr}</if>
+            <if test="rangeNotStr != null  and rangeNotStr != ''"> and RANGE_NOT_STR = #{rangeNotStr}</if>
+            <if test="rangeNotStrType != null  and rangeNotStrType != ''"> and RANGE_NOT_STR_TYPE = #{rangeNotStrType}</if>
+            <if test="rangeNeedStr != null  and rangeNeedStr != ''"> and RANGE_NEED_STR = #{rangeNeedStr}</if>
+            <if test="columnValueType != null  and columnValueType != ''"> and COLUMN_VALUE_TYPE = #{columnValueType}</if>
+            <if test="columnValueTarget != null  and columnValueTarget != ''"> and COLUMN_VALUE_TARGET = #{columnValueTarget}</if>
+            <if test="columnValueRelation != null  and columnValueRelation != ''"> and COLUMN_VALUE_RELATION = #{columnValueRelation}</if>
+            <if test="statisPeriodCode != null  and statisPeriodCode != ''"> and STATIS_PERIOD_CODE = #{statisPeriodCode}</if>
+            <if test="statisPeriodName != null  and statisPeriodName != ''"> and STATIS_PERIOD_NAME like concat('%', #{statisPeriodName}, '%')</if>
+            <if test="showSort != null "> and SHOW_SORT = #{showSort}</if>
+            <if test="statusCd != null  and statusCd != ''"> and STATUS_CD = #{statusCd}</if>
+            <if test="createStaff != null  and createStaff != ''"> and CREATE_STAFF = #{createStaff}</if>
+            <if test="updateStaff != null  and updateStaff != ''"> and UPDATE_STAFF = #{updateStaff}</if>
+            <if test="createDate != null "> and CREATE_DATE = #{createDate}</if>
+            <if test="statusDate != null "> and STATUS_DATE = #{statusDate}</if>
+            <if test="updateDate != null "> and UPDATE_DATE = #{updateDate}</if>
+            <if test="remark != null  and remark != ''"> and REMARK = #{remark}</if>
+        </where>
+    </select>
+    
+    <select id="selectVerifAuditColumnRelByVerifAuditColumnRelId" parameterType="Long" resultMap="VerifAuditColumnRelResult">
+        <include refid="selectVerifAuditColumnRelVo"/>
+        where VERIF_AUDIT_COLUMN_REL_ID = #{verifAuditColumnRelId}
+    </select>
+        
+    <insert id="insertVerifAuditColumnRel" parameterType="VerifAuditColumnRel" useGeneratedKeys="true" keyProperty="verifAuditColumnRelId">
+        insert into verif_audit_column_rel
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="verifAuditRuleDictId != null">VERIF_AUDIT_RULE_DICT_ID,</if>
+            <if test="ruleDictNbr != null">RULE_DICT_NBR,</if>
+            <if test="verifColumnName != null">VERIF_COLUMN_NAME,</if>
+            <if test="relColumnSt != null">REL_COLUMN_ST,</if>
+            <if test="relType != null">REL_TYPE,</if>
+            <if test="ruleCloumnType != null">RULE_CLOUMN_TYPE,</if>
+            <if test="rangeAttrId != null">RANGE_ATTR_ID,</if>
+            <if test="rangeAttrNbr != null">RANGE_ATTR_NBR,</if>
+            <if test="rangeNotStr != null">RANGE_NOT_STR,</if>
+            <if test="rangeNotStrType != null">RANGE_NOT_STR_TYPE,</if>
+            <if test="rangeNeedStr != null">RANGE_NEED_STR,</if>
+            <if test="columnValueType != null">COLUMN_VALUE_TYPE,</if>
+            <if test="columnValueTarget != null">COLUMN_VALUE_TARGET,</if>
+            <if test="columnValueRelation != null">COLUMN_VALUE_RELATION,</if>
+            <if test="statisPeriodCode != null">STATIS_PERIOD_CODE,</if>
+            <if test="statisPeriodName != null">STATIS_PERIOD_NAME,</if>
+            <if test="showSort != null">SHOW_SORT,</if>
+            <if test="statusCd != null and statusCd != ''">STATUS_CD,</if>
+            <if test="createStaff != null">CREATE_STAFF,</if>
+            <if test="updateStaff != null">UPDATE_STAFF,</if>
+            <if test="createDate != null">CREATE_DATE,</if>
+            <if test="statusDate != null">STATUS_DATE,</if>
+            <if test="updateDate != null">UPDATE_DATE,</if>
+            <if test="remark != null">REMARK,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="verifAuditRuleDictId != null">#{verifAuditRuleDictId},</if>
+            <if test="ruleDictNbr != null">#{ruleDictNbr},</if>
+            <if test="verifColumnName != null">#{verifColumnName},</if>
+            <if test="relColumnSt != null">#{relColumnSt},</if>
+            <if test="relType != null">#{relType},</if>
+            <if test="ruleCloumnType != null">#{ruleCloumnType},</if>
+            <if test="rangeAttrId != null">#{rangeAttrId},</if>
+            <if test="rangeAttrNbr != null">#{rangeAttrNbr},</if>
+            <if test="rangeNotStr != null">#{rangeNotStr},</if>
+            <if test="rangeNotStrType != null">#{rangeNotStrType},</if>
+            <if test="rangeNeedStr != null">#{rangeNeedStr},</if>
+            <if test="columnValueType != null">#{columnValueType},</if>
+            <if test="columnValueTarget != null">#{columnValueTarget},</if>
+            <if test="columnValueRelation != null">#{columnValueRelation},</if>
+            <if test="statisPeriodCode != null">#{statisPeriodCode},</if>
+            <if test="statisPeriodName != null">#{statisPeriodName},</if>
+            <if test="showSort != null">#{showSort},</if>
+            <if test="statusCd != null and statusCd != ''">#{statusCd},</if>
+            <if test="createStaff != null">#{createStaff},</if>
+            <if test="updateStaff != null">#{updateStaff},</if>
+            <if test="createDate != null">#{createDate},</if>
+            <if test="statusDate != null">#{statusDate},</if>
+            <if test="updateDate != null">#{updateDate},</if>
+            <if test="remark != null">#{remark},</if>
+         </trim>
+    </insert>
+
+    <update id="updateVerifAuditColumnRel" parameterType="VerifAuditColumnRel">
+        update verif_audit_column_rel
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="verifAuditRuleDictId != null">VERIF_AUDIT_RULE_DICT_ID = #{verifAuditRuleDictId},</if>
+            <if test="ruleDictNbr != null">RULE_DICT_NBR = #{ruleDictNbr},</if>
+            <if test="verifColumnName != null">VERIF_COLUMN_NAME = #{verifColumnName},</if>
+            <if test="relColumnSt != null">REL_COLUMN_ST = #{relColumnSt},</if>
+            <if test="relType != null">REL_TYPE = #{relType},</if>
+            <if test="ruleCloumnType != null">RULE_CLOUMN_TYPE = #{ruleCloumnType},</if>
+            <if test="rangeAttrId != null">RANGE_ATTR_ID = #{rangeAttrId},</if>
+            <if test="rangeAttrNbr != null">RANGE_ATTR_NBR = #{rangeAttrNbr},</if>
+            <if test="rangeNotStr != null">RANGE_NOT_STR = #{rangeNotStr},</if>
+            <if test="rangeNotStrType != null">RANGE_NOT_STR_TYPE = #{rangeNotStrType},</if>
+            <if test="rangeNeedStr != null">RANGE_NEED_STR = #{rangeNeedStr},</if>
+            <if test="columnValueType != null">COLUMN_VALUE_TYPE = #{columnValueType},</if>
+            <if test="columnValueTarget != null">COLUMN_VALUE_TARGET = #{columnValueTarget},</if>
+            <if test="columnValueRelation != null">COLUMN_VALUE_RELATION = #{columnValueRelation},</if>
+            <if test="statisPeriodCode != null">STATIS_PERIOD_CODE = #{statisPeriodCode},</if>
+            <if test="statisPeriodName != null">STATIS_PERIOD_NAME = #{statisPeriodName},</if>
+            <if test="showSort != null">SHOW_SORT = #{showSort},</if>
+            <if test="statusCd != null and statusCd != ''">STATUS_CD = #{statusCd},</if>
+            <if test="createStaff != null">CREATE_STAFF = #{createStaff},</if>
+            <if test="updateStaff != null">UPDATE_STAFF = #{updateStaff},</if>
+            <if test="createDate != null">CREATE_DATE = #{createDate},</if>
+            <if test="statusDate != null">STATUS_DATE = #{statusDate},</if>
+            <if test="updateDate != null">UPDATE_DATE = #{updateDate},</if>
+            <if test="remark != null">REMARK = #{remark},</if>
+        </trim>
+        where VERIF_AUDIT_COLUMN_REL_ID = #{verifAuditColumnRelId}
+    </update>
+
+    <delete id="deleteVerifAuditColumnRelByVerifAuditColumnRelId" parameterType="Long">
+        delete from verif_audit_column_rel where VERIF_AUDIT_COLUMN_REL_ID = #{verifAuditColumnRelId}
+    </delete>
+
+    <delete id="deleteVerifAuditColumnRelByVerifAuditColumnRelIds" parameterType="String">
+        delete from verif_audit_column_rel where VERIF_AUDIT_COLUMN_REL_ID in 
+        <foreach item="verifAuditColumnRelId" collection="array" open="(" separator="," close=")">
+            #{verifAuditColumnRelId}
+        </foreach>
+    </delete>
+
+</mapper>

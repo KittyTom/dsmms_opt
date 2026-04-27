@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.org.dsmms.busi.common.mapper.InterLogDataHisMapper">
+
+    <resultMap type="InterLogDataHis" id="InterLogDataHisResult">
+        <result property="interLogHisId" column="INTER_LOG_HIS_ID"/>
+        <result property="interLogId" column="INTER_LOG_ID"/>
+        <result property="paramContent" column="PARAM_CONTENT"/>
+        <result property="resultContent" column="RESULT_CONTENT"/>
+    </resultMap>
+
+    <sql id="selectInterLogDataHisVo">
+        select INTER_LOG_HIS_ID, INTER_LOG_ID, PARAM_CONTENT, RESULT_CONTENT
+        from inter_log_data_his
+    </sql>
+
+    <select id="selectInterLogDataHisList" parameterType="InterLogDataHis" resultMap="InterLogDataHisResult">
+        <include refid="selectInterLogDataHisVo"/>
+        <where>
+            <if test="interLogId != null ">and INTER_LOG_ID = #{interLogId}</if>
+            <if test="paramContent != null  and paramContent != ''">and PARAM_CONTENT = #{paramContent}</if>
+            <if test="resultContent != null  and resultContent != ''">and RESULT_CONTENT = #{resultContent}</if>
+        </where>
+    </select>
+
+    <select id="selectInterLogDataHisByInterLogHisId" parameterType="Long" resultMap="InterLogDataHisResult">
+        <include refid="selectInterLogDataHisVo"/>
+        where INTER_LOG_HIS_ID = #{interLogHisId}
+    </select>
+
+    <insert id="insertInterLogDataHis" parameterType="InterLogDataHis">
+        insert into inter_log_data_his
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="interLogHisId != null">INTER_LOG_HIS_ID,</if>
+            <if test="interLogId != null">INTER_LOG_ID,</if>
+            <if test="paramContent != null">PARAM_CONTENT,</if>
+            <if test="resultContent != null">RESULT_CONTENT,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="interLogHisId != null">#{interLogHisId},</if>
+            <if test="interLogId != null">#{interLogId},</if>
+            <if test="paramContent != null">#{paramContent},</if>
+            <if test="resultContent != null">#{resultContent},</if>
+        </trim>
+    </insert>
+
+    <update id="updateInterLogDataHis" parameterType="InterLogDataHis">
+        update inter_log_data_his
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="interLogId != null">INTER_LOG_ID = #{interLogId},</if>
+            <if test="paramContent != null">PARAM_CONTENT = #{paramContent},</if>
+            <if test="resultContent != null">RESULT_CONTENT = #{resultContent},</if>
+        </trim>
+        where INTER_LOG_HIS_ID = #{interLogHisId}
+    </update>
+
+    <delete id="deleteInterLogDataHisByInterLogHisId" parameterType="Long">
+        delete
+        from inter_log_data_his
+        where INTER_LOG_HIS_ID = #{interLogHisId}
+    </delete>
+
+    <delete id="deleteInterLogDataHisByInterLogHisIds" parameterType="String">
+        delete from inter_log_data_his where INTER_LOG_HIS_ID in
+        <foreach item="interLogHisId" collection="array" open="(" separator="," close=")">
+            #{interLogHisId}
+        </foreach>
+    </delete>
+
+</mapper>

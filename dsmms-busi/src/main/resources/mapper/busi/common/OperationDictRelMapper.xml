@@ -1,0 +1,162 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.org.dsmms.busi.common.mapper.OperationDictRelMapper">
+
+    <resultMap type="OperationDictRel" id="OperationDictRelResult">
+        <result property="operationDictRelId"  column="OPERATION_DICT_REL_ID" />
+        <result property="operDictId"  column="OPER_DICT_ID" />
+        <result property="operCode"  column="OPER_CODE" />
+        <result property="operName"  column="OPER_NAME" />
+        <result property="operTypeCode"  column="OPER_TYPE_CODE" />
+        <result property="operTypeName"  column="OPER_TYPE_NAME" />
+        <result property="dataCode"  column="DATA_CODE" />
+        <result property="dataName"  column="DATA_NAME" />
+        <result property="compOperDictId"  column="COMP_OPER_DICT_ID" />
+        <result property="compOperCode"  column="COMP_OPER_CODE" />
+        <result property="compOperName"  column="COMP_OPER_NAME" />
+        <result property="compOperTypeCode"  column="COMP_OPER_TYPE_CODE" />
+        <result property="compOperTypeName"  column="COMP_OPER_TYPE_NAME" />
+        <result property="compDataCode"  column="COMP_DATA_CODE" />
+        <result property="compDataName"  column="COMP_DATA_NAME" />
+        <result property="yyId"  column="YY_ID" />
+        <result property="statusCd"  column="STATUS_CD" />
+        <result property="createStaff"  column="CREATE_STAFF" />
+        <result property="updateStaff"  column="UPDATE_STAFF" />
+        <result property="createDate"  column="CREATE_DATE" />
+        <result property="updateDate"  column="UPDATE_DATE" />
+        <result property="remark"  column="REMARK" />
+    </resultMap>
+
+    <sql id="selectOperationDictRelVo">
+        select OPERATION_DICT_REL_ID, OPER_DICT_ID, OPER_CODE, OPER_NAME, OPER_TYPE_CODE, OPER_TYPE_NAME, DATA_CODE, DATA_NAME, COMP_OPER_DICT_ID, COMP_OPER_CODE, COMP_OPER_NAME, COMP_OPER_TYPE_CODE, COMP_OPER_TYPE_NAME, COMP_DATA_CODE, COMP_DATA_NAME, YY_ID, STATUS_CD, CREATE_STAFF, UPDATE_STAFF, CREATE_DATE, UPDATE_DATE, REMARK from operation_dict_rel
+    </sql>
+
+    <select id="selectOperationDictRelList" parameterType="OperationDictRel" resultMap="OperationDictRelResult">
+        <include refid="selectOperationDictRelVo"/>
+        <where>
+            <if test="operDictId != null "> and OPER_DICT_ID = #{operDictId}</if>
+            <if test="operCode != null  and operCode != ''"> and OPER_CODE = #{operCode}</if>
+            <if test="operName != null  and operName != ''"> and OPER_NAME like concat('%', #{operName}, '%')</if>
+            <if test="operTypeCode != null  and operTypeCode != ''"> and OPER_TYPE_CODE = #{operTypeCode}</if>
+            <if test="operTypeName != null  and operTypeName != ''"> and OPER_TYPE_NAME like concat('%', #{operTypeName}, '%')</if>
+            <if test="dataCode != null  and dataCode != ''"> and DATA_CODE = #{dataCode}</if>
+            <if test="dataName != null  and dataName != ''"> and DATA_NAME like concat('%', #{dataName}, '%')</if>
+            <if test="compOperDictId != null "> and COMP_OPER_DICT_ID = #{compOperDictId}</if>
+            <if test="compOperCode != null  and compOperCode != ''"> and COMP_OPER_CODE = #{compOperCode}</if>
+            <if test="compOperName != null  and compOperName != ''"> and COMP_OPER_NAME like concat('%', #{compOperName}, '%')</if>
+            <if test="compOperTypeCode != null  and compOperTypeCode != ''"> and COMP_OPER_TYPE_CODE = #{compOperTypeCode}</if>
+            <if test="compOperTypeName != null  and compOperTypeName != ''"> and COMP_OPER_TYPE_NAME like concat('%', #{compOperTypeName}, '%')</if>
+            <if test="compDataCode != null  and compDataCode != ''"> and COMP_DATA_CODE = #{compDataCode}</if>
+            <if test="compDataName != null  and compDataName != ''"> and COMP_DATA_NAME like concat('%', #{compDataName}, '%')</if>
+            <if test="yyId != null  and yyId != ''"> and YY_ID = #{yyId}</if>
+            <if test="statusCd != null  and statusCd != ''"> and STATUS_CD = #{statusCd}</if>
+            <if test="createStaff != null  and createStaff != ''"> and CREATE_STAFF = #{createStaff}</if>
+            <if test="updateStaff != null  and updateStaff != ''"> and UPDATE_STAFF = #{updateStaff}</if>
+            <if test="createDate != null "> and CREATE_DATE = #{createDate}</if>
+            <if test="updateDate != null "> and UPDATE_DATE = #{updateDate}</if>
+            <if test="remark != null  and remark != ''"> and REMARK = #{remark}</if>
+        </where>
+    </select>
+
+    <select id="selectOperationDictRelByOperationDictRelId" parameterType="Long" resultMap="OperationDictRelResult">
+        <include refid="selectOperationDictRelVo"/>
+        where OPERATION_DICT_REL_ID = #{operationDictRelId}
+    </select>
+    <select id="selectByOperCodeList" resultMap="OperationDictRelResult">
+        <include refid="selectOperationDictRelVo"/>
+        where OPER_CODE in
+        <foreach collection="array" item="operCode" close=")" open="(" separator=",">
+            #{operCode}
+        </foreach>
+    </select>
+
+    <insert id="insertOperationDictRel" parameterType="OperationDictRel" useGeneratedKeys="true" keyProperty="operationDictRelId">
+        insert into operation_dict_rel
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="operDictId != null">OPER_DICT_ID,</if>
+            <if test="operCode != null">OPER_CODE,</if>
+            <if test="operName != null">OPER_NAME,</if>
+            <if test="operTypeCode != null">OPER_TYPE_CODE,</if>
+            <if test="operTypeName != null">OPER_TYPE_NAME,</if>
+            <if test="dataCode != null">DATA_CODE,</if>
+            <if test="dataName != null">DATA_NAME,</if>
+            <if test="compOperDictId != null">COMP_OPER_DICT_ID,</if>
+            <if test="compOperCode != null">COMP_OPER_CODE,</if>
+            <if test="compOperName != null">COMP_OPER_NAME,</if>
+            <if test="compOperTypeCode != null">COMP_OPER_TYPE_CODE,</if>
+            <if test="compOperTypeName != null">COMP_OPER_TYPE_NAME,</if>
+            <if test="compDataCode != null">COMP_DATA_CODE,</if>
+            <if test="compDataName != null">COMP_DATA_NAME,</if>
+            <if test="yyId != null">YY_ID,</if>
+            <if test="statusCd != null">STATUS_CD,</if>
+            <if test="createStaff != null">CREATE_STAFF,</if>
+            <if test="updateStaff != null">UPDATE_STAFF,</if>
+            <if test="createDate != null">CREATE_DATE,</if>
+            <if test="updateDate != null">UPDATE_DATE,</if>
+            <if test="remark != null">REMARK,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="operDictId != null">#{operDictId},</if>
+            <if test="operCode != null">#{operCode},</if>
+            <if test="operName != null">#{operName},</if>
+            <if test="operTypeCode != null">#{operTypeCode},</if>
+            <if test="operTypeName != null">#{operTypeName},</if>
+            <if test="dataCode != null">#{dataCode},</if>
+            <if test="dataName != null">#{dataName},</if>
+            <if test="compOperDictId != null">#{compOperDictId},</if>
+            <if test="compOperCode != null">#{compOperCode},</if>
+            <if test="compOperName != null">#{compOperName},</if>
+            <if test="compOperTypeCode != null">#{compOperTypeCode},</if>
+            <if test="compOperTypeName != null">#{compOperTypeName},</if>
+            <if test="compDataCode != null">#{compDataCode},</if>
+            <if test="compDataName != null">#{compDataName},</if>
+            <if test="yyId != null">#{yyId},</if>
+            <if test="statusCd != null">#{statusCd},</if>
+            <if test="createStaff != null">#{createStaff},</if>
+            <if test="updateStaff != null">#{updateStaff},</if>
+            <if test="createDate != null">#{createDate},</if>
+            <if test="updateDate != null">#{updateDate},</if>
+            <if test="remark != null">#{remark},</if>
+         </trim>
+    </insert>
+
+    <update id="updateOperationDictRel" parameterType="OperationDictRel">
+        update operation_dict_rel
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="operDictId != null">OPER_DICT_ID = #{operDictId},</if>
+            <if test="operCode != null">OPER_CODE = #{operCode},</if>
+            <if test="operName != null">OPER_NAME = #{operName},</if>
+            <if test="operTypeCode != null">OPER_TYPE_CODE = #{operTypeCode},</if>
+            <if test="operTypeName != null">OPER_TYPE_NAME = #{operTypeName},</if>
+            <if test="dataCode != null">DATA_CODE = #{dataCode},</if>
+            <if test="dataName != null">DATA_NAME = #{dataName},</if>
+            <if test="compOperDictId != null">COMP_OPER_DICT_ID = #{compOperDictId},</if>
+            <if test="compOperCode != null">COMP_OPER_CODE = #{compOperCode},</if>
+            <if test="compOperName != null">COMP_OPER_NAME = #{compOperName},</if>
+            <if test="compOperTypeCode != null">COMP_OPER_TYPE_CODE = #{compOperTypeCode},</if>
+            <if test="compOperTypeName != null">COMP_OPER_TYPE_NAME = #{compOperTypeName},</if>
+            <if test="compDataCode != null">COMP_DATA_CODE = #{compDataCode},</if>
+            <if test="compDataName != null">COMP_DATA_NAME = #{compDataName},</if>
+            <if test="yyId != null">YY_ID = #{yyId},</if>
+            <if test="statusCd != null">STATUS_CD = #{statusCd},</if>
+            <if test="createStaff != null">CREATE_STAFF = #{createStaff},</if>
+            <if test="updateStaff != null">UPDATE_STAFF = #{updateStaff},</if>
+            <if test="createDate != null">CREATE_DATE = #{createDate},</if>
+            <if test="updateDate != null">UPDATE_DATE = #{updateDate},</if>
+            <if test="remark != null">REMARK = #{remark},</if>
+        </trim>
+        where OPERATION_DICT_REL_ID = #{operationDictRelId}
+    </update>
+
+    <delete id="deleteOperationDictRelByOperationDictRelId" parameterType="Long">
+        delete from operation_dict_rel where OPERATION_DICT_REL_ID = #{operationDictRelId}
+    </delete>
+
+    <delete id="deleteOperationDictRelByOperationDictRelIds" parameterType="String">
+        delete from operation_dict_rel where OPERATION_DICT_REL_ID in
+        <foreach item="operationDictRelId" collection="array" open="(" separator="," close=")">
+            #{operationDictRelId}
+        </foreach>
+    </delete>
+
+</mapper>

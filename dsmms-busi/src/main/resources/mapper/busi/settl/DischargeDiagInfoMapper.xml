@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.org.dsmms.busi.settl.mapper.DischargeDiagInfoMapper">
+    
+    <resultMap type="DischargeDiagInfo" id="DischargeDiagInfoResult">
+        <result property="dischargeDiagInfoId"  column="DISCHARGE_DIAG_INFO_ID" />
+        <result property="diagType"  column="DIAG_TYPE" />
+        <result property="maindiagMark"  column="MAINDIAG_MARK" />
+        <result property="diagCode"  column="DIAG_CODE" />
+        <result property="diagName"  column="DIAG_NAME" />
+        <result property="statusCd"  column="STATUS_CD" />
+        <result property="recordDatetime"  column="RECORD_DATETIME" />
+        <result property="standardDiagType"  column="STANDARD_DIAG_TYPE" />
+        <result property="standardDiagName"  column="STANDARD_DIAG_NAME" />
+        <result property="jsonDiagType"  column="JSON_DIAG_TYPE" />
+        <result property="jsonDiagName"  column="JSON_DIAG_NAME" />
+        <result property="yyId"  column="YY_ID" />
+        <result property="updateTime"  column="UPDATE_TIME" />
+        <result property="createTime"  column="CREATE_TIME" />
+        <result property="patientId"  column="PATIENT_ID" />
+        <result property="visitSn"  column="VISIT_SN" />
+        <result property="fkYyId"  column="FK_YY_ID" />
+        <result property="createStaff"  column="CREATE_STAFF" />
+        <result property="updateStaff"  column="UPDATE_STAFF" />
+    </resultMap>
+
+    <sql id="selectDischargeDiagInfoVo">
+        select DISCHARGE_DIAG_INFO_ID, DIAG_TYPE, MAINDIAG_MARK, DIAG_CODE, DIAG_NAME, STATUS_CD, RECORD_DATETIME, STANDARD_DIAG_TYPE, STANDARD_DIAG_NAME, JSON_DIAG_TYPE, JSON_DIAG_NAME, YY_ID, UPDATE_TIME, CREATE_TIME, PATIENT_ID, VISIT_SN, FK_YY_ID, CREATE_STAFF, UPDATE_STAFF from discharge_diag_info
+    </sql>
+
+    <select id="selectDischargeDiagInfoList" parameterType="DischargeDiagInfo" resultMap="DischargeDiagInfoResult">
+        <include refid="selectDischargeDiagInfoVo"/>
+        <where>  
+            <if test="diagType != null  and diagType != ''"> and DIAG_TYPE = #{diagType}</if>
+            <if test="maindiagMark != null  and maindiagMark != ''"> and MAINDIAG_MARK = #{maindiagMark}</if>
+            <if test="diagCode != null  and diagCode != ''"> and DIAG_CODE = #{diagCode}</if>
+            <if test="diagName != null  and diagName != ''"> and DIAG_NAME like concat('%', #{diagName}, '%')</if>
+            <if test="statusCd != null "> and STATUS_CD = #{statusCd}</if>
+            <if test="recordDatetime != null "> and RECORD_DATETIME = #{recordDatetime}</if>
+            <if test="standardDiagType != null  and standardDiagType != ''"> and STANDARD_DIAG_TYPE = #{standardDiagType}</if>
+            <if test="standardDiagName != null  and standardDiagName != ''"> and STANDARD_DIAG_NAME like concat('%', #{standardDiagName}, '%')</if>
+            <if test="jsonDiagType != null  and jsonDiagType != ''"> and JSON_DIAG_TYPE = #{jsonDiagType}</if>
+            <if test="jsonDiagName != null  and jsonDiagName != ''"> and JSON_DIAG_NAME like concat('%', #{jsonDiagName}, '%')</if>
+            <if test="yyId != null  and yyId != ''"> and YY_ID = #{yyId}</if>
+            <if test="updateTime != null "> and UPDATE_TIME = #{updateTime}</if>
+            <if test="createTime != null "> and CREATE_TIME = #{createTime}</if>
+            <if test="patientId != null  and patientId != ''"> and PATIENT_ID = #{patientId}</if>
+            <if test="visitSn != null  and visitSn != ''"> and VISIT_SN = #{visitSn}</if>
+            <if test="fkYyId != null  and fkYyId != ''"> and FK_YY_ID = #{fkYyId}</if>
+            <if test="createStaff != null "> and CREATE_STAFF = #{createStaff}</if>
+            <if test="updateStaff != null "> and UPDATE_STAFF = #{updateStaff}</if>
+        </where>
+    </select>
+    
+    <select id="selectDischargeDiagInfoByDischargeDiagInfoId" parameterType="Long" resultMap="DischargeDiagInfoResult">
+        <include refid="selectDischargeDiagInfoVo"/>
+        where DISCHARGE_DIAG_INFO_ID = #{dischargeDiagInfoId}
+    </select>
+        
+    <insert id="insertDischargeDiagInfo" parameterType="DischargeDiagInfo">
+        insert into discharge_diag_info
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="dischargeDiagInfoId != null">DISCHARGE_DIAG_INFO_ID,</if>
+            <if test="diagType != null">DIAG_TYPE,</if>
+            <if test="maindiagMark != null">MAINDIAG_MARK,</if>
+            <if test="diagCode != null">DIAG_CODE,</if>
+            <if test="diagName != null">DIAG_NAME,</if>
+            <if test="statusCd != null">STATUS_CD,</if>
+            <if test="recordDatetime != null">RECORD_DATETIME,</if>
+            <if test="standardDiagType != null">STANDARD_DIAG_TYPE,</if>
+            <if test="standardDiagName != null">STANDARD_DIAG_NAME,</if>
+            <if test="jsonDiagType != null">JSON_DIAG_TYPE,</if>
+            <if test="jsonDiagName != null">JSON_DIAG_NAME,</if>
+            <if test="yyId != null">YY_ID,</if>
+            <if test="updateTime != null">UPDATE_TIME,</if>
+            <if test="createTime != null">CREATE_TIME,</if>
+            <if test="patientId != null">PATIENT_ID,</if>
+            <if test="visitSn != null">VISIT_SN,</if>
+            <if test="fkYyId != null">FK_YY_ID,</if>
+            <if test="createStaff != null">CREATE_STAFF,</if>
+            <if test="updateStaff != null">UPDATE_STAFF,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="dischargeDiagInfoId != null">#{dischargeDiagInfoId},</if>
+            <if test="diagType != null">#{diagType},</if>
+            <if test="maindiagMark != null">#{maindiagMark},</if>
+            <if test="diagCode != null">#{diagCode},</if>
+            <if test="diagName != null">#{diagName},</if>
+            <if test="statusCd != null">#{statusCd},</if>
+            <if test="recordDatetime != null">#{recordDatetime},</if>
+            <if test="standardDiagType != null">#{standardDiagType},</if>
+            <if test="standardDiagName != null">#{standardDiagName},</if>
+            <if test="jsonDiagType != null">#{jsonDiagType},</if>
+            <if test="jsonDiagName != null">#{jsonDiagName},</if>
+            <if test="yyId != null">#{yyId},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="patientId != null">#{patientId},</if>
+            <if test="visitSn != null">#{visitSn},</if>
+            <if test="fkYyId != null">#{fkYyId},</if>
+            <if test="createStaff != null">#{createStaff},</if>
+            <if test="updateStaff != null">#{updateStaff},</if>
+         </trim>
+    </insert>
+
+    <update id="updateDischargeDiagInfo" parameterType="DischargeDiagInfo">
+        update discharge_diag_info
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="diagType != null">DIAG_TYPE = #{diagType},</if>
+            <if test="maindiagMark != null">MAINDIAG_MARK = #{maindiagMark},</if>
+            <if test="diagCode != null">DIAG_CODE = #{diagCode},</if>
+            <if test="diagName != null">DIAG_NAME = #{diagName},</if>
+            <if test="statusCd != null">STATUS_CD = #{statusCd},</if>
+            <if test="recordDatetime != null">RECORD_DATETIME = #{recordDatetime},</if>
+            <if test="standardDiagType != null">STANDARD_DIAG_TYPE = #{standardDiagType},</if>
+            <if test="standardDiagName != null">STANDARD_DIAG_NAME = #{standardDiagName},</if>
+            <if test="jsonDiagType != null">JSON_DIAG_TYPE = #{jsonDiagType},</if>
+            <if test="jsonDiagName != null">JSON_DIAG_NAME = #{jsonDiagName},</if>
+            <if test="yyId != null">YY_ID = #{yyId},</if>
+            <if test="updateTime != null">UPDATE_TIME = #{updateTime},</if>
+            <if test="createTime != null">CREATE_TIME = #{createTime},</if>
+            <if test="patientId != null">PATIENT_ID = #{patientId},</if>
+            <if test="visitSn != null">VISIT_SN = #{visitSn},</if>
+            <if test="fkYyId != null">FK_YY_ID = #{fkYyId},</if>
+            <if test="createStaff != null">CREATE_STAFF = #{createStaff},</if>
+            <if test="updateStaff != null">UPDATE_STAFF = #{updateStaff},</if>
+        </trim>
+        where DISCHARGE_DIAG_INFO_ID = #{dischargeDiagInfoId}
+    </update>
+
+    <delete id="deleteDischargeDiagInfoByDischargeDiagInfoId" parameterType="Long">
+        delete from discharge_diag_info where DISCHARGE_DIAG_INFO_ID = #{dischargeDiagInfoId}
+    </delete>
+
+    <delete id="deleteDischargeDiagInfoByDischargeDiagInfoIds" parameterType="String">
+        delete from discharge_diag_info where DISCHARGE_DIAG_INFO_ID in 
+        <foreach item="dischargeDiagInfoId" collection="array" open="(" separator="," close=")">
+            #{dischargeDiagInfoId}
+        </foreach>
+    </delete>
+
+</mapper>

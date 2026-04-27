@@ -1,0 +1,310 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.org.dsmms.busi.homepage.mapper.ListFeesMapper">
+
+    <resultMap type="ListFees" id="ListFeesResult">
+        <result property="listFeeId" column="LIST_FEE_ID"/>
+        <result property="admissionNo" column="ADMISSION_NO"/>
+        <result property="billDate" column="BILL_DATE"/>
+        <result property="pid" column="PID"/>
+        <result property="ptype" column="PTYPE"/>
+        <result property="feeType" column="FEE_TYPE"/>
+        <result property="itemDate" column="ITEM_DATE"/>
+        <result property="itemId" column="ITEM_ID"/>
+        <result property="itemName" column="ITEM_NAME"/>
+        <result property="itemTypeId" column="ITEM_TYPE_ID"/>
+        <result property="itemTypeName" column="ITEM_TYPE_NAME"/>
+        <result property="price" column="PRICE"/>
+        <result property="numbers" column="NUMBERS"/>
+        <result property="costs" column="COSTS"/>
+        <result property="itemOwnpayAmt" column="ITEM_OWNPAY_AMT"/>
+        <result property="itemClaaAmt" column="ITEM_CLAA_AMT"/>
+        <result property="itemClabAmt" column="ITEM_CLAB_AMT"/>
+        <result property="itemOthAmt" column="ITEM_OTH_AMT"/>
+        <result property="itemFulamtOwnpayAmt" column="ITEM_FULAMT_OWNPAY_AMT"/>
+        <result property="itemClaaSumfee" column="ITEM_CLAA_SUMFEE"/>
+        <result property="itemBack1Amt" column="ITEM_BACK1_AMT"/>
+        <result property="itemBack2Amt" column="ITEM_BACK2_AMT"/>
+        <result property="sindiseCodeCode" column="SINDISE_CODE_CODE"/>
+        <result property="sindiseCodeName" column="SINDISE_CODE_NAME"/>
+        <result property="daysrgCodeCode" column="DAYSRG_CODE_CODE"/>
+        <result property="daysrgCodeName" column="DAYSRG_CODE_NAME"/>
+        <result property="physicianId" column="PHYSICIAN_ID"/>
+        <result property="physicianName" column="PHYSICIAN_NAME"/>
+        <result property="deptId" column="DEPT_ID"/>
+        <result property="deptName" column="DEPT_NAME"/>
+        <result property="yyId" column="YY_ID"/>
+        <result property="statusCd" column="STATUS_CD"/>
+        <result property="patientId" column="PATIENT_ID"/>
+        <result property="visitSn" column="VISIT_SN"/>
+        <result property="createDate" column="CREATE_DATE"/>
+        <result property="updateDate" column="UPDATE_DATE"/>
+        <result property="createStaff" column="CREATE_STAFF"/>
+        <result property="tenantCode" column="TENANT_CODE"/>
+        <result property="updateStaff" column="UPDATE_STAFF"/>
+    </resultMap>
+
+    <sql id="selectListFeesVo">
+        select LIST_FEE_ID,
+               ADMISSION_NO,
+               BILL_DATE,
+               PID,
+               PTYPE,
+               FEE_TYPE,
+               ITEM_DATE,
+               ITEM_ID,
+               ITEM_NAME,
+               ITEM_TYPE_ID,
+               ITEM_TYPE_NAME,
+               PRICE,
+               NUMBERS,
+               COSTS,
+               ITEM_OWNPAY_AMT,
+               ITEM_CLAA_AMT,
+               ITEM_CLAB_AMT,
+               ITEM_OTH_AMT,
+               ITEM_FULAMT_OWNPAY_AMT,
+               ITEM_CLAA_SUMFEE,
+               ITEM_BACK1_AMT,
+               ITEM_BACK2_AMT,
+               SINDISE_CODE_CODE,
+               SINDISE_CODE_NAME,
+               DAYSRG_CODE_CODE,
+               DAYSRG_CODE_NAME,
+               PHYSICIAN_ID,
+               PHYSICIAN_NAME,
+               DEPT_ID,
+               DEPT_NAME,
+               YY_ID,
+               STATUS_CD,
+               PATIENT_ID,
+               VISIT_SN,
+               CREATE_DATE,
+               UPDATE_DATE,
+               CREATE_STAFF,
+               TENANT_CODE,
+               UPDATE_STAFF
+        from list_fees
+    </sql>
+
+    <select id="selectListFeesList" parameterType="ListFees" resultMap="ListFeesResult">
+        <include refid="selectListFeesVo"/>
+        <where>
+            <if test="admissionNo != null  and admissionNo != ''">and ADMISSION_NO = #{admissionNo}</if>
+            <if test="billDate != null ">and BILL_DATE = #{billDate}</if>
+            <if test="pid != null  and pid != ''">and PID = #{pid}</if>
+            <if test="ptype != null  and ptype != ''">and PTYPE = #{ptype}</if>
+            <if test="feeType != null  and feeType != ''">and FEE_TYPE = #{feeType}</if>
+            <if test="itemDate != null ">and ITEM_DATE = #{itemDate}</if>
+            <if test="itemId != null  and itemId != ''">and ITEM_ID = #{itemId}</if>
+            <if test="itemName != null  and itemName != ''">and ITEM_NAME like concat('%', #{itemName}, '%')</if>
+            <if test="itemTypeId != null  and itemTypeId != ''">and ITEM_TYPE_ID = #{itemTypeId}</if>
+            <if test="itemTypeName != null  and itemTypeName != ''">and ITEM_TYPE_NAME like concat('%', #{itemTypeName},
+                '%')
+            </if>
+            <if test="price != null ">and PRICE = #{price}</if>
+            <if test="numbers != null ">and NUMBERS = #{numbers}</if>
+            <if test="costs != null ">and COSTS = #{costs}</if>
+            <if test="itemOwnpayAmt != null ">and ITEM_OWNPAY_AMT = #{itemOwnpayAmt}</if>
+            <if test="itemClaaAmt != null ">and ITEM_CLAA_AMT = #{itemClaaAmt}</if>
+            <if test="itemClabAmt != null ">and ITEM_CLAB_AMT = #{itemClabAmt}</if>
+            <if test="itemOthAmt != null ">and ITEM_OTH_AMT = #{itemOthAmt}</if>
+            <if test="itemFulamtOwnpayAmt != null ">and ITEM_FULAMT_OWNPAY_AMT = #{itemFulamtOwnpayAmt}</if>
+            <if test="itemClaaSumfee != null ">and ITEM_CLAA_SUMFEE = #{itemClaaSumfee}</if>
+            <if test="itemBack1Amt != null ">and ITEM_BACK1_AMT = #{itemBack1Amt}</if>
+            <if test="itemBack2Amt != null ">and ITEM_BACK2_AMT = #{itemBack2Amt}</if>
+            <if test="sindiseCodeCode != null  and sindiseCodeCode != ''">and SINDISE_CODE_CODE = #{sindiseCodeCode}
+            </if>
+            <if test="sindiseCodeName != null  and sindiseCodeName != ''">and SINDISE_CODE_NAME like concat('%',
+                #{sindiseCodeName}, '%')
+            </if>
+            <if test="daysrgCodeCode != null  and daysrgCodeCode != ''">and DAYSRG_CODE_CODE = #{daysrgCodeCode}</if>
+            <if test="daysrgCodeName != null  and daysrgCodeName != ''">and DAYSRG_CODE_NAME like concat('%',
+                #{daysrgCodeName}, '%')
+            </if>
+            <if test="physicianId != null  and physicianId != ''">and PHYSICIAN_ID = #{physicianId}</if>
+            <if test="physicianName != null  and physicianName != ''">and PHYSICIAN_NAME like concat('%',
+                #{physicianName}, '%')
+            </if>
+            <if test="deptId != null  and deptId != ''">and DEPT_ID = #{deptId}</if>
+            <if test="deptName != null  and deptName != ''">and DEPT_NAME like concat('%', #{deptName}, '%')</if>
+            <if test="yyId != null  and yyId != ''">and YY_ID = #{yyId}</if>
+            <if test="statusCd != null  and statusCd != ''">and STATUS_CD = #{statusCd}</if>
+            <if test="patientId != null  and patientId != ''">and PATIENT_ID = #{patientId}</if>
+            <if test="visitSn != null  and visitSn != ''">and VISIT_SN = #{visitSn}</if>
+            <if test="createDate != null ">and CREATE_DATE = #{createDate}</if>
+            <if test="updateDate != null ">and UPDATE_DATE = #{updateDate}</if>
+            <if test="createStaff != null  and createStaff != ''">and CREATE_STAFF = #{createStaff}</if>
+            <if test="tenantCode != null ">and TENANT_CODE = #{tenantCode}</if>
+            <if test="updateStaff != null  and updateStaff != ''">and UPDATE_STAFF = #{updateStaff}</if>
+        </where>
+    </select>
+
+    <select id="selectListFeesByListFeeId" parameterType="Long" resultMap="ListFeesResult">
+        <include refid="selectListFeesVo"/>
+        where LIST_FEE_ID = #{listFeeId}
+    </select>
+    <select id="selectListFeesListByItemTypes" resultMap="ListFeesResult">
+        <include refid="selectListFeesVo"/>
+        where
+        ADMISSON_NO=#{admissionNo} and
+        ITEM_ID in
+        <foreach collection="itemTypes" item="itemType" separator="," open="(" close=")">
+            #{itemType}
+        </foreach>
+    </select>
+    <select id="selectListFeesListByAdmissionNo" resultMap="ListFeesResult">
+        <include refid="selectListFeesVo"/>
+        where
+        ADMISSION_NO=#{admissionNo}
+    </select>
+
+
+    <insert id="insertListFees" parameterType="ListFees" useGeneratedKeys="true" keyProperty="listFeeId">
+        insert into list_fees
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="admissionNo != null">ADMISSION_NO,</if>
+            <if test="billDate != null">BILL_DATE,</if>
+            <if test="pid != null">PID,</if>
+            <if test="ptype != null">PTYPE,</if>
+            <if test="feeType != null">FEE_TYPE,</if>
+            <if test="itemDate != null">ITEM_DATE,</if>
+            <if test="itemId != null">ITEM_ID,</if>
+            <if test="itemName != null">ITEM_NAME,</if>
+            <if test="itemTypeId != null">ITEM_TYPE_ID,</if>
+            <if test="itemTypeName != null">ITEM_TYPE_NAME,</if>
+            <if test="price != null">PRICE,</if>
+            <if test="numbers != null">NUMBERS,</if>
+            <if test="costs != null">COSTS,</if>
+            <if test="itemOwnpayAmt != null">ITEM_OWNPAY_AMT,</if>
+            <if test="itemClaaAmt != null">ITEM_CLAA_AMT,</if>
+            <if test="itemClabAmt != null">ITEM_CLAB_AMT,</if>
+            <if test="itemOthAmt != null">ITEM_OTH_AMT,</if>
+            <if test="itemFulamtOwnpayAmt != null">ITEM_FULAMT_OWNPAY_AMT,</if>
+            <if test="itemClaaSumfee != null">ITEM_CLAA_SUMFEE,</if>
+            <if test="itemBack1Amt != null">ITEM_BACK1_AMT,</if>
+            <if test="itemBack2Amt != null">ITEM_BACK2_AMT,</if>
+            <if test="sindiseCodeCode != null">SINDISE_CODE_CODE,</if>
+            <if test="sindiseCodeName != null">SINDISE_CODE_NAME,</if>
+            <if test="daysrgCodeCode != null">DAYSRG_CODE_CODE,</if>
+            <if test="daysrgCodeName != null">DAYSRG_CODE_NAME,</if>
+            <if test="physicianId != null">PHYSICIAN_ID,</if>
+            <if test="physicianName != null">PHYSICIAN_NAME,</if>
+            <if test="deptId != null">DEPT_ID,</if>
+            <if test="deptName != null">DEPT_NAME,</if>
+            <if test="yyId != null">YY_ID,</if>
+            <if test="statusCd != null">STATUS_CD,</if>
+            <if test="patientId != null">PATIENT_ID,</if>
+            <if test="visitSn != null">VISIT_SN,</if>
+            <if test="createDate != null">CREATE_DATE,</if>
+            <if test="updateDate != null">UPDATE_DATE,</if>
+            <if test="createStaff != null">CREATE_STAFF,</if>
+            <if test="tenantCode != null">TENANT_CODE,</if>
+            <if test="updateStaff != null">UPDATE_STAFF,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="admissionNo != null">#{admissionNo},</if>
+            <if test="billDate != null">#{billDate},</if>
+            <if test="pid != null">#{pid},</if>
+            <if test="ptype != null">#{ptype},</if>
+            <if test="feeType != null">#{feeType},</if>
+            <if test="itemDate != null">#{itemDate},</if>
+            <if test="itemId != null">#{itemId},</if>
+            <if test="itemName != null">#{itemName},</if>
+            <if test="itemTypeId != null">#{itemTypeId},</if>
+            <if test="itemTypeName != null">#{itemTypeName},</if>
+            <if test="price != null">#{price},</if>
+            <if test="numbers != null">#{numbers},</if>
+            <if test="costs != null">#{costs},</if>
+            <if test="itemOwnpayAmt != null">#{itemOwnpayAmt},</if>
+            <if test="itemClaaAmt != null">#{itemClaaAmt},</if>
+            <if test="itemClabAmt != null">#{itemClabAmt},</if>
+            <if test="itemOthAmt != null">#{itemOthAmt},</if>
+            <if test="itemFulamtOwnpayAmt != null">#{itemFulamtOwnpayAmt},</if>
+            <if test="itemClaaSumfee != null">#{itemClaaSumfee},</if>
+            <if test="itemBack1Amt != null">#{itemBack1Amt},</if>
+            <if test="itemBack2Amt != null">#{itemBack2Amt},</if>
+            <if test="sindiseCodeCode != null">#{sindiseCodeCode},</if>
+            <if test="sindiseCodeName != null">#{sindiseCodeName},</if>
+            <if test="daysrgCodeCode != null">#{daysrgCodeCode},</if>
+            <if test="daysrgCodeName != null">#{daysrgCodeName},</if>
+            <if test="physicianId != null">#{physicianId},</if>
+            <if test="physicianName != null">#{physicianName},</if>
+            <if test="deptId != null">#{deptId},</if>
+            <if test="deptName != null">#{deptName},</if>
+            <if test="yyId != null">#{yyId},</if>
+            <if test="statusCd != null">#{statusCd},</if>
+            <if test="patientId != null">#{patientId},</if>
+            <if test="visitSn != null">#{visitSn},</if>
+            <if test="createDate != null">#{createDate},</if>
+            <if test="updateDate != null">#{updateDate},</if>
+            <if test="createStaff != null">#{createStaff},</if>
+            <if test="tenantCode != null">#{tenantCode},</if>
+            <if test="updateStaff != null">#{updateStaff},</if>
+        </trim>
+    </insert>
+
+    <update id="updateListFees" parameterType="ListFees">
+        update list_fees
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="admissionNo != null">ADMISSION_NO = #{admissionNo},</if>
+            <if test="billDate != null">BILL_DATE = #{billDate},</if>
+            <if test="pid != null">PID = #{pid},</if>
+            <if test="ptype != null">PTYPE = #{ptype},</if>
+            <if test="feeType != null">FEE_TYPE = #{feeType},</if>
+            <if test="itemDate != null">ITEM_DATE = #{itemDate},</if>
+            <if test="itemId != null">ITEM_ID = #{itemId},</if>
+            <if test="itemName != null">ITEM_NAME = #{itemName},</if>
+            <if test="itemTypeId != null">ITEM_TYPE_ID = #{itemTypeId},</if>
+            <if test="itemTypeName != null">ITEM_TYPE_NAME = #{itemTypeName},</if>
+            <if test="price != null">PRICE = #{price},</if>
+            <if test="numbers != null">NUMBERS = #{numbers},</if>
+            <if test="costs != null">COSTS = #{costs},</if>
+            <if test="itemOwnpayAmt != null">ITEM_OWNPAY_AMT = #{itemOwnpayAmt},</if>
+            <if test="itemClaaAmt != null">ITEM_CLAA_AMT = #{itemClaaAmt},</if>
+            <if test="itemClabAmt != null">ITEM_CLAB_AMT = #{itemClabAmt},</if>
+            <if test="itemOthAmt != null">ITEM_OTH_AMT = #{itemOthAmt},</if>
+            <if test="itemFulamtOwnpayAmt != null">ITEM_FULAMT_OWNPAY_AMT = #{itemFulamtOwnpayAmt},</if>
+            <if test="itemClaaSumfee != null">ITEM_CLAA_SUMFEE = #{itemClaaSumfee},</if>
+            <if test="itemBack1Amt != null">ITEM_BACK1_AMT = #{itemBack1Amt},</if>
+            <if test="itemBack2Amt != null">ITEM_BACK2_AMT = #{itemBack2Amt},</if>
+            <if test="sindiseCodeCode != null">SINDISE_CODE_CODE = #{sindiseCodeCode},</if>
+            <if test="sindiseCodeName != null">SINDISE_CODE_NAME = #{sindiseCodeName},</if>
+            <if test="daysrgCodeCode != null">DAYSRG_CODE_CODE = #{daysrgCodeCode},</if>
+            <if test="daysrgCodeName != null">DAYSRG_CODE_NAME = #{daysrgCodeName},</if>
+            <if test="physicianId != null">PHYSICIAN_ID = #{physicianId},</if>
+            <if test="physicianName != null">PHYSICIAN_NAME = #{physicianName},</if>
+            <if test="deptId != null">DEPT_ID = #{deptId},</if>
+            <if test="deptName != null">DEPT_NAME = #{deptName},</if>
+            <if test="yyId != null">YY_ID = #{yyId},</if>
+            <if test="statusCd != null">STATUS_CD = #{statusCd},</if>
+            <if test="patientId != null">PATIENT_ID = #{patientId},</if>
+            <if test="visitSn != null">VISIT_SN = #{visitSn},</if>
+            <if test="createDate != null">CREATE_DATE = #{createDate},</if>
+            <if test="updateDate != null">UPDATE_DATE = #{updateDate},</if>
+            <if test="createStaff != null">CREATE_STAFF = #{createStaff},</if>
+            <if test="tenantCode != null">TENANT_CODE = #{tenantCode},</if>
+            <if test="updateStaff != null">UPDATE_STAFF = #{updateStaff},</if>
+        </trim>
+        where LIST_FEE_ID = #{listFeeId}
+    </update>
+
+    <delete id="deleteListFeesByListFeeId" parameterType="Long">
+        delete
+        from list_fees
+        where LIST_FEE_ID = #{listFeeId}
+    </delete>
+
+    <delete id="deleteListFeesByListFeeIds" parameterType="String">
+        delete from list_fees where LIST_FEE_ID in
+        <foreach item="listFeeId" collection="array" open="(" separator="," close=")">
+            #{listFeeId}
+        </foreach>
+    </delete>
+    <delete id="deleteListFeesByAdmissionNo">
+        delete
+        from list_fees
+        where ADMISSION_NO = #{admissionNo}
+    </delete>
+
+</mapper>

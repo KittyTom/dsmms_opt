@@ -1,0 +1,314 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.org.dsmms.busi.common.mapper.GrouperCalcRelsMapper">
+
+    <resultMap type="GrouperCalcRels" id="GrouperCalcRelsResult">
+        <result property="grouperCalcRelsId" column="GROUPER_CALC_RELS_ID"/>
+        <result property="grouperCalcInfoId" column="GROUPER_CALC_INFO_ID"/>
+        <result property="relSort" column="REL_SORT"/>
+        <result property="headCatMultState" column="HEAD_CAT_MULT_STATE"/>
+        <result property="headCatMult" column="HEAD_CAT_MULT"/>
+        <result property="headCatMultRelType" column="HEAD_CAT_MULT_REL_TYPE"/>
+        <result property="tailCatMult" column="TAIL_CAT_MULT"/>
+        <result property="tailCatMultRelType" column="TAIL_CAT_MULT_REL_TYPE"/>
+        <result property="headCatPercState" column="HEAD_CAT_PERC_STATE"/>
+        <result property="headCatPerc" column="HEAD_CAT_PERC"/>
+        <result property="headCatPercRelType" column="HEAD_CAT_PERC_REL_TYPE"/>
+        <result property="tailCatPerc" column="TAIL_CAT_PERC"/>
+        <result property="tailCatPercRelType" column="TAIL_CAT_PERC_REL_TYPE"/>
+        <result property="lowMultValue" column="LOW_MULT_VALUE"/>
+        <result property="highMultValue" column="HIGH_MULT_VALUE"/>
+        <result property="lowMultFeeRelState" column="LOW_MULT_FEE_REL_STATE"/>
+        <result property="lowMultFeeRelType" column="LOW_MULT_FEE_REL_TYPE"/>
+        <result property="highMultFeeRelState" column="HIGH_MULT_FEE_REL_STATE"/>
+        <result property="highMultFeeRelType" column="HIGH_MULT_FEE_REL_TYPE"/>
+        <result property="lowFeeRelRate" column="LOW_FEE_REL_RATE"/>
+        <result property="highFeeRelRate" column="HIGH_FEE_REL_RATE"/>
+        <result property="middleStatus" column="MIDDLE_STATUS"/>
+        <result property="backCode" column="BACK_CODE"/>
+        <result property="backName" column="BACK_NAME"/>
+        <result property="backCodeSt" column="BACK_CODE_ST"/>
+        <result property="backNameSt" column="BACK_NAME_ST"/>
+        <result property="backCodeNd" column="BACK_CODE_ND"/>
+        <result property="backNameNd" column="BACK_NAME_ND"/>
+        <result property="headDiseaseDayState" column="HEAD_DISEASE_DAY_STATE"/>
+        <result property="headDiseaseDay" column="HEAD_DISEASE_DAY"/>
+        <result property="headDiseaseDayRelType" column="HEAD_DISEASE_DAY_REL_TYPE"/>
+        <result property="tailDiseaseDay" column="TAIL_DISEASE_DAY"/>
+        <result property="tailDiseaseDayRelType" column="TAIL_DISEASE_DAY_REL_TYPE"/>
+        <result property="statusCd" column="STATUS_CD"/>
+        <result property="createStaff" column="CREATE_STAFF"/>
+        <result property="createDate" column="CREATE_DATE"/>
+        <result property="updateDate" column="UPDATE_DATE"/>
+        <result property="updateStaff" column="UPDATE_STAFF"/>
+        <result property="remark" column="REMARK"/>
+    </resultMap>
+
+    <sql id="selectGrouperCalcRelsVo">
+        select GROUPER_CALC_RELS_ID,
+               GROUPER_CALC_INFO_ID,
+               REL_SORT,
+               HEAD_CAT_MULT_STATE,
+               HEAD_CAT_MULT,
+               HEAD_CAT_MULT_REL_TYPE,
+               TAIL_CAT_MULT,
+               TAIL_CAT_MULT_REL_TYPE,
+               HEAD_CAT_PERC_STATE,
+               HEAD_CAT_PERC,
+               HEAD_CAT_PERC_REL_TYPE,
+               TAIL_CAT_PERC,
+               TAIL_CAT_PERC_REL_TYPE,
+               LOW_MULT_VALUE,
+               HIGH_MULT_VALUE,
+               LOW_MULT_FEE_REL_STATE,
+               LOW_MULT_FEE_REL_TYPE,
+               HIGH_MULT_FEE_REL_STATE,
+               HIGH_MULT_FEE_REL_TYPE,
+               LOW_FEE_REL_RATE,
+               HIGH_FEE_REL_RATE,
+               MIDDLE_STATUS,
+               BACK_CODE,
+               BACK_NAME,
+               BACK_CODE_ST,
+               BACK_NAME_ST,
+               BACK_CODE_ND,
+               BACK_NAME_ND,
+               HEAD_DISEASE_DAY_STATE,
+               HEAD_DISEASE_DAY,
+               HEAD_DISEASE_DAY_REL_TYPE,
+               TAIL_DISEASE_DAY,
+               TAIL_DISEASE_DAY_REL_TYPE,
+               STATUS_CD,
+               CREATE_STAFF,
+               CREATE_DATE,
+               UPDATE_DATE,
+               UPDATE_STAFF,
+               REMARK
+        from grouper_calc_rels
+    </sql>
+
+    <select id="selectGrouperCalcRelsList" parameterType="GrouperCalcRels" resultMap="GrouperCalcRelsResult">
+        <include refid="selectGrouperCalcRelsVo"/>
+        <where>
+            <if test="grouperCalcInfoId != null ">and GROUPER_CALC_INFO_ID = #{grouperCalcInfoId}</if>
+            <if test="relSort != null ">and REL_SORT = #{relSort}</if>
+            <if test="headCatMultState != null  and headCatMultState != ''">and HEAD_CAT_MULT_STATE =
+                #{headCatMultState}
+            </if>
+            <if test="headCatMult != null  and headCatMult != ''">and HEAD_CAT_MULT = #{headCatMult}</if>
+            <if test="headCatMultRelType != null  and headCatMultRelType != ''">and HEAD_CAT_MULT_REL_TYPE =
+                #{headCatMultRelType}
+            </if>
+            <if test="tailCatMult != null  and tailCatMult != ''">and TAIL_CAT_MULT = #{tailCatMult}</if>
+            <if test="tailCatMultRelType != null  and tailCatMultRelType != ''">and TAIL_CAT_MULT_REL_TYPE =
+                #{tailCatMultRelType}
+            </if>
+            <if test="headCatPercState != null  and headCatPercState != ''">and HEAD_CAT_PERC_STATE =
+                #{headCatPercState}
+            </if>
+            <if test="headCatPerc != null  and headCatPerc != ''">and HEAD_CAT_PERC = #{headCatPerc}</if>
+            <if test="headCatPercRelType != null  and headCatPercRelType != ''">and HEAD_CAT_PERC_REL_TYPE =
+                #{headCatPercRelType}
+            </if>
+            <if test="tailCatPerc != null  and tailCatPerc != ''">and TAIL_CAT_PERC = #{tailCatPerc}</if>
+            <if test="tailCatPercRelType != null  and tailCatPercRelType != ''">and TAIL_CAT_PERC_REL_TYPE =
+                #{tailCatPercRelType}
+            </if>
+            <if test="lowMultValue != null  and lowMultValue != ''">and LOW_MULT_VALUE = #{lowMultValue}</if>
+            <if test="highMultValue != null  and highMultValue != ''">and HIGH_MULT_VALUE = #{highMultValue}</if>
+            <if test="lowMultFeeRelState != null  and lowMultFeeRelState != ''">and LOW_MULT_FEE_REL_STATE =
+                #{lowMultFeeRelState}
+            </if>
+            <if test="lowMultFeeRelType != null  and lowMultFeeRelType != ''">and LOW_MULT_FEE_REL_TYPE =
+                #{lowMultFeeRelType}
+            </if>
+            <if test="highMultFeeRelState != null  and highMultFeeRelState != ''">and HIGH_MULT_FEE_REL_STATE =
+                #{highMultFeeRelState}
+            </if>
+            <if test="highMultFeeRelType != null  and highMultFeeRelType != ''">and HIGH_MULT_FEE_REL_TYPE =
+                #{highMultFeeRelType}
+            </if>
+            <if test="lowFeeRelRate != null  and lowFeeRelRate != ''">and LOW_FEE_REL_RATE = #{lowFeeRelRate}</if>
+            <if test="highFeeRelRate != null  and highFeeRelRate != ''">and HIGH_FEE_REL_RATE = #{highFeeRelRate}</if>
+            <if test="middleStatus != null  and middleStatus != ''">and MIDDLE_STATUS = #{middleStatus}</if>
+            <if test="backCode != null  and backCode != ''">and BACK_CODE = #{backCode}</if>
+            <if test="backName != null  and backName != ''">and BACK_NAME like concat('%', #{backName}, '%')</if>
+            <if test="backCodeSt != null  and backCodeSt != ''">and BACK_CODE_ST = #{backCodeSt}</if>
+            <if test="backNameSt != null  and backNameSt != ''">and BACK_NAME_ST = #{backNameSt}</if>
+            <if test="backCodeNd != null  and backCodeNd != ''">and BACK_CODE_ND = #{backCodeNd}</if>
+            <if test="backNameNd != null  and backNameNd != ''">and BACK_NAME_ND = #{backNameNd}</if>
+            <if test="headDiseaseDayState != null  and headDiseaseDayState != ''">and HEAD_DISEASE_DAY_STATE =
+                #{headDiseaseDayState}
+            </if>
+            <if test="headDiseaseDay != null  and headDiseaseDay != ''">and HEAD_DISEASE_DAY = #{headDiseaseDay}</if>
+            <if test="headDiseaseDayRelType != null  and headDiseaseDayRelType != ''">and HEAD_DISEASE_DAY_REL_TYPE =
+                #{headDiseaseDayRelType}
+            </if>
+            <if test="tailDiseaseDay != null  and tailDiseaseDay != ''">and TAIL_DISEASE_DAY = #{tailDiseaseDay}</if>
+            <if test="tailDiseaseDayRelType != null  and tailDiseaseDayRelType != ''">and TAIL_DISEASE_DAY_REL_TYPE =
+                #{tailDiseaseDayRelType}
+            </if>
+            <if test="statusCd != null  and statusCd != ''">and STATUS_CD = #{statusCd}</if>
+            <if test="createStaff != null  and createStaff != ''">and CREATE_STAFF = #{createStaff}</if>
+            <if test="createDate != null ">and CREATE_DATE = #{createDate}</if>
+            <if test="updateDate != null ">and UPDATE_DATE = #{updateDate}</if>
+            <if test="updateStaff != null  and updateStaff != ''">and UPDATE_STAFF = #{updateStaff}</if>
+            <if test="remark != null  and remark != ''">and REMARK = #{remark}</if>
+        </where>
+    </select>
+
+    <select id="selectGrouperCalcRelsByGrouperCalcRelsId" parameterType="Long" resultMap="GrouperCalcRelsResult">
+        <include refid="selectGrouperCalcRelsVo"/>
+        where GROUPER_CALC_RELS_ID = #{grouperCalcRelsId}
+    </select>
+
+    <insert id="insertGrouperCalcRels" parameterType="GrouperCalcRels" useGeneratedKeys="true"
+            keyProperty="grouperCalcRelsId">
+        insert into grouper_calc_rels
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="grouperCalcInfoId != null">GROUPER_CALC_INFO_ID,</if>
+            <if test="relSort != null">REL_SORT,</if>
+            <if test="headCatMultState != null">HEAD_CAT_MULT_STATE,</if>
+            <if test="headCatMult != null">HEAD_CAT_MULT,</if>
+            <if test="headCatMultRelType != null">HEAD_CAT_MULT_REL_TYPE,</if>
+            <if test="tailCatMult != null">TAIL_CAT_MULT,</if>
+            <if test="tailCatMultRelType != null">TAIL_CAT_MULT_REL_TYPE,</if>
+            <if test="headCatPercState != null">HEAD_CAT_PERC_STATE,</if>
+            <if test="headCatPerc != null">HEAD_CAT_PERC,</if>
+            <if test="headCatPercRelType != null">HEAD_CAT_PERC_REL_TYPE,</if>
+            <if test="tailCatPerc != null">TAIL_CAT_PERC,</if>
+            <if test="tailCatPercRelType != null">TAIL_CAT_PERC_REL_TYPE,</if>
+            <if test="lowMultValue != null">LOW_MULT_VALUE,</if>
+            <if test="highMultValue != null">HIGH_MULT_VALUE,</if>
+            <if test="lowMultFeeRelState != null">LOW_MULT_FEE_REL_STATE,</if>
+            <if test="lowMultFeeRelType != null">LOW_MULT_FEE_REL_TYPE,</if>
+            <if test="highMultFeeRelState != null">HIGH_MULT_FEE_REL_STATE,</if>
+            <if test="highMultFeeRelType != null">HIGH_MULT_FEE_REL_TYPE,</if>
+            <if test="lowFeeRelRate != null">LOW_FEE_REL_RATE,</if>
+            <if test="highFeeRelRate != null">HIGH_FEE_REL_RATE,</if>
+            <if test="middleStatus != null">MIDDLE_STATUS,</if>
+            <if test="backCode != null">BACK_CODE,</if>
+            <if test="backName != null">BACK_NAME,</if>
+            <if test="backCodeSt != null">BACK_CODE_ST,</if>
+            <if test="backNameSt != null">BACK_NAME_ST,</if>
+            <if test="backCodeNd != null">BACK_CODE_ND,</if>
+            <if test="backNameNd != null">BACK_NAME_ND,</if>
+            <if test="headDiseaseDayState != null">HEAD_DISEASE_DAY_STATE,</if>
+            <if test="headDiseaseDay != null">HEAD_DISEASE_DAY,</if>
+            <if test="headDiseaseDayRelType != null">HEAD_DISEASE_DAY_REL_TYPE,</if>
+            <if test="tailDiseaseDay != null">TAIL_DISEASE_DAY,</if>
+            <if test="tailDiseaseDayRelType != null">TAIL_DISEASE_DAY_REL_TYPE,</if>
+            <if test="statusCd != null">STATUS_CD,</if>
+            <if test="createStaff != null">CREATE_STAFF,</if>
+            <if test="createDate != null">CREATE_DATE,</if>
+            <if test="updateDate != null">UPDATE_DATE,</if>
+            <if test="updateStaff != null">UPDATE_STAFF,</if>
+            <if test="remark != null">REMARK,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="grouperCalcInfoId != null">#{grouperCalcInfoId},</if>
+            <if test="relSort != null">#{relSort},</if>
+            <if test="headCatMultState != null">#{headCatMultState},</if>
+            <if test="headCatMult != null">#{headCatMult},</if>
+            <if test="headCatMultRelType != null">#{headCatMultRelType},</if>
+            <if test="tailCatMult != null">#{tailCatMult},</if>
+            <if test="tailCatMultRelType != null">#{tailCatMultRelType},</if>
+            <if test="headCatPercState != null">#{headCatPercState},</if>
+            <if test="headCatPerc != null">#{headCatPerc},</if>
+            <if test="headCatPercRelType != null">#{headCatPercRelType},</if>
+            <if test="tailCatPerc != null">#{tailCatPerc},</if>
+            <if test="tailCatPercRelType != null">#{tailCatPercRelType},</if>
+            <if test="lowMultValue != null">#{lowMultValue},</if>
+            <if test="highMultValue != null">#{highMultValue},</if>
+            <if test="lowMultFeeRelState != null">#{lowMultFeeRelState},</if>
+            <if test="lowMultFeeRelType != null">#{lowMultFeeRelType},</if>
+            <if test="highMultFeeRelState != null">#{highMultFeeRelState},</if>
+            <if test="highMultFeeRelType != null">#{highMultFeeRelType},</if>
+            <if test="lowFeeRelRate != null">#{lowFeeRelRate},</if>
+            <if test="highFeeRelRate != null">#{highFeeRelRate},</if>
+            <if test="middleStatus != null">#{middleStatus},</if>
+            <if test="backCode != null">#{backCode},</if>
+            <if test="backName != null">#{backName},</if>
+            <if test="backCodeSt != null">#{backCodeSt},</if>
+            <if test="backNameSt != null">#{backNameSt},</if>
+            <if test="backCodeNd != null">#{backCodeNd},</if>
+            <if test="backNameNd != null">#{backNameNd},</if>
+            <if test="headDiseaseDayState != null">#{headDiseaseDayState},</if>
+            <if test="headDiseaseDay != null">#{headDiseaseDay},</if>
+            <if test="headDiseaseDayRelType != null">#{headDiseaseDayRelType},</if>
+            <if test="tailDiseaseDay != null">#{tailDiseaseDay},</if>
+            <if test="tailDiseaseDayRelType != null">#{tailDiseaseDayRelType},</if>
+            <if test="statusCd != null">#{statusCd},</if>
+            <if test="createStaff != null">#{createStaff},</if>
+            <if test="createDate != null">#{createDate},</if>
+            <if test="updateDate != null">#{updateDate},</if>
+            <if test="updateStaff != null">#{updateStaff},</if>
+            <if test="remark != null">#{remark},</if>
+        </trim>
+    </insert>
+
+    <update id="updateGrouperCalcRels" parameterType="GrouperCalcRels">
+        update grouper_calc_rels
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="grouperCalcInfoId != null">GROUPER_CALC_INFO_ID = #{grouperCalcInfoId},</if>
+            <if test="relSort != null">REL_SORT = #{relSort},</if>
+            <if test="headCatMultState != null">HEAD_CAT_MULT_STATE = #{headCatMultState},</if>
+            <if test="headCatMult != null">HEAD_CAT_MULT = #{headCatMult},</if>
+            <if test="headCatMultRelType != null">HEAD_CAT_MULT_REL_TYPE = #{headCatMultRelType},</if>
+            <if test="tailCatMult != null">TAIL_CAT_MULT = #{tailCatMult},</if>
+            <if test="tailCatMultRelType != null">TAIL_CAT_MULT_REL_TYPE = #{tailCatMultRelType},</if>
+            <if test="headCatPercState != null">HEAD_CAT_PERC_STATE = #{headCatPercState},</if>
+            <if test="headCatPerc != null">HEAD_CAT_PERC = #{headCatPerc},</if>
+            <if test="headCatPercRelType != null">HEAD_CAT_PERC_REL_TYPE = #{headCatPercRelType},</if>
+            <if test="tailCatPerc != null">TAIL_CAT_PERC = #{tailCatPerc},</if>
+            <if test="tailCatPercRelType != null">TAIL_CAT_PERC_REL_TYPE = #{tailCatPercRelType},</if>
+            <if test="lowMultValue != null">LOW_MULT_VALUE = #{lowMultValue},</if>
+            <if test="highMultValue != null">HIGH_MULT_VALUE = #{highMultValue},</if>
+            <if test="lowMultFeeRelState != null">LOW_MULT_FEE_REL_STATE = #{lowMultFeeRelState},</if>
+            <if test="lowMultFeeRelType != null">LOW_MULT_FEE_REL_TYPE = #{lowMultFeeRelType},</if>
+            <if test="highMultFeeRelState != null">HIGH_MULT_FEE_REL_STATE = #{highMultFeeRelState},</if>
+            <if test="highMultFeeRelType != null">HIGH_MULT_FEE_REL_TYPE = #{highMultFeeRelType},</if>
+            <if test="lowFeeRelRate != null">LOW_FEE_REL_RATE = #{lowFeeRelRate},</if>
+            <if test="highFeeRelRate != null">HIGH_FEE_REL_RATE = #{highFeeRelRate},</if>
+            <if test="middleStatus != null">MIDDLE_STATUS = #{middleStatus},</if>
+            <if test="backCode != null">BACK_CODE = #{backCode},</if>
+            <if test="backName != null">BACK_NAME = #{backName},</if>
+            <if test="backCodeSt != null">BACK_CODE_ST = #{backCodeSt},</if>
+            <if test="backNameSt != null">BACK_NAME_ST = #{backNameSt},</if>
+            <if test="backCodeNd != null">BACK_CODE_ND = #{backCodeNd},</if>
+            <if test="backNameNd != null">BACK_NAME_ND = #{backNameNd},</if>
+            <if test="headDiseaseDayState != null">HEAD_DISEASE_DAY_STATE = #{headDiseaseDayState},</if>
+            <if test="headDiseaseDay != null">HEAD_DISEASE_DAY = #{headDiseaseDay},</if>
+            <if test="headDiseaseDayRelType != null">HEAD_DISEASE_DAY_REL_TYPE = #{headDiseaseDayRelType},</if>
+            <if test="tailDiseaseDay != null">TAIL_DISEASE_DAY = #{tailDiseaseDay},</if>
+            <if test="tailDiseaseDayRelType != null">TAIL_DISEASE_DAY_REL_TYPE = #{tailDiseaseDayRelType},</if>
+            <if test="statusCd != null">STATUS_CD = #{statusCd},</if>
+            <if test="createStaff != null">CREATE_STAFF = #{createStaff},</if>
+            <if test="createDate != null">CREATE_DATE = #{createDate},</if>
+            <if test="updateDate != null">UPDATE_DATE = #{updateDate},</if>
+            <if test="updateStaff != null">UPDATE_STAFF = #{updateStaff},</if>
+            <if test="remark != null">REMARK = #{remark},</if>
+        </trim>
+        where GROUPER_CALC_RELS_ID = #{grouperCalcRelsId}
+    </update>
+
+    <delete id="deleteGrouperCalcRelsByGrouperCalcRelsId" parameterType="Long">
+        delete
+        from grouper_calc_rels
+        where GROUPER_CALC_RELS_ID = #{grouperCalcRelsId}
+    </delete>
+
+    <delete id="deleteGrouperCalcRelsByGrouperCalcRelsIds" parameterType="String">
+        delete from grouper_calc_rels where GROUPER_CALC_RELS_ID in
+        <foreach item="grouperCalcRelsId" collection="array" open="(" separator="," close=")">
+            #{grouperCalcRelsId}
+        </foreach>
+    </delete>
+
+    <delete id="deleteGrouperCalcRelsByGrouperCalInfoId">
+        delete
+        from grouper_calc_rels
+        where GROUPER_CALC_INFO_ID = #{grouperCalcInfoId}
+    </delete>
+
+</mapper>

@@ -1,0 +1,181 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.org.dsmms.busi.drg.mapper.DrgGroupRuleMapper">
+
+    <resultMap type="DrgGroupRule" id="DrgGroupRuleResult">
+        <result property="drgGroupRuleId" column="DRG_GROUP_RULE_ID"/>
+        <result property="mdcCode" column="MDC_CODE"/>
+        <result property="adrgCode" column="ADRG_CODE"/>
+        <result property="drgCode" column="DRG_CODE"/>
+        <result property="mdcRule" column="MDC_RULE"/>
+        <result property="adrgRule" column="ADRG_RULE"/>
+        <result property="drgRule" column="DRG_RULE"/>
+        <result property="opFlag" column="OP_FLAG"/>
+        <result property="mccFlag" column="MCC_FLAG"/>
+        <result property="ccFlag" column="CC_FLAG"/>
+        <result property="statusCd" column="STATUS_CD"/>
+        <result property="createStaff" column="CREATE_STAFF"/>
+        <result property="createDate" column="CREATE_DATE"/>
+        <result property="updateDate" column="UPDATE_DATE"/>
+        <result property="updateStaff" column="UPDATE_STAFF"/>
+        <result property="remark" column="REMARK"/>
+    </resultMap>
+
+    <sql id="selectDrgGroupRuleVo">
+        select DRG_GROUP_RULE_ID,
+               MDC_CODE,
+               ADRG_CODE,
+               DRG_CODE,
+               MDC_RULE,
+               ADRG_RULE,
+               DRG_RULE,
+               OP_FLAG,
+               MCC_FLAG,
+               CC_FLAG,
+               STATUS_CD,
+               CREATE_STAFF,
+               CREATE_DATE,
+               UPDATE_DATE,
+               UPDATE_STAFF,
+               REMARK
+        from drg_group_rule
+    </sql>
+
+    <select id="selectDrgGroupRuleList" parameterType="DrgGroupRule" resultMap="DrgGroupRuleResult">
+        <include refid="selectDrgGroupRuleVo"/>
+        <where>
+            <if test="mdcCode != null  and mdcCode != ''">and MDC_CODE = #{mdcCode}</if>
+            <if test="adrgCode != null  and adrgCode != ''">and ADRG_CODE = #{adrgCode}</if>
+            <if test="drgCode != null  and drgCode != ''">and DRG_CODE = #{drgCode}</if>
+            <if test="mdcRule != null  and mdcRule != ''">and MDC_RULE = #{mdcRule}</if>
+            <if test="adrgRule != null  and adrgRule != ''">and ADRG_RULE = #{adrgRule}</if>
+            <if test="drgRule != null  and drgRule != ''">and DRG_RULE = #{drgRule}</if>
+            <if test="opFlag != null  and opFlag != ''">and OP_FLAG = #{opFlag}</if>
+            <if test="mccFlag != null  and mccFlag != ''">and MCC_FLAG = #{mccFlag}</if>
+            <if test="ccFlag != null  and ccFlag != ''">and CC_FLAG = #{ccFlag}</if>
+            <if test="statusCd != null  and statusCd != ''">and STATUS_CD = #{statusCd}</if>
+            <if test="createStaff != null  and createStaff != ''">and CREATE_STAFF = #{createStaff}</if>
+            <if test="createDate != null ">and CREATE_DATE = #{createDate}</if>
+            <if test="updateDate != null ">and UPDATE_DATE = #{updateDate}</if>
+            <if test="updateStaff != null  and updateStaff != ''">and UPDATE_STAFF = #{updateStaff}</if>
+            <if test="remark != null  and remark != ''">and REMARK = #{remark}</if>
+        </where>
+    </select>
+
+    <select id="selectDrgGroupRuleByDrgGroupRuleId" parameterType="Long" resultMap="DrgGroupRuleResult">
+        <include refid="selectDrgGroupRuleVo"/>
+        where DRG_GROUP_RULE_ID = #{drgGroupRuleId}
+    </select>
+
+    <insert id="insertDrgGroupRule" parameterType="DrgGroupRule" useGeneratedKeys="true" keyProperty="drgGroupRuleId">
+        insert into drg_group_rule
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="mdcCode != null">MDC_CODE,</if>
+            <if test="adrgCode != null">ADRG_CODE,</if>
+            <if test="drgCode != null">DRG_CODE,</if>
+            <if test="mdcRule != null">MDC_RULE,</if>
+            <if test="adrgRule != null">ADRG_RULE,</if>
+            <if test="drgRule != null">DRG_RULE,</if>
+            <if test="opFlag != null">OP_FLAG,</if>
+            <if test="mccFlag != null">MCC_FLAG,</if>
+            <if test="ccFlag != null">CC_FLAG,</if>
+            <if test="statusCd != null and statusCd != ''">STATUS_CD,</if>
+            <if test="createStaff != null">CREATE_STAFF,</if>
+            <if test="createDate != null">CREATE_DATE,</if>
+            <if test="updateDate != null">UPDATE_DATE,</if>
+            <if test="updateStaff != null">UPDATE_STAFF,</if>
+            <if test="remark != null">REMARK,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="mdcCode != null">#{mdcCode},</if>
+            <if test="adrgCode != null">#{adrgCode},</if>
+            <if test="drgCode != null">#{drgCode},</if>
+            <if test="mdcRule != null">#{mdcRule},</if>
+            <if test="adrgRule != null">#{adrgRule},</if>
+            <if test="drgRule != null">#{drgRule},</if>
+            <if test="opFlag != null">#{opFlag},</if>
+            <if test="mccFlag != null">#{mccFlag},</if>
+            <if test="ccFlag != null">#{ccFlag},</if>
+            <if test="statusCd != null and statusCd != ''">#{statusCd},</if>
+            <if test="createStaff != null">#{createStaff},</if>
+            <if test="createDate != null">#{createDate},</if>
+            <if test="updateDate != null">#{updateDate},</if>
+            <if test="updateStaff != null">#{updateStaff},</if>
+            <if test="remark != null">#{REMARK},</if>
+        </trim>
+    </insert>
+    <insert id="insertDrgGroupRules">
+        insert into drg_group_rule
+        (MDC_CODE,
+        ADRG_CODE,
+        DRG_CODE,
+        MDC_RULE,
+        ADRG_RULE,
+        DRG_RULE,
+        OP_FLAG,
+        MCC_FLAG,
+        CC_FLAG,
+        STATUS_CD,
+        CREATE_STAFF,
+        CREATE_DATE,
+        UPDATE_DATE,
+        UPDATE_STAFF,
+        REMARK)
+        values
+        <foreach collection="list" item="DRGGroup" separator=",">
+            (
+            #{DRGGroup.mdcCode},
+            #{DRGGroup.adrgCode},
+            #{DRGGroup.drgCode},
+            #{DRGGroup.mdcRule},
+            #{DRGGroup.adrgRule},
+            #{DRGGroup.drgRule},
+            #{DRGGroup.opFlag},
+            #{DRGGroup.mccFlag},
+            #{DRGGroup.ccFlag},
+            #{DRGGroup.statusCd},
+            #{DRGGroup.createStaff},
+            #{DRGGroup.createDate},
+            #{DRGGroup.updateDate},
+            #{DRGGroup.updateStaff},
+            #{DRGGroup.remark}
+            )
+        </foreach>
+    </insert>
+
+    <update id="updateDrgGroupRule" parameterType="DrgGroupRule">
+        update drg_group_rule
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="mdcCode != null">MDC_CODE = #{mdcCode},</if>
+            <if test="adrgCode != null">ADRG_CODE = #{adrgCode},</if>
+            <if test="drgCode != null">DRG_CODE = #{drgCode},</if>
+            <if test="mdcRule != null">MDC_RULE = #{mdcRule},</if>
+            <if test="adrgRule != null">ADRG_RULE = #{adrgRule},</if>
+            <if test="drgRule != null">DRG_RULE = #{drgRule},</if>
+            <if test="opFlag != null">OP_FLAG = #{opFlag},</if>
+            <if test="mccFlag != null">MCC_FLAG = #{mccFlag},</if>
+            <if test="ccFlag != null">CC_FLAG = #{ccFlag},</if>
+            <if test="statusCd != null and statusCd != ''">STATUS_CD = #{statusCd},</if>
+            <if test="createStaff != null">CREATE_STAFF = #{createStaff},</if>
+            <if test="createDate != null">CREATE_DATE = #{createDate},</if>
+            <if test="updateDate != null">UPDATE_DATE = #{updateDate},</if>
+            <if test="updateStaff != null">UPDATE_STAFF = #{updateStaff},</if>
+            <if test="remark != null">REMARK = #{REMARK},</if>
+        </trim>
+        where DRG_GROUP_RULE_ID = #{drgGroupRuleId}
+    </update>
+
+    <delete id="deleteDrgGroupRuleByDrgGroupRuleId" parameterType="Long">
+        delete
+        from drg_group_rule
+        where DRG_GROUP_RULE_ID = #{drgGroupRuleId}
+    </delete>
+
+    <delete id="deleteDrgGroupRuleByDrgGroupRuleIds" parameterType="String">
+        delete from drg_group_rule where DRG_GROUP_RULE_ID in
+        <foreach item="drgGroupRuleId" collection="array" open="(" separator="," close=")">
+            #{drgGroupRuleId}
+        </foreach>
+    </delete>
+
+</mapper>

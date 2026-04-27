@@ -1,0 +1,196 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.org.dsmms.busi.homepage.mapper.HomepageDiagnosisExtendMapper">
+
+    <resultMap type="HomepageDiagnosisExtend" id="HomepageDiagnosisExtendResult">
+        <result property="homepageDiagnosisExtendId" column="HOMEPAGE_DIAGNOSIS_EXTEND_ID"/>
+        <result property="admissionNo" column="ADMISSION_NO"/>
+        <result property="diagnosisSort" column="DIAGNOSIS_SORT"/>
+        <result property="diagnosisName" column="DIAGNOSIS_NAME"/>
+        <result property="diagnosisCode" column="DIAGNOSIS_CODE"/>
+        <result property="diagnosisType" column="DIAGNOSIS_TYPE"/>
+        <result property="diagnosisTypeName" column="DIAGNOSIS_TYPE_NAME"/>
+        <result property="maindiagFlag" column="MAINDIAG_FLAG"/>
+        <result property="admCondType" column="ADM_COND_TYPE"/>
+        <result property="admCondName" column="ADM_COND_NAME"/>
+        <result property="diagField" column="DIAG_FIELD"/>
+        <result property="backCode" column="BACK_CODE"/>
+        <result property="backCodeSt" column="BACK_CODE_ST"/>
+        <result property="backCodeNd" column="BACK_CODE_ND"/>
+        <result property="backCodeRd" column="BACK_CODE_RD"/>
+        <result property="createDate" column="CREATE_DATE"/>
+        <result property="statusDate" column="STATUS_DATE"/>
+        <result property="updateDate" column="UPDATE_DATE"/>
+        <result property="createStaff" column="CREATE_STAFF"/>
+        <result property="updateStaff" column="UPDATE_STAFF"/>
+        <result property="remark" column="REMARK"/>
+    </resultMap>
+
+    <sql id="selectHomepageDiagnosisExtendVo">
+        select HOMEPAGE_DIAGNOSIS_EXTEND_ID,
+               ADMISSION_NO,
+               DIAGNOSIS_SORT,
+               DIAGNOSIS_NAME,
+               DIAGNOSIS_CODE,
+               DIAGNOSIS_TYPE,
+               DIAGNOSIS_TYPE_NAME,
+               MAINDIAG_FLAG,
+               ADM_COND_TYPE,
+               ADM_COND_NAME,
+               DIAG_FIELD,
+               BACK_CODE,
+               BACK_CODE_ST,
+               BACK_CODE_ND,
+               BACK_CODE_RD,
+               CREATE_DATE,
+               STATUS_DATE,
+               UPDATE_DATE,
+               CREATE_STAFF,
+               UPDATE_STAFF,
+               REMARK
+        from homepage_diagnosis_extend
+    </sql>
+
+    <select id="selectHomepageDiagnosisExtendList" parameterType="HomepageDiagnosisExtend"
+            resultMap="HomepageDiagnosisExtendResult">
+        <include refid="selectHomepageDiagnosisExtendVo"/>
+        <where>
+            <if test="admissionNo != null  and admissionNo != ''">and ADMISSION_NO = #{admissionNo}</if>
+            <if test="diagnosisSort != null ">and DIAGNOSIS_SORT = #{diagnosisSort}</if>
+            <if test="diagnosisName != null  and diagnosisName != ''">and DIAGNOSIS_NAME like concat('%',
+                #{diagnosisName}, '%')
+            </if>
+            <if test="diagnosisCode != null  and diagnosisCode != ''">and DIAGNOSIS_CODE = #{diagnosisCode}</if>
+            <if test="diagnosisType != null  and diagnosisType != ''">and DIAGNOSIS_TYPE = #{diagnosisType}</if>
+            <if test="diagnosisTypeName != null  and diagnosisTypeName != ''">and DIAGNOSIS_TYPE_NAME like concat('%',
+                #{diagnosisTypeName}, '%')
+            </if>
+            <if test="maindiagFlag != null  and maindiagFlag != ''">and MAINDIAG_FLAG = #{maindiagFlag}</if>
+            <if test="admCondType != null  and admCondType != ''">and ADM_COND_TYPE = #{admCondType}</if>
+            <if test="admCondName != null  and admCondName != ''">and ADM_COND_NAME like concat('%', #{admCondName},
+                '%')
+            </if>
+            <if test="diagField != null  and diagField != ''">and DIAG_FIELD = #{diagField}</if>
+            <if test="backCode != null  and backCode != ''">and BACK_CODE = #{backCode}</if>
+            <if test="backCodeSt != null  and backCodeSt != ''">and BACK_CODE_ST = #{backCodeSt}</if>
+            <if test="backCodeNd != null  and backCodeNd != ''">and BACK_CODE_ND = #{backCodeNd}</if>
+            <if test="backCodeRd != null  and backCodeRd != ''">and BACK_CODE_RD = #{backCodeRd}</if>
+            <if test="createDate != null ">and CREATE_DATE = #{createDate}</if>
+            <if test="statusDate != null ">and STATUS_DATE = #{statusDate}</if>
+            <if test="updateDate != null ">and UPDATE_DATE = #{updateDate}</if>
+            <if test="createStaff != null  and createStaff != ''">and CREATE_STAFF = #{createStaff}</if>
+            <if test="updateStaff != null  and updateStaff != ''">and UPDATE_STAFF = #{updateStaff}</if>
+            <if test="remark != null  and remark != ''">and REMARK = #{remark}</if>
+        </where>
+    </select>
+
+    <select id="selectHomepageDiagnosisExtendByHomepageDiagnosisExtendId" parameterType="Long"
+            resultMap="HomepageDiagnosisExtendResult">
+        <include refid="selectHomepageDiagnosisExtendVo"/>
+        where HOMEPAGE_DIAGNOSIS_EXTEND_ID = #{homepageDiagnosisExtendId}
+    </select>
+    <select id="selectHomepageDiagnosisExtendByHomePageIdANDAdmissionNo"
+            resultMap="HomepageDiagnosisExtendResult">
+        <include refid="selectHomepageDiagnosisExtendVo"/>
+        where ADMISSION_NO=#{admissionNo}
+    </select>
+
+    <insert id="insertHomepageDiagnosisExtend" parameterType="HomepageDiagnosisExtend">
+        insert into homepage_diagnosis_extend
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="homepageDiagnosisExtendId != null">HOMEPAGE_DIAGNOSIS_EXTEND_ID,</if>
+            <if test="admissionNo != null and admissionNo != ''">ADMISSION_NO,</if>
+            <if test="diagnosisSort != null">DIAGNOSIS_SORT,</if>
+            <if test="diagnosisName != null">DIAGNOSIS_NAME,</if>
+            <if test="diagnosisCode != null">DIAGNOSIS_CODE,</if>
+            <if test="diagnosisType != null">DIAGNOSIS_TYPE,</if>
+            <if test="diagnosisTypeName != null">DIAGNOSIS_TYPE_NAME,</if>
+            <if test="maindiagFlag != null">MAINDIAG_FLAG,</if>
+            <if test="admCondType != null">ADM_COND_TYPE,</if>
+            <if test="admCondName != null">ADM_COND_NAME,</if>
+            <if test="diagField != null">DIAG_FIELD,</if>
+            <if test="backCode != null">BACK_CODE,</if>
+            <if test="backCodeSt != null">BACK_CODE_ST,</if>
+            <if test="backCodeNd != null">BACK_CODE_ND,</if>
+            <if test="backCodeRd != null">BACK_CODE_RD,</if>
+            <if test="createDate != null">CREATE_DATE,</if>
+            <if test="statusDate != null">STATUS_DATE,</if>
+            <if test="updateDate != null">UPDATE_DATE,</if>
+            <if test="createStaff != null">CREATE_STAFF,</if>
+            <if test="updateStaff != null">UPDATE_STAFF,</if>
+            <if test="remark != null">REMARK,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="homepageDiagnosisExtendId != null">#{homepageDiagnosisExtendId},</if>
+            <if test="admissionNo != null and admissionNo != ''">#{admissionNo},</if>
+            <if test="diagnosisSort != null">#{diagnosisSort},</if>
+            <if test="diagnosisName != null">#{diagnosisName},</if>
+            <if test="diagnosisCode != null">#{diagnosisCode},</if>
+            <if test="diagnosisType != null">#{diagnosisType},</if>
+            <if test="diagnosisTypeName != null">#{diagnosisTypeName},</if>
+            <if test="maindiagFlag != null">#{maindiagFlag},</if>
+            <if test="admCondType != null">#{admCondType},</if>
+            <if test="admCondName != null">#{admCondName},</if>
+            <if test="diagField != null">#{diagField},</if>
+            <if test="backCode != null">#{backCode},</if>
+            <if test="backCodeSt != null">#{backCodeSt},</if>
+            <if test="backCodeNd != null">#{backCodeNd},</if>
+            <if test="backCodeRd != null">#{backCodeRd},</if>
+            <if test="createDate != null">#{createDate},</if>
+            <if test="statusDate != null">#{statusDate},</if>
+            <if test="updateDate != null">#{updateDate},</if>
+            <if test="createStaff != null">#{createStaff},</if>
+            <if test="updateStaff != null">#{updateStaff},</if>
+            <if test="remark != null">#{REMARK},</if>
+        </trim>
+    </insert>
+
+    <update id="updateHomepageDiagnosisExtend" parameterType="HomepageDiagnosisExtend">
+        update homepage_diagnosis_extend
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="admissionNo != null and admissionNo != ''">ADMISSION_NO = #{admissionNo},</if>
+            <if test="diagnosisSort != null">DIAGNOSIS_SORT = #{diagnosisSort},</if>
+            <if test="diagnosisName != null">DIAGNOSIS_NAME = #{diagnosisName},</if>
+            <if test="diagnosisCode != null">DIAGNOSIS_CODE = #{diagnosisCode},</if>
+            <if test="diagnosisType != null">DIAGNOSIS_TYPE = #{diagnosisType},</if>
+            <if test="diagnosisTypeName != null">DIAGNOSIS_TYPE_NAME = #{diagnosisTypeName},</if>
+            <if test="maindiagFlag != null">MAINDIAG_FLAG = #{maindiagFlag},</if>
+            <if test="admCondType != null">ADM_COND_TYPE = #{admCondType},</if>
+            <if test="admCondName != null">ADM_COND_NAME = #{admCondName},</if>
+            <if test="diagField != null">DIAG_FIELD = #{diagField},</if>
+            <if test="backCode != null">BACK_CODE = #{backCode},</if>
+            <if test="backCodeSt != null">BACK_CODE_ST = #{backCodeSt},</if>
+            <if test="backCodeNd != null">BACK_CODE_ND = #{backCodeNd},</if>
+            <if test="backCodeRd != null">BACK_CODE_RD = #{backCodeRd},</if>
+            <if test="createDate != null">CREATE_DATE = #{createDate},</if>
+            <if test="statusDate != null">STATUS_DATE = #{statusDate},</if>
+            <if test="updateDate != null">UPDATE_DATE = #{updateDate},</if>
+            <if test="createStaff != null">CREATE_STAFF = #{createStaff},</if>
+            <if test="updateStaff != null">UPDATE_STAFF = #{updateStaff},</if>
+            <if test="remark != null">REMARK = #{REMARK},</if>
+        </trim>
+        where HOMEPAGE_DIAGNOSIS_EXTEND_ID = #{homepageDiagnosisExtendId}
+    </update>
+
+    <delete id="deleteHomepageDiagnosisExtendByHomepageDiagnosisExtendId" parameterType="Long">
+        delete
+        from homepage_diagnosis_extend
+        where HOMEPAGE_DIAGNOSIS_EXTEND_ID = #{homepageDiagnosisExtendId}
+    </delete>
+
+    <delete id="deleteHomepageDiagnosisExtendByHomepageDiagnosisExtendIds" parameterType="String">
+        delete from homepage_diagnosis_extend where HOMEPAGE_DIAGNOSIS_EXTEND_ID in
+        <foreach item="homepageDiagnosisExtendId" collection="array" open="(" separator="," close=")">
+            #{homepageDiagnosisExtendId}
+        </foreach>
+    </delete>
+    <delete id="deleteHomepageDiagnosisExtendByAdmission">
+        DELETE
+        FROM `homepage_diagnosis_extend`
+        WHERE ADMISSION_NO = #{admissionNo}
+          AND (
+                (DIAGNOSIS_TYPE NOT IN ('A11000', 'A10000')
+                    ) OR DIAGNOSIS_TYPE IS NULL)
+    </delete>
+
+</mapper>

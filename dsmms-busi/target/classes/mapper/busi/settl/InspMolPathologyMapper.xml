@@ -1,0 +1,347 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.org.dsmms.busi.settl.mapper.InspMolPathologyMapper">
+    
+    <resultMap type="InspMolPathology" id="InspMolPathologyResult">
+        <result property="inspMolPathologyId"  column="INSP_MOL_PATHOLOGY_ID" />
+        <result property="patientId"  column="PATIENT_ID" />
+        <result property="visitSn"  column="VISIT_SN" />
+        <result property="visitType"  column="VISIT_TYPE" />
+        <result property="visitCardNo"  column="VISIT_CARD_NO" />
+        <result property="outpatientNo"  column="OUTPATIENT_NO" />
+        <result property="visitTimes"  column="VISIT_TIMES" />
+        <result property="medicalRecordNo"  column="MEDICAL_RECORD_NO" />
+        <result property="inpatientNo"  column="INPATIENT_NO" />
+        <result property="hospitalizationTimes"  column="HOSPITALIZATION_TIMES" />
+        <result property="NAME"  column="NAME" />
+        <result property="GENDER"  column="GENDER" />
+        <result property="AGE"  column="AGE" />
+        <result property="dateOfBirth"  column="DATE_OF_BIRTH" />
+        <result property="applyNo"  column="APPLY_NO" />
+        <result property="orderSn"  column="ORDER_SN" />
+        <result property="applyDatetime"  column="APPLY_DATETIME" />
+        <result property="molPathoNo"  column="MOL_PATHO_NO" />
+        <result property="labSn"  column="LAB_SN" />
+        <result property="examDatetime"  column="EXAM_DATETIME" />
+        <result property="sampleNo"  column="SAMPLE_NO" />
+        <result property="sampleType"  column="SAMPLE_TYPE" />
+        <result property="testPlatform"  column="TEST_PLATFORM" />
+        <result property="testItem"  column="TEST_ITEM" />
+        <result property="testMethod"  column="TEST_METHOD" />
+        <result property="testContent"  column="TEST_CONTENT" />
+        <result property="testResult"  column="TEST_RESULT" />
+        <result property="reportNo"  column="REPORT_NO" />
+        <result property="reportDatetime"  column="REPORT_DATETIME" />
+        <result property="testExon"  column="TEST_EXON" />
+        <result property="testLocus"  column="TEST_LOCUS" />
+        <result property="testGene"  column="TEST_GENE" />
+        <result property="TRANSCRIPT"  column="TRANSCRIPT" />
+        <result property="nucleAlt"  column="NUCLE_ALT" />
+        <result property="aminoAcidAlt"  column="AMINO_ACID_ALT" />
+        <result property="mutAbundance"  column="MUT_ABUNDANCE" />
+        <result property="variationType"  column="VARIATION_TYPE" />
+        <result property="mutInterpretation"  column="MUT_INTERPRETATION" />
+        <result property="genoType"  column="GENO_TYPE" />
+        <result property="samplingSite"  column="SAMPLING_SITE" />
+        <result property="geneSequencingDepth"  column="GENE_SEQUENCING_DEPTH" />
+        <result property="TMB"  column="TMB" />
+        <result property="extendData1"  column="EXTEND_DATA1" />
+        <result property="extendData2"  column="EXTEND_DATA2" />
+        <result property="statusCd"  column="STATUS_CD" />
+        <result property="standardGender"  column="STANDARD_GENDER" />
+        <result property="standardSampleType"  column="STANDARD_SAMPLE_TYPE" />
+        <result property="standardTestItem"  column="STANDARD_TEST_ITEM" />
+        <result property="standardVisitType"  column="STANDARD_VISIT_TYPE" />
+        <result property="standardSamplingSite"  column="STANDARD_SAMPLING_SITE" />
+        <result property="jsonGender"  column="JSON_GENDER" />
+        <result property="jsonSampleType"  column="JSON_SAMPLE_TYPE" />
+        <result property="jsonTestItem"  column="JSON_TEST_ITEM" />
+        <result property="jsonVisitType"  column="JSON_VISIT_TYPE" />
+        <result property="jsonSamplingSite"  column="JSON_SAMPLING_SITE" />
+        <result property="yyId"  column="YY_ID" />
+        <result property="updateTime"  column="UPDATE_TIME" />
+        <result property="createTime"  column="CREATE_TIME" />
+        <result property="createStaff"  column="CREATE_STAFF" />
+        <result property="updateStaff"  column="UPDATE_STAFF" />
+    </resultMap>
+
+    <sql id="selectInspMolPathologyVo">
+        select INSP_MOL_PATHOLOGY_ID, PATIENT_ID, VISIT_SN, VISIT_TYPE, VISIT_CARD_NO, OUTPATIENT_NO, VISIT_TIMES, MEDICAL_RECORD_NO, INPATIENT_NO, HOSPITALIZATION_TIMES, NAME, GENDER, AGE, DATE_OF_BIRTH, APPLY_NO, ORDER_SN, APPLY_DATETIME, MOL_PATHO_NO, LAB_SN, EXAM_DATETIME, SAMPLE_NO, SAMPLE_TYPE, TEST_PLATFORM, TEST_ITEM, TEST_METHOD, TEST_CONTENT, TEST_RESULT, REPORT_NO, REPORT_DATETIME, TEST_EXON, TEST_LOCUS, TEST_GENE, TRANSCRIPT, NUCLE_ALT, AMINO_ACID_ALT, MUT_ABUNDANCE, VARIATION_TYPE, MUT_INTERPRETATION, GENO_TYPE, SAMPLING_SITE, GENE_SEQUENCING_DEPTH, TMB, EXTEND_DATA1, EXTEND_DATA2, STATUS_CD, STANDARD_GENDER, STANDARD_SAMPLE_TYPE, STANDARD_TEST_ITEM, STANDARD_VISIT_TYPE, STANDARD_SAMPLING_SITE, JSON_GENDER, JSON_SAMPLE_TYPE, JSON_TEST_ITEM, JSON_VISIT_TYPE, JSON_SAMPLING_SITE, YY_ID, UPDATE_TIME, CREATE_TIME, CREATE_STAFF, UPDATE_STAFF from insp_mol_pathology
+    </sql>
+
+    <select id="selectInspMolPathologyList" parameterType="InspMolPathology" resultMap="InspMolPathologyResult">
+        <include refid="selectInspMolPathologyVo"/>
+        <where>  
+            <if test="patientId != null  and patientId != ''"> and PATIENT_ID = #{patientId}</if>
+            <if test="visitSn != null  and visitSn != ''"> and VISIT_SN = #{visitSn}</if>
+            <if test="visitType != null  and visitType != ''"> and VISIT_TYPE = #{visitType}</if>
+            <if test="visitCardNo != null  and visitCardNo != ''"> and VISIT_CARD_NO = #{visitCardNo}</if>
+            <if test="outpatientNo != null  and outpatientNo != ''"> and OUTPATIENT_NO = #{outpatientNo}</if>
+            <if test="visitTimes != null "> and VISIT_TIMES = #{visitTimes}</if>
+            <if test="medicalRecordNo != null  and medicalRecordNo != ''"> and MEDICAL_RECORD_NO = #{medicalRecordNo}</if>
+            <if test="inpatientNo != null  and inpatientNo != ''"> and INPATIENT_NO = #{inpatientNo}</if>
+            <if test="hospitalizationTimes != null  and hospitalizationTimes != ''"> and HOSPITALIZATION_TIMES = #{hospitalizationTimes}</if>
+            <if test="NAME != null  and NAME != ''"> and NAME like concat('%', #{NAME}, '%')</if>
+            <if test="GENDER != null  and GENDER != ''"> and GENDER = #{GENDER}</if>
+            <if test="AGE != null "> and AGE = #{AGE}</if>
+            <if test="dateOfBirth != null "> and DATE_OF_BIRTH = #{dateOfBirth}</if>
+            <if test="applyNo != null  and applyNo != ''"> and APPLY_NO = #{applyNo}</if>
+            <if test="orderSn != null  and orderSn != ''"> and ORDER_SN = #{orderSn}</if>
+            <if test="applyDatetime != null "> and APPLY_DATETIME = #{applyDatetime}</if>
+            <if test="molPathoNo != null  and molPathoNo != ''"> and MOL_PATHO_NO = #{molPathoNo}</if>
+            <if test="labSn != null  and labSn != ''"> and LAB_SN = #{labSn}</if>
+            <if test="examDatetime != null "> and EXAM_DATETIME = #{examDatetime}</if>
+            <if test="sampleNo != null  and sampleNo != ''"> and SAMPLE_NO = #{sampleNo}</if>
+            <if test="sampleType != null  and sampleType != ''"> and SAMPLE_TYPE = #{sampleType}</if>
+            <if test="testPlatform != null  and testPlatform != ''"> and TEST_PLATFORM = #{testPlatform}</if>
+            <if test="testItem != null  and testItem != ''"> and TEST_ITEM = #{testItem}</if>
+            <if test="testMethod != null  and testMethod != ''"> and TEST_METHOD = #{testMethod}</if>
+            <if test="testContent != null  and testContent != ''"> and TEST_CONTENT = #{testContent}</if>
+            <if test="testResult != null  and testResult != ''"> and TEST_RESULT = #{testResult}</if>
+            <if test="reportNo != null  and reportNo != ''"> and REPORT_NO = #{reportNo}</if>
+            <if test="reportDatetime != null "> and REPORT_DATETIME = #{reportDatetime}</if>
+            <if test="testExon != null  and testExon != ''"> and TEST_EXON = #{testExon}</if>
+            <if test="testLocus != null  and testLocus != ''"> and TEST_LOCUS = #{testLocus}</if>
+            <if test="testGene != null  and testGene != ''"> and TEST_GENE = #{testGene}</if>
+            <if test="TRANSCRIPT != null  and TRANSCRIPT != ''"> and TRANSCRIPT = #{TRANSCRIPT}</if>
+            <if test="nucleAlt != null  and nucleAlt != ''"> and NUCLE_ALT = #{nucleAlt}</if>
+            <if test="aminoAcidAlt != null  and aminoAcidAlt != ''"> and AMINO_ACID_ALT = #{aminoAcidAlt}</if>
+            <if test="mutAbundance != null  and mutAbundance != ''"> and MUT_ABUNDANCE = #{mutAbundance}</if>
+            <if test="variationType != null  and variationType != ''"> and VARIATION_TYPE = #{variationType}</if>
+            <if test="mutInterpretation != null  and mutInterpretation != ''"> and MUT_INTERPRETATION = #{mutInterpretation}</if>
+            <if test="genoType != null  and genoType != ''"> and GENO_TYPE = #{genoType}</if>
+            <if test="samplingSite != null  and samplingSite != ''"> and SAMPLING_SITE = #{samplingSite}</if>
+            <if test="geneSequencingDepth != null  and geneSequencingDepth != ''"> and GENE_SEQUENCING_DEPTH = #{geneSequencingDepth}</if>
+            <if test="TMB != null  and TMB != ''"> and TMB = #{TMB}</if>
+            <if test="extendData1 != null  and extendData1 != ''"> and EXTEND_DATA1 = #{extendData1}</if>
+            <if test="extendData2 != null  and extendData2 != ''"> and EXTEND_DATA2 = #{extendData2}</if>
+            <if test="statusCd != null "> and STATUS_CD = #{statusCd}</if>
+            <if test="standardGender != null  and standardGender != ''"> and STANDARD_GENDER = #{standardGender}</if>
+            <if test="standardSampleType != null  and standardSampleType != ''"> and STANDARD_SAMPLE_TYPE = #{standardSampleType}</if>
+            <if test="standardTestItem != null  and standardTestItem != ''"> and STANDARD_TEST_ITEM = #{standardTestItem}</if>
+            <if test="standardVisitType != null  and standardVisitType != ''"> and STANDARD_VISIT_TYPE = #{standardVisitType}</if>
+            <if test="standardSamplingSite != null  and standardSamplingSite != ''"> and STANDARD_SAMPLING_SITE = #{standardSamplingSite}</if>
+            <if test="jsonGender != null  and jsonGender != ''"> and JSON_GENDER = #{jsonGender}</if>
+            <if test="jsonSampleType != null  and jsonSampleType != ''"> and JSON_SAMPLE_TYPE = #{jsonSampleType}</if>
+            <if test="jsonTestItem != null  and jsonTestItem != ''"> and JSON_TEST_ITEM = #{jsonTestItem}</if>
+            <if test="jsonVisitType != null  and jsonVisitType != ''"> and JSON_VISIT_TYPE = #{jsonVisitType}</if>
+            <if test="jsonSamplingSite != null  and jsonSamplingSite != ''"> and JSON_SAMPLING_SITE = #{jsonSamplingSite}</if>
+            <if test="yyId != null  and yyId != ''"> and YY_ID = #{yyId}</if>
+            <if test="updateTime != null "> and UPDATE_TIME = #{updateTime}</if>
+            <if test="createTime != null "> and CREATE_TIME = #{createTime}</if>
+            <if test="createStaff != null "> and CREATE_STAFF = #{createStaff}</if>
+            <if test="updateStaff != null "> and UPDATE_STAFF = #{updateStaff}</if>
+        </where>
+    </select>
+    
+    <select id="selectInspMolPathologyByInspMolPathologyId" parameterType="Long" resultMap="InspMolPathologyResult">
+        <include refid="selectInspMolPathologyVo"/>
+        where INSP_MOL_PATHOLOGY_ID = #{inspMolPathologyId}
+    </select>
+        
+    <insert id="insertInspMolPathology" parameterType="InspMolPathology">
+        insert into insp_mol_pathology
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="inspMolPathologyId != null">INSP_MOL_PATHOLOGY_ID,</if>
+            <if test="patientId != null">PATIENT_ID,</if>
+            <if test="visitSn != null">VISIT_SN,</if>
+            <if test="visitType != null">VISIT_TYPE,</if>
+            <if test="visitCardNo != null">VISIT_CARD_NO,</if>
+            <if test="outpatientNo != null">OUTPATIENT_NO,</if>
+            <if test="visitTimes != null">VISIT_TIMES,</if>
+            <if test="medicalRecordNo != null">MEDICAL_RECORD_NO,</if>
+            <if test="inpatientNo != null">INPATIENT_NO,</if>
+            <if test="hospitalizationTimes != null">HOSPITALIZATION_TIMES,</if>
+            <if test="NAME != null">NAME,</if>
+            <if test="GENDER != null">GENDER,</if>
+            <if test="AGE != null">AGE,</if>
+            <if test="dateOfBirth != null">DATE_OF_BIRTH,</if>
+            <if test="applyNo != null">APPLY_NO,</if>
+            <if test="orderSn != null">ORDER_SN,</if>
+            <if test="applyDatetime != null">APPLY_DATETIME,</if>
+            <if test="molPathoNo != null">MOL_PATHO_NO,</if>
+            <if test="labSn != null">LAB_SN,</if>
+            <if test="examDatetime != null">EXAM_DATETIME,</if>
+            <if test="sampleNo != null">SAMPLE_NO,</if>
+            <if test="sampleType != null">SAMPLE_TYPE,</if>
+            <if test="testPlatform != null">TEST_PLATFORM,</if>
+            <if test="testItem != null">TEST_ITEM,</if>
+            <if test="testMethod != null">TEST_METHOD,</if>
+            <if test="testContent != null">TEST_CONTENT,</if>
+            <if test="testResult != null">TEST_RESULT,</if>
+            <if test="reportNo != null">REPORT_NO,</if>
+            <if test="reportDatetime != null">REPORT_DATETIME,</if>
+            <if test="testExon != null">TEST_EXON,</if>
+            <if test="testLocus != null">TEST_LOCUS,</if>
+            <if test="testGene != null">TEST_GENE,</if>
+            <if test="TRANSCRIPT != null">TRANSCRIPT,</if>
+            <if test="nucleAlt != null">NUCLE_ALT,</if>
+            <if test="aminoAcidAlt != null">AMINO_ACID_ALT,</if>
+            <if test="mutAbundance != null">MUT_ABUNDANCE,</if>
+            <if test="variationType != null">VARIATION_TYPE,</if>
+            <if test="mutInterpretation != null">MUT_INTERPRETATION,</if>
+            <if test="genoType != null">GENO_TYPE,</if>
+            <if test="samplingSite != null">SAMPLING_SITE,</if>
+            <if test="geneSequencingDepth != null">GENE_SEQUENCING_DEPTH,</if>
+            <if test="TMB != null">TMB,</if>
+            <if test="extendData1 != null">EXTEND_DATA1,</if>
+            <if test="extendData2 != null">EXTEND_DATA2,</if>
+            <if test="statusCd != null">STATUS_CD,</if>
+            <if test="standardGender != null">STANDARD_GENDER,</if>
+            <if test="standardSampleType != null">STANDARD_SAMPLE_TYPE,</if>
+            <if test="standardTestItem != null">STANDARD_TEST_ITEM,</if>
+            <if test="standardVisitType != null">STANDARD_VISIT_TYPE,</if>
+            <if test="standardSamplingSite != null">STANDARD_SAMPLING_SITE,</if>
+            <if test="jsonGender != null">JSON_GENDER,</if>
+            <if test="jsonSampleType != null">JSON_SAMPLE_TYPE,</if>
+            <if test="jsonTestItem != null">JSON_TEST_ITEM,</if>
+            <if test="jsonVisitType != null">JSON_VISIT_TYPE,</if>
+            <if test="jsonSamplingSite != null">JSON_SAMPLING_SITE,</if>
+            <if test="yyId != null">YY_ID,</if>
+            <if test="updateTime != null">UPDATE_TIME,</if>
+            <if test="createTime != null">CREATE_TIME,</if>
+            <if test="createStaff != null">CREATE_STAFF,</if>
+            <if test="updateStaff != null">UPDATE_STAFF,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="inspMolPathologyId != null">#{inspMolPathologyId},</if>
+            <if test="patientId != null">#{patientId},</if>
+            <if test="visitSn != null">#{visitSn},</if>
+            <if test="visitType != null">#{visitType},</if>
+            <if test="visitCardNo != null">#{visitCardNo},</if>
+            <if test="outpatientNo != null">#{outpatientNo},</if>
+            <if test="visitTimes != null">#{visitTimes},</if>
+            <if test="medicalRecordNo != null">#{medicalRecordNo},</if>
+            <if test="inpatientNo != null">#{inpatientNo},</if>
+            <if test="hospitalizationTimes != null">#{hospitalizationTimes},</if>
+            <if test="NAME != null">#{NAME},</if>
+            <if test="GENDER != null">#{GENDER},</if>
+            <if test="AGE != null">#{AGE},</if>
+            <if test="dateOfBirth != null">#{dateOfBirth},</if>
+            <if test="applyNo != null">#{applyNo},</if>
+            <if test="orderSn != null">#{orderSn},</if>
+            <if test="applyDatetime != null">#{applyDatetime},</if>
+            <if test="molPathoNo != null">#{molPathoNo},</if>
+            <if test="labSn != null">#{labSn},</if>
+            <if test="examDatetime != null">#{examDatetime},</if>
+            <if test="sampleNo != null">#{sampleNo},</if>
+            <if test="sampleType != null">#{sampleType},</if>
+            <if test="testPlatform != null">#{testPlatform},</if>
+            <if test="testItem != null">#{testItem},</if>
+            <if test="testMethod != null">#{testMethod},</if>
+            <if test="testContent != null">#{testContent},</if>
+            <if test="testResult != null">#{testResult},</if>
+            <if test="reportNo != null">#{reportNo},</if>
+            <if test="reportDatetime != null">#{reportDatetime},</if>
+            <if test="testExon != null">#{testExon},</if>
+            <if test="testLocus != null">#{testLocus},</if>
+            <if test="testGene != null">#{testGene},</if>
+            <if test="TRANSCRIPT != null">#{TRANSCRIPT},</if>
+            <if test="nucleAlt != null">#{nucleAlt},</if>
+            <if test="aminoAcidAlt != null">#{aminoAcidAlt},</if>
+            <if test="mutAbundance != null">#{mutAbundance},</if>
+            <if test="variationType != null">#{variationType},</if>
+            <if test="mutInterpretation != null">#{mutInterpretation},</if>
+            <if test="genoType != null">#{genoType},</if>
+            <if test="samplingSite != null">#{samplingSite},</if>
+            <if test="geneSequencingDepth != null">#{geneSequencingDepth},</if>
+            <if test="TMB != null">#{TMB},</if>
+            <if test="extendData1 != null">#{extendData1},</if>
+            <if test="extendData2 != null">#{extendData2},</if>
+            <if test="statusCd != null">#{statusCd},</if>
+            <if test="standardGender != null">#{standardGender},</if>
+            <if test="standardSampleType != null">#{standardSampleType},</if>
+            <if test="standardTestItem != null">#{standardTestItem},</if>
+            <if test="standardVisitType != null">#{standardVisitType},</if>
+            <if test="standardSamplingSite != null">#{standardSamplingSite},</if>
+            <if test="jsonGender != null">#{jsonGender},</if>
+            <if test="jsonSampleType != null">#{jsonSampleType},</if>
+            <if test="jsonTestItem != null">#{jsonTestItem},</if>
+            <if test="jsonVisitType != null">#{jsonVisitType},</if>
+            <if test="jsonSamplingSite != null">#{jsonSamplingSite},</if>
+            <if test="yyId != null">#{yyId},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="createStaff != null">#{createStaff},</if>
+            <if test="updateStaff != null">#{updateStaff},</if>
+         </trim>
+    </insert>
+
+    <update id="updateInspMolPathology" parameterType="InspMolPathology">
+        update insp_mol_pathology
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="patientId != null">PATIENT_ID = #{patientId},</if>
+            <if test="visitSn != null">VISIT_SN = #{visitSn},</if>
+            <if test="visitType != null">VISIT_TYPE = #{visitType},</if>
+            <if test="visitCardNo != null">VISIT_CARD_NO = #{visitCardNo},</if>
+            <if test="outpatientNo != null">OUTPATIENT_NO = #{outpatientNo},</if>
+            <if test="visitTimes != null">VISIT_TIMES = #{visitTimes},</if>
+            <if test="medicalRecordNo != null">MEDICAL_RECORD_NO = #{medicalRecordNo},</if>
+            <if test="inpatientNo != null">INPATIENT_NO = #{inpatientNo},</if>
+            <if test="hospitalizationTimes != null">HOSPITALIZATION_TIMES = #{hospitalizationTimes},</if>
+            <if test="NAME != null">NAME = #{NAME},</if>
+            <if test="GENDER != null">GENDER = #{GENDER},</if>
+            <if test="AGE != null">AGE = #{AGE},</if>
+            <if test="dateOfBirth != null">DATE_OF_BIRTH = #{dateOfBirth},</if>
+            <if test="applyNo != null">APPLY_NO = #{applyNo},</if>
+            <if test="orderSn != null">ORDER_SN = #{orderSn},</if>
+            <if test="applyDatetime != null">APPLY_DATETIME = #{applyDatetime},</if>
+            <if test="molPathoNo != null">MOL_PATHO_NO = #{molPathoNo},</if>
+            <if test="labSn != null">LAB_SN = #{labSn},</if>
+            <if test="examDatetime != null">EXAM_DATETIME = #{examDatetime},</if>
+            <if test="sampleNo != null">SAMPLE_NO = #{sampleNo},</if>
+            <if test="sampleType != null">SAMPLE_TYPE = #{sampleType},</if>
+            <if test="testPlatform != null">TEST_PLATFORM = #{testPlatform},</if>
+            <if test="testItem != null">TEST_ITEM = #{testItem},</if>
+            <if test="testMethod != null">TEST_METHOD = #{testMethod},</if>
+            <if test="testContent != null">TEST_CONTENT = #{testContent},</if>
+            <if test="testResult != null">TEST_RESULT = #{testResult},</if>
+            <if test="reportNo != null">REPORT_NO = #{reportNo},</if>
+            <if test="reportDatetime != null">REPORT_DATETIME = #{reportDatetime},</if>
+            <if test="testExon != null">TEST_EXON = #{testExon},</if>
+            <if test="testLocus != null">TEST_LOCUS = #{testLocus},</if>
+            <if test="testGene != null">TEST_GENE = #{testGene},</if>
+            <if test="TRANSCRIPT != null">TRANSCRIPT = #{TRANSCRIPT},</if>
+            <if test="nucleAlt != null">NUCLE_ALT = #{nucleAlt},</if>
+            <if test="aminoAcidAlt != null">AMINO_ACID_ALT = #{aminoAcidAlt},</if>
+            <if test="mutAbundance != null">MUT_ABUNDANCE = #{mutAbundance},</if>
+            <if test="variationType != null">VARIATION_TYPE = #{variationType},</if>
+            <if test="mutInterpretation != null">MUT_INTERPRETATION = #{mutInterpretation},</if>
+            <if test="genoType != null">GENO_TYPE = #{genoType},</if>
+            <if test="samplingSite != null">SAMPLING_SITE = #{samplingSite},</if>
+            <if test="geneSequencingDepth != null">GENE_SEQUENCING_DEPTH = #{geneSequencingDepth},</if>
+            <if test="TMB != null">TMB = #{TMB},</if>
+            <if test="extendData1 != null">EXTEND_DATA1 = #{extendData1},</if>
+            <if test="extendData2 != null">EXTEND_DATA2 = #{extendData2},</if>
+            <if test="statusCd != null">STATUS_CD = #{statusCd},</if>
+            <if test="standardGender != null">STANDARD_GENDER = #{standardGender},</if>
+            <if test="standardSampleType != null">STANDARD_SAMPLE_TYPE = #{standardSampleType},</if>
+            <if test="standardTestItem != null">STANDARD_TEST_ITEM = #{standardTestItem},</if>
+            <if test="standardVisitType != null">STANDARD_VISIT_TYPE = #{standardVisitType},</if>
+            <if test="standardSamplingSite != null">STANDARD_SAMPLING_SITE = #{standardSamplingSite},</if>
+            <if test="jsonGender != null">JSON_GENDER = #{jsonGender},</if>
+            <if test="jsonSampleType != null">JSON_SAMPLE_TYPE = #{jsonSampleType},</if>
+            <if test="jsonTestItem != null">JSON_TEST_ITEM = #{jsonTestItem},</if>
+            <if test="jsonVisitType != null">JSON_VISIT_TYPE = #{jsonVisitType},</if>
+            <if test="jsonSamplingSite != null">JSON_SAMPLING_SITE = #{jsonSamplingSite},</if>
+            <if test="yyId != null">YY_ID = #{yyId},</if>
+            <if test="updateTime != null">UPDATE_TIME = #{updateTime},</if>
+            <if test="createTime != null">CREATE_TIME = #{createTime},</if>
+            <if test="createStaff != null">CREATE_STAFF = #{createStaff},</if>
+            <if test="updateStaff != null">UPDATE_STAFF = #{updateStaff},</if>
+        </trim>
+        where INSP_MOL_PATHOLOGY_ID = #{inspMolPathologyId}
+    </update>
+
+    <delete id="deleteInspMolPathologyByInspMolPathologyId" parameterType="Long">
+        delete from insp_mol_pathology where INSP_MOL_PATHOLOGY_ID = #{inspMolPathologyId}
+    </delete>
+
+    <delete id="deleteInspMolPathologyByInspMolPathologyIds" parameterType="String">
+        delete from insp_mol_pathology where INSP_MOL_PATHOLOGY_ID in 
+        <foreach item="inspMolPathologyId" collection="array" open="(" separator="," close=")">
+            #{inspMolPathologyId}
+        </foreach>
+    </delete>
+
+</mapper>

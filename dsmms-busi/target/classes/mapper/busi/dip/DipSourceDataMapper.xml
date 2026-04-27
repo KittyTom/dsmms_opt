@@ -1,0 +1,479 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.org.dsmms.busi.dip.mapper.DipSourceDataMapper">
+
+    <resultMap type="DipSourceData" id="DipSourceDataResult">
+        <result property="dipSourceDataId" column="DIP_SOURCE_DATA_ID"/>
+        <result property="serialNo" column="SERIAL_NO"/>
+        <result property="patientName" column="PATIENT_NAME"/>
+        <result property="patientGender" column="PATIENT_GENDER"/>
+        <result property="patientAge" column="PATIENT_AGE"/>
+        <result property="newbornAge" column="NEWBORN_AGE"/>
+        <result property="newbornCurrentWeight" column="NEWBORN_CURRENT_WEIGHT"/>
+        <result property="mainDiagCode" column="MAIN_DIAG_CODE"/>
+        <result property="mainDiagName" column="MAIN_DIAG_NAME"/>
+        <result property="diagCode1" column="DIAG_CODE1"/>
+        <result property="diagName1" column="DIAG_NAME1"/>
+        <result property="diagCode2" column="DIAG_CODE2"/>
+        <result property="diagName2" column="DIAG_NAME2"/>
+        <result property="diagCode3" column="DIAG_CODE3"/>
+        <result property="diagName3" column="DIAG_NAME3"/>
+        <result property="diagCode4" column="DIAG_CODE4"/>
+        <result property="diagName4" column="DIAG_NAME4"/>
+        <result property="diagCode5" column="DIAG_CODE5"/>
+        <result property="diagName5" column="DIAG_NAME5"/>
+        <result property="diagCode6" column="DIAG_CODE6"/>
+        <result property="diagName6" column="DIAG_NAME6"/>
+        <result property="diagCode7" column="DIAG_CODE7"/>
+        <result property="diagName7" column="DIAG_NAME7"/>
+        <result property="diagCode8" column="DIAG_CODE8"/>
+        <result property="diagName8" column="DIAG_NAME8"/>
+        <result property="diagCode9" column="DIAG_CODE9"/>
+        <result property="diagName9" column="DIAG_NAME9"/>
+        <result property="diagCode10" column="DIAG_CODE10"/>
+        <result property="diagName10" column="DIAG_NAME10"/>
+        <result property="diagCode11" column="DIAG_CODE11"/>
+        <result property="diagName11" column="DIAG_NAME11"/>
+        <result property="diagCode12" column="DIAG_CODE12"/>
+        <result property="diagName12" column="DIAG_NAME12"/>
+        <result property="diagCode13" column="DIAG_CODE13"/>
+        <result property="diagName13" column="DIAG_NAME13"/>
+        <result property="diagCode14" column="DIAG_CODE14"/>
+        <result property="diagName14" column="DIAG_NAME14"/>
+        <result property="diagCode15" column="DIAG_CODE15"/>
+        <result property="diagName15" column="DIAG_NAME15"/>
+        <result property="operCode1" column="OPER_CODE1"/>
+        <result property="operName1" column="OPER_NAME1"/>
+        <result property="operCode2" column="OPER_CODE2"/>
+        <result property="operName2" column="OPER_NAME2"/>
+        <result property="operCode3" column="OPER_CODE3"/>
+        <result property="operName3" column="OPER_NAME3"/>
+        <result property="operCode4" column="OPER_CODE4"/>
+        <result property="operName4" column="OPER_NAME4"/>
+        <result property="operCode5" column="OPER_CODE5"/>
+        <result property="operName5" column="OPER_NAME5"/>
+        <result property="operCode6" column="OPER_CODE6"/>
+        <result property="operName6" column="OPER_NAME6"/>
+        <result property="operCode7" column="OPER_CODE7"/>
+        <result property="operName7" column="OPER_NAME7"/>
+        <result property="operCode8" column="OPER_CODE8"/>
+        <result property="operName8" column="OPER_NAME8"/>
+        <result property="operCode9" column="OPER_CODE9"/>
+        <result property="operName9" column="OPER_NAME9"/>
+        <result property="operCode10" column="OPER_CODE10"/>
+        <result property="operName10" column="OPER_NAME10"/>
+        <result property="operCode11" column="OPER_CODE11"/>
+        <result property="operName11" column="OPER_NAME11"/>
+        <result property="operCode12" column="OPER_CODE12"/>
+        <result property="operName12" column="OPER_NAME12"/>
+        <result property="operCode13" column="OPER_CODE13"/>
+        <result property="operName13" column="OPER_NAME13"/>
+        <result property="statusCd" column="STATUS_CD"/>
+        <result property="updateDate" column="UPDATE_DATE"/>
+        <result property="createDate" column="CREATE_DATE"/>
+        <result property="createStaff" column="CREATE_STAFF"/>
+        <result property="updateStaff" column="UPDATE_STAFF"/>
+    </resultMap>
+
+    <sql id="selectDipSourceDataVo">
+        select DIP_SOURCE_DATA_ID,
+               SERIAL_NO,
+               PATIENT_NAME,
+               PATIENT_GENDER,
+               PATIENT_AGE,
+               NEWBORN_AGE,
+               NEWBORN_CURRENT_WEIGHT,
+               MAIN_DIAG_CODE,
+               MAIN_DIAG_NAME,
+               DIAG_CODE1,
+               DIAG_NAME1,
+               DIAG_CODE2,
+               DIAG_NAME2,
+               DIAG_CODE3,
+               DIAG_NAME3,
+               DIAG_CODE4,
+               DIAG_NAME4,
+               DIAG_CODE5,
+               DIAG_NAME5,
+               DIAG_CODE6,
+               DIAG_NAME6,
+               DIAG_CODE7,
+               DIAG_NAME7,
+               DIAG_CODE8,
+               DIAG_NAME8,
+               DIAG_CODE9,
+               DIAG_NAME9,
+               DIAG_CODE10,
+               DIAG_NAME10,
+               DIAG_CODE11,
+               DIAG_NAME11,
+               DIAG_CODE12,
+               DIAG_NAME12,
+               DIAG_CODE13,
+               DIAG_NAME13,
+               DIAG_CODE14,
+               DIAG_NAME14,
+               DIAG_CODE15,
+               DIAG_NAME15,
+               OPER_CODE1,
+               OPER_NAME1,
+               OPER_CODE2,
+               OPER_NAME2,
+               OPER_CODE3,
+               OPER_NAME3,
+               OPER_CODE4,
+               OPER_NAME4,
+               OPER_CODE5,
+               OPER_NAME5,
+               OPER_CODE6,
+               OPER_NAME6,
+               OPER_CODE7,
+               OPER_NAME7,
+               OPER_CODE8,
+               OPER_NAME8,
+               OPER_CODE9,
+               OPER_NAME9,
+               OPER_CODE10,
+               OPER_NAME10,
+               OPER_CODE11,
+               OPER_NAME11,
+               OPER_CODE12,
+               OPER_NAME12,
+               OPER_CODE13,
+               OPER_NAME13,
+               STATUS_CD,
+               UPDATE_DATE,
+               CREATE_DATE,
+               CREATE_STAFF,
+               UPDATE_STAFF
+        from dip_source_data
+    </sql>
+
+    <select id="selectDipSourceDataList" parameterType="DipSourceData" resultMap="DipSourceDataResult">
+        <include refid="selectDipSourceDataVo"/>
+        <where>
+            <if test="serialNo != null  and serialNo != ''">and SERIAL_NO = #{serialNo}</if>
+            <if test="patientName != null  and patientName != ''">and PATIENT_NAME like concat('%', #{patientName},
+                '%')
+            </if>
+            <if test="patientGender != null  and patientGender != ''">and PATIENT_GENDER = #{patientGender}</if>
+            <if test="patientAge != null ">and PATIENT_AGE = #{patientAge}</if>
+            <if test="newbornAge != null  and newbornAge != ''">and NEWBORN_AGE = #{newbornAge}</if>
+            <if test="newbornCurrentWeight != null  and newbornCurrentWeight != ''">and NEWBORN_CURRENT_WEIGHT =
+                #{newbornCurrentWeight}
+            </if>
+            <if test="mainDiagCode != null  and mainDiagCode != ''">and MAIN_DIAG_CODE = #{mainDiagCode}</if>
+            <if test="mainDiagName != null  and mainDiagName != ''">and MAIN_DIAG_NAME like concat('%', #{mainDiagName},
+                '%')
+            </if>
+            <if test="diagCode1 != null  and diagCode1 != ''">and DIAG_CODE1 = #{diagCode1}</if>
+            <if test="diagName1 != null  and diagName1 != ''">and DIAG_NAME1 = #{diagName1}</if>
+            <if test="diagCode2 != null  and diagCode2 != ''">and DIAG_CODE2 = #{diagCode2}</if>
+            <if test="diagName2 != null  and diagName2 != ''">and DIAG_NAME2 = #{diagName2}</if>
+            <if test="diagCode3 != null  and diagCode3 != ''">and DIAG_CODE3 = #{diagCode3}</if>
+            <if test="diagName3 != null  and diagName3 != ''">and DIAG_NAME3 = #{diagName3}</if>
+            <if test="diagCode4 != null  and diagCode4 != ''">and DIAG_CODE4 = #{diagCode4}</if>
+            <if test="diagName4 != null  and diagName4 != ''">and DIAG_NAME4 = #{diagName4}</if>
+            <if test="diagCode5 != null  and diagCode5 != ''">and DIAG_CODE5 = #{diagCode5}</if>
+            <if test="diagName5 != null  and diagName5 != ''">and DIAG_NAME5 = #{diagName5}</if>
+            <if test="diagCode6 != null  and diagCode6 != ''">and DIAG_CODE6 = #{diagCode6}</if>
+            <if test="diagName6 != null  and diagName6 != ''">and DIAG_NAME6 = #{diagName6}</if>
+            <if test="diagCode7 != null  and diagCode7 != ''">and DIAG_CODE7 = #{diagCode7}</if>
+            <if test="diagName7 != null  and diagName7 != ''">and DIAG_NAME7 = #{diagName7}</if>
+            <if test="diagCode8 != null  and diagCode8 != ''">and DIAG_CODE8 = #{diagCode8}</if>
+            <if test="diagName8 != null  and diagName8 != ''">and DIAG_NAME8 = #{diagName8}</if>
+            <if test="diagCode9 != null  and diagCode9 != ''">and DIAG_CODE9 = #{diagCode9}</if>
+            <if test="diagName9 != null  and diagName9 != ''">and DIAG_NAME9 = #{diagName9}</if>
+            <if test="diagCode10 != null  and diagCode10 != ''">and DIAG_CODE10 = #{diagCode10}</if>
+            <if test="diagName10 != null  and diagName10 != ''">and DIAG_NAME10 = #{diagName10}</if>
+            <if test="diagCode11 != null  and diagCode11 != ''">and DIAG_CODE11 = #{diagCode11}</if>
+            <if test="diagName11 != null  and diagName11 != ''">and DIAG_NAME11 = #{diagName11}</if>
+            <if test="diagCode12 != null  and diagCode12 != ''">and DIAG_CODE12 = #{diagCode12}</if>
+            <if test="diagName12 != null  and diagName12 != ''">and DIAG_NAME12 = #{diagName12}</if>
+            <if test="diagCode13 != null  and diagCode13 != ''">and DIAG_CODE13 = #{diagCode13}</if>
+            <if test="diagName13 != null  and diagName13 != ''">and DIAG_NAME13 = #{diagName13}</if>
+            <if test="diagCode14 != null  and diagCode14 != ''">and DIAG_CODE14 = #{diagCode14}</if>
+            <if test="diagName14 != null  and diagName14 != ''">and DIAG_NAME14 = #{diagName14}</if>
+            <if test="diagCode15 != null  and diagCode15 != ''">and DIAG_CODE15 = #{diagCode15}</if>
+            <if test="diagName15 != null  and diagName15 != ''">and DIAG_NAME15 = #{diagName15}</if>
+            <if test="operCode1 != null  and operCode1 != ''">and OPER_CODE1 = #{operCode1}</if>
+            <if test="operName1 != null  and operName1 != ''">and OPER_NAME1 = #{operName1}</if>
+            <if test="operCode2 != null  and operCode2 != ''">and OPER_CODE2 = #{operCode2}</if>
+            <if test="operName2 != null  and operName2 != ''">and OPER_NAME2 = #{operName2}</if>
+            <if test="operCode3 != null  and operCode3 != ''">and OPER_CODE3 = #{operCode3}</if>
+            <if test="operName3 != null  and operName3 != ''">and OPER_NAME3 = #{operName3}</if>
+            <if test="operCode4 != null  and operCode4 != ''">and OPER_CODE4 = #{operCode4}</if>
+            <if test="operName4 != null  and operName4 != ''">and OPER_NAME4 = #{operName4}</if>
+            <if test="operCode5 != null  and operCode5 != ''">and OPER_CODE5 = #{operCode5}</if>
+            <if test="operName5 != null  and operName5 != ''">and OPER_NAME5 = #{operName5}</if>
+            <if test="operCode6 != null  and operCode6 != ''">and OPER_CODE6 = #{operCode6}</if>
+            <if test="operName6 != null  and operName6 != ''">and OPER_NAME6 = #{operName6}</if>
+            <if test="operCode7 != null  and operCode7 != ''">and OPER_CODE7 = #{operCode7}</if>
+            <if test="operName7 != null  and operName7 != ''">and OPER_NAME7 = #{operName7}</if>
+            <if test="operCode8 != null  and operCode8 != ''">and OPER_CODE8 = #{operCode8}</if>
+            <if test="operName8 != null  and operName8 != ''">and OPER_NAME8 = #{operName8}</if>
+            <if test="operCode9 != null  and operCode9 != ''">and OPER_CODE9 = #{operCode9}</if>
+            <if test="operName9 != null  and operName9 != ''">and OPER_NAME9 = #{operName9}</if>
+            <if test="operCode10 != null  and operCode10 != ''">and OPER_CODE10 = #{operCode10}</if>
+            <if test="operName10 != null  and operName10 != ''">and OPER_NAME10 = #{operName10}</if>
+            <if test="operCode11 != null  and operCode11 != ''">and OPER_CODE11 = #{operCode11}</if>
+            <if test="operName11 != null  and operName11 != ''">and OPER_NAME11 = #{operName11}</if>
+            <if test="operCode12 != null  and operCode12 != ''">and OPER_CODE12 = #{operCode12}</if>
+            <if test="operName12 != null  and operName12 != ''">and OPER_NAME12 = #{operName12}</if>
+            <if test="operCode13 != null  and operCode13 != ''">and OPER_CODE13 = #{operCode13}</if>
+            <if test="operName13 != null  and operName13 != ''">and OPER_NAME13 = #{operName13}</if>
+            <if test="statusCd != null  and statusCd != ''">and STATUS_CD = #{statusCd}</if>
+            <if test="updateDate != null ">and UPDATE_DATE = #{updateDate}</if>
+            <if test="createDate != null ">and CREATE_DATE = #{createDate}</if>
+            <if test="createStaff != null ">and CREATE_STAFF = #{createStaff}</if>
+            <if test="updateStaff != null ">and UPDATE_STAFF = #{updateStaff}</if>
+        </where>
+    </select>
+
+    <select id="selectDipSourceDataByDipSourceDataId" parameterType="Long" resultMap="DipSourceDataResult">
+        <include refid="selectDipSourceDataVo"/>
+        where DIP_SOURCE_DATA_ID = #{dipSourceDataId}
+    </select>
+    <select id="selectBySerialNo" resultMap="DipSourceDataResult">
+        <include refid="selectDipSourceDataVo"/>
+        where SERIAL_NO=#{serialNo}
+    </select>
+
+    <insert id="insertDipSourceData" parameterType="DipSourceData">
+        insert into dip_source_data
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="dipSourceDataId != null">DIP_SOURCE_DATA_ID,</if>
+            <if test="serialNo != null">SERIAL_NO,</if>
+            <if test="patientName != null">PATIENT_NAME,</if>
+            <if test="patientGender != null">PATIENT_GENDER,</if>
+            <if test="patientAge != null">PATIENT_AGE,</if>
+            <if test="newbornAge != null">NEWBORN_AGE,</if>
+            <if test="newbornCurrentWeight != null">NEWBORN_CURRENT_WEIGHT,</if>
+            <if test="mainDiagCode != null">MAIN_DIAG_CODE,</if>
+            <if test="mainDiagName != null">MAIN_DIAG_NAME,</if>
+            <if test="diagCode1 != null">DIAG_CODE1,</if>
+            <if test="diagName1 != null">DIAG_NAME1,</if>
+            <if test="diagCode2 != null">DIAG_CODE2,</if>
+            <if test="diagName2 != null">DIAG_NAME2,</if>
+            <if test="diagCode3 != null">DIAG_CODE3,</if>
+            <if test="diagName3 != null">DIAG_NAME3,</if>
+            <if test="diagCode4 != null">DIAG_CODE4,</if>
+            <if test="diagName4 != null">DIAG_NAME4,</if>
+            <if test="diagCode5 != null">DIAG_CODE5,</if>
+            <if test="diagName5 != null">DIAG_NAME5,</if>
+            <if test="diagCode6 != null">DIAG_CODE6,</if>
+            <if test="diagName6 != null">DIAG_NAME6,</if>
+            <if test="diagCode7 != null">DIAG_CODE7,</if>
+            <if test="diagName7 != null">DIAG_NAME7,</if>
+            <if test="diagCode8 != null">DIAG_CODE8,</if>
+            <if test="diagName8 != null">DIAG_NAME8,</if>
+            <if test="diagCode9 != null">DIAG_CODE9,</if>
+            <if test="diagName9 != null">DIAG_NAME9,</if>
+            <if test="diagCode10 != null">DIAG_CODE10,</if>
+            <if test="diagName10 != null">DIAG_NAME10,</if>
+            <if test="diagCode11 != null">DIAG_CODE11,</if>
+            <if test="diagName11 != null">DIAG_NAME11,</if>
+            <if test="diagCode12 != null">DIAG_CODE12,</if>
+            <if test="diagName12 != null">DIAG_NAME12,</if>
+            <if test="diagCode13 != null">DIAG_CODE13,</if>
+            <if test="diagName13 != null">DIAG_NAME13,</if>
+            <if test="diagCode14 != null">DIAG_CODE14,</if>
+            <if test="diagName14 != null">DIAG_NAME14,</if>
+            <if test="diagCode15 != null">DIAG_CODE15,</if>
+            <if test="diagName15 != null">DIAG_NAME15,</if>
+            <if test="operCode1 != null">OPER_CODE1,</if>
+            <if test="operName1 != null">OPER_NAME1,</if>
+            <if test="operCode2 != null">OPER_CODE2,</if>
+            <if test="operName2 != null">OPER_NAME2,</if>
+            <if test="operCode3 != null">OPER_CODE3,</if>
+            <if test="operName3 != null">OPER_NAME3,</if>
+            <if test="operCode4 != null">OPER_CODE4,</if>
+            <if test="operName4 != null">OPER_NAME4,</if>
+            <if test="operCode5 != null">OPER_CODE5,</if>
+            <if test="operName5 != null">OPER_NAME5,</if>
+            <if test="operCode6 != null">OPER_CODE6,</if>
+            <if test="operName6 != null">OPER_NAME6,</if>
+            <if test="operCode7 != null">OPER_CODE7,</if>
+            <if test="operName7 != null">OPER_NAME7,</if>
+            <if test="operCode8 != null">OPER_CODE8,</if>
+            <if test="operName8 != null">OPER_NAME8,</if>
+            <if test="operCode9 != null">OPER_CODE9,</if>
+            <if test="operName9 != null">OPER_NAME9,</if>
+            <if test="operCode10 != null">OPER_CODE10,</if>
+            <if test="operName10 != null">OPER_NAME10,</if>
+            <if test="operCode11 != null">OPER_CODE11,</if>
+            <if test="operName11 != null">OPER_NAME11,</if>
+            <if test="operCode12 != null">OPER_CODE12,</if>
+            <if test="operName12 != null">OPER_NAME12,</if>
+            <if test="operCode13 != null">OPER_CODE13,</if>
+            <if test="operName13 != null">OPER_NAME13,</if>
+            <if test="statusCd != null">STATUS_CD,</if>
+            <if test="updateDate != null">UPDATE_DATE,</if>
+            <if test="createDate != null">CREATE_DATE,</if>
+            <if test="createStaff != null">CREATE_STAFF,</if>
+            <if test="updateStaff != null">UPDATE_STAFF,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="dipSourceDataId != null">#{dipSourceDataId},</if>
+            <if test="serialNo != null">#{serialNo},</if>
+            <if test="patientName != null">#{patientName},</if>
+            <if test="patientGender != null">#{patientGender},</if>
+            <if test="patientAge != null">#{patientAge},</if>
+            <if test="newbornAge != null">#{newbornAge},</if>
+            <if test="newbornCurrentWeight != null">#{newbornCurrentWeight},</if>
+            <if test="mainDiagCode != null">#{mainDiagCode},</if>
+            <if test="mainDiagName != null">#{mainDiagName},</if>
+            <if test="diagCode1 != null">#{diagCode1},</if>
+            <if test="diagName1 != null">#{diagName1},</if>
+            <if test="diagCode2 != null">#{diagCode2},</if>
+            <if test="diagName2 != null">#{diagName2},</if>
+            <if test="diagCode3 != null">#{diagCode3},</if>
+            <if test="diagName3 != null">#{diagName3},</if>
+            <if test="diagCode4 != null">#{diagCode4},</if>
+            <if test="diagName4 != null">#{diagName4},</if>
+            <if test="diagCode5 != null">#{diagCode5},</if>
+            <if test="diagName5 != null">#{diagName5},</if>
+            <if test="diagCode6 != null">#{diagCode6},</if>
+            <if test="diagName6 != null">#{diagName6},</if>
+            <if test="diagCode7 != null">#{diagCode7},</if>
+            <if test="diagName7 != null">#{diagName7},</if>
+            <if test="diagCode8 != null">#{diagCode8},</if>
+            <if test="diagName8 != null">#{diagName8},</if>
+            <if test="diagCode9 != null">#{diagCode9},</if>
+            <if test="diagName9 != null">#{diagName9},</if>
+            <if test="diagCode10 != null">#{diagCode10},</if>
+            <if test="diagName10 != null">#{diagName10},</if>
+            <if test="diagCode11 != null">#{diagCode11},</if>
+            <if test="diagName11 != null">#{diagName11},</if>
+            <if test="diagCode12 != null">#{diagCode12},</if>
+            <if test="diagName12 != null">#{diagName12},</if>
+            <if test="diagCode13 != null">#{diagCode13},</if>
+            <if test="diagName13 != null">#{diagName13},</if>
+            <if test="diagCode14 != null">#{diagCode14},</if>
+            <if test="diagName14 != null">#{diagName14},</if>
+            <if test="diagCode15 != null">#{diagCode15},</if>
+            <if test="diagName15 != null">#{diagName15},</if>
+            <if test="operCode1 != null">#{operCode1},</if>
+            <if test="operName1 != null">#{operName1},</if>
+            <if test="operCode2 != null">#{operCode2},</if>
+            <if test="operName2 != null">#{operName2},</if>
+            <if test="operCode3 != null">#{operCode3},</if>
+            <if test="operName3 != null">#{operName3},</if>
+            <if test="operCode4 != null">#{operCode4},</if>
+            <if test="operName4 != null">#{operName4},</if>
+            <if test="operCode5 != null">#{operCode5},</if>
+            <if test="operName5 != null">#{operName5},</if>
+            <if test="operCode6 != null">#{operCode6},</if>
+            <if test="operName6 != null">#{operName6},</if>
+            <if test="operCode7 != null">#{operCode7},</if>
+            <if test="operName7 != null">#{operName7},</if>
+            <if test="operCode8 != null">#{operCode8},</if>
+            <if test="operName8 != null">#{operName8},</if>
+            <if test="operCode9 != null">#{operCode9},</if>
+            <if test="operName9 != null">#{operName9},</if>
+            <if test="operCode10 != null">#{operCode10},</if>
+            <if test="operName10 != null">#{operName10},</if>
+            <if test="operCode11 != null">#{operCode11},</if>
+            <if test="operName11 != null">#{operName11},</if>
+            <if test="operCode12 != null">#{operCode12},</if>
+            <if test="operName12 != null">#{operName12},</if>
+            <if test="operCode13 != null">#{operCode13},</if>
+            <if test="operName13 != null">#{operName13},</if>
+            <if test="statusCd != null">#{statusCd},</if>
+            <if test="updateDate != null">#{updateDate},</if>
+            <if test="createDate != null">#{createDate},</if>
+            <if test="createStaff != null">#{createStaff},</if>
+            <if test="updateStaff != null">#{updateStaff},</if>
+        </trim>
+    </insert>
+
+    <update id="updateDipSourceData" parameterType="DipSourceData">
+        update dip_source_data
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="serialNo != null">SERIAL_NO = #{serialNo},</if>
+            <if test="patientName != null">PATIENT_NAME = #{patientName},</if>
+            <if test="patientGender != null">PATIENT_GENDER = #{patientGender},</if>
+            <if test="patientAge != null">PATIENT_AGE = #{patientAge},</if>
+            <if test="newbornAge != null">NEWBORN_AGE = #{newbornAge},</if>
+            <if test="newbornCurrentWeight != null">NEWBORN_CURRENT_WEIGHT = #{newbornCurrentWeight},</if>
+            <if test="mainDiagCode != null">MAIN_DIAG_CODE = #{mainDiagCode},</if>
+            <if test="mainDiagName != null">MAIN_DIAG_NAME = #{mainDiagName},</if>
+            <if test="diagCode1 != null">DIAG_CODE1 = #{diagCode1},</if>
+            <if test="diagName1 != null">DIAG_NAME1 = #{diagName1},</if>
+            <if test="diagCode2 != null">DIAG_CODE2 = #{diagCode2},</if>
+            <if test="diagName2 != null">DIAG_NAME2 = #{diagName2},</if>
+            <if test="diagCode3 != null">DIAG_CODE3 = #{diagCode3},</if>
+            <if test="diagName3 != null">DIAG_NAME3 = #{diagName3},</if>
+            <if test="diagCode4 != null">DIAG_CODE4 = #{diagCode4},</if>
+            <if test="diagName4 != null">DIAG_NAME4 = #{diagName4},</if>
+            <if test="diagCode5 != null">DIAG_CODE5 = #{diagCode5},</if>
+            <if test="diagName5 != null">DIAG_NAME5 = #{diagName5},</if>
+            <if test="diagCode6 != null">DIAG_CODE6 = #{diagCode6},</if>
+            <if test="diagName6 != null">DIAG_NAME6 = #{diagName6},</if>
+            <if test="diagCode7 != null">DIAG_CODE7 = #{diagCode7},</if>
+            <if test="diagName7 != null">DIAG_NAME7 = #{diagName7},</if>
+            <if test="diagCode8 != null">DIAG_CODE8 = #{diagCode8},</if>
+            <if test="diagName8 != null">DIAG_NAME8 = #{diagName8},</if>
+            <if test="diagCode9 != null">DIAG_CODE9 = #{diagCode9},</if>
+            <if test="diagName9 != null">DIAG_NAME9 = #{diagName9},</if>
+            <if test="diagCode10 != null">DIAG_CODE10 = #{diagCode10},</if>
+            <if test="diagName10 != null">DIAG_NAME10 = #{diagName10},</if>
+            <if test="diagCode11 != null">DIAG_CODE11 = #{diagCode11},</if>
+            <if test="diagName11 != null">DIAG_NAME11 = #{diagName11},</if>
+            <if test="diagCode12 != null">DIAG_CODE12 = #{diagCode12},</if>
+            <if test="diagName12 != null">DIAG_NAME12 = #{diagName12},</if>
+            <if test="diagCode13 != null">DIAG_CODE13 = #{diagCode13},</if>
+            <if test="diagName13 != null">DIAG_NAME13 = #{diagName13},</if>
+            <if test="diagCode14 != null">DIAG_CODE14 = #{diagCode14},</if>
+            <if test="diagName14 != null">DIAG_NAME14 = #{diagName14},</if>
+            <if test="diagCode15 != null">DIAG_CODE15 = #{diagCode15},</if>
+            <if test="diagName15 != null">DIAG_NAME15 = #{diagName15},</if>
+            <if test="operCode1 != null">OPER_CODE1 = #{operCode1},</if>
+            <if test="operName1 != null">OPER_NAME1 = #{operName1},</if>
+            <if test="operCode2 != null">OPER_CODE2 = #{operCode2},</if>
+            <if test="operName2 != null">OPER_NAME2 = #{operName2},</if>
+            <if test="operCode3 != null">OPER_CODE3 = #{operCode3},</if>
+            <if test="operName3 != null">OPER_NAME3 = #{operName3},</if>
+            <if test="operCode4 != null">OPER_CODE4 = #{operCode4},</if>
+            <if test="operName4 != null">OPER_NAME4 = #{operName4},</if>
+            <if test="operCode5 != null">OPER_CODE5 = #{operCode5},</if>
+            <if test="operName5 != null">OPER_NAME5 = #{operName5},</if>
+            <if test="operCode6 != null">OPER_CODE6 = #{operCode6},</if>
+            <if test="operName6 != null">OPER_NAME6 = #{operName6},</if>
+            <if test="operCode7 != null">OPER_CODE7 = #{operCode7},</if>
+            <if test="operName7 != null">OPER_NAME7 = #{operName7},</if>
+            <if test="operCode8 != null">OPER_CODE8 = #{operCode8},</if>
+            <if test="operName8 != null">OPER_NAME8 = #{operName8},</if>
+            <if test="operCode9 != null">OPER_CODE9 = #{operCode9},</if>
+            <if test="operName9 != null">OPER_NAME9 = #{operName9},</if>
+            <if test="operCode10 != null">OPER_CODE10 = #{operCode10},</if>
+            <if test="operName10 != null">OPER_NAME10 = #{operName10},</if>
+            <if test="operCode11 != null">OPER_CODE11 = #{operCode11},</if>
+            <if test="operName11 != null">OPER_NAME11 = #{operName11},</if>
+            <if test="operCode12 != null">OPER_CODE12 = #{operCode12},</if>
+            <if test="operName12 != null">OPER_NAME12 = #{operName12},</if>
+            <if test="operCode13 != null">OPER_CODE13 = #{operCode13},</if>
+            <if test="operName13 != null">OPER_NAME13 = #{operName13},</if>
+            <if test="statusCd != null">STATUS_CD = #{statusCd},</if>
+            <if test="updateDate != null">UPDATE_DATE = #{updateDate},</if>
+            <if test="createDate != null">CREATE_DATE = #{createDate},</if>
+            <if test="createStaff != null">CREATE_STAFF = #{createStaff},</if>
+            <if test="updateStaff != null">UPDATE_STAFF = #{updateStaff},</if>
+        </trim>
+        where DIP_SOURCE_DATA_ID = #{dipSourceDataId}
+    </update>
+
+    <delete id="deleteDipSourceDataByDipSourceDataId" parameterType="Long">
+        delete
+        from dip_source_data
+        where DIP_SOURCE_DATA_ID = #{dipSourceDataId}
+    </delete>
+
+    <delete id="deleteDipSourceDataByDipSourceDataIds" parameterType="String">
+        delete from dip_source_data where DIP_SOURCE_DATA_ID in
+        <foreach item="dipSourceDataId" collection="array" open="(" separator="," close=")">
+            #{dipSourceDataId}
+        </foreach>
+    </delete>
+
+</mapper>

@@ -1,0 +1,243 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.org.dsmms.busi.homepage.mapper.VerifAuditMedicalPackageMapper">
+
+    <resultMap type="VerifAuditMedicalPackage" id="VerifAuditMedicalPackageResult">
+        <result property="verifAuditMedicalPackageId" column="VERIF_AUDIT_MEDICAL_PACKAGE_ID"/>
+        <result property="verifAuditRuleDictId" column="VERIF_AUDIT_RULE_DICT_ID"/>
+        <result property="ruleDictNbr" column="RULE_DICT_NBR"/>
+        <result property="verifForeignKeyId" column="VERIF_FOREIGN_KEY_ID"/>
+        <result property="serialNo" column="SERIAL_NO"/>
+        <result property="relType" column="REL_TYPE"/>
+        <result property="medicalPageCodeA" column="MEDICAL_PAGE_CODE_A"/>
+        <result property="medicalPageNameA" column="MEDICAL_PAGE_NAME_A"/>
+        <result property="medicalPageCodeB" column="MEDICAL_PAGE_CODE_B"/>
+        <result property="medicalPageNameB" column="MEDICAL_PAGE_NAME_B"/>
+        <result property="medicalPageCodeC" column="MEDICAL_PAGE_CODE_C"/>
+        <result property="medicalPageNameC" column="MEDICAL_PAGE_NAME_C"/>
+        <result property="statisPeriodOutpatientCode" column="STATIS_PERIOD_OUTPATIENT_CODE"/>
+        <result property="statisPeriodOutpatientName" column="STATIS_PERIOD_OUTPATIENT_NAME"/>
+        <result property="statisPeriodInpatientCode" column="STATIS_PERIOD_INPATIENT_CODE"/>
+        <result property="statisPeriodInpatientName" column="STATIS_PERIOD_INPATIENT_NAME"/>
+        <result property="auditPursuant" column="AUDIT_PURSUANT"/>
+        <result property="promptMessage" column="PROMPT_MESSAGE"/>
+        <result property="medicalPageNumA" column="MEDICAL_PAGE_NUM_A"/>
+        <result property="medicalPageNumB" column="MEDICAL_PAGE_NUM_B"/>
+        <result property="statusCd" column="STATUS_CD"/>
+        <result property="createStaff" column="CREATE_STAFF"/>
+        <result property="updateStaff" column="UPDATE_STAFF"/>
+        <result property="createDate" column="CREATE_DATE"/>
+        <result property="statusDate" column="STATUS_DATE"/>
+        <result property="updateDate" column="UPDATE_DATE"/>
+    </resultMap>
+
+    <sql id="selectVerifAuditMedicalPackageVo">
+        select VERIF_AUDIT_MEDICAL_PACKAGE_ID,
+               VERIF_AUDIT_RULE_DICT_ID,
+               RULE_DICT_NBR,
+               VERIF_FOREIGN_KEY_ID,
+               SERIAL_NO,
+               REL_TYPE,
+               MEDICAL_PAGE_CODE_A,
+               MEDICAL_PAGE_NAME_A,
+               MEDICAL_PAGE_CODE_B,
+               MEDICAL_PAGE_NAME_B,
+               MEDICAL_PAGE_CODE_C,
+               MEDICAL_PAGE_NAME_C,
+               STATIS_PERIOD_OUTPATIENT_CODE,
+               STATIS_PERIOD_OUTPATIENT_NAME,
+               STATIS_PERIOD_INPATIENT_CODE,
+               STATIS_PERIOD_INPATIENT_NAME,
+               AUDIT_PURSUANT,
+               PROMPT_MESSAGE,
+               MEDICAL_PAGE_NUM_A,
+               MEDICAL_PAGE_NUM_B,
+               STATUS_CD,
+               CREATE_STAFF,
+               UPDATE_STAFF,
+               CREATE_DATE,
+               STATUS_DATE,
+               UPDATE_DATE
+        from verif_audit_medical_package
+    </sql>
+
+    <select id="selectVerifAuditMedicalPackageList" parameterType="VerifAuditMedicalPackage"
+            resultMap="VerifAuditMedicalPackageResult">
+        <include refid="selectVerifAuditMedicalPackageVo"/>
+        <where>
+            <if test="verifAuditRuleDictId != null ">and VERIF_AUDIT_RULE_DICT_ID = #{verifAuditRuleDictId}</if>
+            <if test="ruleDictNbr != null  and ruleDictNbr != ''">and RULE_DICT_NBR = #{ruleDictNbr}</if>
+            <if test="verifForeignKeyId != null ">and VERIF_FOREIGN_KEY_ID = #{verifForeignKeyId}</if>
+            <if test="serialNo != null  and serialNo != ''">and SERIAL_NO = #{serialNo}</if>
+            <if test="relType != null  and relType != ''">and REL_TYPE = #{relType}</if>
+            <if test="medicalPageCodeA != null  and medicalPageCodeA != ''">and MEDICAL_PAGE_CODE_A =
+                #{medicalPageCodeA}
+            </if>
+            <if test="medicalPageNameA != null  and medicalPageNameA != ''">and MEDICAL_PAGE_NAME_A =
+                #{medicalPageNameA}
+            </if>
+            <if test="medicalPageCodeB != null  and medicalPageCodeB != ''">and MEDICAL_PAGE_CODE_B =
+                #{medicalPageCodeB}
+            </if>
+            <if test="medicalPageNameB != null  and medicalPageNameB != ''">and MEDICAL_PAGE_NAME_B =
+                #{medicalPageNameB}
+            </if>
+            <if test="medicalPageCodeC != null  and medicalPageCodeC != ''">and MEDICAL_PAGE_CODE_C =
+                #{medicalPageCodeC}
+            </if>
+            <if test="medicalPageNameC != null  and medicalPageNameC != ''">and MEDICAL_PAGE_NAME_C =
+                #{medicalPageNameC}
+            </if>
+            <if test="statisPeriodOutpatientCode != null  and statisPeriodOutpatientCode != ''">and
+                STATIS_PERIOD_OUTPATIENT_CODE = #{statisPeriodOutpatientCode}
+            </if>
+            <if test="statisPeriodOutpatientName != null  and statisPeriodOutpatientName != ''">and
+                STATIS_PERIOD_OUTPATIENT_NAME like concat('%', #{statisPeriodOutpatientName}, '%')
+            </if>
+            <if test="statisPeriodInpatientCode != null  and statisPeriodInpatientCode != ''">and
+                STATIS_PERIOD_INPATIENT_CODE = #{statisPeriodInpatientCode}
+            </if>
+            <if test="statisPeriodInpatientName != null  and statisPeriodInpatientName != ''">and
+                STATIS_PERIOD_INPATIENT_NAME like concat('%', #{statisPeriodInpatientName}, '%')
+            </if>
+            <if test="auditPursuant != null  and auditPursuant != ''">and AUDIT_PURSUANT = #{auditPursuant}</if>
+            <if test="promptMessage != null  and promptMessage != ''">and PROMPT_MESSAGE = #{promptMessage}</if>
+            <if test="medicalPageNumA != null  and medicalPageNumA != ''">and MEDICAL_PAGE_NUM_A = #{medicalPageNumA}
+            </if>
+            <if test="medicalPageNumB != null  and medicalPageNumB != ''">and MEDICAL_PAGE_NUM_B = #{medicalPageNumB}
+            </if>
+            <if test="statusCd != null  and statusCd != ''">and STATUS_CD = #{statusCd}</if>
+            <if test="createStaff != null  and createStaff != ''">and CREATE_STAFF = #{createStaff}</if>
+            <if test="updateStaff != null  and updateStaff != ''">and UPDATE_STAFF = #{updateStaff}</if>
+            <if test="createDate != null ">and CREATE_DATE = #{createDate}</if>
+            <if test="statusDate != null ">and STATUS_DATE = #{statusDate}</if>
+            <if test="updateDate != null ">and UPDATE_DATE = #{updateDate}</if>
+        </where>
+    </select>
+
+    <select id="selectVerifAuditMedicalPackageByVerifAuditMedicalPackageId" parameterType="Long"
+            resultMap="VerifAuditMedicalPackageResult">
+        <include refid="selectVerifAuditMedicalPackageVo"/>
+        where VERIF_AUDIT_MEDICAL_PACKAGE_ID = #{verifAuditMedicalPackageId}
+    </select>
+    <select id="selectVerifAuditMedicalPackageListAndCodeNbr"
+            parameterType="Long" resultMap="VerifAuditMedicalPackageResult">
+        <include refid="selectVerifAuditMedicalPackageVo"/>
+        where VERIF_AUDIT_RULE_DICT_ID = #{verifAuditRuleDictId}
+        And `MEDICAL_PAGE_CODE_A` in
+        <foreach collection="packagesIds" item="codeNbr" open="(" separator="," close=")">
+            #{codeNbr}
+        </foreach>
+    </select>
+
+    <insert id="insertVerifAuditMedicalPackage" parameterType="VerifAuditMedicalPackage" useGeneratedKeys="true"
+            keyProperty="verifAuditMedicalPackageId">
+        insert into verif_audit_medical_package
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="verifAuditRuleDictId != null">VERIF_AUDIT_RULE_DICT_ID,</if>
+            <if test="ruleDictNbr != null">RULE_DICT_NBR,</if>
+            <if test="verifForeignKeyId != null">VERIF_FOREIGN_KEY_ID,</if>
+            <if test="serialNo != null">SERIAL_NO,</if>
+            <if test="relType != null">REL_TYPE,</if>
+            <if test="medicalPageCodeA != null">MEDICAL_PAGE_CODE_A,</if>
+            <if test="medicalPageNameA != null">MEDICAL_PAGE_NAME_A,</if>
+            <if test="medicalPageCodeB != null">MEDICAL_PAGE_CODE_B,</if>
+            <if test="medicalPageNameB != null">MEDICAL_PAGE_NAME_B,</if>
+            <if test="medicalPageCodeC != null">MEDICAL_PAGE_CODE_C,</if>
+            <if test="medicalPageNameC != null">MEDICAL_PAGE_NAME_C,</if>
+            <if test="statisPeriodOutpatientCode != null">STATIS_PERIOD_OUTPATIENT_CODE,</if>
+            <if test="statisPeriodOutpatientName != null">STATIS_PERIOD_OUTPATIENT_NAME,</if>
+            <if test="statisPeriodInpatientCode != null">STATIS_PERIOD_INPATIENT_CODE,</if>
+            <if test="statisPeriodInpatientName != null">STATIS_PERIOD_INPATIENT_NAME,</if>
+            <if test="auditPursuant != null">AUDIT_PURSUANT,</if>
+            <if test="promptMessage != null"> PROMPT_MESSAGE,</if>
+            <if test="medicalPageNumA != null">MEDICAL_PAGE_NUM_A,</if>
+            <if test="medicalPageNumB != null">MEDICAL_PAGE_NUM_B,</if>
+            <if test="statusCd != null and statusCd != ''">STATUS_CD,</if>
+            <if test="createStaff != null">CREATE_STAFF,</if>
+            <if test="updateStaff != null">UPDATE_STAFF,</if>
+            <if test="createDate != null">CREATE_DATE,</if>
+            <if test="statusDate != null">STATUS_DATE,</if>
+            <if test="updateDate != null">UPDATE_DATE,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="verifAuditRuleDictId != null">#{verifAuditRuleDictId},</if>
+            <if test="ruleDictNbr != null">#{ruleDictNbr},</if>
+            <if test="verifForeignKeyId != null">#{verifForeignKeyId},</if>
+            <if test="serialNo != null">#{serialNo},</if>
+            <if test="relType != null">#{relType},</if>
+            <if test="medicalPageCodeA != null">#{medicalPageCodeA},</if>
+            <if test="medicalPageNameA != null">#{medicalPageNameA},</if>
+            <if test="medicalPageCodeB != null">#{medicalPageCodeB},</if>
+            <if test="medicalPageNameB != null">#{medicalPageNameB},</if>
+            <if test="medicalPageCodeC != null">#{medicalPageCodeC},</if>
+            <if test="medicalPageNameC != null">#{medicalPageNameC},</if>
+            <if test="statisPeriodOutpatientCode != null">#{statisPeriodOutpatientCode},</if>
+            <if test="statisPeriodOutpatientName != null">#{statisPeriodOutpatientName},</if>
+            <if test="statisPeriodInpatientCode != null">#{statisPeriodInpatientCode},</if>
+            <if test="statisPeriodInpatientName != null">#{statisPeriodInpatientName},</if>
+            <if test="auditPursuant != null">#{auditPursuant},</if>
+            <if test="promptMessage != null">#{promptMessage},</if>
+            <if test="medicalPageNumA != null">#{medicalPageNumA},</if>
+            <if test="medicalPageNumB != null">#{medicalPageNumB},</if>
+            <if test="statusCd != null and statusCd != ''">#{statusCd},</if>
+            <if test="createStaff != null">#{createStaff},</if>
+            <if test="updateStaff != null">#{updateStaff},</if>
+            <if test="createDate != null">#{createDate},</if>
+            <if test="statusDate != null">#{statusDate},</if>
+            <if test="updateDate != null">#{updateDate},</if>
+        </trim>
+    </insert>
+
+    <update id="updateVerifAuditMedicalPackage" parameterType="VerifAuditMedicalPackage">
+        update verif_audit_medical_package
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="verifAuditRuleDictId != null">VERIF_AUDIT_RULE_DICT_ID = #{verifAuditRuleDictId},</if>
+            <if test="ruleDictNbr != null">RULE_DICT_NBR = #{ruleDictNbr},</if>
+            <if test="verifForeignKeyId != null">VERIF_FOREIGN_KEY_ID = #{verifForeignKeyId},</if>
+            <if test="serialNo != null">SERIAL_NO = #{serialNo},</if>
+            <if test="relType != null">REL_TYPE = #{relType},</if>
+            <if test="medicalPageCodeA != null">MEDICAL_PAGE_CODE_A = #{medicalPageCodeA},</if>
+            <if test="medicalPageNameA != null">MEDICAL_PAGE_NAME_A = #{medicalPageNameA},</if>
+            <if test="medicalPageCodeB != null">MEDICAL_PAGE_CODE_B = #{medicalPageCodeB},</if>
+            <if test="medicalPageNameB != null">MEDICAL_PAGE_NAME_B = #{medicalPageNameB},</if>
+            <if test="medicalPageCodeC != null">MEDICAL_PAGE_CODE_C = #{medicalPageCodeC},</if>
+            <if test="medicalPageNameC != null">MEDICAL_PAGE_NAME_C = #{medicalPageNameC},</if>
+            <if test="statisPeriodOutpatientCode != null">STATIS_PERIOD_OUTPATIENT_CODE =
+                #{statisPeriodOutpatientCode},
+            </if>
+            <if test="statisPeriodOutpatientName != null">STATIS_PERIOD_OUTPATIENT_NAME =
+                #{statisPeriodOutpatientName},
+            </if>
+            <if test="statisPeriodInpatientCode != null">STATIS_PERIOD_INPATIENT_CODE = #{statisPeriodInpatientCode},
+            </if>
+            <if test="statisPeriodInpatientName != null">STATIS_PERIOD_INPATIENT_NAME = #{statisPeriodInpatientName},
+            </if>
+            <if test="auditPursuant != null">AUDIT_PURSUANT = #{auditPursuant},</if>
+            <if test="promptMessage != null">PROMPT_MESSAGE = #{promptMessage},</if>
+            <if test="medicalPageNumA != null">MEDICAL_PAGE_NUM_A = #{medicalPageNumA},</if>
+            <if test="medicalPageNumB != null">MEDICAL_PAGE_NUM_B = #{medicalPageNumB},</if>
+            <if test="statusCd != null and statusCd != ''">STATUS_CD = #{statusCd},</if>
+            <if test="createStaff != null">CREATE_STAFF = #{createStaff},</if>
+            <if test="updateStaff != null">UPDATE_STAFF = #{updateStaff},</if>
+            <if test="createDate != null">CREATE_DATE = #{createDate},</if>
+            <if test="statusDate != null">STATUS_DATE = #{statusDate},</if>
+            <if test="updateDate != null">UPDATE_DATE = #{updateDate},</if>
+        </trim>
+        where VERIF_AUDIT_MEDICAL_PACKAGE_ID = #{verifAuditMedicalPackageId}
+    </update>
+
+    <delete id="deleteVerifAuditMedicalPackageByVerifAuditMedicalPackageId" parameterType="Long">
+        delete
+        from verif_audit_medical_package
+        where VERIF_AUDIT_MEDICAL_PACKAGE_ID = #{verifAuditMedicalPackageId}
+    </delete>
+
+    <delete id="deleteVerifAuditMedicalPackageByVerifAuditMedicalPackageIds" parameterType="String">
+        delete from verif_audit_medical_package where VERIF_AUDIT_MEDICAL_PACKAGE_ID in
+        <foreach item="verifAuditMedicalPackageId" collection="array" open="(" separator="," close=")">
+            #{verifAuditMedicalPackageId}
+        </foreach>
+    </delete>
+
+</mapper>

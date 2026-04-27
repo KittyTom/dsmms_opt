@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.org.dsmms.busi.homepage.mapper.VerifBornDiagDictMapper">
+    
+    <resultMap type="VerifBornDiagDict" id="VerifBornDiagDictResult">
+        <result property="verifBornDiagDictId"  column="VERIF_BORN_DIAG_DICT_ID" />
+        <result property="dataVersion"  column="DATA_VERSION" />
+        <result property="dataYear"  column="DATA_YEAR" />
+        <result property="bornDiag"  column="BORN_DIAG" />
+        <result property="bornDiagCode"  column="BORN_DIAG_CODE" />
+        <result property="bornDiagName"  column="BORN_DIAG_NAME" />
+        <result property="cataId"  column="CATA_ID" />
+        <result property="cataCode"  column="CATA_CODE" />
+        <result property="showSort"  column="SHOW_SORT" />
+        <result property="statusCd"  column="STATUS_CD" />
+        <result property="createStaff"  column="CREATE_STAFF" />
+        <result property="updateStaff"  column="UPDATE_STAFF" />
+        <result property="createDate"  column="CREATE_DATE" />
+        <result property="statusDate"  column="STATUS_DATE" />
+        <result property="updateDate"  column="UPDATE_DATE" />
+        <result property="remark"  column="REMARK" />
+    </resultMap>
+
+    <sql id="selectVerifBornDiagDictVo">
+        select VERIF_BORN_DIAG_DICT_ID, DATA_VERSION, DATA_YEAR, BORN_DIAG, BORN_DIAG_CODE, BORN_DIAG_NAME, CATA_ID, CATA_CODE, SHOW_SORT, STATUS_CD, CREATE_STAFF, UPDATE_STAFF, CREATE_DATE, STATUS_DATE, UPDATE_DATE, REMARK from verif_born_diag_dict
+    </sql>
+
+    <select id="selectVerifBornDiagDictList" parameterType="VerifBornDiagDict" resultMap="VerifBornDiagDictResult">
+        <include refid="selectVerifBornDiagDictVo"/>
+        <where>  
+            <if test="dataVersion != null  and dataVersion != ''"> and DATA_VERSION = #{dataVersion}</if>
+            <if test="dataYear != null  and dataYear != ''"> and DATA_YEAR = #{dataYear}</if>
+            <if test="bornDiag != null  and bornDiag != ''"> and BORN_DIAG = #{bornDiag}</if>
+            <if test="bornDiagCode != null  and bornDiagCode != ''"> and BORN_DIAG_CODE = #{bornDiagCode}</if>
+            <if test="bornDiagName != null  and bornDiagName != ''"> and BORN_DIAG_NAME like concat('%', #{bornDiagName}, '%')</if>
+            <if test="cataId != null "> and CATA_ID = #{cataId}</if>
+            <if test="cataCode != null  and cataCode != ''"> and CATA_CODE = #{cataCode}</if>
+            <if test="showSort != null "> and SHOW_SORT = #{showSort}</if>
+            <if test="statusCd != null  and statusCd != ''"> and STATUS_CD = #{statusCd}</if>
+            <if test="createStaff != null "> and CREATE_STAFF = #{createStaff}</if>
+            <if test="updateStaff != null "> and UPDATE_STAFF = #{updateStaff}</if>
+            <if test="createDate != null "> and CREATE_DATE = #{createDate}</if>
+            <if test="statusDate != null "> and STATUS_DATE = #{statusDate}</if>
+            <if test="updateDate != null "> and UPDATE_DATE = #{updateDate}</if>
+            <if test="remark != null  and remark != ''"> and REMARK = #{remark}</if>
+        </where>
+    </select>
+    
+    <select id="selectVerifBornDiagDictByVerifBornDiagDictId" parameterType="Long" resultMap="VerifBornDiagDictResult">
+        <include refid="selectVerifBornDiagDictVo"/>
+        where VERIF_BORN_DIAG_DICT_ID = #{verifBornDiagDictId}
+    </select>
+        
+    <insert id="insertVerifBornDiagDict" parameterType="VerifBornDiagDict" useGeneratedKeys="true" keyProperty="verifBornDiagDictId">
+        insert into verif_born_diag_dict
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="dataVersion != null">DATA_VERSION,</if>
+            <if test="dataYear != null">DATA_YEAR,</if>
+            <if test="bornDiag != null">BORN_DIAG,</if>
+            <if test="bornDiagCode != null">BORN_DIAG_CODE,</if>
+            <if test="bornDiagName != null">BORN_DIAG_NAME,</if>
+            <if test="cataId != null">CATA_ID,</if>
+            <if test="cataCode != null">CATA_CODE,</if>
+            <if test="showSort != null">SHOW_SORT,</if>
+            <if test="statusCd != null and statusCd != ''">STATUS_CD,</if>
+            <if test="createStaff != null">CREATE_STAFF,</if>
+            <if test="updateStaff != null">UPDATE_STAFF,</if>
+            <if test="createDate != null">CREATE_DATE,</if>
+            <if test="statusDate != null">STATUS_DATE,</if>
+            <if test="updateDate != null">UPDATE_DATE,</if>
+            <if test="remark != null">REMARK,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="dataVersion != null">#{dataVersion},</if>
+            <if test="dataYear != null">#{dataYear},</if>
+            <if test="bornDiag != null">#{bornDiag},</if>
+            <if test="bornDiagCode != null">#{bornDiagCode},</if>
+            <if test="bornDiagName != null">#{bornDiagName},</if>
+            <if test="cataId != null">#{cataId},</if>
+            <if test="cataCode != null">#{cataCode},</if>
+            <if test="showSort != null">#{showSort},</if>
+            <if test="statusCd != null and statusCd != ''">#{statusCd},</if>
+            <if test="createStaff != null">#{createStaff},</if>
+            <if test="updateStaff != null">#{updateStaff},</if>
+            <if test="createDate != null">#{createDate},</if>
+            <if test="statusDate != null">#{statusDate},</if>
+            <if test="updateDate != null">#{updateDate},</if>
+            <if test="remark != null">#{remark},</if>
+         </trim>
+    </insert>
+
+    <update id="updateVerifBornDiagDict" parameterType="VerifBornDiagDict">
+        update verif_born_diag_dict
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="dataVersion != null">DATA_VERSION = #{dataVersion},</if>
+            <if test="dataYear != null">DATA_YEAR = #{dataYear},</if>
+            <if test="bornDiag != null">BORN_DIAG = #{bornDiag},</if>
+            <if test="bornDiagCode != null">BORN_DIAG_CODE = #{bornDiagCode},</if>
+            <if test="bornDiagName != null">BORN_DIAG_NAME = #{bornDiagName},</if>
+            <if test="cataId != null">CATA_ID = #{cataId},</if>
+            <if test="cataCode != null">CATA_CODE = #{cataCode},</if>
+            <if test="showSort != null">SHOW_SORT = #{showSort},</if>
+            <if test="statusCd != null and statusCd != ''">STATUS_CD = #{statusCd},</if>
+            <if test="createStaff != null">CREATE_STAFF = #{createStaff},</if>
+            <if test="updateStaff != null">UPDATE_STAFF = #{updateStaff},</if>
+            <if test="createDate != null">CREATE_DATE = #{createDate},</if>
+            <if test="statusDate != null">STATUS_DATE = #{statusDate},</if>
+            <if test="updateDate != null">UPDATE_DATE = #{updateDate},</if>
+            <if test="remark != null">REMARK = #{remark},</if>
+        </trim>
+        where VERIF_BORN_DIAG_DICT_ID = #{verifBornDiagDictId}
+    </update>
+
+    <delete id="deleteVerifBornDiagDictByVerifBornDiagDictId" parameterType="Long">
+        delete from verif_born_diag_dict where VERIF_BORN_DIAG_DICT_ID = #{verifBornDiagDictId}
+    </delete>
+
+    <delete id="deleteVerifBornDiagDictByVerifBornDiagDictIds" parameterType="String">
+        delete from verif_born_diag_dict where VERIF_BORN_DIAG_DICT_ID in 
+        <foreach item="verifBornDiagDictId" collection="array" open="(" separator="," close=")">
+            #{verifBornDiagDictId}
+        </foreach>
+    </delete>
+
+</mapper>

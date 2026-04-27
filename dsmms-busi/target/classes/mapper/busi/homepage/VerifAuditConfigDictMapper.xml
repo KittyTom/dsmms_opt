@@ -1,0 +1,199 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.org.dsmms.busi.homepage.mapper.VerifAuditConfigDictMapper">
+
+    <resultMap type="VerifAuditConfigDict" id="VerifAuditConfigDictResult">
+        <result property="verifAuditConfigDictId" column="VERIF_AUDIT_CONFIG_DICT_ID"/>
+        <result property="dataVersion" column="DATA_VERSION"/>
+        <result property="dataYear" column="DATA_YEAR"/>
+        <result property="codeNbrType" column="CODE_NBR_TYPE"/>
+        <result property="codeNbr" column="CODE_NBR"/>
+        <result property="codeNbrName" column="CODE_NBR_NAME"/>
+        <result property="itemCode" column="ITEM_CODE"/>
+        <result property="addItemCode" column="ADD_ITEM_CODE"/>
+        <result property="itemName" column="ITEM_NAME"/>
+        <result property="callRule" column="CALL_RULE"/>
+        <result property="callRuleId" column="CALL_RULE_ID"/>
+        <result property="dataPackageType" column="DATA_PACKAGE_TYPE"/>
+        <result property="dataSource" column="DATA_SOURCE"/>
+        <result property="backCond" column="BACK_COND"/>
+        <result property="backCondSt" column="BACK_COND_ST"/>
+        <result property="backCondNd" column="BACK_COND_ND"/>
+        <result property="statusCd" column="STATUS_CD"/>
+        <result property="createStaff" column="CREATE_STAFF"/>
+        <result property="updateStaff" column="UPDATE_STAFF"/>
+        <result property="createDate" column="CREATE_DATE"/>
+        <result property="statusDate" column="STATUS_DATE"/>
+        <result property="updateDate" column="UPDATE_DATE"/>
+        <result property="remark" column="REMARK"/>
+    </resultMap>
+
+    <sql id="selectVerifAuditConfigDictVo">
+        select VERIF_AUDIT_CONFIG_DICT_ID,
+               DATA_VERSION,
+               DATA_YEAR,
+               CODE_NBR_TYPE,
+               CODE_NBR,
+               CODE_NBR_NAME,
+               ITEM_CODE,
+               ADD_ITEM_CODE,
+               ITEM_NAME,
+               CALL_RULE,
+               CALL_RULE_ID,
+               DATA_PACKAGE_TYPE,
+               DATA_SOURCE,
+               BACK_COND,
+               BACK_COND_ST,
+               BACK_COND_ND,
+               STATUS_CD,
+               CREATE_STAFF,
+               UPDATE_STAFF,
+               CREATE_DATE,
+               STATUS_DATE,
+               UPDATE_DATE,
+               REMARK
+        from verif_audit_config_dict
+    </sql>
+
+    <select id="selectVerifAuditConfigDictList" parameterType="VerifAuditConfigDict"
+            resultMap="VerifAuditConfigDictResult">
+        <include refid="selectVerifAuditConfigDictVo"/>
+        <where>
+            <if test="dataVersion != null  and dataVersion != ''">and DATA_VERSION = #{dataVersion}</if>
+            <if test="dataYear != null  and dataYear != ''">and DATA_YEAR = #{dataYear}</if>
+            <if test="codeNbrType != null  and codeNbrType != ''">and CODE_NBR_TYPE = #{codeNbrType}</if>
+            <if test="codeNbr != null  and codeNbr != ''">and CODE_NBR = #{codeNbr}</if>
+            <if test="codeNbrName != null  and codeNbrName != ''">and CODE_NBR_NAME like concat('%', #{codeNbrName},
+                '%')
+            </if>
+            <if test="itemCode != null  and itemCode != ''">and ITEM_CODE = #{itemCode}</if>
+            <if test="addItemCode != null  and addItemCode != ''">and ADD_ITEM_CODE = #{addItemCode}</if>
+            <if test="itemName != null  and itemName != ''">and ITEM_NAME like concat('%', #{itemName}, '%')</if>
+            <if test="callRule != null  and callRule != ''">and CALL_RULE = #{callRule}</if>
+            <if test="callRuleId != null  and callRuleId != ''">and CALL_RULE_ID = #{callRuleId}</if>
+            <if test="dataPackageType != null  and dataPackageType != ''">and DATA_PACKAGE_TYPE = #{dataPackageType}
+            </if>
+            <if test="dataSource != null  and dataSource != ''">and DATA_SOURCE = #{dataSource}</if>
+            <if test="backCond != null  and backCond != ''">and BACK_COND = #{backCond}</if>
+            <if test="backCondSt != null  and backCondSt != ''">and BACK_COND_ST = #{backCondSt}</if>
+            <if test="backCondNd != null  and backCondNd != ''">and BACK_COND_ND = #{backCondNd}</if>
+            <if test="statusCd != null  and statusCd != ''">and STATUS_CD = #{statusCd}</if>
+            <if test="createStaff != null  and createStaff != ''">and CREATE_STAFF = #{createStaff}</if>
+            <if test="updateStaff != null  and updateStaff != ''">and UPDATE_STAFF = #{updateStaff}</if>
+            <if test="createDate != null ">and CREATE_DATE = #{createDate}</if>
+            <if test="statusDate != null ">and STATUS_DATE = #{statusDate}</if>
+            <if test="updateDate != null ">and UPDATE_DATE = #{updateDate}</if>
+            <if test="remark != null  and remark != ''">and REMARK = #{remark}</if>
+        </where>
+    </select>
+
+    <select id="selectVerifAuditConfigDictByVerifAuditConfigDictId" parameterType="Long"
+            resultMap="VerifAuditConfigDictResult">
+        <include refid="selectVerifAuditConfigDictVo"/>
+        where VERIF_AUDIT_CONFIG_DICT_ID = #{verifAuditConfigDictId}
+    </select>
+    <select id="selectVerifAuditConfigDictListByRangeCodes"
+            parameterType="Long" resultMap="VerifAuditConfigDictResult">
+        <include refid="selectVerifAuditConfigDictVo"/>
+        where CODE_NBR in
+        <foreach item="codeNbr" collection="list" open="(" separator="," close=")">
+            #{codeNbr}
+        </foreach>
+    </select>
+
+    <insert id="insertVerifAuditConfigDict" parameterType="VerifAuditConfigDict" useGeneratedKeys="true"
+            keyProperty="verifAuditConfigDictId">
+        insert into verif_audit_config_dict
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="dataVersion != null">DATA_VERSION,</if>
+            <if test="dataYear != null">DATA_YEAR,</if>
+            <if test="codeNbrType != null">CODE_NBR_TYPE,</if>
+            <if test="codeNbr != null">CODE_NBR,</if>
+            <if test="codeNbrName != null">CODE_NBR_NAME,</if>
+            <if test="itemCode != null">ITEM_CODE,</if>
+            <if test="addItemCode != null">ADD_ITEM_CODE,</if>
+            <if test="itemName != null">ITEM_NAME,</if>
+            <if test="callRule != null">CALL_RULE,</if>
+            <if test="callRuleId != null">CALL_RULE_ID,</if>
+            <if test="dataPackageType != null">DATA_PACKAGE_TYPE,</if>
+            <if test="dataSource != null">DATA_SOURCE,</if>
+            <if test="backCond != null">BACK_COND,</if>
+            <if test="backCondSt != null">BACK_COND_ST,</if>
+            <if test="backCondNd != null">BACK_COND_ND,</if>
+            <if test="statusCd != null and statusCd != ''">STATUS_CD,</if>
+            <if test="createStaff != null">CREATE_STAFF,</if>
+            <if test="updateStaff != null">UPDATE_STAFF,</if>
+            <if test="createDate != null">CREATE_DATE,</if>
+            <if test="statusDate != null">STATUS_DATE,</if>
+            <if test="updateDate != null">UPDATE_DATE,</if>
+            <if test="remark != null">REMARK,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="dataVersion != null">#{dataVersion},</if>
+            <if test="dataYear != null">#{dataYear},</if>
+            <if test="codeNbrType != null">#{codeNbrType},</if>
+            <if test="codeNbr != null">#{codeNbr},</if>
+            <if test="codeNbrName != null">#{codeNbrName},</if>
+            <if test="itemCode != null">#{itemCode},</if>
+            <if test="addItemCode != null">#{addItemCode},</if>
+            <if test="itemName != null">#{itemName},</if>
+            <if test="callRule != null">#{callRule},</if>
+            <if test="callRuleId != null">#{callRuleId},</if>
+            <if test="dataPackageType != null">#{dataPackageType},</if>
+            <if test="dataSource != null">#{dataSource},</if>
+            <if test="backCond != null">#{backCond},</if>
+            <if test="backCondSt != null">#{backCondSt},</if>
+            <if test="backCondNd != null">#{backCondNd},</if>
+            <if test="statusCd != null and statusCd != ''">#{statusCd},</if>
+            <if test="createStaff != null">#{createStaff},</if>
+            <if test="updateStaff != null">#{updateStaff},</if>
+            <if test="createDate != null">#{createDate},</if>
+            <if test="statusDate != null">#{statusDate},</if>
+            <if test="updateDate != null">#{updateDate},</if>
+            <if test="remark != null">#{remark},</if>
+        </trim>
+    </insert>
+
+    <update id="updateVerifAuditConfigDict" parameterType="VerifAuditConfigDict">
+        update verif_audit_config_dict
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="dataVersion != null">DATA_VERSION = #{dataVersion},</if>
+            <if test="dataYear != null">DATA_YEAR = #{dataYear},</if>
+            <if test="codeNbrType != null">CODE_NBR_TYPE = #{codeNbrType},</if>
+            <if test="codeNbr != null">CODE_NBR = #{codeNbr},</if>
+            <if test="codeNbrName != null">CODE_NBR_NAME = #{codeNbrName},</if>
+            <if test="itemCode != null">ITEM_CODE = #{itemCode},</if>
+            <if test="addItemCode != null">ADD_ITEM_CODE = #{addItemCode},</if>
+            <if test="itemName != null">ITEM_NAME = #{itemName},</if>
+            <if test="callRule != null">CALL_RULE = #{callRule},</if>
+            <if test="callRuleId != null">CALL_RULE_ID = #{callRuleId},</if>
+            <if test="dataPackageType != null">DATA_PACKAGE_TYPE = #{dataPackageType},</if>
+            <if test="dataSource != null">DATA_SOURCE = #{dataSource},</if>
+            <if test="backCond != null">BACK_COND = #{backCond},</if>
+            <if test="backCondSt != null">BACK_COND_ST = #{backCondSt},</if>
+            <if test="backCondNd != null">BACK_COND_ND = #{backCondNd},</if>
+            <if test="statusCd != null and statusCd != ''">STATUS_CD = #{statusCd},</if>
+            <if test="createStaff != null">CREATE_STAFF = #{createStaff},</if>
+            <if test="updateStaff != null">UPDATE_STAFF = #{updateStaff},</if>
+            <if test="createDate != null">CREATE_DATE = #{createDate},</if>
+            <if test="statusDate != null">STATUS_DATE = #{statusDate},</if>
+            <if test="updateDate != null">UPDATE_DATE = #{updateDate},</if>
+            <if test="remark != null">REMARK = #{remark},</if>
+        </trim>
+        where VERIF_AUDIT_CONFIG_DICT_ID = #{verifAuditConfigDictId}
+    </update>
+
+    <delete id="deleteVerifAuditConfigDictByVerifAuditConfigDictId" parameterType="Long">
+        delete
+        from verif_audit_config_dict
+        where VERIF_AUDIT_CONFIG_DICT_ID = #{verifAuditConfigDictId}
+    </delete>
+
+    <delete id="deleteVerifAuditConfigDictByVerifAuditConfigDictIds" parameterType="String">
+        delete from verif_audit_config_dict where VERIF_AUDIT_CONFIG_DICT_ID in
+        <foreach item="verifAuditConfigDictId" collection="array" open="(" separator="," close=")">
+            #{verifAuditConfigDictId}
+        </foreach>
+    </delete>
+
+</mapper>

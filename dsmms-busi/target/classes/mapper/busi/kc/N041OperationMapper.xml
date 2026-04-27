@@ -1,0 +1,260 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.org.dsmms.busi.kc.mapper.N041OperationMapper">
+
+    <resultMap type="N041Operation" id="N041OperationResult">
+        <result property="n041OperationId" column="n041_operation_id"/>
+        <result property="aaz217" column="aaz217"/>
+        <result property="operationCode" column="operation_code"/>
+        <result property="operationName" column="operation_name"/>
+        <result property="operationNo" column="operation_no"/>
+        <result property="operationDate" column="operation_date"/>
+        <result property="narcosisKindCode" column="narcosis_kind_code"/>
+        <result property="operationDocCode" column="operation_doc_code"/>
+        <result property="narcosisDocCode" column="narcosis_doc_code"/>
+        <result property="narcosisDocName" column="narcosis_doc_name"/>
+        <result property="id" column="id"/>
+        <result property="operationDocName" column="operation_doc_name"/>
+        <result property="aae100" column="aae100"/>
+        <result property="nid" column="nid"/>
+        <result property="docAssistantOne" column="doc_assistant_one"/>
+        <result property="docAssistantTwo" column="doc_assistant_two"/>
+        <result property="incisionGrade" column="incision_grade"/>
+        <result property="incisionHealType" column="incision_heal_type"/>
+        <result property="operationLevel" column="operation_level"/>
+        <result property="narcosisStartTime" column="narcosis_start_time"/>
+        <result property="narcosisEndTime" column="narcosis_end_time"/>
+        <result property="operationStartTime" column="operation_start_time"/>
+        <result property="operationEndTime" column="operation_end_time"/>
+        <result property="createBy" column="CREATE_BY"/>
+        <result property="createStaff" column="CREATE_STAFF"/>
+        <result property="createDate" column="CREATE_DATE"/>
+        <result property="isUpload" column="IS_UPLOAD"/>
+        <result property="isValid" column="IS_VALID"/>
+        <result property="operator" column="OPERATOR"/>
+        <result property="operatingDate" column="OPERATING_DATE"/>
+        <result property="yyId" column="YY_ID"/>
+        <result property="updateDate" column="UPDATE_DATE"/>
+        <result property="updateStaff" column="UPDATE_STAFF"/>
+    </resultMap>
+
+    <sql id="selectN041OperationVo">
+        select n041_operation_id,
+               aaz217,
+               operation_code,
+               operation_name,
+               operation_no,
+               operation_date,
+               narcosis_kind_code,
+               operation_doc_code,
+               narcosis_doc_code,
+               narcosis_doc_name,
+               id,
+               operation_doc_name,
+               aae100,
+               nid,
+               doc_assistant_one,
+               doc_assistant_two,
+               incision_grade,
+               incision_heal_type,
+               operation_level,
+               narcosis_start_time,
+               narcosis_end_time,
+               operation_start_time,
+               operation_end_time,
+               CREATE_BY,
+               CREATE_STAFF,
+               CREATE_DATE,
+               IS_UPLOAD,
+               IS_VALID,
+               OPERATOR,
+               OPERATING_DATE,
+               YY_ID,
+               UPDATE_DATE,
+               UPDATE_STAFF
+        from n041_operation
+    </sql>
+
+    <select id="selectN041OperationList" parameterType="N041Operation" resultMap="N041OperationResult">
+        <include refid="selectN041OperationVo"/>
+        <where>
+            <if test="aaz217 != null  and aaz217 != ''">and aaz217 = #{aaz217}</if>
+            <if test="operationCode != null  and operationCode != ''">and operation_code = #{operationCode}</if>
+            <if test="operationName != null  and operationName != ''">and operation_name like concat('%',
+                #{operationName}, '%')
+            </if>
+            <if test="operationNo != null ">and operation_no = #{operationNo}</if>
+            <if test="operationDate != null ">and operation_date = #{operationDate}</if>
+            <if test="narcosisKindCode != null  and narcosisKindCode != ''">and narcosis_kind_code =
+                #{narcosisKindCode}
+            </if>
+            <if test="operationDocCode != null  and operationDocCode != ''">and operation_doc_code =
+                #{operationDocCode}
+            </if>
+            <if test="narcosisDocCode != null  and narcosisDocCode != ''">and narcosis_doc_code = #{narcosisDocCode}
+            </if>
+            <if test="narcosisDocName != null  and narcosisDocName != ''">and narcosis_doc_name like concat('%',
+                #{narcosisDocName}, '%')
+            </if>
+            <if test="operationDocName != null  and operationDocName != ''">and operation_doc_name like concat('%',
+                #{operationDocName}, '%')
+            </if>
+            <if test="aae100 != null ">and aae100 = #{aae100}</if>
+            <if test="nid != null ">and nid = #{nid}</if>
+            <if test="docAssistantOne != null  and docAssistantOne != ''">and doc_assistant_one = #{docAssistantOne}
+            </if>
+            <if test="docAssistantTwo != null  and docAssistantTwo != ''">and doc_assistant_two = #{docAssistantTwo}
+            </if>
+            <if test="incisionGrade != null  and incisionGrade != ''">and incision_grade = #{incisionGrade}</if>
+            <if test="incisionHealType != null  and incisionHealType != ''">and incision_heal_type =
+                #{incisionHealType}
+            </if>
+            <if test="operationLevel != null  and operationLevel != ''">and operation_level = #{operationLevel}</if>
+            <if test="narcosisStartTime != null ">and narcosis_start_time = #{narcosisStartTime}</if>
+            <if test="narcosisEndTime != null ">and narcosis_end_time = #{narcosisEndTime}</if>
+            <if test="operationStartTime != null ">and operation_start_time = #{operationStartTime}</if>
+            <if test="operationEndTime != null ">and operation_end_time = #{operationEndTime}</if>
+            <if test="createBy != null  and createBy != ''">and CREATE_BY = #{createBy}</if>
+            <if test="createStaff != null  and createStaff != ''">and CREATE_STAFF = #{createStaff}</if>
+            <if test="createDate != null ">and CREATE_DATE = #{createDate}</if>
+            <if test="isUpload != null  and isUpload != ''">and IS_UPLOAD = #{isUpload}</if>
+            <if test="isValid != null  and isValid != ''">and IS_VALID = #{isValid}</if>
+            <if test="operator != null  and operator != ''">and OPERATOR = #{operator}</if>
+            <if test="operatingDate != null ">and OPERATING_DATE = #{operatingDate}</if>
+            <if test="yyId != null  and yyId != ''">and YY_ID = #{yyId}</if>
+            <if test="updateDate != null ">and UPDATE_DATE = #{updateDate}</if>
+            <if test="updateStaff != null  and updateStaff != ''">and UPDATE_STAFF = #{updateStaff}</if>
+        </where>
+    </select>
+
+    <select id="selectN041OperationByN041OperationId" parameterType="Long" resultMap="N041OperationResult">
+        <include refid="selectN041OperationVo"/>
+        where n041_operation_id = #{n041OperationId}
+    </select>
+
+    <insert id="insertN041Operation" parameterType="N041Operation" useGeneratedKeys="true"
+            keyProperty="n041OperationId">
+        insert into n041_operation
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="aaz217 != null">aaz217,</if>
+            <if test="operationCode != null">operation_code,</if>
+            <if test="operationName != null">operation_name,</if>
+            <if test="operationNo != null">operation_no,</if>
+            <if test="operationDate != null">operation_date,</if>
+            <if test="narcosisKindCode != null">narcosis_kind_code,</if>
+            <if test="operationDocCode != null">operation_doc_code,</if>
+            <if test="narcosisDocCode != null">narcosis_doc_code,</if>
+            <if test="narcosisDocName != null">narcosis_doc_name,</if>
+            <if test="id != null">id,</if>
+            <if test="operationDocName != null">operation_doc_name,</if>
+            <if test="aae100 != null">aae100,</if>
+            <if test="nid != null">nid,</if>
+            <if test="docAssistantOne != null">doc_assistant_one,</if>
+            <if test="docAssistantTwo != null">doc_assistant_two,</if>
+            <if test="incisionGrade != null">incision_grade,</if>
+            <if test="incisionHealType != null">incision_heal_type,</if>
+            <if test="operationLevel != null">operation_level,</if>
+            <if test="narcosisStartTime != null">narcosis_start_time,</if>
+            <if test="narcosisEndTime != null">narcosis_end_time,</if>
+            <if test="operationStartTime != null">operation_start_time,</if>
+            <if test="operationEndTime != null">operation_end_time,</if>
+            <if test="createBy != null">CREATE_BY,</if>
+            <if test="createStaff != null">CREATE_STAFF,</if>
+            <if test="createDate != null">CREATE_DATE,</if>
+            <if test="isUpload != null">IS_UPLOAD,</if>
+            <if test="isValid != null">IS_VALID,</if>
+            <if test="operator != null">OPERATOR,</if>
+            <if test="operatingDate != null">OPERATING_DATE,</if>
+            <if test="yyId != null">YY_ID,</if>
+            <if test="updateDate != null">UPDATE_DATE,</if>
+            <if test="updateStaff != null">UPDATE_STAFF,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="aaz217 != null">#{aaz217},</if>
+            <if test="operationCode != null">#{operationCode},</if>
+            <if test="operationName != null">#{operationName},</if>
+            <if test="operationNo != null">#{operationNo},</if>
+            <if test="operationDate != null">#{operationDate},</if>
+            <if test="narcosisKindCode != null">#{narcosisKindCode},</if>
+            <if test="operationDocCode != null">#{operationDocCode},</if>
+            <if test="narcosisDocCode != null">#{narcosisDocCode},</if>
+            <if test="narcosisDocName != null">#{narcosisDocName},</if>
+            <if test="id != null">#{id},</if>
+            <if test="operationDocName != null">#{operationDocName},</if>
+            <if test="aae100 != null">#{aae100},</if>
+            <if test="nid != null">#{nid},</if>
+            <if test="docAssistantOne != null">#{docAssistantOne},</if>
+            <if test="docAssistantTwo != null">#{docAssistantTwo},</if>
+            <if test="incisionGrade != null">#{incisionGrade},</if>
+            <if test="incisionHealType != null">#{incisionHealType},</if>
+            <if test="operationLevel != null">#{operationLevel},</if>
+            <if test="narcosisStartTime != null">#{narcosisStartTime},</if>
+            <if test="narcosisEndTime != null">#{narcosisEndTime},</if>
+            <if test="operationStartTime != null">#{operationStartTime},</if>
+            <if test="createBy != null">#{createBy},</if>
+            <if test="createStaff != null">#{createStaff},</if>
+            <if test="createDate != null">#{createDate},</if>
+            <if test="isUpload != null">#{isUpload},</if>
+            <if test="isValid != null">#{isValid},</if>
+            <if test="operator != null">#{operator},</if>
+            <if test="operatingDate != null">#{operatingDate},</if>
+            <if test="yyId != null">#{yyId},</if>
+            <if test="updateDate != null">#{updateDate},</if>
+            <if test="updateStaff != null">#{updateStaff},</if>
+        </trim>
+    </insert>
+
+    <update id="updateN041Operation" parameterType="N041Operation">
+        update n041_operation
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="aaz217 != null">aaz217 = #{aaz217},</if>
+            <if test="operationCode != null">operation_code = #{operationCode},</if>
+            <if test="operationName != null">operation_name = #{operationName},</if>
+            <if test="operationNo != null">operation_no = #{operationNo},</if>
+            <if test="operationDate != null">operation_date = #{operationDate},</if>
+            <if test="narcosisKindCode != null">narcosis_kind_code = #{narcosisKindCode},</if>
+            <if test="operationDocCode != null">operation_doc_code = #{operationDocCode},</if>
+            <if test="narcosisDocCode != null">narcosis_doc_code = #{narcosisDocCode},</if>
+            <if test="narcosisDocName != null">narcosis_doc_name = #{narcosisDocName},</if>
+            <if test="id != null">id = #{id},</if>
+            <if test="operationDocName != null">operation_doc_name = #{operationDocName},</if>
+            <if test="aae100 != null">aae100 = #{aae100},</if>
+            <if test="nid != null">nid = #{nid},</if>
+            <if test="docAssistantOne != null">doc_assistant_one = #{docAssistantOne},</if>
+            <if test="docAssistantTwo != null">doc_assistant_two = #{docAssistantTwo},</if>
+            <if test="incisionGrade != null">incision_grade = #{incisionGrade},</if>
+            <if test="incisionHealType != null">incision_heal_type = #{incisionHealType},</if>
+            <if test="operationLevel != null">operation_level = #{operationLevel},</if>
+            <if test="narcosisStartTime != null">narcosis_start_time = #{narcosisStartTime},</if>
+            <if test="narcosisEndTime != null">narcosis_end_time = #{narcosisEndTime},</if>
+            <if test="operationStartTime != null">operation_start_time = #{operationStartTime},</if>
+
+            <if test="operationEndTime != null">operation_end_time = #{operationEndTime},</if>
+            <if test="createBy != null">CREATE_BY = #{createBy},</if>
+            <if test="createStaff != null">CREATE_STAFF = #{createStaff},</if>
+            <if test="createDate != null">CREATE_DATE = #{createDate},</if>
+            <if test="isUpload != null">IS_UPLOAD = #{isUpload},</if>
+            <if test="isValid != null">IS_VALID = #{isValid},</if>
+            <if test="operator != null">OPERATOR = #{operator},</if>
+            <if test="operatingDate != null">OPERATING_DATE = #{operatingDate},</if>
+            <if test="yyId != null">YY_ID = #{yyId},</if>
+            <if test="updateDate != null">UPDATE_DATE = #{updateDate},</if>
+            <if test="updateStaff != null">UPDATE_STAFF = #{updateStaff},</if>
+        </trim>
+        where n041_operation_id = #{n041OperationId}
+    </update>
+
+    <delete id="deleteN041OperationByN041OperationId" parameterType="Long">
+        delete
+        from n041_operation
+        where n041_operation_id = #{n041OperationId}
+    </delete>
+
+    <delete id="deleteN041OperationByN041OperationIds" parameterType="String">
+        delete from n041_operation where n041_operation_id in
+        <foreach item="n041OperationId" collection="array" open="(" separator="," close=")">
+            #{n041OperationId}
+        </foreach>
+    </delete>
+
+</mapper>

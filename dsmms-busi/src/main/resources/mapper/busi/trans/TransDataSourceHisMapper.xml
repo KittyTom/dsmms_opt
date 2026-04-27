@@ -1,0 +1,615 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.org.dsmms.busi.trans.mapper.TransDataSourceHisMapper">
+    
+    <resultMap type="TransDataSourceHis" id="TransDataSourceHisResult">
+        <result property="transDataSourceHisId"  column="TRANS_DATA_SOURCE_HIS_ID" />
+        <result property="transDataSourceId"  column="TRANS_DATA_SOURCE_ID" />
+        <result property="transTaskId"  column="TRANS_TASK_ID" />
+        <result property="fileRowId"  column="FILE_ROW_ID" />
+        <result property="dataKeyId"  column="DATA_KEY_ID" />
+        <result property="dataType"  column="DATA_TYPE" />
+        <result property="COL1"  column="COL1" />
+        <result property="COL2"  column="COL2" />
+        <result property="COL3"  column="COL3" />
+        <result property="COL4"  column="COL4" />
+        <result property="COL5"  column="COL5" />
+        <result property="COL6"  column="COL6" />
+        <result property="COL7"  column="COL7" />
+        <result property="COL8"  column="COL8" />
+        <result property="COL9"  column="COL9" />
+        <result property="COL10"  column="COL10" />
+        <result property="COL11"  column="COL11" />
+        <result property="COL12"  column="COL12" />
+        <result property="COL13"  column="COL13" />
+        <result property="COL14"  column="COL14" />
+        <result property="COL15"  column="COL15" />
+        <result property="COL16"  column="COL16" />
+        <result property="COL17"  column="COL17" />
+        <result property="COL18"  column="COL18" />
+        <result property="COL19"  column="COL19" />
+        <result property="COL20"  column="COL20" />
+        <result property="COL21"  column="COL21" />
+        <result property="COL22"  column="COL22" />
+        <result property="COL23"  column="COL23" />
+        <result property="COL24"  column="COL24" />
+        <result property="COL25"  column="COL25" />
+        <result property="COL26"  column="COL26" />
+        <result property="COL27"  column="COL27" />
+        <result property="COL28"  column="COL28" />
+        <result property="COL29"  column="COL29" />
+        <result property="COL30"  column="COL30" />
+        <result property="COL31"  column="COL31" />
+        <result property="COL32"  column="COL32" />
+        <result property="COL33"  column="COL33" />
+        <result property="COL34"  column="COL34" />
+        <result property="COL35"  column="COL35" />
+        <result property="COL36"  column="COL36" />
+        <result property="COL37"  column="COL37" />
+        <result property="COL38"  column="COL38" />
+        <result property="COL39"  column="COL39" />
+        <result property="COL40"  column="COL40" />
+        <result property="COL41"  column="COL41" />
+        <result property="COL42"  column="COL42" />
+        <result property="COL43"  column="COL43" />
+        <result property="COL44"  column="COL44" />
+        <result property="COL45"  column="COL45" />
+        <result property="COL46"  column="COL46" />
+        <result property="COL47"  column="COL47" />
+        <result property="COL48"  column="COL48" />
+        <result property="COL49"  column="COL49" />
+        <result property="COL50"  column="COL50" />
+        <result property="COL51"  column="COL51" />
+        <result property="COL52"  column="COL52" />
+        <result property="COL53"  column="COL53" />
+        <result property="COL54"  column="COL54" />
+        <result property="COL55"  column="COL55" />
+        <result property="COL56"  column="COL56" />
+        <result property="COL57"  column="COL57" />
+        <result property="COL58"  column="COL58" />
+        <result property="COL59"  column="COL59" />
+        <result property="COL60"  column="COL60" />
+        <result property="COL61"  column="COL61" />
+        <result property="COL62"  column="COL62" />
+        <result property="COL63"  column="COL63" />
+        <result property="COL64"  column="COL64" />
+        <result property="COL65"  column="COL65" />
+        <result property="COL66"  column="COL66" />
+        <result property="COL67"  column="COL67" />
+        <result property="COL68"  column="COL68" />
+        <result property="COL69"  column="COL69" />
+        <result property="COL70"  column="COL70" />
+        <result property="COL71"  column="COL71" />
+        <result property="COL72"  column="COL72" />
+        <result property="COL73"  column="COL73" />
+        <result property="COL74"  column="COL74" />
+        <result property="COL75"  column="COL75" />
+        <result property="COL76"  column="COL76" />
+        <result property="COL77"  column="COL77" />
+        <result property="COL78"  column="COL78" />
+        <result property="COL79"  column="COL79" />
+        <result property="COL80"  column="COL80" />
+        <result property="COL81"  column="COL81" />
+        <result property="COL82"  column="COL82" />
+        <result property="COL83"  column="COL83" />
+        <result property="COL84"  column="COL84" />
+        <result property="COL85"  column="COL85" />
+        <result property="COL86"  column="COL86" />
+        <result property="COL87"  column="COL87" />
+        <result property="COL88"  column="COL88" />
+        <result property="COL89"  column="COL89" />
+        <result property="COL90"  column="COL90" />
+        <result property="COL91"  column="COL91" />
+        <result property="COL92"  column="COL92" />
+        <result property="COL93"  column="COL93" />
+        <result property="COL94"  column="COL94" />
+        <result property="COL95"  column="COL95" />
+        <result property="COL96"  column="COL96" />
+        <result property="COL97"  column="COL97" />
+        <result property="COL98"  column="COL98" />
+        <result property="COL99"  column="COL99" />
+        <result property="statusCd"  column="STATUS_CD" />
+        <result property="statusDate"  column="STATUS_DATE" />
+        <result property="createStaff"  column="CREATE_STAFF" />
+        <result property="createDate"  column="CREATE_DATE" />
+        <result property="updateStaff"  column="UPDATE_STAFF" />
+        <result property="updateDate"  column="UPDATE_DATE" />
+        <result property="dataRemark"  column="DATA_REMARK" />
+        <result property="dumpDate"  column="DUMP_DATE" />
+        <result property="dumpStaff"  column="DUMP_STAFF" />
+    </resultMap>
+
+    <sql id="selectTransDataSourceHisVo">
+        select TRANS_DATA_SOURCE_HIS_ID, TRANS_DATA_SOURCE_ID, TRANS_TASK_ID, FILE_ROW_ID, DATA_KEY_ID, DATA_TYPE, COL1, COL2, COL3, COL4, COL5, COL6, COL7, COL8, COL9, COL10, COL11, COL12, COL13, COL14, COL15, COL16, COL17, COL18, COL19, COL20, COL21, COL22, COL23, COL24, COL25, COL26, COL27, COL28, COL29, COL30, COL31, COL32, COL33, COL34, COL35, COL36, COL37, COL38, COL39, COL40, COL41, COL42, COL43, COL44, COL45, COL46, COL47, COL48, COL49, COL50, COL51, COL52, COL53, COL54, COL55, COL56, COL57, COL58, COL59, COL60, COL61, COL62, COL63, COL64, COL65, COL66, COL67, COL68, COL69, COL70, COL71, COL72, COL73, COL74, COL75, COL76, COL77, COL78, COL79, COL80, COL81, COL82, COL83, COL84, COL85, COL86, COL87, COL88, COL89, COL90, COL91, COL92, COL93, COL94, COL95, COL96, COL97, COL98, COL99, STATUS_CD, STATUS_DATE, CREATE_STAFF, CREATE_DATE, UPDATE_STAFF, UPDATE_DATE, DATA_REMARK, DUMP_DATE, DUMP_STAFF from trans_data_source_his
+    </sql>
+
+    <select id="selectTransDataSourceHisList" parameterType="TransDataSourceHis" resultMap="TransDataSourceHisResult">
+        <include refid="selectTransDataSourceHisVo"/>
+        <where>  
+            <if test="transDataSourceId != null "> and TRANS_DATA_SOURCE_ID = #{transDataSourceId}</if>
+            <if test="transTaskId != null "> and TRANS_TASK_ID = #{transTaskId}</if>
+            <if test="fileRowId != null "> and FILE_ROW_ID = #{fileRowId}</if>
+            <if test="dataKeyId != null "> and DATA_KEY_ID = #{dataKeyId}</if>
+            <if test="dataType != null  and dataType != ''"> and DATA_TYPE = #{dataType}</if>
+            <if test="COL1 != null  and COL1 != ''"> and COL1 = #{COL1}</if>
+            <if test="COL2 != null  and COL2 != ''"> and COL2 = #{COL2}</if>
+            <if test="COL3 != null  and COL3 != ''"> and COL3 = #{COL3}</if>
+            <if test="COL4 != null  and COL4 != ''"> and COL4 = #{COL4}</if>
+            <if test="COL5 != null  and COL5 != ''"> and COL5 = #{COL5}</if>
+            <if test="COL6 != null  and COL6 != ''"> and COL6 = #{COL6}</if>
+            <if test="COL7 != null  and COL7 != ''"> and COL7 = #{COL7}</if>
+            <if test="COL8 != null  and COL8 != ''"> and COL8 = #{COL8}</if>
+            <if test="COL9 != null  and COL9 != ''"> and COL9 = #{COL9}</if>
+            <if test="COL10 != null  and COL10 != ''"> and COL10 = #{COL10}</if>
+            <if test="COL11 != null  and COL11 != ''"> and COL11 = #{COL11}</if>
+            <if test="COL12 != null  and COL12 != ''"> and COL12 = #{COL12}</if>
+            <if test="COL13 != null  and COL13 != ''"> and COL13 = #{COL13}</if>
+            <if test="COL14 != null  and COL14 != ''"> and COL14 = #{COL14}</if>
+            <if test="COL15 != null  and COL15 != ''"> and COL15 = #{COL15}</if>
+            <if test="COL16 != null  and COL16 != ''"> and COL16 = #{COL16}</if>
+            <if test="COL17 != null  and COL17 != ''"> and COL17 = #{COL17}</if>
+            <if test="COL18 != null  and COL18 != ''"> and COL18 = #{COL18}</if>
+            <if test="COL19 != null  and COL19 != ''"> and COL19 = #{COL19}</if>
+            <if test="COL20 != null  and COL20 != ''"> and COL20 = #{COL20}</if>
+            <if test="COL21 != null  and COL21 != ''"> and COL21 = #{COL21}</if>
+            <if test="COL22 != null  and COL22 != ''"> and COL22 = #{COL22}</if>
+            <if test="COL23 != null  and COL23 != ''"> and COL23 = #{COL23}</if>
+            <if test="COL24 != null  and COL24 != ''"> and COL24 = #{COL24}</if>
+            <if test="COL25 != null  and COL25 != ''"> and COL25 = #{COL25}</if>
+            <if test="COL26 != null  and COL26 != ''"> and COL26 = #{COL26}</if>
+            <if test="COL27 != null  and COL27 != ''"> and COL27 = #{COL27}</if>
+            <if test="COL28 != null  and COL28 != ''"> and COL28 = #{COL28}</if>
+            <if test="COL29 != null  and COL29 != ''"> and COL29 = #{COL29}</if>
+            <if test="COL30 != null  and COL30 != ''"> and COL30 = #{COL30}</if>
+            <if test="COL31 != null  and COL31 != ''"> and COL31 = #{COL31}</if>
+            <if test="COL32 != null  and COL32 != ''"> and COL32 = #{COL32}</if>
+            <if test="COL33 != null  and COL33 != ''"> and COL33 = #{COL33}</if>
+            <if test="COL34 != null  and COL34 != ''"> and COL34 = #{COL34}</if>
+            <if test="COL35 != null  and COL35 != ''"> and COL35 = #{COL35}</if>
+            <if test="COL36 != null  and COL36 != ''"> and COL36 = #{COL36}</if>
+            <if test="COL37 != null  and COL37 != ''"> and COL37 = #{COL37}</if>
+            <if test="COL38 != null  and COL38 != ''"> and COL38 = #{COL38}</if>
+            <if test="COL39 != null  and COL39 != ''"> and COL39 = #{COL39}</if>
+            <if test="COL40 != null  and COL40 != ''"> and COL40 = #{COL40}</if>
+            <if test="COL41 != null  and COL41 != ''"> and COL41 = #{COL41}</if>
+            <if test="COL42 != null  and COL42 != ''"> and COL42 = #{COL42}</if>
+            <if test="COL43 != null  and COL43 != ''"> and COL43 = #{COL43}</if>
+            <if test="COL44 != null  and COL44 != ''"> and COL44 = #{COL44}</if>
+            <if test="COL45 != null  and COL45 != ''"> and COL45 = #{COL45}</if>
+            <if test="COL46 != null  and COL46 != ''"> and COL46 = #{COL46}</if>
+            <if test="COL47 != null  and COL47 != ''"> and COL47 = #{COL47}</if>
+            <if test="COL48 != null  and COL48 != ''"> and COL48 = #{COL48}</if>
+            <if test="COL49 != null  and COL49 != ''"> and COL49 = #{COL49}</if>
+            <if test="COL50 != null  and COL50 != ''"> and COL50 = #{COL50}</if>
+            <if test="COL51 != null  and COL51 != ''"> and COL51 = #{COL51}</if>
+            <if test="COL52 != null  and COL52 != ''"> and COL52 = #{COL52}</if>
+            <if test="COL53 != null  and COL53 != ''"> and COL53 = #{COL53}</if>
+            <if test="COL54 != null  and COL54 != ''"> and COL54 = #{COL54}</if>
+            <if test="COL55 != null  and COL55 != ''"> and COL55 = #{COL55}</if>
+            <if test="COL56 != null  and COL56 != ''"> and COL56 = #{COL56}</if>
+            <if test="COL57 != null  and COL57 != ''"> and COL57 = #{COL57}</if>
+            <if test="COL58 != null  and COL58 != ''"> and COL58 = #{COL58}</if>
+            <if test="COL59 != null  and COL59 != ''"> and COL59 = #{COL59}</if>
+            <if test="COL60 != null  and COL60 != ''"> and COL60 = #{COL60}</if>
+            <if test="COL61 != null  and COL61 != ''"> and COL61 = #{COL61}</if>
+            <if test="COL62 != null  and COL62 != ''"> and COL62 = #{COL62}</if>
+            <if test="COL63 != null  and COL63 != ''"> and COL63 = #{COL63}</if>
+            <if test="COL64 != null  and COL64 != ''"> and COL64 = #{COL64}</if>
+            <if test="COL65 != null  and COL65 != ''"> and COL65 = #{COL65}</if>
+            <if test="COL66 != null  and COL66 != ''"> and COL66 = #{COL66}</if>
+            <if test="COL67 != null  and COL67 != ''"> and COL67 = #{COL67}</if>
+            <if test="COL68 != null  and COL68 != ''"> and COL68 = #{COL68}</if>
+            <if test="COL69 != null  and COL69 != ''"> and COL69 = #{COL69}</if>
+            <if test="COL70 != null  and COL70 != ''"> and COL70 = #{COL70}</if>
+            <if test="COL71 != null  and COL71 != ''"> and COL71 = #{COL71}</if>
+            <if test="COL72 != null  and COL72 != ''"> and COL72 = #{COL72}</if>
+            <if test="COL73 != null  and COL73 != ''"> and COL73 = #{COL73}</if>
+            <if test="COL74 != null  and COL74 != ''"> and COL74 = #{COL74}</if>
+            <if test="COL75 != null  and COL75 != ''"> and COL75 = #{COL75}</if>
+            <if test="COL76 != null  and COL76 != ''"> and COL76 = #{COL76}</if>
+            <if test="COL77 != null  and COL77 != ''"> and COL77 = #{COL77}</if>
+            <if test="COL78 != null  and COL78 != ''"> and COL78 = #{COL78}</if>
+            <if test="COL79 != null  and COL79 != ''"> and COL79 = #{COL79}</if>
+            <if test="COL80 != null  and COL80 != ''"> and COL80 = #{COL80}</if>
+            <if test="COL81 != null  and COL81 != ''"> and COL81 = #{COL81}</if>
+            <if test="COL82 != null  and COL82 != ''"> and COL82 = #{COL82}</if>
+            <if test="COL83 != null  and COL83 != ''"> and COL83 = #{COL83}</if>
+            <if test="COL84 != null  and COL84 != ''"> and COL84 = #{COL84}</if>
+            <if test="COL85 != null  and COL85 != ''"> and COL85 = #{COL85}</if>
+            <if test="COL86 != null  and COL86 != ''"> and COL86 = #{COL86}</if>
+            <if test="COL87 != null  and COL87 != ''"> and COL87 = #{COL87}</if>
+            <if test="COL88 != null  and COL88 != ''"> and COL88 = #{COL88}</if>
+            <if test="COL89 != null  and COL89 != ''"> and COL89 = #{COL89}</if>
+            <if test="COL90 != null  and COL90 != ''"> and COL90 = #{COL90}</if>
+            <if test="COL91 != null  and COL91 != ''"> and COL91 = #{COL91}</if>
+            <if test="COL92 != null  and COL92 != ''"> and COL92 = #{COL92}</if>
+            <if test="COL93 != null  and COL93 != ''"> and COL93 = #{COL93}</if>
+            <if test="COL94 != null  and COL94 != ''"> and COL94 = #{COL94}</if>
+            <if test="COL95 != null  and COL95 != ''"> and COL95 = #{COL95}</if>
+            <if test="COL96 != null  and COL96 != ''"> and COL96 = #{COL96}</if>
+            <if test="COL97 != null  and COL97 != ''"> and COL97 = #{COL97}</if>
+            <if test="COL98 != null  and COL98 != ''"> and COL98 = #{COL98}</if>
+            <if test="COL99 != null  and COL99 != ''"> and COL99 = #{COL99}</if>
+            <if test="statusCd != null  and statusCd != ''"> and STATUS_CD = #{statusCd}</if>
+            <if test="statusDate != null "> and STATUS_DATE = #{statusDate}</if>
+            <if test="createStaff != null  and createStaff != ''"> and CREATE_STAFF = #{createStaff}</if>
+            <if test="createDate != null "> and CREATE_DATE = #{createDate}</if>
+            <if test="updateStaff != null  and updateStaff != ''"> and UPDATE_STAFF = #{updateStaff}</if>
+            <if test="updateDate != null "> and UPDATE_DATE = #{updateDate}</if>
+            <if test="dataRemark != null  and dataRemark != ''"> and DATA_REMARK = #{dataRemark}</if>
+            <if test="dumpDate != null "> and DUMP_DATE = #{dumpDate}</if>
+            <if test="dumpStaff != null  and dumpStaff != ''"> and DUMP_STAFF = #{dumpStaff}</if>
+        </where>
+    </select>
+    
+    <select id="selectTransDataSourceHisByTransDataSourceHisId" parameterType="Long" resultMap="TransDataSourceHisResult">
+        <include refid="selectTransDataSourceHisVo"/>
+        where TRANS_DATA_SOURCE_HIS_ID = #{transDataSourceHisId}
+    </select>
+        
+    <insert id="insertTransDataSourceHis" parameterType="TransDataSourceHis" useGeneratedKeys="true" keyProperty="transDataSourceHisId">
+        insert into trans_data_source_his
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="transDataSourceId != null">TRANS_DATA_SOURCE_ID,</if>
+            <if test="transTaskId != null">TRANS_TASK_ID,</if>
+            <if test="fileRowId != null">FILE_ROW_ID,</if>
+            <if test="dataKeyId != null">DATA_KEY_ID,</if>
+            <if test="dataType != null">DATA_TYPE,</if>
+            <if test="COL1 != null">COL1,</if>
+            <if test="COL2 != null">COL2,</if>
+            <if test="COL3 != null">COL3,</if>
+            <if test="COL4 != null">COL4,</if>
+            <if test="COL5 != null">COL5,</if>
+            <if test="COL6 != null">COL6,</if>
+            <if test="COL7 != null">COL7,</if>
+            <if test="COL8 != null">COL8,</if>
+            <if test="COL9 != null">COL9,</if>
+            <if test="COL10 != null">COL10,</if>
+            <if test="COL11 != null">COL11,</if>
+            <if test="COL12 != null">COL12,</if>
+            <if test="COL13 != null">COL13,</if>
+            <if test="COL14 != null">COL14,</if>
+            <if test="COL15 != null">COL15,</if>
+            <if test="COL16 != null">COL16,</if>
+            <if test="COL17 != null">COL17,</if>
+            <if test="COL18 != null">COL18,</if>
+            <if test="COL19 != null">COL19,</if>
+            <if test="COL20 != null">COL20,</if>
+            <if test="COL21 != null">COL21,</if>
+            <if test="COL22 != null">COL22,</if>
+            <if test="COL23 != null">COL23,</if>
+            <if test="COL24 != null">COL24,</if>
+            <if test="COL25 != null">COL25,</if>
+            <if test="COL26 != null">COL26,</if>
+            <if test="COL27 != null">COL27,</if>
+            <if test="COL28 != null">COL28,</if>
+            <if test="COL29 != null">COL29,</if>
+            <if test="COL30 != null">COL30,</if>
+            <if test="COL31 != null">COL31,</if>
+            <if test="COL32 != null">COL32,</if>
+            <if test="COL33 != null">COL33,</if>
+            <if test="COL34 != null">COL34,</if>
+            <if test="COL35 != null">COL35,</if>
+            <if test="COL36 != null">COL36,</if>
+            <if test="COL37 != null">COL37,</if>
+            <if test="COL38 != null">COL38,</if>
+            <if test="COL39 != null">COL39,</if>
+            <if test="COL40 != null">COL40,</if>
+            <if test="COL41 != null">COL41,</if>
+            <if test="COL42 != null">COL42,</if>
+            <if test="COL43 != null">COL43,</if>
+            <if test="COL44 != null">COL44,</if>
+            <if test="COL45 != null">COL45,</if>
+            <if test="COL46 != null">COL46,</if>
+            <if test="COL47 != null">COL47,</if>
+            <if test="COL48 != null">COL48,</if>
+            <if test="COL49 != null">COL49,</if>
+            <if test="COL50 != null">COL50,</if>
+            <if test="COL51 != null">COL51,</if>
+            <if test="COL52 != null">COL52,</if>
+            <if test="COL53 != null">COL53,</if>
+            <if test="COL54 != null">COL54,</if>
+            <if test="COL55 != null">COL55,</if>
+            <if test="COL56 != null">COL56,</if>
+            <if test="COL57 != null">COL57,</if>
+            <if test="COL58 != null">COL58,</if>
+            <if test="COL59 != null">COL59,</if>
+            <if test="COL60 != null">COL60,</if>
+            <if test="COL61 != null">COL61,</if>
+            <if test="COL62 != null">COL62,</if>
+            <if test="COL63 != null">COL63,</if>
+            <if test="COL64 != null">COL64,</if>
+            <if test="COL65 != null">COL65,</if>
+            <if test="COL66 != null">COL66,</if>
+            <if test="COL67 != null">COL67,</if>
+            <if test="COL68 != null">COL68,</if>
+            <if test="COL69 != null">COL69,</if>
+            <if test="COL70 != null">COL70,</if>
+            <if test="COL71 != null">COL71,</if>
+            <if test="COL72 != null">COL72,</if>
+            <if test="COL73 != null">COL73,</if>
+            <if test="COL74 != null">COL74,</if>
+            <if test="COL75 != null">COL75,</if>
+            <if test="COL76 != null">COL76,</if>
+            <if test="COL77 != null">COL77,</if>
+            <if test="COL78 != null">COL78,</if>
+            <if test="COL79 != null">COL79,</if>
+            <if test="COL80 != null">COL80,</if>
+            <if test="COL81 != null">COL81,</if>
+            <if test="COL82 != null">COL82,</if>
+            <if test="COL83 != null">COL83,</if>
+            <if test="COL84 != null">COL84,</if>
+            <if test="COL85 != null">COL85,</if>
+            <if test="COL86 != null">COL86,</if>
+            <if test="COL87 != null">COL87,</if>
+            <if test="COL88 != null">COL88,</if>
+            <if test="COL89 != null">COL89,</if>
+            <if test="COL90 != null">COL90,</if>
+            <if test="COL91 != null">COL91,</if>
+            <if test="COL92 != null">COL92,</if>
+            <if test="COL93 != null">COL93,</if>
+            <if test="COL94 != null">COL94,</if>
+            <if test="COL95 != null">COL95,</if>
+            <if test="COL96 != null">COL96,</if>
+            <if test="COL97 != null">COL97,</if>
+            <if test="COL98 != null">COL98,</if>
+            <if test="COL99 != null">COL99,</if>
+            <if test="statusCd != null and statusCd != ''">STATUS_CD,</if>
+            <if test="statusDate != null">STATUS_DATE,</if>
+            <if test="createStaff != null">CREATE_STAFF,</if>
+            <if test="createDate != null">CREATE_DATE,</if>
+            <if test="updateStaff != null">UPDATE_STAFF,</if>
+            <if test="updateDate != null">UPDATE_DATE,</if>
+            <if test="dataRemark != null">DATA_REMARK,</if>
+            <if test="dumpDate != null">DUMP_DATE,</if>
+            <if test="dumpStaff != null">DUMP_STAFF,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="transDataSourceId != null">#{transDataSourceId},</if>
+            <if test="transTaskId != null">#{transTaskId},</if>
+            <if test="fileRowId != null">#{fileRowId},</if>
+            <if test="dataKeyId != null">#{dataKeyId},</if>
+            <if test="dataType != null">#{dataType},</if>
+            <if test="COL1 != null">#{COL1},</if>
+            <if test="COL2 != null">#{COL2},</if>
+            <if test="COL3 != null">#{COL3},</if>
+            <if test="COL4 != null">#{COL4},</if>
+            <if test="COL5 != null">#{COL5},</if>
+            <if test="COL6 != null">#{COL6},</if>
+            <if test="COL7 != null">#{COL7},</if>
+            <if test="COL8 != null">#{COL8},</if>
+            <if test="COL9 != null">#{COL9},</if>
+            <if test="COL10 != null">#{COL10},</if>
+            <if test="COL11 != null">#{COL11},</if>
+            <if test="COL12 != null">#{COL12},</if>
+            <if test="COL13 != null">#{COL13},</if>
+            <if test="COL14 != null">#{COL14},</if>
+            <if test="COL15 != null">#{COL15},</if>
+            <if test="COL16 != null">#{COL16},</if>
+            <if test="COL17 != null">#{COL17},</if>
+            <if test="COL18 != null">#{COL18},</if>
+            <if test="COL19 != null">#{COL19},</if>
+            <if test="COL20 != null">#{COL20},</if>
+            <if test="COL21 != null">#{COL21},</if>
+            <if test="COL22 != null">#{COL22},</if>
+            <if test="COL23 != null">#{COL23},</if>
+            <if test="COL24 != null">#{COL24},</if>
+            <if test="COL25 != null">#{COL25},</if>
+            <if test="COL26 != null">#{COL26},</if>
+            <if test="COL27 != null">#{COL27},</if>
+            <if test="COL28 != null">#{COL28},</if>
+            <if test="COL29 != null">#{COL29},</if>
+            <if test="COL30 != null">#{COL30},</if>
+            <if test="COL31 != null">#{COL31},</if>
+            <if test="COL32 != null">#{COL32},</if>
+            <if test="COL33 != null">#{COL33},</if>
+            <if test="COL34 != null">#{COL34},</if>
+            <if test="COL35 != null">#{COL35},</if>
+            <if test="COL36 != null">#{COL36},</if>
+            <if test="COL37 != null">#{COL37},</if>
+            <if test="COL38 != null">#{COL38},</if>
+            <if test="COL39 != null">#{COL39},</if>
+            <if test="COL40 != null">#{COL40},</if>
+            <if test="COL41 != null">#{COL41},</if>
+            <if test="COL42 != null">#{COL42},</if>
+            <if test="COL43 != null">#{COL43},</if>
+            <if test="COL44 != null">#{COL44},</if>
+            <if test="COL45 != null">#{COL45},</if>
+            <if test="COL46 != null">#{COL46},</if>
+            <if test="COL47 != null">#{COL47},</if>
+            <if test="COL48 != null">#{COL48},</if>
+            <if test="COL49 != null">#{COL49},</if>
+            <if test="COL50 != null">#{COL50},</if>
+            <if test="COL51 != null">#{COL51},</if>
+            <if test="COL52 != null">#{COL52},</if>
+            <if test="COL53 != null">#{COL53},</if>
+            <if test="COL54 != null">#{COL54},</if>
+            <if test="COL55 != null">#{COL55},</if>
+            <if test="COL56 != null">#{COL56},</if>
+            <if test="COL57 != null">#{COL57},</if>
+            <if test="COL58 != null">#{COL58},</if>
+            <if test="COL59 != null">#{COL59},</if>
+            <if test="COL60 != null">#{COL60},</if>
+            <if test="COL61 != null">#{COL61},</if>
+            <if test="COL62 != null">#{COL62},</if>
+            <if test="COL63 != null">#{COL63},</if>
+            <if test="COL64 != null">#{COL64},</if>
+            <if test="COL65 != null">#{COL65},</if>
+            <if test="COL66 != null">#{COL66},</if>
+            <if test="COL67 != null">#{COL67},</if>
+            <if test="COL68 != null">#{COL68},</if>
+            <if test="COL69 != null">#{COL69},</if>
+            <if test="COL70 != null">#{COL70},</if>
+            <if test="COL71 != null">#{COL71},</if>
+            <if test="COL72 != null">#{COL72},</if>
+            <if test="COL73 != null">#{COL73},</if>
+            <if test="COL74 != null">#{COL74},</if>
+            <if test="COL75 != null">#{COL75},</if>
+            <if test="COL76 != null">#{COL76},</if>
+            <if test="COL77 != null">#{COL77},</if>
+            <if test="COL78 != null">#{COL78},</if>
+            <if test="COL79 != null">#{COL79},</if>
+            <if test="COL80 != null">#{COL80},</if>
+            <if test="COL81 != null">#{COL81},</if>
+            <if test="COL82 != null">#{COL82},</if>
+            <if test="COL83 != null">#{COL83},</if>
+            <if test="COL84 != null">#{COL84},</if>
+            <if test="COL85 != null">#{COL85},</if>
+            <if test="COL86 != null">#{COL86},</if>
+            <if test="COL87 != null">#{COL87},</if>
+            <if test="COL88 != null">#{COL88},</if>
+            <if test="COL89 != null">#{COL89},</if>
+            <if test="COL90 != null">#{COL90},</if>
+            <if test="COL91 != null">#{COL91},</if>
+            <if test="COL92 != null">#{COL92},</if>
+            <if test="COL93 != null">#{COL93},</if>
+            <if test="COL94 != null">#{COL94},</if>
+            <if test="COL95 != null">#{COL95},</if>
+            <if test="COL96 != null">#{COL96},</if>
+            <if test="COL97 != null">#{COL97},</if>
+            <if test="COL98 != null">#{COL98},</if>
+            <if test="COL99 != null">#{COL99},</if>
+            <if test="statusCd != null and statusCd != ''">#{statusCd},</if>
+            <if test="statusDate != null">#{statusDate},</if>
+            <if test="createStaff != null">#{createStaff},</if>
+            <if test="createDate != null">#{createDate},</if>
+            <if test="updateStaff != null">#{updateStaff},</if>
+            <if test="updateDate != null">#{updateDate},</if>
+            <if test="dataRemark != null">#{dataRemark},</if>
+            <if test="dumpDate != null">#{dumpDate},</if>
+            <if test="dumpStaff != null">#{dumpStaff},</if>
+         </trim>
+    </insert>
+
+    <update id="updateTransDataSourceHis" parameterType="TransDataSourceHis">
+        update trans_data_source_his
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="transDataSourceId != null">TRANS_DATA_SOURCE_ID = #{transDataSourceId},</if>
+            <if test="transTaskId != null">TRANS_TASK_ID = #{transTaskId},</if>
+            <if test="fileRowId != null">FILE_ROW_ID = #{fileRowId},</if>
+            <if test="dataKeyId != null">DATA_KEY_ID = #{dataKeyId},</if>
+            <if test="dataType != null">DATA_TYPE = #{dataType},</if>
+            <if test="COL1 != null">COL1 = #{COL1},</if>
+            <if test="COL2 != null">COL2 = #{COL2},</if>
+            <if test="COL3 != null">COL3 = #{COL3},</if>
+            <if test="COL4 != null">COL4 = #{COL4},</if>
+            <if test="COL5 != null">COL5 = #{COL5},</if>
+            <if test="COL6 != null">COL6 = #{COL6},</if>
+            <if test="COL7 != null">COL7 = #{COL7},</if>
+            <if test="COL8 != null">COL8 = #{COL8},</if>
+            <if test="COL9 != null">COL9 = #{COL9},</if>
+            <if test="COL10 != null">COL10 = #{COL10},</if>
+            <if test="COL11 != null">COL11 = #{COL11},</if>
+            <if test="COL12 != null">COL12 = #{COL12},</if>
+            <if test="COL13 != null">COL13 = #{COL13},</if>
+            <if test="COL14 != null">COL14 = #{COL14},</if>
+            <if test="COL15 != null">COL15 = #{COL15},</if>
+            <if test="COL16 != null">COL16 = #{COL16},</if>
+            <if test="COL17 != null">COL17 = #{COL17},</if>
+            <if test="COL18 != null">COL18 = #{COL18},</if>
+            <if test="COL19 != null">COL19 = #{COL19},</if>
+            <if test="COL20 != null">COL20 = #{COL20},</if>
+            <if test="COL21 != null">COL21 = #{COL21},</if>
+            <if test="COL22 != null">COL22 = #{COL22},</if>
+            <if test="COL23 != null">COL23 = #{COL23},</if>
+            <if test="COL24 != null">COL24 = #{COL24},</if>
+            <if test="COL25 != null">COL25 = #{COL25},</if>
+            <if test="COL26 != null">COL26 = #{COL26},</if>
+            <if test="COL27 != null">COL27 = #{COL27},</if>
+            <if test="COL28 != null">COL28 = #{COL28},</if>
+            <if test="COL29 != null">COL29 = #{COL29},</if>
+            <if test="COL30 != null">COL30 = #{COL30},</if>
+            <if test="COL31 != null">COL31 = #{COL31},</if>
+            <if test="COL32 != null">COL32 = #{COL32},</if>
+            <if test="COL33 != null">COL33 = #{COL33},</if>
+            <if test="COL34 != null">COL34 = #{COL34},</if>
+            <if test="COL35 != null">COL35 = #{COL35},</if>
+            <if test="COL36 != null">COL36 = #{COL36},</if>
+            <if test="COL37 != null">COL37 = #{COL37},</if>
+            <if test="COL38 != null">COL38 = #{COL38},</if>
+            <if test="COL39 != null">COL39 = #{COL39},</if>
+            <if test="COL40 != null">COL40 = #{COL40},</if>
+            <if test="COL41 != null">COL41 = #{COL41},</if>
+            <if test="COL42 != null">COL42 = #{COL42},</if>
+            <if test="COL43 != null">COL43 = #{COL43},</if>
+            <if test="COL44 != null">COL44 = #{COL44},</if>
+            <if test="COL45 != null">COL45 = #{COL45},</if>
+            <if test="COL46 != null">COL46 = #{COL46},</if>
+            <if test="COL47 != null">COL47 = #{COL47},</if>
+            <if test="COL48 != null">COL48 = #{COL48},</if>
+            <if test="COL49 != null">COL49 = #{COL49},</if>
+            <if test="COL50 != null">COL50 = #{COL50},</if>
+            <if test="COL51 != null">COL51 = #{COL51},</if>
+            <if test="COL52 != null">COL52 = #{COL52},</if>
+            <if test="COL53 != null">COL53 = #{COL53},</if>
+            <if test="COL54 != null">COL54 = #{COL54},</if>
+            <if test="COL55 != null">COL55 = #{COL55},</if>
+            <if test="COL56 != null">COL56 = #{COL56},</if>
+            <if test="COL57 != null">COL57 = #{COL57},</if>
+            <if test="COL58 != null">COL58 = #{COL58},</if>
+            <if test="COL59 != null">COL59 = #{COL59},</if>
+            <if test="COL60 != null">COL60 = #{COL60},</if>
+            <if test="COL61 != null">COL61 = #{COL61},</if>
+            <if test="COL62 != null">COL62 = #{COL62},</if>
+            <if test="COL63 != null">COL63 = #{COL63},</if>
+            <if test="COL64 != null">COL64 = #{COL64},</if>
+            <if test="COL65 != null">COL65 = #{COL65},</if>
+            <if test="COL66 != null">COL66 = #{COL66},</if>
+            <if test="COL67 != null">COL67 = #{COL67},</if>
+            <if test="COL68 != null">COL68 = #{COL68},</if>
+            <if test="COL69 != null">COL69 = #{COL69},</if>
+            <if test="COL70 != null">COL70 = #{COL70},</if>
+            <if test="COL71 != null">COL71 = #{COL71},</if>
+            <if test="COL72 != null">COL72 = #{COL72},</if>
+            <if test="COL73 != null">COL73 = #{COL73},</if>
+            <if test="COL74 != null">COL74 = #{COL74},</if>
+            <if test="COL75 != null">COL75 = #{COL75},</if>
+            <if test="COL76 != null">COL76 = #{COL76},</if>
+            <if test="COL77 != null">COL77 = #{COL77},</if>
+            <if test="COL78 != null">COL78 = #{COL78},</if>
+            <if test="COL79 != null">COL79 = #{COL79},</if>
+            <if test="COL80 != null">COL80 = #{COL80},</if>
+            <if test="COL81 != null">COL81 = #{COL81},</if>
+            <if test="COL82 != null">COL82 = #{COL82},</if>
+            <if test="COL83 != null">COL83 = #{COL83},</if>
+            <if test="COL84 != null">COL84 = #{COL84},</if>
+            <if test="COL85 != null">COL85 = #{COL85},</if>
+            <if test="COL86 != null">COL86 = #{COL86},</if>
+            <if test="COL87 != null">COL87 = #{COL87},</if>
+            <if test="COL88 != null">COL88 = #{COL88},</if>
+            <if test="COL89 != null">COL89 = #{COL89},</if>
+            <if test="COL90 != null">COL90 = #{COL90},</if>
+            <if test="COL91 != null">COL91 = #{COL91},</if>
+            <if test="COL92 != null">COL92 = #{COL92},</if>
+            <if test="COL93 != null">COL93 = #{COL93},</if>
+            <if test="COL94 != null">COL94 = #{COL94},</if>
+            <if test="COL95 != null">COL95 = #{COL95},</if>
+            <if test="COL96 != null">COL96 = #{COL96},</if>
+            <if test="COL97 != null">COL97 = #{COL97},</if>
+            <if test="COL98 != null">COL98 = #{COL98},</if>
+            <if test="COL99 != null">COL99 = #{COL99},</if>
+            <if test="statusCd != null and statusCd != ''">STATUS_CD = #{statusCd},</if>
+            <if test="statusDate != null">STATUS_DATE = #{statusDate},</if>
+            <if test="createStaff != null">CREATE_STAFF = #{createStaff},</if>
+            <if test="createDate != null">CREATE_DATE = #{createDate},</if>
+            <if test="updateStaff != null">UPDATE_STAFF = #{updateStaff},</if>
+            <if test="updateDate != null">UPDATE_DATE = #{updateDate},</if>
+            <if test="dataRemark != null">DATA_REMARK = #{dataRemark},</if>
+            <if test="dumpDate != null">DUMP_DATE = #{dumpDate},</if>
+            <if test="dumpStaff != null">DUMP_STAFF = #{dumpStaff},</if>
+        </trim>
+        where TRANS_DATA_SOURCE_HIS_ID = #{transDataSourceHisId}
+    </update>
+
+    <delete id="deleteTransDataSourceHisByTransDataSourceHisId" parameterType="Long">
+        delete from trans_data_source_his where TRANS_DATA_SOURCE_HIS_ID = #{transDataSourceHisId}
+    </delete>
+
+    <delete id="deleteTransDataSourceHisByTransDataSourceHisIds" parameterType="String">
+        delete from trans_data_source_his where TRANS_DATA_SOURCE_HIS_ID in 
+        <foreach item="transDataSourceHisId" collection="array" open="(" separator="," close=")">
+            #{transDataSourceHisId}
+        </foreach>
+    </delete>
+
+</mapper>

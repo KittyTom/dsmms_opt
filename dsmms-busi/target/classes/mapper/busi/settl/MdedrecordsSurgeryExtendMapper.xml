@@ -1,0 +1,222 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.org.dsmms.busi.settl.mapper.MdedrecordsSurgeryExtendMapper">
+    
+    <resultMap type="MdedrecordsSurgeryExtend" id="MdedrecordsSurgeryExtendResult">
+        <result property="mdedrecordsSurgeryExtendId"  column="MDEDRECORDS_SURGERY_EXTEND_ID" />
+        <result property="BALB"  column="BALB" />
+        <result property="ssSx"  column="SS_SX" />
+        <result property="ssType"  column="SS_TYPE" />
+        <result property="SSJCZBM"  column="SSJCZBM" />
+        <result property="SSJCZMC"  column="SSJCZMC" />
+        <result property="SSJCZRQ"  column="SSJCZRQ" />
+        <result property="SHJB"  column="SHJB" />
+        <result property="CXSJ"  column="CXSJ" />
+        <result property="SZ"  column="SZ" />
+        <result property="YZ"  column="YZ" />
+        <result property="EZ"  column="EZ" />
+        <result property="QKDJ"  column="QKDJ" />
+        <result property="QKYLB"  column="QKYLB" />
+        <result property="MZFS"  column="MZFS" />
+        <result property="MZFJ"  column="MZFJ" />
+        <result property="MZYS"  column="MZYS" />
+        <result property="statusCd"  column="STATUS_CD" />
+        <result property="standardSsjczmc"  column="STANDARD_SSJCZMC" />
+        <result property="standardShjb"  column="STANDARD_SHJB" />
+        <result property="standardQkdj"  column="STANDARD_QKDJ" />
+        <result property="standardQkylb"  column="STANDARD_QKYLB" />
+        <result property="standardMzfs"  column="STANDARD_MZFS" />
+        <result property="jsonShjb"  column="JSON_SHJB" />
+        <result property="jsonQkdj"  column="JSON_QKDJ" />
+        <result property="jsonQkylb"  column="JSON_QKYLB" />
+        <result property="jsonMzfs"  column="JSON_MZFS" />
+        <result property="yyId"  column="YY_ID" />
+        <result property="updateTime"  column="UPDATE_TIME" />
+        <result property="createTime"  column="CREATE_TIME" />
+        <result property="patientId"  column="PATIENT_ID" />
+        <result property="visitSn"  column="VISIT_SN" />
+        <result property="fkYyId"  column="FK_YY_ID" />
+        <result property="createStaff"  column="CREATE_STAFF" />
+        <result property="updateStaff"  column="UPDATE_STAFF" />
+    </resultMap>
+
+    <sql id="selectMdedrecordsSurgeryExtendVo">
+        select MDEDRECORDS_SURGERY_EXTEND_ID, BALB, SS_SX, SS_TYPE, SSJCZBM, SSJCZMC, SSJCZRQ, SHJB, CXSJ, SZ, YZ, EZ, QKDJ, QKYLB, MZFS, MZFJ, MZYS, STATUS_CD, STANDARD_SSJCZMC, STANDARD_SHJB, STANDARD_QKDJ, STANDARD_QKYLB, STANDARD_MZFS, JSON_SHJB, JSON_QKDJ, JSON_QKYLB, JSON_MZFS, YY_ID, UPDATE_TIME, CREATE_TIME, PATIENT_ID, VISIT_SN, FK_YY_ID, CREATE_STAFF, UPDATE_STAFF from mdedrecords_surgery_extend
+    </sql>
+
+    <select id="selectMdedrecordsSurgeryExtendList" parameterType="MdedrecordsSurgeryExtend" resultMap="MdedrecordsSurgeryExtendResult">
+        <include refid="selectMdedrecordsSurgeryExtendVo"/>
+        <where>  
+            <if test="BALB != null  and BALB != ''"> and BALB = #{BALB}</if>
+            <if test="ssSx != null "> and SS_SX = #{ssSx}</if>
+            <if test="ssType != null  and ssType != ''"> and SS_TYPE = #{ssType}</if>
+            <if test="SSJCZBM != null  and SSJCZBM != ''"> and SSJCZBM = #{SSJCZBM}</if>
+            <if test="SSJCZMC != null  and SSJCZMC != ''"> and SSJCZMC = #{SSJCZMC}</if>
+            <if test="SSJCZRQ != null "> and SSJCZRQ = #{SSJCZRQ}</if>
+            <if test="SHJB != null  and SHJB != ''"> and SHJB = #{SHJB}</if>
+            <if test="CXSJ != null  and CXSJ != ''"> and CXSJ = #{CXSJ}</if>
+            <if test="SZ != null  and SZ != ''"> and SZ = #{SZ}</if>
+            <if test="YZ != null  and YZ != ''"> and YZ = #{YZ}</if>
+            <if test="EZ != null  and EZ != ''"> and EZ = #{EZ}</if>
+            <if test="QKDJ != null  and QKDJ != ''"> and QKDJ = #{QKDJ}</if>
+            <if test="QKYLB != null  and QKYLB != ''"> and QKYLB = #{QKYLB}</if>
+            <if test="MZFS != null  and MZFS != ''"> and MZFS = #{MZFS}</if>
+            <if test="MZFJ != null  and MZFJ != ''"> and MZFJ = #{MZFJ}</if>
+            <if test="MZYS != null  and MZYS != ''"> and MZYS = #{MZYS}</if>
+            <if test="statusCd != null "> and STATUS_CD = #{statusCd}</if>
+            <if test="standardSsjczmc != null  and standardSsjczmc != ''"> and STANDARD_SSJCZMC = #{standardSsjczmc}</if>
+            <if test="standardShjb != null  and standardShjb != ''"> and STANDARD_SHJB = #{standardShjb}</if>
+            <if test="standardQkdj != null  and standardQkdj != ''"> and STANDARD_QKDJ = #{standardQkdj}</if>
+            <if test="standardQkylb != null  and standardQkylb != ''"> and STANDARD_QKYLB = #{standardQkylb}</if>
+            <if test="standardMzfs != null  and standardMzfs != ''"> and STANDARD_MZFS = #{standardMzfs}</if>
+            <if test="jsonShjb != null  and jsonShjb != ''"> and JSON_SHJB = #{jsonShjb}</if>
+            <if test="jsonQkdj != null  and jsonQkdj != ''"> and JSON_QKDJ = #{jsonQkdj}</if>
+            <if test="jsonQkylb != null  and jsonQkylb != ''"> and JSON_QKYLB = #{jsonQkylb}</if>
+            <if test="jsonMzfs != null  and jsonMzfs != ''"> and JSON_MZFS = #{jsonMzfs}</if>
+            <if test="yyId != null  and yyId != ''"> and YY_ID = #{yyId}</if>
+            <if test="updateTime != null "> and UPDATE_TIME = #{updateTime}</if>
+            <if test="createTime != null "> and CREATE_TIME = #{createTime}</if>
+            <if test="patientId != null  and patientId != ''"> and PATIENT_ID = #{patientId}</if>
+            <if test="visitSn != null  and visitSn != ''"> and VISIT_SN = #{visitSn}</if>
+            <if test="fkYyId != null  and fkYyId != ''"> and FK_YY_ID = #{fkYyId}</if>
+            <if test="createStaff != null "> and CREATE_STAFF = #{createStaff}</if>
+            <if test="updateStaff != null "> and UPDATE_STAFF = #{updateStaff}</if>
+        </where>
+    </select>
+    
+    <select id="selectMdedrecordsSurgeryExtendByMdedrecordsSurgeryExtendId" parameterType="Long" resultMap="MdedrecordsSurgeryExtendResult">
+        <include refid="selectMdedrecordsSurgeryExtendVo"/>
+        where MDEDRECORDS_SURGERY_EXTEND_ID = #{mdedrecordsSurgeryExtendId}
+    </select>
+        
+    <insert id="insertMdedrecordsSurgeryExtend" parameterType="MdedrecordsSurgeryExtend">
+        insert into mdedrecords_surgery_extend
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="mdedrecordsSurgeryExtendId != null">MDEDRECORDS_SURGERY_EXTEND_ID,</if>
+            <if test="BALB != null">BALB,</if>
+            <if test="ssSx != null">SS_SX,</if>
+            <if test="ssType != null">SS_TYPE,</if>
+            <if test="SSJCZBM != null">SSJCZBM,</if>
+            <if test="SSJCZMC != null">SSJCZMC,</if>
+            <if test="SSJCZRQ != null">SSJCZRQ,</if>
+            <if test="SHJB != null">SHJB,</if>
+            <if test="CXSJ != null">CXSJ,</if>
+            <if test="SZ != null">SZ,</if>
+            <if test="YZ != null">YZ,</if>
+            <if test="EZ != null">EZ,</if>
+            <if test="QKDJ != null">QKDJ,</if>
+            <if test="QKYLB != null">QKYLB,</if>
+            <if test="MZFS != null">MZFS,</if>
+            <if test="MZFJ != null">MZFJ,</if>
+            <if test="MZYS != null">MZYS,</if>
+            <if test="statusCd != null">STATUS_CD,</if>
+            <if test="standardSsjczmc != null">STANDARD_SSJCZMC,</if>
+            <if test="standardShjb != null">STANDARD_SHJB,</if>
+            <if test="standardQkdj != null">STANDARD_QKDJ,</if>
+            <if test="standardQkylb != null">STANDARD_QKYLB,</if>
+            <if test="standardMzfs != null">STANDARD_MZFS,</if>
+            <if test="jsonShjb != null">JSON_SHJB,</if>
+            <if test="jsonQkdj != null">JSON_QKDJ,</if>
+            <if test="jsonQkylb != null">JSON_QKYLB,</if>
+            <if test="jsonMzfs != null">JSON_MZFS,</if>
+            <if test="yyId != null">YY_ID,</if>
+            <if test="updateTime != null">UPDATE_TIME,</if>
+            <if test="createTime != null">CREATE_TIME,</if>
+            <if test="patientId != null">PATIENT_ID,</if>
+            <if test="visitSn != null">VISIT_SN,</if>
+            <if test="fkYyId != null">FK_YY_ID,</if>
+            <if test="createStaff != null">CREATE_STAFF,</if>
+            <if test="updateStaff != null">UPDATE_STAFF,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="mdedrecordsSurgeryExtendId != null">#{mdedrecordsSurgeryExtendId},</if>
+            <if test="BALB != null">#{BALB},</if>
+            <if test="ssSx != null">#{ssSx},</if>
+            <if test="ssType != null">#{ssType},</if>
+            <if test="SSJCZBM != null">#{SSJCZBM},</if>
+            <if test="SSJCZMC != null">#{SSJCZMC},</if>
+            <if test="SSJCZRQ != null">#{SSJCZRQ},</if>
+            <if test="SHJB != null">#{SHJB},</if>
+            <if test="CXSJ != null">#{CXSJ},</if>
+            <if test="SZ != null">#{SZ},</if>
+            <if test="YZ != null">#{YZ},</if>
+            <if test="EZ != null">#{EZ},</if>
+            <if test="QKDJ != null">#{QKDJ},</if>
+            <if test="QKYLB != null">#{QKYLB},</if>
+            <if test="MZFS != null">#{MZFS},</if>
+            <if test="MZFJ != null">#{MZFJ},</if>
+            <if test="MZYS != null">#{MZYS},</if>
+            <if test="statusCd != null">#{statusCd},</if>
+            <if test="standardSsjczmc != null">#{standardSsjczmc},</if>
+            <if test="standardShjb != null">#{standardShjb},</if>
+            <if test="standardQkdj != null">#{standardQkdj},</if>
+            <if test="standardQkylb != null">#{standardQkylb},</if>
+            <if test="standardMzfs != null">#{standardMzfs},</if>
+            <if test="jsonShjb != null">#{jsonShjb},</if>
+            <if test="jsonQkdj != null">#{jsonQkdj},</if>
+            <if test="jsonQkylb != null">#{jsonQkylb},</if>
+            <if test="jsonMzfs != null">#{jsonMzfs},</if>
+            <if test="yyId != null">#{yyId},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="patientId != null">#{patientId},</if>
+            <if test="visitSn != null">#{visitSn},</if>
+            <if test="fkYyId != null">#{fkYyId},</if>
+            <if test="createStaff != null">#{createStaff},</if>
+            <if test="updateStaff != null">#{updateStaff},</if>
+         </trim>
+    </insert>
+
+    <update id="updateMdedrecordsSurgeryExtend" parameterType="MdedrecordsSurgeryExtend">
+        update mdedrecords_surgery_extend
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="BALB != null">BALB = #{BALB},</if>
+            <if test="ssSx != null">SS_SX = #{ssSx},</if>
+            <if test="ssType != null">SS_TYPE = #{ssType},</if>
+            <if test="SSJCZBM != null">SSJCZBM = #{SSJCZBM},</if>
+            <if test="SSJCZMC != null">SSJCZMC = #{SSJCZMC},</if>
+            <if test="SSJCZRQ != null">SSJCZRQ = #{SSJCZRQ},</if>
+            <if test="SHJB != null">SHJB = #{SHJB},</if>
+            <if test="CXSJ != null">CXSJ = #{CXSJ},</if>
+            <if test="SZ != null">SZ = #{SZ},</if>
+            <if test="YZ != null">YZ = #{YZ},</if>
+            <if test="EZ != null">EZ = #{EZ},</if>
+            <if test="QKDJ != null">QKDJ = #{QKDJ},</if>
+            <if test="QKYLB != null">QKYLB = #{QKYLB},</if>
+            <if test="MZFS != null">MZFS = #{MZFS},</if>
+            <if test="MZFJ != null">MZFJ = #{MZFJ},</if>
+            <if test="MZYS != null">MZYS = #{MZYS},</if>
+            <if test="statusCd != null">STATUS_CD = #{statusCd},</if>
+            <if test="standardSsjczmc != null">STANDARD_SSJCZMC = #{standardSsjczmc},</if>
+            <if test="standardShjb != null">STANDARD_SHJB = #{standardShjb},</if>
+            <if test="standardQkdj != null">STANDARD_QKDJ = #{standardQkdj},</if>
+            <if test="standardQkylb != null">STANDARD_QKYLB = #{standardQkylb},</if>
+            <if test="standardMzfs != null">STANDARD_MZFS = #{standardMzfs},</if>
+            <if test="jsonShjb != null">JSON_SHJB = #{jsonShjb},</if>
+            <if test="jsonQkdj != null">JSON_QKDJ = #{jsonQkdj},</if>
+            <if test="jsonQkylb != null">JSON_QKYLB = #{jsonQkylb},</if>
+            <if test="jsonMzfs != null">JSON_MZFS = #{jsonMzfs},</if>
+            <if test="yyId != null">YY_ID = #{yyId},</if>
+            <if test="updateTime != null">UPDATE_TIME = #{updateTime},</if>
+            <if test="createTime != null">CREATE_TIME = #{createTime},</if>
+            <if test="patientId != null">PATIENT_ID = #{patientId},</if>
+            <if test="visitSn != null">VISIT_SN = #{visitSn},</if>
+            <if test="fkYyId != null">FK_YY_ID = #{fkYyId},</if>
+            <if test="createStaff != null">CREATE_STAFF = #{createStaff},</if>
+            <if test="updateStaff != null">UPDATE_STAFF = #{updateStaff},</if>
+        </trim>
+        where MDEDRECORDS_SURGERY_EXTEND_ID = #{mdedrecordsSurgeryExtendId}
+    </update>
+
+    <delete id="deleteMdedrecordsSurgeryExtendByMdedrecordsSurgeryExtendId" parameterType="Long">
+        delete from mdedrecords_surgery_extend where MDEDRECORDS_SURGERY_EXTEND_ID = #{mdedrecordsSurgeryExtendId}
+    </delete>
+
+    <delete id="deleteMdedrecordsSurgeryExtendByMdedrecordsSurgeryExtendIds" parameterType="String">
+        delete from mdedrecords_surgery_extend where MDEDRECORDS_SURGERY_EXTEND_ID in 
+        <foreach item="mdedrecordsSurgeryExtendId" collection="array" open="(" separator="," close=")">
+            #{mdedrecordsSurgeryExtendId}
+        </foreach>
+    </delete>
+
+</mapper>

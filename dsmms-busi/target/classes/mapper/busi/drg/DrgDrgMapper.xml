@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.org.dsmms.busi.drg.mapper.DrgDrgMapper">
+    
+    <resultMap type="DrgDrg" id="DrgDrgResult">
+        <result property="drgDrgId"  column="DRG_DRG_ID" />
+        <result property="adrgCode"  column="ADRG_CODE" />
+        <result property="drgCode"  column="DRG_CODE" />
+        <result property="drgName"  column="DRG_NAME" />
+        <result property="drgBigClassify"  column="DRG_BIG_CLASSIFY" />
+        <result property="drgClassify"  column="DRG_CLASSIFY" />
+        <result property="drgType"  column="DRG_TYPE" />
+        <result property="statusCd"  column="STATUS_CD" />
+        <result property="createStaff"  column="CREATE_STAFF" />
+        <result property="createDate"  column="CREATE_DATE" />
+        <result property="updateDate"  column="UPDATE_DATE" />
+        <result property="updateStaff"  column="UPDATE_STAFF" />
+        <result property="remark"  column="REMARK" />
+    </resultMap>
+
+    <sql id="selectDrgDrgVo">
+        select DRG_DRG_ID, ADRG_CODE, DRG_CODE, DRG_NAME, DRG_BIG_CLASSIFY, DRG_CLASSIFY, DRG_TYPE, STATUS_CD, CREATE_STAFF, CREATE_DATE, UPDATE_DATE, UPDATE_STAFF, REMARK from drg_drg
+    </sql>
+
+    <select id="selectDrgDrgList" parameterType="DrgDrg" resultMap="DrgDrgResult">
+        <include refid="selectDrgDrgVo"/>
+        <where>  
+            <if test="adrgCode != null  and adrgCode != ''"> and ADRG_CODE = #{adrgCode}</if>
+            <if test="drgCode != null  and drgCode != ''"> and DRG_CODE = #{drgCode}</if>
+            <if test="drgName != null  and drgName != ''"> and DRG_NAME like concat('%', #{drgName}, '%')</if>
+            <if test="drgBigClassify != null  and drgBigClassify != ''"> and DRG_BIG_CLASSIFY = #{drgBigClassify}</if>
+            <if test="drgClassify != null  and drgClassify != ''"> and DRG_CLASSIFY = #{drgClassify}</if>
+            <if test="drgType != null  and drgType != ''"> and DRG_TYPE = #{drgType}</if>
+            <if test="statusCd != null  and statusCd != ''"> and STATUS_CD = #{statusCd}</if>
+            <if test="createStaff != null  and createStaff != ''"> and CREATE_STAFF = #{createStaff}</if>
+            <if test="createDate != null "> and CREATE_DATE = #{createDate}</if>
+            <if test="updateDate != null "> and UPDATE_DATE = #{updateDate}</if>
+            <if test="updateStaff != null  and updateStaff != ''"> and UPDATE_STAFF = #{updateStaff}</if>
+            <if test="remark != null  and remark != ''"> and REMARK = #{remark}</if>
+        </where>
+    </select>
+    
+    <select id="selectDrgDrgByDrgDrgId" parameterType="Long" resultMap="DrgDrgResult">
+        <include refid="selectDrgDrgVo"/>
+        where DRG_DRG_ID = #{drgDrgId}
+    </select>
+        
+    <insert id="insertDrgDrg" parameterType="DrgDrg" useGeneratedKeys="true" keyProperty="drgDrgId">
+        insert into drg_drg
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="adrgCode != null">ADRG_CODE,</if>
+            <if test="drgCode != null">DRG_CODE,</if>
+            <if test="drgName != null">DRG_NAME,</if>
+            <if test="drgBigClassify != null">DRG_BIG_CLASSIFY,</if>
+            <if test="drgClassify != null">DRG_CLASSIFY,</if>
+            <if test="drgType != null">DRG_TYPE,</if>
+            <if test="statusCd != null and statusCd != ''">STATUS_CD,</if>
+            <if test="createStaff != null">CREATE_STAFF,</if>
+            <if test="createDate != null">CREATE_DATE,</if>
+            <if test="updateDate != null">UPDATE_DATE,</if>
+            <if test="updateStaff != null">UPDATE_STAFF,</if>
+            <if test="remark != null">REMARK,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="adrgCode != null">#{adrgCode},</if>
+            <if test="drgCode != null">#{drgCode},</if>
+            <if test="drgName != null">#{drgName},</if>
+            <if test="drgBigClassify != null">#{drgBigClassify},</if>
+            <if test="drgClassify != null">#{drgClassify},</if>
+            <if test="drgType != null">#{drgType},</if>
+            <if test="statusCd != null and statusCd != ''">#{statusCd},</if>
+            <if test="createStaff != null">#{createStaff},</if>
+            <if test="createDate != null">#{createDate},</if>
+            <if test="updateDate != null">#{updateDate},</if>
+            <if test="updateStaff != null">#{updateStaff},</if>
+            <if test="remark != null">#{REMARK},</if>
+         </trim>
+    </insert>
+
+    <update id="updateDrgDrg" parameterType="DrgDrg">
+        update drg_drg
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="adrgCode != null">ADRG_CODE = #{adrgCode},</if>
+            <if test="drgCode != null">DRG_CODE = #{drgCode},</if>
+            <if test="drgName != null">DRG_NAME = #{drgName},</if>
+            <if test="drgBigClassify != null">DRG_BIG_CLASSIFY = #{drgBigClassify},</if>
+            <if test="drgClassify != null">DRG_CLASSIFY = #{drgClassify},</if>
+            <if test="drgType != null">DRG_TYPE = #{drgType},</if>
+            <if test="statusCd != null and statusCd != ''">STATUS_CD = #{statusCd},</if>
+            <if test="createStaff != null">CREATE_STAFF = #{createStaff},</if>
+            <if test="createDate != null">CREATE_DATE = #{createDate},</if>
+            <if test="updateDate != null">UPDATE_DATE = #{updateDate},</if>
+            <if test="updateStaff != null">UPDATE_STAFF = #{updateStaff},</if>
+            <if test="remark != null">REMARK = #{REMARK},</if>
+        </trim>
+        where DRG_DRG_ID = #{drgDrgId}
+    </update>
+
+    <delete id="deleteDrgDrgByDrgDrgId" parameterType="Long">
+        delete from drg_drg where DRG_DRG_ID = #{drgDrgId}
+    </delete>
+
+    <delete id="deleteDrgDrgByDrgDrgIds" parameterType="String">
+        delete from drg_drg where DRG_DRG_ID in 
+        <foreach item="drgDrgId" collection="array" open="(" separator="," close=")">
+            #{drgDrgId}
+        </foreach>
+    </delete>
+
+</mapper>

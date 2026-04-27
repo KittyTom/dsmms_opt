@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.org.dsmms.busi.homepage.mapper.MdedrecordsBrainInjuryMapper">
+
+    <resultMap type="MdedrecordsBrainInjury" id="MdedrecordsBrainInjuryResult">
+        <result property="mdedrecordsBrainInjuryId" column="MDEDRECORDS_BRAIN_INJURY_ID"/>
+        <result property="mdedrecordsInfoId" column="MDEDRECORDS_INFO_ID"/>
+        <result property="medicalHomePageId" column="MEDICAL_HOME_PAGE_ID"/>
+        <result property="admissionNo" column="ADMISSION_NO"/>
+        <result property="brainInjuryBDay" column="BRAIN_INJURY_B_DAY"/>
+        <result property="brainInjuryBHour" column="BRAIN_INJURY_B_HOUR"/>
+        <result property="brainInjuryBMin" column="BRAIN_INJURY_B_MIN"/>
+        <result property="brainInjuryDDay" column="BRAIN_INJURY_D_DAY"/>
+        <result property="brainInjuryDHour" column="BRAIN_INJURY_D_HOUR"/>
+        <result property="brainInjuryDMin" column="BRAIN_INJURY_D_MIN"/>
+        <result property="statusCd" column="STATUS_CD"/>
+        <result property="createDate" column="CREATE_DATE"/>
+        <result property="statusDate" column="STATUS_DATE"/>
+        <result property="updateDate" column="UPDATE_DATE"/>
+        <result property="createStaff" column="CREATE_STAFF"/>
+        <result property="updateStaff" column="UPDATE_STAFF"/>
+        <result property="remark" column="REMARK"/>
+    </resultMap>
+
+    <sql id="selectMdedrecordsBrainInjuryVo">
+        select MDEDRECORDS_BRAIN_INJURY_ID,
+               MDEDRECORDS_INFO_ID,
+               MEDICAL_HOME_PAGE_ID,
+               ADMISSION_NO,
+               BRAIN_INJURY_B_DAY,
+               BRAIN_INJURY_B_HOUR,
+               BRAIN_INJURY_B_MIN,
+               BRAIN_INJURY_D_DAY,
+               BRAIN_INJURY_D_HOUR,
+               BRAIN_INJURY_D_MIN,
+               STATUS_CD,
+               CREATE_DATE,
+               STATUS_DATE,
+               UPDATE_DATE,
+               CREATE_STAFF,
+               UPDATE_STAFF,
+               REMARK
+        from mdedrecords_brain_injury
+    </sql>
+
+    <select id="selectMdedrecordsBrainInjuryList" parameterType="MdedrecordsBrainInjury"
+            resultMap="MdedrecordsBrainInjuryResult">
+        <include refid="selectMdedrecordsBrainInjuryVo"/>
+        <where>
+            <if test="mdedrecordsInfoId != null ">and MDEDRECORDS_INFO_ID = #{mdedrecordsInfoId}</if>
+            <if test="medicalHomePageId != null ">and MEDICAL_HOME_PAGE_ID = #{medicalHomePageId}</if>
+            <if test="admissionNo != null  and admissionNo != ''">and ADMISSION_NO = #{admissionNo}</if>
+            <if test="brainInjuryBDay != null ">and BRAIN_INJURY_B_DAY = #{brainInjuryBDay}</if>
+            <if test="brainInjuryBHour != null ">and BRAIN_INJURY_B_HOUR = #{brainInjuryBHour}</if>
+            <if test="brainInjuryBMin != null ">and BRAIN_INJURY_B_MIN = #{brainInjuryBMin}</if>
+            <if test="brainInjuryDDay != null ">and BRAIN_INJURY_D_DAY = #{brainInjuryDDay}</if>
+            <if test="brainInjuryDHour != null ">and BRAIN_INJURY_D_HOUR = #{brainInjuryDHour}</if>
+            <if test="brainInjuryDMin != null ">and BRAIN_INJURY_D_MIN = #{brainInjuryDMin}</if>
+            <if test="statusCd != null  and statusCd != ''">and STATUS_CD = #{statusCd}</if>
+            <if test="createDate != null ">and CREATE_DATE = #{createDate}</if>
+            <if test="statusDate != null ">and STATUS_DATE = #{statusDate}</if>
+            <if test="updateDate != null ">and UPDATE_DATE = #{updateDate}</if>
+            <if test="createStaff != null  and createStaff != ''">and CREATE_STAFF = #{createStaff}</if>
+            <if test="updateStaff != null  and updateStaff != ''">and UPDATE_STAFF = #{updateStaff}</if>
+            <if test="remark != null  and remark != ''">and REMARK = #{remark}</if>
+        </where>
+    </select>
+
+    <select id="selectMdedrecordsBrainInjuryByMdedrecordsBrainInjuryId" parameterType="Long"
+            resultMap="MdedrecordsBrainInjuryResult">
+        <include refid="selectMdedrecordsBrainInjuryVo"/>
+        where MDEDRECORDS_BRAIN_INJURY_ID = #{mdedrecordsBrainInjuryId}
+    </select>
+
+    <insert id="insertMdedrecordsBrainInjury" parameterType="MdedrecordsBrainInjury" useGeneratedKeys="true"
+            keyProperty="mdedrecordsBrainInjuryId">
+        insert into mdedrecords_brain_injury
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="mdedrecordsInfoId != null">MDEDRECORDS_INFO_ID,</if>
+            <if test="medicalHomePageId != null">MEDICAL_HOME_PAGE_ID,</if>
+            <if test="admissionNo != null">ADMISSION_NO,</if>
+            <if test="brainInjuryBDay != null">BRAIN_INJURY_B_DAY,</if>
+            <if test="brainInjuryBHour != null">BRAIN_INJURY_B_HOUR,</if>
+            <if test="brainInjuryBMin != null">BRAIN_INJURY_B_MIN,</if>
+            <if test="brainInjuryDDay != null">BRAIN_INJURY_D_DAY,</if>
+            <if test="brainInjuryDHour != null">BRAIN_INJURY_D_HOUR,</if>
+            <if test="brainInjuryDMin != null">BRAIN_INJURY_D_MIN,</if>
+            <if test="statusCd != null">STATUS_CD,</if>
+            <if test="createDate != null">CREATE_DATE,</if>
+            <if test="statusDate != null">STATUS_DATE,</if>
+            <if test="updateDate != null">UPDATE_DATE,</if>
+            <if test="createStaff != null">CREATE_STAFF,</if>
+            <if test="updateStaff != null">UPDATE_STAFF,</if>
+            <if test="remark != null">REMARK,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="mdedrecordsInfoId != null">#{mdedrecordsInfoId},</if>
+            <if test="medicalHomePageId != null">#{medicalHomePageId},</if>
+            <if test="admissionNo != null">#{admissionNo},</if>
+            <if test="brainInjuryBDay != null">#{brainInjuryBDay},</if>
+            <if test="brainInjuryBHour != null">#{brainInjuryBHour},</if>
+            <if test="brainInjuryBMin != null">#{brainInjuryBMin},</if>
+            <if test="brainInjuryDDay != null">#{brainInjuryDDay},</if>
+            <if test="brainInjuryDHour != null">#{brainInjuryDHour},</if>
+            <if test="brainInjuryDMin != null">#{brainInjuryDMin},</if>
+            <if test="statusCd != null">#{statusCd},</if>
+            <if test="createDate != null">#{createDate},</if>
+            <if test="statusDate != null">#{statusDate},</if>
+            <if test="updateDate != null">#{updateDate},</if>
+            <if test="createStaff != null">#{createStaff},</if>
+            <if test="updateStaff != null">#{updateStaff},</if>
+            <if test="remark != null">#{remark},</if>
+        </trim>
+    </insert>
+
+    <update id="updateMdedrecordsBrainInjury" parameterType="MdedrecordsBrainInjury">
+        update mdedrecords_brain_injury
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="mdedrecordsInfoId != null">MDEDRECORDS_INFO_ID = #{mdedrecordsInfoId},</if>
+            <if test="medicalHomePageId != null">MEDICAL_HOME_PAGE_ID = #{medicalHomePageId},</if>
+            <if test="admissionNo != null">ADMISSION_NO = #{admissionNo},</if>
+            <if test="brainInjuryBDay != null">BRAIN_INJURY_B_DAY = #{brainInjuryBDay},</if>
+            <if test="brainInjuryBHour != null">BRAIN_INJURY_B_HOUR = #{brainInjuryBHour},</if>
+            <if test="brainInjuryBMin != null">BRAIN_INJURY_B_MIN = #{brainInjuryBMin},</if>
+            <if test="brainInjuryDDay != null">BRAIN_INJURY_D_DAY = #{brainInjuryDDay},</if>
+            <if test="brainInjuryDHour != null">BRAIN_INJURY_D_HOUR = #{brainInjuryDHour},</if>
+            <if test="brainInjuryDMin != null">BRAIN_INJURY_D_MIN = #{brainInjuryDMin},</if>
+            <if test="statusCd != null">STATUS_CD = #{statusCd},</if>
+            <if test="createDate != null">CREATE_DATE = #{createDate},</if>
+            <if test="statusDate != null">STATUS_DATE = #{statusDate},</if>
+            <if test="updateDate != null">UPDATE_DATE = #{updateDate},</if>
+            <if test="createStaff != null">CREATE_STAFF = #{createStaff},</if>
+            <if test="updateStaff != null">UPDATE_STAFF = #{updateStaff},</if>
+            <if test="remark != null">REMARK = #{remark},</if>
+        </trim>
+        where MDEDRECORDS_BRAIN_INJURY_ID = #{mdedrecordsBrainInjuryId}
+    </update>
+
+    <delete id="deleteMdedrecordsBrainInjuryByMdedrecordsBrainInjuryId" parameterType="Long">
+        delete
+        from mdedrecords_brain_injury
+        where MDEDRECORDS_BRAIN_INJURY_ID = #{mdedrecordsBrainInjuryId}
+    </delete>
+
+    <delete id="deleteMdedrecordsBrainInjuryByMdedrecordsBrainInjuryIds" parameterType="String">
+        delete from mdedrecords_brain_injury where MDEDRECORDS_BRAIN_INJURY_ID in
+        <foreach item="mdedrecordsBrainInjuryId" collection="array" open="(" separator="," close=")">
+            #{mdedrecordsBrainInjuryId}
+        </foreach>
+    </delete>
+    <delete id="deleteMdedrecordsBrainInjuryByAdmissionNo">
+        delete
+        from mdedrecords_brain_injury
+        where ADMISSION_NO = #{admissionNo}
+    </delete>
+
+</mapper>

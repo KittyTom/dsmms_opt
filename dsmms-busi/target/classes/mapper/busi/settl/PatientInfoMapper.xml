@@ -1,0 +1,495 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.org.dsmms.busi.settl.mapper.PatientInfoMapper">
+
+    <resultMap type="PatientInfo" id="PatientInfoResult">
+        <result property="patientInfoId" column="PATIENT_INFO_ID"/>
+        <result property="patientId" column="PATIENT_ID"/>
+        <result property="name" column="NAME"/>
+        <result property="gender" column="GENDER"/>
+        <result property="dateOfBirth" column="DATE_OF_BIRTH"/>
+        <result property="age" column="AGE"/>
+        <result property="occupationCode" column="OCCUPATION_CODE"/>
+        <result property="occupationName" column="OCCUPATION_NAME"/>
+        <result property="nationality" column="NATIONALITY"/>
+        <result property="ethnicity" column="ETHNICITY"/>
+        <result property="education" column="EDUCATION"/>
+        <result property="maritalStatus" column="MARITAL_STATUS"/>
+        <result property="newbronMark" column="NEWBRON_MARK"/>
+        <result property="certificateType" column="CERTIFICATE_TYPE"/>
+        <result property="certificateNo" column="CERTIFICATE_NO"/>
+        <result property="healthCardType" column="HEALTH_CARD_TYPE"/>
+        <result property="healthCardNo" column="HEALTH_CARD_NO"/>
+        <result property="insuranceType" column="INSURANCE_TYPE"/>
+        <result property="insuranceNo" column="INSURANCE_NO"/>
+        <result property="hiPaymtd" column="HI_PAYMTD"/>
+        <result property="hiSetlLv" column="HI_SETL_LV"/>
+        <result property="inHospTimes" column="IN_HOSP_TIMES"/>
+        <result property="residenceProvince" column="RESIDENCE_PROVINCE"/>
+        <result property="residenceCity" column="RESIDENCE_CITY"/>
+        <result property="residenceCounty" column="RESIDENCE_COUNTY"/>
+        <result property="residencePostCode" column="RESIDENCE_POST_CODE"/>
+        <result property="currentAddress" column="CURRENT_ADDRESS"/>
+        <result property="birthAddr" column="BIRTH_ADDR"/>
+        <result property="phoneNo" column="PHONE_NO"/>
+        <result property="phoneNo2" column="PHONE_NO2"/>
+        <result property="email" column="EMAIL"/>
+        <result property="weixin" column="WEIXIN"/>
+        <result property="postCode" column="POST_CODE"/>
+        <result property="contactPerson1" column="CONTACT_PERSON1"/>
+        <result property="contactPhoneNo1" column="CONTACT_PHONE_NO1"/>
+        <result property="contactCurrentAddress1" column="CONTACT_CURRENT_ADDRESS1"/>
+        <result property="contactPerson2" column="CONTACT_PERSON2"/>
+        <result property="contactPhoneNo2" column="CONTACT_PHONE_NO2"/>
+        <result property="contactCurrentAddress2" column="CONTACT_CURRENT_ADDRESS2"/>
+        <result property="aboBloodType" column="ABO_BLOOD_TYPE"/>
+        <result property="rhBloodType" column="RH_BLOOD_TYPE"/>
+        <result property="contactPersonRel1" column="CONTACT_PERSON_REL1"/>
+        <result property="contactPersonRel2" column="CONTACT_PERSON_REL2"/>
+        <result property="ageDays" column="AGE_DAYS"/>
+        <result property="spPsnType" column="SP_PSN_TYPE"/>
+        <result property="workUnitName" column="WORK_UNIT_NAME"/>
+        <result property="workUnitAddr" column="WORK_UNIT_ADDR"/>
+        <result property="workUnitPhone" column="WORK_UNIT_PHONE"/>
+        <result property="workUnitPostCode" column="WORK_UNIT_POST_CODE"/>
+        <result property="backCode" column="BACK_CODE"/>
+        <result property="backCodeSt" column="BACK_CODE_ST"/>
+        <result property="backCodeNd" column="BACK_CODE_ND"/>
+        <result property="statusCd" column="STATUS_CD"/>
+        <result property="yyId" column="YY_ID"/>
+        <result property="updateTime" column="UPDATE_TIME"/>
+        <result property="createTime" column="CREATE_TIME"/>
+        <result property="statusDate" column="STATUS_DATE"/>
+        <result property="createStaff" column="CREATE_STAFF"/>
+        <result property="updateStaff" column="UPDATE_STAFF"/>
+    </resultMap>
+
+    <sql id="selectPatientInfoVo">
+        select PATIENT_INFO_ID,
+               PATIENT_ID,
+               NAME,
+               GENDER,
+               DATE_OF_BIRTH,
+               AGE,
+               OCCUPATION_CODE,
+               OCCUPATION_NAME,
+               NATIONALITY,
+               ETHNICITY,
+               EDUCATION,
+               MARITAL_STATUS,
+               NEWBRON_MARK,
+               CERTIFICATE_TYPE,
+               CERTIFICATE_NO,
+               HEALTH_CARD_TYPE,
+               HEALTH_CARD_NO,
+               INSURANCE_TYPE,
+               INSURANCE_NO,
+               HI_PAYMTD,
+               HI_SETL_LV,
+               IN_HOSP_TIMES,
+               RESIDENCE_PROVINCE,
+               RESIDENCE_CITY,
+               RESIDENCE_COUNTY,
+               RESIDENCE_POST_CODE,
+               CURRENT_ADDRESS,
+               BIRTH_ADDR,
+               PHONE_NO,
+               PHONE_NO2,
+               EMAIL,
+               WEIXIN,
+               POST_CODE,
+               CONTACT_PERSON1,
+               CONTACT_PHONE_NO1,
+               CONTACT_CURRENT_ADDRESS1,
+               CONTACT_PERSON2,
+               CONTACT_PHONE_NO2,
+               CONTACT_CURRENT_ADDRESS2,
+               ABO_BLOOD_TYPE,
+               RH_BLOOD_TYPE,
+               CONTACT_PERSON_REL1,
+               CONTACT_PERSON_REL2,
+               AGE_DAYS,
+               SP_PSN_TYPE,
+               WORK_UNIT_NAME,
+               WORK_UNIT_ADDR,
+               WORK_UNIT_PHONE,
+               WORK_UNIT_POST_CODE,
+               BACK_CODE,
+               BACK_CODE_ST,
+               BACK_CODE_ND,
+               STATUS_CD,
+               YY_ID,
+               UPDATE_TIME,
+               CREATE_TIME,
+               STATUS_DATE,
+               CREATE_STAFF,
+               UPDATE_STAFF
+        from patient_info
+    </sql>
+
+    <select id="selectPatientInfoList" parameterType="PatientInfo" resultMap="PatientInfoResult">
+        <include refid="selectPatientInfoVo"/>
+        <where>
+            <if test="patientId != null  and patientId != ''">and PATIENT_ID = #{patientId}</if>
+            <if test="name != null  and name != ''">and NAME like concat('%', #{name}, '%')</if>
+            <if test="gender != null  and gender != ''">and GENDER = #{gender}</if>
+            <if test="dateOfBirth != null ">and DATE_OF_BIRTH = #{dateOfBirth}</if>
+            <if test="age != null  and age != ''">and AGE = #{age}</if>
+            <if test="occupationCode != null  and occupationCode != ''">and OCCUPATION_CODE = #{occupationCode}</if>
+            <if test="occupationName != null  and occupationName != ''">and OCCUPATION_NAME like concat('%',
+                #{occupationName}, '%')
+            </if>
+            <if test="nationality != null  and nationality != ''">and NATIONALITY = #{nationality}</if>
+            <if test="ethnicity != null  and ethnicity != ''">and ETHNICITY = #{ethnicity}</if>
+            <if test="education != null  and education != ''">and EDUCATION = #{education}</if>
+            <if test="maritalStatus != null  and maritalStatus != ''">and MARITAL_STATUS = #{maritalStatus}</if>
+            <if test="newbronMark != null  and newbronMark != ''">and NEWBRON_MARK = #{newbronMark}</if>
+            <if test="certificateType != null  and certificateType != ''">and CERTIFICATE_TYPE = #{certificateType}</if>
+            <if test="certificateNo != null  and certificateNo != ''">and CERTIFICATE_NO = #{certificateNo}</if>
+            <if test="healthCardType != null  and healthCardType != ''">and HEALTH_CARD_TYPE = #{healthCardType}</if>
+            <if test="healthCardNo != null  and healthCardNo != ''">and HEALTH_CARD_NO = #{healthCardNo}</if>
+            <if test="insuranceType != null  and insuranceType != ''">and INSURANCE_TYPE = #{insuranceType}</if>
+            <if test="insuranceNo != null  and insuranceNo != ''">and INSURANCE_NO = #{insuranceNo}</if>
+            <if test="hiPaymtd != null  and hiPaymtd != ''">and HI_PAYMTD = #{hiPaymtd}</if>
+            <if test="hiSetlLv != null  and hiSetlLv != ''">and HI_SETL_LV = #{hiSetlLv}</if>
+            <if test="inHospTimes != null ">and IN_HOSP_TIMES = #{inHospTimes}</if>
+            <if test="residenceProvince != null  and residenceProvince != ''">and RESIDENCE_PROVINCE =
+                #{residenceProvince}
+            </if>
+            <if test="residenceCity != null  and residenceCity != ''">and RESIDENCE_CITY = #{residenceCity}</if>
+            <if test="residenceCounty != null  and residenceCounty != ''">and RESIDENCE_COUNTY = #{residenceCounty}</if>
+            <if test="residencePostCode != null  and residencePostCode != ''">and RESIDENCE_POST_CODE =
+                #{residencePostCode}
+            </if>
+            <if test="currentAddress != null  and currentAddress != ''">and CURRENT_ADDRESS = #{currentAddress}</if>
+            <if test="birthAddr != null  and birthAddr != ''">and BIRTH_ADDR = #{birthAddr}</if>
+            <if test="phoneNo != null  and phoneNo != ''">and PHONE_NO = #{phoneNo}</if>
+            <if test="phoneNo2 != null  and phoneNo2 != ''">and PHONE_NO2 = #{phoneNo2}</if>
+            <if test="email != null  and email != ''">and EMAIL = #{email}</if>
+            <if test="weixin != null  and weixin != ''">and WEIXIN = #{weixin}</if>
+            <if test="postCode != null  and postCode != ''">and POST_CODE = #{postCode}</if>
+            <if test="contactPerson1 != null  and contactPerson1 != ''">and CONTACT_PERSON1 = #{contactPerson1}</if>
+            <if test="contactPhoneNo1 != null  and contactPhoneNo1 != ''">and CONTACT_PHONE_NO1 = #{contactPhoneNo1}
+            </if>
+            <if test="contactCurrentAddress1 != null  and contactCurrentAddress1 != ''">and CONTACT_CURRENT_ADDRESS1 =
+                #{contactCurrentAddress1}
+            </if>
+            <if test="contactPerson2 != null  and contactPerson2 != ''">and CONTACT_PERSON2 = #{contactPerson2}</if>
+            <if test="contactPhoneNo2 != null  and contactPhoneNo2 != ''">and CONTACT_PHONE_NO2 = #{contactPhoneNo2}
+            </if>
+            <if test="contactCurrentAddress2 != null  and contactCurrentAddress2 != ''">and CONTACT_CURRENT_ADDRESS2 =
+                #{contactCurrentAddress2}
+            </if>
+            <if test="aboBloodType != null  and aboBloodType != ''">and ABO_BLOOD_TYPE = #{aboBloodType}</if>
+            <if test="rhBloodType != null  and rhBloodType != ''">and RH_BLOOD_TYPE = #{rhBloodType}</if>
+            <if test="contactPersonRel1 != null  and contactPersonRel1 != ''">and CONTACT_PERSON_REL1 =
+                #{contactPersonRel1}
+            </if>
+            <if test="contactPersonRel2 != null  and contactPersonRel2 != ''">and CONTACT_PERSON_REL2 =
+                #{contactPersonRel2}
+            </if>
+            <if test="ageDays != null  and ageDays != ''">and AGE_DAYS = #{ageDays}</if>
+            <if test="spPsnType != null  and spPsnType != ''">and SP_PSN_TYPE = #{spPsnType}</if>
+            <if test="workUnitName != null  and workUnitName != ''">and WORK_UNIT_NAME like concat('%', #{workUnitName},
+                '%')
+            </if>
+            <if test="workUnitAddr != null  and workUnitAddr != ''">and WORK_UNIT_ADDR = #{workUnitAddr}</if>
+            <if test="workUnitPhone != null  and workUnitPhone != ''">and WORK_UNIT_PHONE = #{workUnitPhone}</if>
+            <if test="workUnitPostCode != null  and workUnitPostCode != ''">and WORK_UNIT_POST_CODE =
+                #{workUnitPostCode}
+            </if>
+            <if test="backCode != null  and backCode != ''">and BACK_CODE = #{backCode}</if>
+            <if test="backCodeSt != null  and backCodeSt != ''">and BACK_CODE_ST = #{backCodeSt}</if>
+            <if test="backCodeNd != null  and backCodeNd != ''">and BACK_CODE_ND = #{backCodeNd}</if>
+            <if test="statusCd != null  and statusCd != ''">and STATUS_CD = #{statusCd}</if>
+            <if test="yyId != null  and yyId != ''">and YY_ID = #{yyId}</if>
+            <if test="updateTime != null ">and UPDATE_TIME = #{updateTime}</if>
+            <if test="createTime != null ">and CREATE_TIME = #{createTime}</if>
+            <if test="statusDate != null ">and STATUS_DATE = #{statusDate}</if>
+            <if test="createStaff != null  and createStaff != ''">and CREATE_STAFF = #{createStaff}</if>
+            <if test="updateStaff != null  and updateStaff != ''">and UPDATE_STAFF = #{updateStaff}</if>
+        </where>
+    </select>
+
+    <select id="selectPatientInfoByPatientInfoId" parameterType="Long" resultMap="PatientInfoResult">
+        <include refid="selectPatientInfoVo"/>
+        where PATIENT_INFO_ID = #{patientInfoId}
+    </select>
+
+    <insert id="insertPatientInfo" parameterType="PatientInfo" useGeneratedKeys="true" keyProperty="patientInfoId">
+        insert into patient_info
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="patientId != null">PATIENT_ID,</if>
+            <if test="name != null">NAME,</if>
+            <if test="gender != null">GENDER,</if>
+            <if test="dateOfBirth != null">DATE_OF_BIRTH,</if>
+            <if test="age != null">AGE,</if>
+            <if test="occupationCode != null">OCCUPATION_CODE,</if>
+            <if test="occupationName != null">OCCUPATION_NAME,</if>
+            <if test="nationality != null">NATIONALITY,</if>
+            <if test="ethnicity != null">ETHNICITY,</if>
+            <if test="education != null">EDUCATION,</if>
+            <if test="maritalStatus != null">MARITAL_STATUS,</if>
+            <if test="newbronMark != null">NEWBRON_MARK,</if>
+            <if test="certificateType != null">CERTIFICATE_TYPE,</if>
+            <if test="certificateNo != null">CERTIFICATE_NO,</if>
+            <if test="healthCardType != null">HEALTH_CARD_TYPE,</if>
+            <if test="healthCardNo != null">HEALTH_CARD_NO,</if>
+            <if test="insuranceType != null">INSURANCE_TYPE,</if>
+            <if test="insuranceNo != null">INSURANCE_NO,</if>
+            <if test="hiPaymtd != null">HI_PAYMTD,</if>
+            <if test="hiSetlLv != null">HI_SETL_LV,</if>
+            <if test="inHospTimes != null">IN_HOSP_TIMES,</if>
+            <if test="residenceProvince != null">RESIDENCE_PROVINCE,</if>
+            <if test="residenceCity != null">RESIDENCE_CITY,</if>
+            <if test="residenceCounty != null">RESIDENCE_COUNTY,</if>
+            <if test="residencePostCode != null">RESIDENCE_POST_CODE,</if>
+            <if test="currentAddress != null">CURRENT_ADDRESS,</if>
+            <if test="birthAddr != null">BIRTH_ADDR,</if>
+            <if test="phoneNo != null">PHONE_NO,</if>
+            <if test="phoneNo2 != null">PHONE_NO2,</if>
+            <if test="email != null">EMAIL,</if>
+            <if test="weixin != null">WEIXIN,</if>
+            <if test="postCode != null">POST_CODE,</if>
+            <if test="contactPerson1 != null">CONTACT_PERSON1,</if>
+            <if test="contactPhoneNo1 != null">CONTACT_PHONE_NO1,</if>
+            <if test="contactCurrentAddress1 != null">CONTACT_CURRENT_ADDRESS1,</if>
+            <if test="contactPerson2 != null">CONTACT_PERSON2,</if>
+            <if test="contactPhoneNo2 != null">CONTACT_PHONE_NO2,</if>
+            <if test="contactCurrentAddress2 != null">CONTACT_CURRENT_ADDRESS2,</if>
+            <if test="aboBloodType != null">ABO_BLOOD_TYPE,</if>
+            <if test="rhBloodType != null">RH_BLOOD_TYPE,</if>
+            <if test="contactPersonRel1 != null">CONTACT_PERSON_REL1,</if>
+            <if test="contactPersonRel2 != null">CONTACT_PERSON_REL2,</if>
+            <if test="ageDays != null">AGE_DAYS,</if>
+            <if test="spPsnType != null">SP_PSN_TYPE,</if>
+            <if test="workUnitName != null">WORK_UNIT_NAME,</if>
+            <if test="workUnitAddr != null">WORK_UNIT_ADDR,</if>
+            <if test="workUnitPhone != null">WORK_UNIT_PHONE,</if>
+            <if test="workUnitPostCode != null">WORK_UNIT_POST_CODE,</if>
+            <if test="backCode != null">BACK_CODE,</if>
+            <if test="backCodeSt != null">BACK_CODE_ST,</if>
+            <if test="backCodeNd != null">BACK_CODE_ND,</if>
+            <if test="statusCd != null">STATUS_CD,</if>
+            <if test="yyId != null">YY_ID,</if>
+            <if test="updateTime != null">UPDATE_TIME,</if>
+            <if test="createTime != null">CREATE_TIME,</if>
+            <if test="statusDate != null">STATUS_DATE,</if>
+            <if test="createStaff != null">CREATE_STAFF,</if>
+            <if test="updateStaff != null">UPDATE_STAFF,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="patientId != null">#{patientId},</if>
+            <if test="name != null">#{name},</if>
+            <if test="gender != null">#{gender},</if>
+            <if test="dateOfBirth != null">#{dateOfBirth},</if>
+            <if test="age != null">#{age},</if>
+            <if test="occupationCode != null">#{occupationCode},</if>
+            <if test="occupationName != null">#{occupationName},</if>
+            <if test="nationality != null">#{nationality},</if>
+            <if test="ethnicity != null">#{ethnicity},</if>
+            <if test="education != null">#{education},</if>
+            <if test="maritalStatus != null">#{maritalStatus},</if>
+            <if test="newbronMark != null">#{newbronMark},</if>
+            <if test="certificateType != null">#{certificateType},</if>
+            <if test="certificateNo != null">#{certificateNo},</if>
+            <if test="healthCardType != null">#{healthCardType},</if>
+            <if test="healthCardNo != null">#{healthCardNo},</if>
+            <if test="insuranceType != null">#{insuranceType},</if>
+            <if test="insuranceNo != null">#{insuranceNo},</if>
+            <if test="hiPaymtd != null">#{hiPaymtd},</if>
+            <if test="hiSetlLv != null">#{hiSetlLv},</if>
+            <if test="inHospTimes != null">#{inHospTimes},</if>
+            <if test="residenceProvince != null">#{residenceProvince},</if>
+            <if test="residenceCity != null">#{residenceCity},</if>
+            <if test="residenceCounty != null">#{residenceCounty},</if>
+            <if test="residencePostCode != null">#{residencePostCode},</if>
+            <if test="currentAddress != null">#{currentAddress},</if>
+            <if test="birthAddr != null">#{birthAddr},</if>
+            <if test="phoneNo != null">#{phoneNo},</if>
+            <if test="phoneNo2 != null">#{phoneNo2},</if>
+            <if test="email != null">#{email},</if>
+            <if test="weixin != null">#{weixin},</if>
+            <if test="postCode != null">#{postCode},</if>
+            <if test="contactPerson1 != null">#{contactPerson1},</if>
+            <if test="contactPhoneNo1 != null">#{contactPhoneNo1},</if>
+            <if test="contactCurrentAddress1 != null">#{contactCurrentAddress1},</if>
+            <if test="contactPerson2 != null">#{contactPerson2},</if>
+            <if test="contactPhoneNo2 != null">#{contactPhoneNo2},</if>
+            <if test="contactCurrentAddress2 != null">#{contactCurrentAddress2},</if>
+            <if test="aboBloodType != null">#{aboBloodType},</if>
+            <if test="rhBloodType != null">#{rhBloodType},</if>
+            <if test="contactPersonRel1 != null">#{contactPersonRel1},</if>
+            <if test="contactPersonRel2 != null">#{contactPersonRel2},</if>
+            <if test="ageDays != null">#{ageDays},</if>
+            <if test="spPsnType != null">#{spPsnType},</if>
+            <if test="workUnitName != null">#{workUnitName},</if>
+            <if test="workUnitAddr != null">#{workUnitAddr},</if>
+            <if test="workUnitPhone != null">#{workUnitPhone},</if>
+            <if test="workUnitPostCode != null">#{workUnitPostCode},</if>
+            <if test="backCode != null">#{backCode},</if>
+            <if test="backCodeSt != null">#{backCodeSt},</if>
+            <if test="backCodeNd != null">#{backCodeNd},</if>
+            <if test="statusCd != null">#{statusCd},</if>
+            <if test="yyId != null">#{yyId},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="statusDate != null">#{statusDate},</if>
+            <if test="createStaff != null">#{createStaff},</if>
+            <if test="updateStaff != null">#{updateStaff},</if>
+        </trim>
+    </insert>
+
+    <update id="updatePatientInfo" parameterType="PatientInfo">
+        update patient_info
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="patientId != null">PATIENT_ID = #{patientId},</if>
+            <if test="name != null">NAME = #{name},</if>
+            <if test="gender != null">GENDER = #{gender},</if>
+            <if test="dateOfBirth != null">DATE_OF_BIRTH = #{dateOfBirth},</if>
+            <if test="age != null">AGE = #{age},</if>
+            <if test="occupationCode != null">OCCUPATION_CODE = #{occupationCode},</if>
+            <if test="occupationName != null">OCCUPATION_NAME = #{occupationName},</if>
+            <if test="nationality != null">NATIONALITY = #{nationality},</if>
+            <if test="ethnicity != null">ETHNICITY = #{ethnicity},</if>
+            <if test="education != null">EDUCATION = #{education},</if>
+            <if test="maritalStatus != null">MARITAL_STATUS = #{maritalStatus},</if>
+            <if test="newbronMark != null">NEWBRON_MARK = #{newbronMark},</if>
+            <if test="certificateType != null">CERTIFICATE_TYPE = #{certificateType},</if>
+            <if test="certificateNo != null">CERTIFICATE_NO = #{certificateNo},</if>
+            <if test="healthCardType != null">HEALTH_CARD_TYPE = #{healthCardType},</if>
+            <if test="healthCardNo != null">HEALTH_CARD_NO = #{healthCardNo},</if>
+            <if test="insuranceType != null">INSURANCE_TYPE = #{insuranceType},</if>
+            <if test="insuranceNo != null">INSURANCE_NO = #{insuranceNo},</if>
+            <if test="hiPaymtd != null">HI_PAYMTD = #{hiPaymtd},</if>
+            <if test="hiSetlLv != null">HI_SETL_LV = #{hiSetlLv},</if>
+            <if test="inHospTimes != null">IN_HOSP_TIMES = #{inHospTimes},</if>
+            <if test="residenceProvince != null">RESIDENCE_PROVINCE = #{residenceProvince},</if>
+            <if test="residenceCity != null">RESIDENCE_CITY = #{residenceCity},</if>
+            <if test="residenceCounty != null">RESIDENCE_COUNTY = #{residenceCounty},</if>
+            <if test="residencePostCode != null">RESIDENCE_POST_CODE = #{residencePostCode},</if>
+            <if test="currentAddress != null">CURRENT_ADDRESS = #{currentAddress},</if>
+            <if test="birthAddr != null">BIRTH_ADDR = #{birthAddr},</if>
+            <if test="phoneNo != null">PHONE_NO = #{phoneNo},</if>
+            <if test="phoneNo2 != null">PHONE_NO2 = #{phoneNo2},</if>
+            <if test="email != null">EMAIL = #{email},</if>
+            <if test="weixin != null">WEIXIN = #{weixin},</if>
+            <if test="postCode != null">POST_CODE = #{postCode},</if>
+            <if test="contactPerson1 != null">CONTACT_PERSON1 = #{contactPerson1},</if>
+            <if test="contactPhoneNo1 != null">CONTACT_PHONE_NO1 = #{contactPhoneNo1},</if>
+            <if test="contactCurrentAddress1 != null">CONTACT_CURRENT_ADDRESS1 = #{contactCurrentAddress1},</if>
+            <if test="contactPerson2 != null">CONTACT_PERSON2 = #{contactPerson2},</if>
+            <if test="contactPhoneNo2 != null">CONTACT_PHONE_NO2 = #{contactPhoneNo2},</if>
+            <if test="contactCurrentAddress2 != null">CONTACT_CURRENT_ADDRESS2 = #{contactCurrentAddress2},</if>
+            <if test="aboBloodType != null">ABO_BLOOD_TYPE = #{aboBloodType},</if>
+            <if test="rhBloodType != null">RH_BLOOD_TYPE = #{rhBloodType},</if>
+            <if test="contactPersonRel1 != null">CONTACT_PERSON_REL1 = #{contactPersonRel1},</if>
+            <if test="contactPersonRel2 != null">CONTACT_PERSON_REL2 = #{contactPersonRel2},</if>
+            <if test="ageDays != null">AGE_DAYS = #{ageDays},</if>
+            <if test="spPsnType != null">SP_PSN_TYPE = #{spPsnType},</if>
+            <if test="workUnitName != null">WORK_UNIT_NAME = #{workUnitName},</if>
+            <if test="workUnitAddr != null">WORK_UNIT_ADDR = #{workUnitAddr},</if>
+            <if test="workUnitPhone != null">WORK_UNIT_PHONE = #{workUnitPhone},</if>
+            <if test="workUnitPostCode != null">WORK_UNIT_POST_CODE = #{workUnitPostCode},</if>
+            <if test="backCode != null">BACK_CODE = #{backCode},</if>
+            <if test="backCodeSt != null">BACK_CODE_ST = #{backCodeSt},</if>
+            <if test="backCodeNd != null">BACK_CODE_ND = #{backCodeNd},</if>
+            <if test="statusCd != null">STATUS_CD = #{statusCd},</if>
+            <if test="yyId != null">YY_ID = #{yyId},</if>
+            <if test="updateTime != null">UPDATE_TIME = #{updateTime},</if>
+            <if test="createTime != null">CREATE_TIME = #{createTime},</if>
+            <if test="statusDate != null">STATUS_DATE = #{statusDate},</if>
+            <if test="createStaff != null">CREATE_STAFF = #{createStaff},</if>
+            <if test="updateStaff != null">UPDATE_STAFF = #{updateStaff},</if>
+        </trim>
+        where PATIENT_INFO_ID = #{patientInfoId}
+    </update>
+    <update id="updatePatientInfoByPatientId">
+        update patient_info
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="patientId != null">PATIENT_ID = #{patientId},</if>
+            <if test="name != null">NAME = #{name},</if>
+            <if test="gender != null">GENDER = #{gender},</if>
+            <if test="dateOfBirth != null">DATE_OF_BIRTH = #{dateOfBirth},</if>
+            <if test="age != null">AGE = #{age},</if>
+            <if test="occupationCode != null">OCCUPATION_CODE = #{occupationCode},</if>
+            <if test="occupationName != null">OCCUPATION_NAME = #{occupationName},</if>
+            <if test="nationality != null">NATIONALITY = #{nationality},</if>
+            <if test="ethnicity != null">ETHNICITY = #{ethnicity},</if>
+            <if test="education != null">EDUCATION = #{education},</if>
+            <if test="maritalStatus != null">MARITAL_STATUS = #{maritalStatus},</if>
+            <if test="newbronMark != null">NEWBRON_MARK = #{newbronMark},</if>
+            <if test="certificateType != null">CERTIFICATE_TYPE = #{certificateType},</if>
+            <if test="certificateNo != null">CERTIFICATE_NO = #{certificateNo},</if>
+            <if test="healthCardType != null">HEALTH_CARD_TYPE = #{healthCardType},</if>
+            <if test="healthCardNo != null">HEALTH_CARD_NO = #{healthCardNo},</if>
+            <if test="insuranceType != null">INSURANCE_TYPE = #{insuranceType},</if>
+            <if test="insuranceNo != null">INSURANCE_NO = #{insuranceNo},</if>
+            <if test="hiPaymtd != null">HI_PAYMTD = #{hiPaymtd},</if>
+            <if test="hiSetlLv != null">HI_SETL_LV = #{hiSetlLv},</if>
+            <if test="inHospTimes != null">IN_HOSP_TIMES = #{inHospTimes},</if>
+            <if test="residenceProvince != null">RESIDENCE_PROVINCE = #{residenceProvince},</if>
+            <if test="residenceCity != null">RESIDENCE_CITY = #{residenceCity},</if>
+            <if test="residenceCounty != null">RESIDENCE_COUNTY = #{residenceCounty},</if>
+            <if test="residencePostCode != null">RESIDENCE_POST_CODE = #{residencePostCode},</if>
+            <if test="currentAddress != null">CURRENT_ADDRESS = #{currentAddress},</if>
+            <if test="birthAddr != null">BIRTH_ADDR = #{birthAddr},</if>
+            <if test="phoneNo != null">PHONE_NO = #{phoneNo},</if>
+            <if test="phoneNo2 != null">PHONE_NO2 = #{phoneNo2},</if>
+            <if test="email != null">EMAIL = #{email},</if>
+            <if test="weixin != null">WEIXIN = #{weixin},</if>
+            <if test="postCode != null">POST_CODE = #{postCode},</if>
+            <if test="contactPerson1 != null">CONTACT_PERSON1 = #{contactPerson1},</if>
+            <if test="contactPhoneNo1 != null">CONTACT_PHONE_NO1 = #{contactPhoneNo1},</if>
+            <if test="contactCurrentAddress1 != null">CONTACT_CURRENT_ADDRESS1 = #{contactCurrentAddress1},</if>
+            <if test="contactPerson2 != null">CONTACT_PERSON2 = #{contactPerson2},</if>
+            <if test="contactPhoneNo2 != null">CONTACT_PHONE_NO2 = #{contactPhoneNo2},</if>
+            <if test="contactCurrentAddress2 != null">CONTACT_CURRENT_ADDRESS2 = #{contactCurrentAddress2},</if>
+            <if test="aboBloodType != null">ABO_BLOOD_TYPE = #{aboBloodType},</if>
+            <if test="rhBloodType != null">RH_BLOOD_TYPE = #{rhBloodType},</if>
+            <if test="contactPersonRel1 != null">CONTACT_PERSON_REL1 = #{contactPersonRel1},</if>
+            <if test="contactPersonRel2 != null">CONTACT_PERSON_REL2 = #{contactPersonRel2},</if>
+            <if test="ageDays != null">AGE_DAYS = #{ageDays},</if>
+            <if test="spPsnType != null">SP_PSN_TYPE = #{spPsnType},</if>
+            <if test="workUnitName != null">WORK_UNIT_NAME = #{workUnitName},</if>
+            <if test="workUnitAddr != null">WORK_UNIT_ADDR = #{workUnitAddr},</if>
+            <if test="workUnitPhone != null">WORK_UNIT_PHONE = #{workUnitPhone},</if>
+            <if test="workUnitPostCode != null">WORK_UNIT_POST_CODE = #{workUnitPostCode},</if>
+            <if test="backCode != null">BACK_CODE = #{backCode},</if>
+            <if test="backCodeSt != null">BACK_CODE_ST = #{backCodeSt},</if>
+            <if test="backCodeNd != null">BACK_CODE_ND = #{backCodeNd},</if>
+            <if test="statusCd != null">STATUS_CD = #{statusCd},</if>
+            <if test="yyId != null">YY_ID = #{yyId},</if>
+            <if test="updateTime != null">UPDATE_TIME = #{updateTime},</if>
+            <if test="createTime != null">CREATE_TIME = #{createTime},</if>
+            <if test="statusDate != null">STATUS_DATE = #{statusDate},</if>
+            <if test="createStaff != null">CREATE_STAFF = #{createStaff},</if>
+            <if test="updateStaff != null">UPDATE_STAFF = #{updateStaff},</if>
+        </trim>
+        where PATIENT_ID = #{patientId}
+    </update>
+    <update id="updatePatientInfoStatus">
+        update patient_info
+        set STATUS_CD = STATUS_CD + #{statusCd}
+        where PATIENT_INFO_ID = #{patientInfoId}
+    </update>
+
+    <delete id="deletePatientInfoByPatientInfoId" parameterType="Long">
+        delete
+        from patient_info
+        where PATIENT_INFO_ID = #{patientInfoId}
+    </delete>
+
+    <delete id="deletePatientInfoByPatientInfoIds" parameterType="String">
+        delete from patient_info where PATIENT_INFO_ID in
+        <foreach item="patientInfoId" collection="array" open="(" separator="," close=")">
+            #{patientInfoId}
+        </foreach>
+    </delete>
+    <delete id="deletePatientInfoByPatientId">
+        delete
+        from patient_info
+        where PATIENT_ID = #{patientId}
+    </delete>
+
+</mapper>

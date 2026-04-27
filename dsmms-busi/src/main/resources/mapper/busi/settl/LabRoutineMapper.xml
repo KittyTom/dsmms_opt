@@ -1,0 +1,272 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.org.dsmms.busi.settl.mapper.LabRoutineMapper">
+    
+    <resultMap type="LabRoutine" id="LabRoutineResult">
+        <result property="labRoutineId"  column="LAB_ROUTINE_ID" />
+        <result property="labRoutineDetailId"  column="LAB_ROUTINE_DETAIL_ID" />
+        <result property="patientId"  column="PATIENT_ID" />
+        <result property="visitSn"  column="VISIT_SN" />
+        <result property="visitType"  column="VISIT_TYPE" />
+        <result property="visitCardNo"  column="VISIT_CARD_NO" />
+        <result property="outpatientNo"  column="OUTPATIENT_NO" />
+        <result property="visitTimes"  column="VISIT_TIMES" />
+        <result property="medicalRecordNo"  column="MEDICAL_RECORD_NO" />
+        <result property="inpatientNo"  column="INPATIENT_NO" />
+        <result property="hospitalizationTimes"  column="HOSPITALIZATION_TIMES" />
+        <result property="NAME"  column="NAME" />
+        <result property="applyNo"  column="APPLY_NO" />
+        <result property="orderSn"  column="ORDER_SN" />
+        <result property="applyDatetime"  column="APPLY_DATETIME" />
+        <result property="specimenTypeCode"  column="SPECIMEN_TYPE_CODE" />
+        <result property="specimenTypeName"  column="SPECIMEN_TYPE_NAME" />
+        <result property="specimenCode"  column="SPECIMEN_CODE" />
+        <result property="labSn"  column="LAB_SN" />
+        <result property="testDatetime"  column="TEST_DATETIME" />
+        <result property="testMethodCode"  column="TEST_METHOD_CODE" />
+        <result property="testMethod"  column="TEST_METHOD" />
+        <result property="labType"  column="LAB_TYPE" />
+        <result property="itemGroupCode"  column="ITEM_GROUP_CODE" />
+        <result property="itemGroupName"  column="ITEM_GROUP_NAME" />
+        <result property="reportNo"  column="REPORT_NO" />
+        <result property="reportDatetime"  column="REPORT_DATETIME" />
+        <result property="extendData1"  column="EXTEND_DATA1" />
+        <result property="extendData2"  column="EXTEND_DATA2" />
+        <result property="statusCd"  column="STATUS_CD" />
+        <result property="standardSpecimenTypeName"  column="STANDARD_SPECIMEN_TYPE_NAME" />
+        <result property="standardTestMethod"  column="STANDARD_TEST_METHOD" />
+        <result property="standardLabType"  column="STANDARD_LAB_TYPE" />
+        <result property="standardItemGroupName"  column="STANDARD_ITEM_GROUP_NAME" />
+        <result property="standardVisitType"  column="STANDARD_VISIT_TYPE" />
+        <result property="jsonSpecimenTypeName"  column="JSON_SPECIMEN_TYPE_NAME" />
+        <result property="jsonTestMethod"  column="JSON_TEST_METHOD" />
+        <result property="jsonLabType"  column="JSON_LAB_TYPE" />
+        <result property="jsonItemGroupName"  column="JSON_ITEM_GROUP_NAME" />
+        <result property="jsonVisitType"  column="JSON_VISIT_TYPE" />
+        <result property="yyId"  column="YY_ID" />
+        <result property="updateTime"  column="UPDATE_TIME" />
+        <result property="createTime"  column="CREATE_TIME" />
+        <result property="createStaff"  column="CREATE_STAFF" />
+        <result property="updateStaff"  column="UPDATE_STAFF" />
+    </resultMap>
+
+    <sql id="selectLabRoutineVo">
+        select LAB_ROUTINE_ID, LAB_ROUTINE_DETAIL_ID, PATIENT_ID, VISIT_SN, VISIT_TYPE, VISIT_CARD_NO, OUTPATIENT_NO, VISIT_TIMES, MEDICAL_RECORD_NO, INPATIENT_NO, HOSPITALIZATION_TIMES, NAME, APPLY_NO, ORDER_SN, APPLY_DATETIME, SPECIMEN_TYPE_CODE, SPECIMEN_TYPE_NAME, SPECIMEN_CODE, LAB_SN, TEST_DATETIME, TEST_METHOD_CODE, TEST_METHOD, LAB_TYPE, ITEM_GROUP_CODE, ITEM_GROUP_NAME, REPORT_NO, REPORT_DATETIME, EXTEND_DATA1, EXTEND_DATA2, STATUS_CD, STANDARD_SPECIMEN_TYPE_NAME, STANDARD_TEST_METHOD, STANDARD_LAB_TYPE, STANDARD_ITEM_GROUP_NAME, STANDARD_VISIT_TYPE, JSON_SPECIMEN_TYPE_NAME, JSON_TEST_METHOD, JSON_LAB_TYPE, JSON_ITEM_GROUP_NAME, JSON_VISIT_TYPE, YY_ID, UPDATE_TIME, CREATE_TIME, CREATE_STAFF, UPDATE_STAFF from lab_routine
+    </sql>
+
+    <select id="selectLabRoutineList" parameterType="LabRoutine" resultMap="LabRoutineResult">
+        <include refid="selectLabRoutineVo"/>
+        <where>  
+            <if test="labRoutineDetailId != null "> and LAB_ROUTINE_DETAIL_ID = #{labRoutineDetailId}</if>
+            <if test="patientId != null  and patientId != ''"> and PATIENT_ID = #{patientId}</if>
+            <if test="visitSn != null  and visitSn != ''"> and VISIT_SN = #{visitSn}</if>
+            <if test="visitType != null  and visitType != ''"> and VISIT_TYPE = #{visitType}</if>
+            <if test="visitCardNo != null  and visitCardNo != ''"> and VISIT_CARD_NO = #{visitCardNo}</if>
+            <if test="outpatientNo != null  and outpatientNo != ''"> and OUTPATIENT_NO = #{outpatientNo}</if>
+            <if test="visitTimes != null "> and VISIT_TIMES = #{visitTimes}</if>
+            <if test="medicalRecordNo != null  and medicalRecordNo != ''"> and MEDICAL_RECORD_NO = #{medicalRecordNo}</if>
+            <if test="inpatientNo != null  and inpatientNo != ''"> and INPATIENT_NO = #{inpatientNo}</if>
+            <if test="hospitalizationTimes != null  and hospitalizationTimes != ''"> and HOSPITALIZATION_TIMES = #{hospitalizationTimes}</if>
+            <if test="NAME != null  and NAME != ''"> and NAME like concat('%', #{NAME}, '%')</if>
+            <if test="applyNo != null  and applyNo != ''"> and APPLY_NO = #{applyNo}</if>
+            <if test="orderSn != null  and orderSn != ''"> and ORDER_SN = #{orderSn}</if>
+            <if test="applyDatetime != null "> and APPLY_DATETIME = #{applyDatetime}</if>
+            <if test="specimenTypeCode != null  and specimenTypeCode != ''"> and SPECIMEN_TYPE_CODE = #{specimenTypeCode}</if>
+            <if test="specimenTypeName != null  and specimenTypeName != ''"> and SPECIMEN_TYPE_NAME like concat('%', #{specimenTypeName}, '%')</if>
+            <if test="specimenCode != null  and specimenCode != ''"> and SPECIMEN_CODE = #{specimenCode}</if>
+            <if test="labSn != null  and labSn != ''"> and LAB_SN = #{labSn}</if>
+            <if test="testDatetime != null "> and TEST_DATETIME = #{testDatetime}</if>
+            <if test="testMethodCode != null  and testMethodCode != ''"> and TEST_METHOD_CODE = #{testMethodCode}</if>
+            <if test="testMethod != null  and testMethod != ''"> and TEST_METHOD = #{testMethod}</if>
+            <if test="labType != null  and labType != ''"> and LAB_TYPE = #{labType}</if>
+            <if test="itemGroupCode != null  and itemGroupCode != ''"> and ITEM_GROUP_CODE = #{itemGroupCode}</if>
+            <if test="itemGroupName != null  and itemGroupName != ''"> and ITEM_GROUP_NAME like concat('%', #{itemGroupName}, '%')</if>
+            <if test="reportNo != null  and reportNo != ''"> and REPORT_NO = #{reportNo}</if>
+            <if test="reportDatetime != null "> and REPORT_DATETIME = #{reportDatetime}</if>
+            <if test="extendData1 != null  and extendData1 != ''"> and EXTEND_DATA1 = #{extendData1}</if>
+            <if test="extendData2 != null  and extendData2 != ''"> and EXTEND_DATA2 = #{extendData2}</if>
+            <if test="statusCd != null "> and STATUS_CD = #{statusCd}</if>
+            <if test="standardSpecimenTypeName != null  and standardSpecimenTypeName != ''"> and STANDARD_SPECIMEN_TYPE_NAME like concat('%', #{standardSpecimenTypeName}, '%')</if>
+            <if test="standardTestMethod != null  and standardTestMethod != ''"> and STANDARD_TEST_METHOD = #{standardTestMethod}</if>
+            <if test="standardLabType != null  and standardLabType != ''"> and STANDARD_LAB_TYPE = #{standardLabType}</if>
+            <if test="standardItemGroupName != null  and standardItemGroupName != ''"> and STANDARD_ITEM_GROUP_NAME like concat('%', #{standardItemGroupName}, '%')</if>
+            <if test="standardVisitType != null  and standardVisitType != ''"> and STANDARD_VISIT_TYPE = #{standardVisitType}</if>
+            <if test="jsonSpecimenTypeName != null  and jsonSpecimenTypeName != ''"> and JSON_SPECIMEN_TYPE_NAME like concat('%', #{jsonSpecimenTypeName}, '%')</if>
+            <if test="jsonTestMethod != null  and jsonTestMethod != ''"> and JSON_TEST_METHOD = #{jsonTestMethod}</if>
+            <if test="jsonLabType != null  and jsonLabType != ''"> and JSON_LAB_TYPE = #{jsonLabType}</if>
+            <if test="jsonItemGroupName != null  and jsonItemGroupName != ''"> and JSON_ITEM_GROUP_NAME like concat('%', #{jsonItemGroupName}, '%')</if>
+            <if test="jsonVisitType != null  and jsonVisitType != ''"> and JSON_VISIT_TYPE = #{jsonVisitType}</if>
+            <if test="yyId != null  and yyId != ''"> and YY_ID = #{yyId}</if>
+            <if test="updateTime != null "> and UPDATE_TIME = #{updateTime}</if>
+            <if test="createTime != null "> and CREATE_TIME = #{createTime}</if>
+            <if test="createStaff != null "> and CREATE_STAFF = #{createStaff}</if>
+            <if test="updateStaff != null "> and UPDATE_STAFF = #{updateStaff}</if>
+        </where>
+    </select>
+    
+    <select id="selectLabRoutineByLabRoutineId" parameterType="Long" resultMap="LabRoutineResult">
+        <include refid="selectLabRoutineVo"/>
+        where LAB_ROUTINE_ID = #{labRoutineId}
+    </select>
+        
+    <insert id="insertLabRoutine" parameterType="LabRoutine">
+        insert into lab_routine
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="labRoutineId != null">LAB_ROUTINE_ID,</if>
+            <if test="labRoutineDetailId != null">LAB_ROUTINE_DETAIL_ID,</if>
+            <if test="patientId != null">PATIENT_ID,</if>
+            <if test="visitSn != null">VISIT_SN,</if>
+            <if test="visitType != null">VISIT_TYPE,</if>
+            <if test="visitCardNo != null">VISIT_CARD_NO,</if>
+            <if test="outpatientNo != null">OUTPATIENT_NO,</if>
+            <if test="visitTimes != null">VISIT_TIMES,</if>
+            <if test="medicalRecordNo != null">MEDICAL_RECORD_NO,</if>
+            <if test="inpatientNo != null">INPATIENT_NO,</if>
+            <if test="hospitalizationTimes != null">HOSPITALIZATION_TIMES,</if>
+            <if test="NAME != null">NAME,</if>
+            <if test="applyNo != null">APPLY_NO,</if>
+            <if test="orderSn != null">ORDER_SN,</if>
+            <if test="applyDatetime != null">APPLY_DATETIME,</if>
+            <if test="specimenTypeCode != null">SPECIMEN_TYPE_CODE,</if>
+            <if test="specimenTypeName != null">SPECIMEN_TYPE_NAME,</if>
+            <if test="specimenCode != null">SPECIMEN_CODE,</if>
+            <if test="labSn != null">LAB_SN,</if>
+            <if test="testDatetime != null">TEST_DATETIME,</if>
+            <if test="testMethodCode != null">TEST_METHOD_CODE,</if>
+            <if test="testMethod != null">TEST_METHOD,</if>
+            <if test="labType != null">LAB_TYPE,</if>
+            <if test="itemGroupCode != null">ITEM_GROUP_CODE,</if>
+            <if test="itemGroupName != null">ITEM_GROUP_NAME,</if>
+            <if test="reportNo != null">REPORT_NO,</if>
+            <if test="reportDatetime != null">REPORT_DATETIME,</if>
+            <if test="extendData1 != null">EXTEND_DATA1,</if>
+            <if test="extendData2 != null">EXTEND_DATA2,</if>
+            <if test="statusCd != null">STATUS_CD,</if>
+            <if test="standardSpecimenTypeName != null">STANDARD_SPECIMEN_TYPE_NAME,</if>
+            <if test="standardTestMethod != null">STANDARD_TEST_METHOD,</if>
+            <if test="standardLabType != null">STANDARD_LAB_TYPE,</if>
+            <if test="standardItemGroupName != null">STANDARD_ITEM_GROUP_NAME,</if>
+            <if test="standardVisitType != null">STANDARD_VISIT_TYPE,</if>
+            <if test="jsonSpecimenTypeName != null">JSON_SPECIMEN_TYPE_NAME,</if>
+            <if test="jsonTestMethod != null">JSON_TEST_METHOD,</if>
+            <if test="jsonLabType != null">JSON_LAB_TYPE,</if>
+            <if test="jsonItemGroupName != null">JSON_ITEM_GROUP_NAME,</if>
+            <if test="jsonVisitType != null">JSON_VISIT_TYPE,</if>
+            <if test="yyId != null">YY_ID,</if>
+            <if test="updateTime != null">UPDATE_TIME,</if>
+            <if test="createTime != null">CREATE_TIME,</if>
+            <if test="createStaff != null">CREATE_STAFF,</if>
+            <if test="updateStaff != null">UPDATE_STAFF,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="labRoutineId != null">#{labRoutineId},</if>
+            <if test="labRoutineDetailId != null">#{labRoutineDetailId},</if>
+            <if test="patientId != null">#{patientId},</if>
+            <if test="visitSn != null">#{visitSn},</if>
+            <if test="visitType != null">#{visitType},</if>
+            <if test="visitCardNo != null">#{visitCardNo},</if>
+            <if test="outpatientNo != null">#{outpatientNo},</if>
+            <if test="visitTimes != null">#{visitTimes},</if>
+            <if test="medicalRecordNo != null">#{medicalRecordNo},</if>
+            <if test="inpatientNo != null">#{inpatientNo},</if>
+            <if test="hospitalizationTimes != null">#{hospitalizationTimes},</if>
+            <if test="NAME != null">#{NAME},</if>
+            <if test="applyNo != null">#{applyNo},</if>
+            <if test="orderSn != null">#{orderSn},</if>
+            <if test="applyDatetime != null">#{applyDatetime},</if>
+            <if test="specimenTypeCode != null">#{specimenTypeCode},</if>
+            <if test="specimenTypeName != null">#{specimenTypeName},</if>
+            <if test="specimenCode != null">#{specimenCode},</if>
+            <if test="labSn != null">#{labSn},</if>
+            <if test="testDatetime != null">#{testDatetime},</if>
+            <if test="testMethodCode != null">#{testMethodCode},</if>
+            <if test="testMethod != null">#{testMethod},</if>
+            <if test="labType != null">#{labType},</if>
+            <if test="itemGroupCode != null">#{itemGroupCode},</if>
+            <if test="itemGroupName != null">#{itemGroupName},</if>
+            <if test="reportNo != null">#{reportNo},</if>
+            <if test="reportDatetime != null">#{reportDatetime},</if>
+            <if test="extendData1 != null">#{extendData1},</if>
+            <if test="extendData2 != null">#{extendData2},</if>
+            <if test="statusCd != null">#{statusCd},</if>
+            <if test="standardSpecimenTypeName != null">#{standardSpecimenTypeName},</if>
+            <if test="standardTestMethod != null">#{standardTestMethod},</if>
+            <if test="standardLabType != null">#{standardLabType},</if>
+            <if test="standardItemGroupName != null">#{standardItemGroupName},</if>
+            <if test="standardVisitType != null">#{standardVisitType},</if>
+            <if test="jsonSpecimenTypeName != null">#{jsonSpecimenTypeName},</if>
+            <if test="jsonTestMethod != null">#{jsonTestMethod},</if>
+            <if test="jsonLabType != null">#{jsonLabType},</if>
+            <if test="jsonItemGroupName != null">#{jsonItemGroupName},</if>
+            <if test="jsonVisitType != null">#{jsonVisitType},</if>
+            <if test="yyId != null">#{yyId},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="createStaff != null">#{createStaff},</if>
+            <if test="updateStaff != null">#{updateStaff},</if>
+         </trim>
+    </insert>
+
+    <update id="updateLabRoutine" parameterType="LabRoutine">
+        update lab_routine
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="labRoutineDetailId != null">LAB_ROUTINE_DETAIL_ID = #{labRoutineDetailId},</if>
+            <if test="patientId != null">PATIENT_ID = #{patientId},</if>
+            <if test="visitSn != null">VISIT_SN = #{visitSn},</if>
+            <if test="visitType != null">VISIT_TYPE = #{visitType},</if>
+            <if test="visitCardNo != null">VISIT_CARD_NO = #{visitCardNo},</if>
+            <if test="outpatientNo != null">OUTPATIENT_NO = #{outpatientNo},</if>
+            <if test="visitTimes != null">VISIT_TIMES = #{visitTimes},</if>
+            <if test="medicalRecordNo != null">MEDICAL_RECORD_NO = #{medicalRecordNo},</if>
+            <if test="inpatientNo != null">INPATIENT_NO = #{inpatientNo},</if>
+            <if test="hospitalizationTimes != null">HOSPITALIZATION_TIMES = #{hospitalizationTimes},</if>
+            <if test="NAME != null">NAME = #{NAME},</if>
+            <if test="applyNo != null">APPLY_NO = #{applyNo},</if>
+            <if test="orderSn != null">ORDER_SN = #{orderSn},</if>
+            <if test="applyDatetime != null">APPLY_DATETIME = #{applyDatetime},</if>
+            <if test="specimenTypeCode != null">SPECIMEN_TYPE_CODE = #{specimenTypeCode},</if>
+            <if test="specimenTypeName != null">SPECIMEN_TYPE_NAME = #{specimenTypeName},</if>
+            <if test="specimenCode != null">SPECIMEN_CODE = #{specimenCode},</if>
+            <if test="labSn != null">LAB_SN = #{labSn},</if>
+            <if test="testDatetime != null">TEST_DATETIME = #{testDatetime},</if>
+            <if test="testMethodCode != null">TEST_METHOD_CODE = #{testMethodCode},</if>
+            <if test="testMethod != null">TEST_METHOD = #{testMethod},</if>
+            <if test="labType != null">LAB_TYPE = #{labType},</if>
+            <if test="itemGroupCode != null">ITEM_GROUP_CODE = #{itemGroupCode},</if>
+            <if test="itemGroupName != null">ITEM_GROUP_NAME = #{itemGroupName},</if>
+            <if test="reportNo != null">REPORT_NO = #{reportNo},</if>
+            <if test="reportDatetime != null">REPORT_DATETIME = #{reportDatetime},</if>
+            <if test="extendData1 != null">EXTEND_DATA1 = #{extendData1},</if>
+            <if test="extendData2 != null">EXTEND_DATA2 = #{extendData2},</if>
+            <if test="statusCd != null">STATUS_CD = #{statusCd},</if>
+            <if test="standardSpecimenTypeName != null">STANDARD_SPECIMEN_TYPE_NAME = #{standardSpecimenTypeName},</if>
+            <if test="standardTestMethod != null">STANDARD_TEST_METHOD = #{standardTestMethod},</if>
+            <if test="standardLabType != null">STANDARD_LAB_TYPE = #{standardLabType},</if>
+            <if test="standardItemGroupName != null">STANDARD_ITEM_GROUP_NAME = #{standardItemGroupName},</if>
+            <if test="standardVisitType != null">STANDARD_VISIT_TYPE = #{standardVisitType},</if>
+            <if test="jsonSpecimenTypeName != null">JSON_SPECIMEN_TYPE_NAME = #{jsonSpecimenTypeName},</if>
+            <if test="jsonTestMethod != null">JSON_TEST_METHOD = #{jsonTestMethod},</if>
+            <if test="jsonLabType != null">JSON_LAB_TYPE = #{jsonLabType},</if>
+            <if test="jsonItemGroupName != null">JSON_ITEM_GROUP_NAME = #{jsonItemGroupName},</if>
+            <if test="jsonVisitType != null">JSON_VISIT_TYPE = #{jsonVisitType},</if>
+            <if test="yyId != null">YY_ID = #{yyId},</if>
+            <if test="updateTime != null">UPDATE_TIME = #{updateTime},</if>
+            <if test="createTime != null">CREATE_TIME = #{createTime},</if>
+            <if test="createStaff != null">CREATE_STAFF = #{createStaff},</if>
+            <if test="updateStaff != null">UPDATE_STAFF = #{updateStaff},</if>
+        </trim>
+        where LAB_ROUTINE_ID = #{labRoutineId}
+    </update>
+
+    <delete id="deleteLabRoutineByLabRoutineId" parameterType="Long">
+        delete from lab_routine where LAB_ROUTINE_ID = #{labRoutineId}
+    </delete>
+
+    <delete id="deleteLabRoutineByLabRoutineIds" parameterType="String">
+        delete from lab_routine where LAB_ROUTINE_ID in 
+        <foreach item="labRoutineId" collection="array" open="(" separator="," close=")">
+            #{labRoutineId}
+        </foreach>
+    </delete>
+
+</mapper>

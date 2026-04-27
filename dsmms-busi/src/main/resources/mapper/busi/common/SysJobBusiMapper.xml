@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.org.dsmms.busi.common.mapper.SysJobBusiMapper">
+
+    <resultMap type="SysJobBusi" id="SysJobBusiResult">
+        <result property="sysJobBusiId" column="SYS_JOB_BUSI_ID"/>
+        <result property="busiName" column="BUSI_NAME"/>
+        <result property="busiType" column="BUSI_TYPE"/>
+        <result property="busiCode" column="BUSI_CODE"/>
+        <result property="busiStatus" column="BUSI_STATUS"/>
+        <result property="statusReason" column="STATUS_REASON"/>
+        <result property="dataKey" column="DATA_KEY"/>
+        <result property="dataType" column="DATA_TYPE"/>
+        <result property="statusCd" column="STATUS_CD"/>
+        <result property="statusDate" column="STATUS_DATE"/>
+        <result property="createStaff" column="CREATE_STAFF"/>
+        <result property="createDate" column="CREATE_DATE"/>
+        <result property="updateStaff" column="UPDATE_STAFF"/>
+        <result property="updateDate" column="UPDATE_DATE"/>
+        <result property="remark" column="REMARK"/>
+    </resultMap>
+
+    <sql id="selectSysJobBusiVo">
+        select SYS_JOB_BUSI_ID,
+               BUSI_NAME,
+               BUSI_TYPE,
+               BUSI_CODE,
+               BUSI_STATUS,
+               STATUS_REASON,
+               DATA_KEY,
+               DATA_TYPE,
+               STATUS_CD,
+               STATUS_DATE,
+               CREATE_STAFF,
+               CREATE_DATE,
+               UPDATE_STAFF,
+               UPDATE_DATE,
+               REMARK
+        from sys_job_busi
+    </sql>
+
+    <select id="selectSysJobBusiList" parameterType="SysJobBusi" resultMap="SysJobBusiResult">
+        <include refid="selectSysJobBusiVo"/>
+        <where>
+            <if test="busiName != null  and busiName != ''">and BUSI_NAME like concat('%', #{busiName}, '%')</if>
+            <if test="busiType != null  and busiType != ''">and BUSI_TYPE = #{busiType}</if>
+            <if test="busiCode != null  and busiCode != ''">and BUSI_CODE = #{busiCode}</if>
+            <if test="busiStatus != null  and busiStatus != ''">and BUSI_STATUS = #{busiStatus}</if>
+            <if test="statusReason != null  and statusReason != ''">and STATUS_REASON = #{statusReason}</if>
+            <if test="dataKey != null  and dataKey != ''">and DATA_KEY = #{dataKey}</if>
+            <if test="dataType != null  and dataType != ''">and DATA_TYPE = #{dataType}</if>
+            <if test="statusCd != null  and statusCd != ''">and STATUS_CD = #{statusCd}</if>
+            <if test="statusDate != null ">and STATUS_DATE = #{statusDate}</if>
+            <if test="createStaff != null  and createStaff != ''">and CREATE_STAFF = #{createStaff}</if>
+            <if test="createDate != null ">and CREATE_DATE = #{createDate}</if>
+            <if test="updateStaff != null  and updateStaff != ''">and UPDATE_STAFF = #{updateStaff}</if>
+            <if test="updateDate != null ">and UPDATE_DATE = #{updateDate}</if>
+            <if test="remark != null  and remark != ''">and REMARK = #{remark}</if>
+        </where>
+    </select>
+
+    <select id="selectSysJobBusiBySysJobBusiId" parameterType="Long" resultMap="SysJobBusiResult">
+        <include refid="selectSysJobBusiVo"/>
+        where SYS_JOB_BUSI_ID = #{sysJobBusiId}
+    </select>
+
+    <insert id="insertSysJobBusi" parameterType="SysJobBusi" useGeneratedKeys="true" keyProperty="sysJobBusiId">
+        insert into sys_job_busi
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="busiName != null">BUSI_NAME,</if>
+            <if test="busiType != null">BUSI_TYPE,</if>
+            <if test="busiCode != null">BUSI_CODE,</if>
+            <if test="busiStatus != null">BUSI_STATUS,</if>
+            <if test="statusReason != null">STATUS_REASON,</if>
+            <if test="dataKey != null">DATA_KEY,</if>
+            <if test="dataType != null">DATA_TYPE,</if>
+            <if test="statusCd != null and statusCd != ''">STATUS_CD,</if>
+            <if test="statusDate != null">STATUS_DATE,</if>
+            <if test="createStaff != null">CREATE_STAFF,</if>
+            <if test="createDate != null">CREATE_DATE,</if>
+            <if test="updateStaff != null">UPDATE_STAFF,</if>
+            <if test="updateDate != null">UPDATE_DATE,</if>
+            <if test="remark != null">REMARK,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="busiName != null">#{busiName},</if>
+            <if test="busiType != null">#{busiType},</if>
+            <if test="busiCode != null">#{busiCode},</if>
+            <if test="busiStatus != null">#{busiStatus},</if>
+            <if test="statusReason != null">#{statusReason},</if>
+            <if test="dataKey != null">#{dataKey},</if>
+            <if test="dataType != null">#{dataType},</if>
+            <if test="statusCd != null and statusCd != ''">#{statusCd},</if>
+            <if test="statusDate != null">#{statusDate},</if>
+            <if test="createStaff != null">#{createStaff},</if>
+            <if test="createDate != null">#{createDate},</if>
+            <if test="updateStaff != null">#{updateStaff},</if>
+            <if test="updateDate != null">#{updateDate},</if>
+            <if test="remark != null">#{remark},</if>
+        </trim>
+    </insert>
+
+    <update id="updateSysJobBusi" parameterType="SysJobBusi">
+        update sys_job_busi
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="busiName != null">BUSI_NAME = #{busiName},</if>
+            <if test="busiType != null">BUSI_TYPE = #{busiType},</if>
+            <if test="busiCode != null">BUSI_CODE = #{busiCode},</if>
+            <if test="busiStatus != null">BUSI_STATUS = #{busiStatus},</if>
+            <if test="statusReason != null">STATUS_REASON = #{statusReason},</if>
+            <if test="dataKey != null">DATA_KEY = #{dataKey},</if>
+            <if test="dataType != null">DATA_TYPE = #{dataType},</if>
+            <if test="statusCd != null and statusCd != ''">STATUS_CD = #{statusCd},</if>
+            <if test="statusDate != null">STATUS_DATE = #{statusDate},</if>
+            <if test="createStaff != null">CREATE_STAFF = #{createStaff},</if>
+            <if test="createDate != null">CREATE_DATE = #{createDate},</if>
+            <if test="updateStaff != null">UPDATE_STAFF = #{updateStaff},</if>
+            <if test="updateDate != null">UPDATE_DATE = #{updateDate},</if>
+            <if test="remark != null">REMARK = #{remark},</if>
+        </trim>
+        where SYS_JOB_BUSI_ID = #{sysJobBusiId}
+    </update>
+
+    <delete id="deleteSysJobBusiBySysJobBusiId" parameterType="Long">
+        delete
+        from sys_job_busi
+        where SYS_JOB_BUSI_ID = #{sysJobBusiId}
+    </delete>
+
+    <delete id="deleteSysJobBusiBySysJobBusiIds" parameterType="String">
+        delete from sys_job_busi where SYS_JOB_BUSI_ID in
+        <foreach item="sysJobBusiId" collection="array" open="(" separator="," close=")">
+            #{sysJobBusiId}
+        </foreach>
+    </delete>
+    <delete id="deleteSysJobBusiByBusiCode">
+        delete
+        from sys_job_busi
+        where BUSI_CODE = #{busiCode}
+    </delete>
+
+</mapper>

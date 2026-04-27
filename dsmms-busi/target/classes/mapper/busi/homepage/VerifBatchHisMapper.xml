@@ -1,0 +1,220 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.org.dsmms.busi.homepage.mapper.VerifBatchHisMapper">
+    
+    <resultMap type="VerifBatchHis" id="VerifBatchHisResult">
+        <result property="verifBatchHisId"  column="VERIF_BATCH_HIS_ID" />
+        <result property="verifBatchId"  column="VERIF_BATCH_ID" />
+        <result property="objId"  column="OBJ_ID" />
+        <result property="objNbr"  column="OBJ_NBR" />
+        <result property="objOtherId"  column="OBJ_OTHER_ID" />
+        <result property="objOtherNbr"  column="OBJ_OTHER_NBR" />
+        <result property="verifRuleDictId"  column="VERIF_RULE_DICT_ID" />
+        <result property="ruleDictNbr"  column="RULE_DICT_NBR" />
+        <result property="applyMethod"  column="APPLY_METHOD" />
+        <result property="enColumnName"  column="EN_COLUMN_NAME" />
+        <result property="cnColumnName"  column="CN_COLUMN_NAME" />
+        <result property="deptCode"  column="DEPT_CODE" />
+        <result property="deptName"  column="DEPT_NAME" />
+        <result property="billDate"  column="BILL_DATE" />
+        <result property="mainTipsMsg"  column="MAIN_TIPS_MSG" />
+        <result property="mainVerifRuleType"  column="MAIN_VERIF_RULE_TYPE" />
+        <result property="mainVerifRuleName"  column="MAIN_VERIF_RULE_NAME" />
+        <result property="mainRuleCtlg"  column="MAIN_RULE_CTLG" />
+        <result property="mainRuleCtlgName"  column="MAIN_RULE_CTLG_NAME" />
+        <result property="mainInfoCtlg"  column="MAIN_INFO_CTLG" />
+        <result property="mainInfoCtlgName"  column="MAIN_INFO_CTLG_NAME" />
+        <result property="verifBatchScore"  column="VERIF_BATCH_SCORE" />
+        <result property="itemCount"  column="ITEM_COUNT" />
+        <result property="verifValue"  column="VERIF_VALUE" />
+        <result property="phaseCode"  column="PHASE_CODE" />
+        <result property="phaseName"  column="PHASE_NAME" />
+        <result property="statusCd"  column="STATUS_CD" />
+        <result property="createStaff"  column="CREATE_STAFF" />
+        <result property="updateStaff"  column="UPDATE_STAFF" />
+        <result property="createDate"  column="CREATE_DATE" />
+        <result property="statusDate"  column="STATUS_DATE" />
+        <result property="updateDate"  column="UPDATE_DATE" />
+        <result property="remark"  column="REMARK" />
+        <result property="dumpDate"  column="DUMP_DATE" />
+        <result property="dumpStaff"  column="DUMP_STAFF" />
+    </resultMap>
+
+    <sql id="selectVerifBatchHisVo">
+        select VERIF_BATCH_HIS_ID, VERIF_BATCH_ID, OBJ_ID, OBJ_NBR, OBJ_OTHER_ID, OBJ_OTHER_NBR, VERIF_RULE_DICT_ID, RULE_DICT_NBR, APPLY_METHOD, EN_COLUMN_NAME, CN_COLUMN_NAME, DEPT_CODE, DEPT_NAME, BILL_DATE, MAIN_TIPS_MSG, MAIN_VERIF_RULE_TYPE, MAIN_VERIF_RULE_NAME, MAIN_RULE_CTLG, MAIN_RULE_CTLG_NAME, MAIN_INFO_CTLG, MAIN_INFO_CTLG_NAME, VERIF_BATCH_SCORE, ITEM_COUNT, VERIF_VALUE, PHASE_CODE, PHASE_NAME, STATUS_CD, CREATE_STAFF, UPDATE_STAFF, CREATE_DATE, STATUS_DATE, UPDATE_DATE, REMARK, DUMP_DATE, DUMP_STAFF from verif_batch_his
+    </sql>
+
+    <select id="selectVerifBatchHisList" parameterType="VerifBatchHis" resultMap="VerifBatchHisResult">
+        <include refid="selectVerifBatchHisVo"/>
+        <where>  
+            <if test="verifBatchId != null "> and VERIF_BATCH_ID = #{verifBatchId}</if>
+            <if test="objId != null  and objId != ''"> and OBJ_ID = #{objId}</if>
+            <if test="objNbr != null  and objNbr != ''"> and OBJ_NBR = #{objNbr}</if>
+            <if test="objOtherId != null  and objOtherId != ''"> and OBJ_OTHER_ID = #{objOtherId}</if>
+            <if test="objOtherNbr != null  and objOtherNbr != ''"> and OBJ_OTHER_NBR = #{objOtherNbr}</if>
+            <if test="verifRuleDictId != null "> and VERIF_RULE_DICT_ID = #{verifRuleDictId}</if>
+            <if test="ruleDictNbr != null  and ruleDictNbr != ''"> and RULE_DICT_NBR = #{ruleDictNbr}</if>
+            <if test="applyMethod != null  and applyMethod != ''"> and APPLY_METHOD = #{applyMethod}</if>
+            <if test="enColumnName != null  and enColumnName != ''"> and EN_COLUMN_NAME like concat('%', #{enColumnName}, '%')</if>
+            <if test="cnColumnName != null  and cnColumnName != ''"> and CN_COLUMN_NAME like concat('%', #{cnColumnName}, '%')</if>
+            <if test="deptCode != null  and deptCode != ''"> and DEPT_CODE = #{deptCode}</if>
+            <if test="deptName != null  and deptName != ''"> and DEPT_NAME like concat('%', #{deptName}, '%')</if>
+            <if test="billDate != null "> and BILL_DATE = #{billDate}</if>
+            <if test="mainTipsMsg != null  and mainTipsMsg != ''"> and MAIN_TIPS_MSG = #{mainTipsMsg}</if>
+            <if test="mainVerifRuleType != null  and mainVerifRuleType != ''"> and MAIN_VERIF_RULE_TYPE = #{mainVerifRuleType}</if>
+            <if test="mainVerifRuleName != null  and mainVerifRuleName != ''"> and MAIN_VERIF_RULE_NAME like concat('%', #{mainVerifRuleName}, '%')</if>
+            <if test="mainRuleCtlg != null  and mainRuleCtlg != ''"> and MAIN_RULE_CTLG = #{mainRuleCtlg}</if>
+            <if test="mainRuleCtlgName != null  and mainRuleCtlgName != ''"> and MAIN_RULE_CTLG_NAME like concat('%', #{mainRuleCtlgName}, '%')</if>
+            <if test="mainInfoCtlg != null  and mainInfoCtlg != ''"> and MAIN_INFO_CTLG = #{mainInfoCtlg}</if>
+            <if test="mainInfoCtlgName != null  and mainInfoCtlgName != ''"> and MAIN_INFO_CTLG_NAME like concat('%', #{mainInfoCtlgName}, '%')</if>
+            <if test="verifBatchScore != null "> and VERIF_BATCH_SCORE = #{verifBatchScore}</if>
+            <if test="itemCount != null "> and ITEM_COUNT = #{itemCount}</if>
+            <if test="verifValue != null  and verifValue != ''"> and VERIF_VALUE = #{verifValue}</if>
+            <if test="phaseCode != null  and phaseCode != ''"> and PHASE_CODE = #{phaseCode}</if>
+            <if test="phaseName != null  and phaseName != ''"> and PHASE_NAME like concat('%', #{phaseName}, '%')</if>
+            <if test="statusCd != null  and statusCd != ''"> and STATUS_CD = #{statusCd}</if>
+            <if test="createStaff != null "> and CREATE_STAFF = #{createStaff}</if>
+            <if test="updateStaff != null "> and UPDATE_STAFF = #{updateStaff}</if>
+            <if test="createDate != null "> and CREATE_DATE = #{createDate}</if>
+            <if test="statusDate != null "> and STATUS_DATE = #{statusDate}</if>
+            <if test="updateDate != null "> and UPDATE_DATE = #{updateDate}</if>
+            <if test="remark != null  and remark != ''"> and REMARK = #{remark}</if>
+            <if test="dumpDate != null "> and DUMP_DATE = #{dumpDate}</if>
+            <if test="dumpStaff != null  and dumpStaff != ''"> and DUMP_STAFF = #{dumpStaff}</if>
+        </where>
+    </select>
+    
+    <select id="selectVerifBatchHisByVerifBatchHisId" parameterType="Long" resultMap="VerifBatchHisResult">
+        <include refid="selectVerifBatchHisVo"/>
+        where VERIF_BATCH_HIS_ID = #{verifBatchHisId}
+    </select>
+        
+    <insert id="insertVerifBatchHis" parameterType="VerifBatchHis" useGeneratedKeys="true" keyProperty="verifBatchHisId">
+        insert into verif_batch_his
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="verifBatchId != null">VERIF_BATCH_ID,</if>
+            <if test="objId != null and objId != ''">OBJ_ID,</if>
+            <if test="objNbr != null and objNbr != ''">OBJ_NBR,</if>
+            <if test="objOtherId != null and objOtherId != ''">OBJ_OTHER_ID,</if>
+            <if test="objOtherNbr != null and objOtherNbr != ''">OBJ_OTHER_NBR,</if>
+            <if test="verifRuleDictId != null">VERIF_RULE_DICT_ID,</if>
+            <if test="ruleDictNbr != null and ruleDictNbr != ''">RULE_DICT_NBR,</if>
+            <if test="applyMethod != null">APPLY_METHOD,</if>
+            <if test="enColumnName != null">EN_COLUMN_NAME,</if>
+            <if test="cnColumnName != null">CN_COLUMN_NAME,</if>
+            <if test="deptCode != null and deptCode != ''">DEPT_CODE,</if>
+            <if test="deptName != null and deptName != ''">DEPT_NAME,</if>
+            <if test="billDate != null">BILL_DATE,</if>
+            <if test="mainTipsMsg != null">MAIN_TIPS_MSG,</if>
+            <if test="mainVerifRuleType != null">MAIN_VERIF_RULE_TYPE,</if>
+            <if test="mainVerifRuleName != null">MAIN_VERIF_RULE_NAME,</if>
+            <if test="mainRuleCtlg != null">MAIN_RULE_CTLG,</if>
+            <if test="mainRuleCtlgName != null">MAIN_RULE_CTLG_NAME,</if>
+            <if test="mainInfoCtlg != null">MAIN_INFO_CTLG,</if>
+            <if test="mainInfoCtlgName != null">MAIN_INFO_CTLG_NAME,</if>
+            <if test="verifBatchScore != null">VERIF_BATCH_SCORE,</if>
+            <if test="itemCount != null">ITEM_COUNT,</if>
+            <if test="verifValue != null">VERIF_VALUE,</if>
+            <if test="phaseCode != null">PHASE_CODE,</if>
+            <if test="phaseName != null">PHASE_NAME,</if>
+            <if test="statusCd != null and statusCd != ''">STATUS_CD,</if>
+            <if test="createStaff != null">CREATE_STAFF,</if>
+            <if test="updateStaff != null">UPDATE_STAFF,</if>
+            <if test="createDate != null">CREATE_DATE,</if>
+            <if test="statusDate != null">STATUS_DATE,</if>
+            <if test="updateDate != null">UPDATE_DATE,</if>
+            <if test="remark != null">REMARK,</if>
+            <if test="dumpDate != null">DUMP_DATE,</if>
+            <if test="dumpStaff != null">DUMP_STAFF,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="verifBatchId != null">#{verifBatchId},</if>
+            <if test="objId != null and objId != ''">#{objId},</if>
+            <if test="objNbr != null and objNbr != ''">#{objNbr},</if>
+            <if test="objOtherId != null and objOtherId != ''">#{objOtherId},</if>
+            <if test="objOtherNbr != null and objOtherNbr != ''">#{objOtherNbr},</if>
+            <if test="verifRuleDictId != null">#{verifRuleDictId},</if>
+            <if test="ruleDictNbr != null and ruleDictNbr != ''">#{ruleDictNbr},</if>
+            <if test="applyMethod != null">#{applyMethod},</if>
+            <if test="enColumnName != null">#{enColumnName},</if>
+            <if test="cnColumnName != null">#{cnColumnName},</if>
+            <if test="deptCode != null and deptCode != ''">#{deptCode},</if>
+            <if test="deptName != null and deptName != ''">#{deptName},</if>
+            <if test="billDate != null">#{billDate},</if>
+            <if test="mainTipsMsg != null">#{mainTipsMsg},</if>
+            <if test="mainVerifRuleType != null">#{mainVerifRuleType},</if>
+            <if test="mainVerifRuleName != null">#{mainVerifRuleName},</if>
+            <if test="mainRuleCtlg != null">#{mainRuleCtlg},</if>
+            <if test="mainRuleCtlgName != null">#{mainRuleCtlgName},</if>
+            <if test="mainInfoCtlg != null">#{mainInfoCtlg},</if>
+            <if test="mainInfoCtlgName != null">#{mainInfoCtlgName},</if>
+            <if test="verifBatchScore != null">#{verifBatchScore},</if>
+            <if test="itemCount != null">#{itemCount},</if>
+            <if test="verifValue != null">#{verifValue},</if>
+            <if test="phaseCode != null">#{phaseCode},</if>
+            <if test="phaseName != null">#{phaseName},</if>
+            <if test="statusCd != null and statusCd != ''">#{statusCd},</if>
+            <if test="createStaff != null">#{createStaff},</if>
+            <if test="updateStaff != null">#{updateStaff},</if>
+            <if test="createDate != null">#{createDate},</if>
+            <if test="statusDate != null">#{statusDate},</if>
+            <if test="updateDate != null">#{updateDate},</if>
+            <if test="remark != null">#{remark},</if>
+            <if test="dumpDate != null">#{dumpDate},</if>
+            <if test="dumpStaff != null">#{dumpStaff},</if>
+         </trim>
+    </insert>
+
+    <update id="updateVerifBatchHis" parameterType="VerifBatchHis">
+        update verif_batch_his
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="verifBatchId != null">VERIF_BATCH_ID = #{verifBatchId},</if>
+            <if test="objId != null and objId != ''">OBJ_ID = #{objId},</if>
+            <if test="objNbr != null and objNbr != ''">OBJ_NBR = #{objNbr},</if>
+            <if test="objOtherId != null and objOtherId != ''">OBJ_OTHER_ID = #{objOtherId},</if>
+            <if test="objOtherNbr != null and objOtherNbr != ''">OBJ_OTHER_NBR = #{objOtherNbr},</if>
+            <if test="verifRuleDictId != null">VERIF_RULE_DICT_ID = #{verifRuleDictId},</if>
+            <if test="ruleDictNbr != null and ruleDictNbr != ''">RULE_DICT_NBR = #{ruleDictNbr},</if>
+            <if test="applyMethod != null">APPLY_METHOD = #{applyMethod},</if>
+            <if test="enColumnName != null">EN_COLUMN_NAME = #{enColumnName},</if>
+            <if test="cnColumnName != null">CN_COLUMN_NAME = #{cnColumnName},</if>
+            <if test="deptCode != null and deptCode != ''">DEPT_CODE = #{deptCode},</if>
+            <if test="deptName != null and deptName != ''">DEPT_NAME = #{deptName},</if>
+            <if test="billDate != null">BILL_DATE = #{billDate},</if>
+            <if test="mainTipsMsg != null">MAIN_TIPS_MSG = #{mainTipsMsg},</if>
+            <if test="mainVerifRuleType != null">MAIN_VERIF_RULE_TYPE = #{mainVerifRuleType},</if>
+            <if test="mainVerifRuleName != null">MAIN_VERIF_RULE_NAME = #{mainVerifRuleName},</if>
+            <if test="mainRuleCtlg != null">MAIN_RULE_CTLG = #{mainRuleCtlg},</if>
+            <if test="mainRuleCtlgName != null">MAIN_RULE_CTLG_NAME = #{mainRuleCtlgName},</if>
+            <if test="mainInfoCtlg != null">MAIN_INFO_CTLG = #{mainInfoCtlg},</if>
+            <if test="mainInfoCtlgName != null">MAIN_INFO_CTLG_NAME = #{mainInfoCtlgName},</if>
+            <if test="verifBatchScore != null">VERIF_BATCH_SCORE = #{verifBatchScore},</if>
+            <if test="itemCount != null">ITEM_COUNT = #{itemCount},</if>
+            <if test="verifValue != null">VERIF_VALUE = #{verifValue},</if>
+            <if test="phaseCode != null">PHASE_CODE = #{phaseCode},</if>
+            <if test="phaseName != null">PHASE_NAME = #{phaseName},</if>
+            <if test="statusCd != null and statusCd != ''">STATUS_CD = #{statusCd},</if>
+            <if test="createStaff != null">CREATE_STAFF = #{createStaff},</if>
+            <if test="updateStaff != null">UPDATE_STAFF = #{updateStaff},</if>
+            <if test="createDate != null">CREATE_DATE = #{createDate},</if>
+            <if test="statusDate != null">STATUS_DATE = #{statusDate},</if>
+            <if test="updateDate != null">UPDATE_DATE = #{updateDate},</if>
+            <if test="remark != null">REMARK = #{remark},</if>
+            <if test="dumpDate != null">DUMP_DATE = #{dumpDate},</if>
+            <if test="dumpStaff != null">DUMP_STAFF = #{dumpStaff},</if>
+        </trim>
+        where VERIF_BATCH_HIS_ID = #{verifBatchHisId}
+    </update>
+
+    <delete id="deleteVerifBatchHisByVerifBatchHisId" parameterType="Long">
+        delete from verif_batch_his where VERIF_BATCH_HIS_ID = #{verifBatchHisId}
+    </delete>
+
+    <delete id="deleteVerifBatchHisByVerifBatchHisIds" parameterType="String">
+        delete from verif_batch_his where VERIF_BATCH_HIS_ID in 
+        <foreach item="verifBatchHisId" collection="array" open="(" separator="," close=")">
+            #{verifBatchHisId}
+        </foreach>
+    </delete>
+
+</mapper>

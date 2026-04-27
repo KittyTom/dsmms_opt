@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.org.dsmms.busi.settl.mapper.MdedrecordsSurgeryMapper">
+    
+    <resultMap type="MdedrecordsSurgery" id="MdedrecordsSurgeryResult">
+        <result property="mdedrecordsSurgeryId"  column="MDEDRECORDS_SURGERY_ID" />
+        <result property="jsonSsxz"  column="JSON_SSXZ" />
+        <result property="jsonSsrl"  column="JSON_SSRL" />
+        <result property="jsonSsbw"  column="JSON_SSBW" />
+        <result property="jsonSsss"  column="JSON_SSSS" />
+        <result property="jsonSsmc"  column="JSON_SSMC" />
+        <result property="jsonSsfw"  column="JSON_SSFW" />
+        <result property="SSJCZRQ"  column="SSJCZRQ" />
+        <result property="ssSx"  column="SS_SX" />
+        <result property="statusCd"  column="STATUS_CD" />
+        <result property="yyId"  column="YY_ID" />
+        <result property="updateTime"  column="UPDATE_TIME" />
+        <result property="createTime"  column="CREATE_TIME" />
+        <result property="patientId"  column="PATIENT_ID" />
+        <result property="visitSn"  column="VISIT_SN" />
+        <result property="fkYyId"  column="FK_YY_ID" />
+        <result property="createStaff"  column="CREATE_STAFF" />
+        <result property="updateStaff"  column="UPDATE_STAFF" />
+    </resultMap>
+
+    <sql id="selectMdedrecordsSurgeryVo">
+        select MDEDRECORDS_SURGERY_ID, JSON_SSXZ, JSON_SSRL, JSON_SSBW, JSON_SSSS, JSON_SSMC, JSON_SSFW, SSJCZRQ, SS_SX, STATUS_CD, YY_ID, UPDATE_TIME, CREATE_TIME, PATIENT_ID, VISIT_SN, FK_YY_ID, CREATE_STAFF, UPDATE_STAFF from mdedrecords_surgery
+    </sql>
+
+    <select id="selectMdedrecordsSurgeryList" parameterType="MdedrecordsSurgery" resultMap="MdedrecordsSurgeryResult">
+        <include refid="selectMdedrecordsSurgeryVo"/>
+        <where>  
+            <if test="jsonSsxz != null  and jsonSsxz != ''"> and JSON_SSXZ = #{jsonSsxz}</if>
+            <if test="jsonSsrl != null  and jsonSsrl != ''"> and JSON_SSRL = #{jsonSsrl}</if>
+            <if test="jsonSsbw != null  and jsonSsbw != ''"> and JSON_SSBW = #{jsonSsbw}</if>
+            <if test="jsonSsss != null  and jsonSsss != ''"> and JSON_SSSS = #{jsonSsss}</if>
+            <if test="jsonSsmc != null  and jsonSsmc != ''"> and JSON_SSMC = #{jsonSsmc}</if>
+            <if test="jsonSsfw != null  and jsonSsfw != ''"> and JSON_SSFW = #{jsonSsfw}</if>
+            <if test="SSJCZRQ != null "> and SSJCZRQ = #{SSJCZRQ}</if>
+            <if test="ssSx != null "> and SS_SX = #{ssSx}</if>
+            <if test="statusCd != null "> and STATUS_CD = #{statusCd}</if>
+            <if test="yyId != null  and yyId != ''"> and YY_ID = #{yyId}</if>
+            <if test="updateTime != null "> and UPDATE_TIME = #{updateTime}</if>
+            <if test="createTime != null "> and CREATE_TIME = #{createTime}</if>
+            <if test="patientId != null  and patientId != ''"> and PATIENT_ID = #{patientId}</if>
+            <if test="visitSn != null  and visitSn != ''"> and VISIT_SN = #{visitSn}</if>
+            <if test="fkYyId != null  and fkYyId != ''"> and FK_YY_ID = #{fkYyId}</if>
+            <if test="createStaff != null "> and CREATE_STAFF = #{createStaff}</if>
+            <if test="updateStaff != null "> and UPDATE_STAFF = #{updateStaff}</if>
+        </where>
+    </select>
+    
+    <select id="selectMdedrecordsSurgeryByMdedrecordsSurgeryId" parameterType="Long" resultMap="MdedrecordsSurgeryResult">
+        <include refid="selectMdedrecordsSurgeryVo"/>
+        where MDEDRECORDS_SURGERY_ID = #{mdedrecordsSurgeryId}
+    </select>
+        
+    <insert id="insertMdedrecordsSurgery" parameterType="MdedrecordsSurgery">
+        insert into mdedrecords_surgery
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="mdedrecordsSurgeryId != null">MDEDRECORDS_SURGERY_ID,</if>
+            <if test="jsonSsxz != null">JSON_SSXZ,</if>
+            <if test="jsonSsrl != null">JSON_SSRL,</if>
+            <if test="jsonSsbw != null">JSON_SSBW,</if>
+            <if test="jsonSsss != null">JSON_SSSS,</if>
+            <if test="jsonSsmc != null">JSON_SSMC,</if>
+            <if test="jsonSsfw != null">JSON_SSFW,</if>
+            <if test="SSJCZRQ != null">SSJCZRQ,</if>
+            <if test="ssSx != null">SS_SX,</if>
+            <if test="statusCd != null">STATUS_CD,</if>
+            <if test="yyId != null">YY_ID,</if>
+            <if test="updateTime != null">UPDATE_TIME,</if>
+            <if test="createTime != null">CREATE_TIME,</if>
+            <if test="patientId != null">PATIENT_ID,</if>
+            <if test="visitSn != null">VISIT_SN,</if>
+            <if test="fkYyId != null">FK_YY_ID,</if>
+            <if test="createStaff != null">CREATE_STAFF,</if>
+            <if test="updateStaff != null">UPDATE_STAFF,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="mdedrecordsSurgeryId != null">#{mdedrecordsSurgeryId},</if>
+            <if test="jsonSsxz != null">#{jsonSsxz},</if>
+            <if test="jsonSsrl != null">#{jsonSsrl},</if>
+            <if test="jsonSsbw != null">#{jsonSsbw},</if>
+            <if test="jsonSsss != null">#{jsonSsss},</if>
+            <if test="jsonSsmc != null">#{jsonSsmc},</if>
+            <if test="jsonSsfw != null">#{jsonSsfw},</if>
+            <if test="SSJCZRQ != null">#{SSJCZRQ},</if>
+            <if test="ssSx != null">#{ssSx},</if>
+            <if test="statusCd != null">#{statusCd},</if>
+            <if test="yyId != null">#{yyId},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="patientId != null">#{patientId},</if>
+            <if test="visitSn != null">#{visitSn},</if>
+            <if test="fkYyId != null">#{fkYyId},</if>
+            <if test="createStaff != null">#{createStaff},</if>
+            <if test="updateStaff != null">#{updateStaff},</if>
+         </trim>
+    </insert>
+
+    <update id="updateMdedrecordsSurgery" parameterType="MdedrecordsSurgery">
+        update mdedrecords_surgery
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="jsonSsxz != null">JSON_SSXZ = #{jsonSsxz},</if>
+            <if test="jsonSsrl != null">JSON_SSRL = #{jsonSsrl},</if>
+            <if test="jsonSsbw != null">JSON_SSBW = #{jsonSsbw},</if>
+            <if test="jsonSsss != null">JSON_SSSS = #{jsonSsss},</if>
+            <if test="jsonSsmc != null">JSON_SSMC = #{jsonSsmc},</if>
+            <if test="jsonSsfw != null">JSON_SSFW = #{jsonSsfw},</if>
+            <if test="SSJCZRQ != null">SSJCZRQ = #{SSJCZRQ},</if>
+            <if test="ssSx != null">SS_SX = #{ssSx},</if>
+            <if test="statusCd != null">STATUS_CD = #{statusCd},</if>
+            <if test="yyId != null">YY_ID = #{yyId},</if>
+            <if test="updateTime != null">UPDATE_TIME = #{updateTime},</if>
+            <if test="createTime != null">CREATE_TIME = #{createTime},</if>
+            <if test="patientId != null">PATIENT_ID = #{patientId},</if>
+            <if test="visitSn != null">VISIT_SN = #{visitSn},</if>
+            <if test="fkYyId != null">FK_YY_ID = #{fkYyId},</if>
+            <if test="createStaff != null">CREATE_STAFF = #{createStaff},</if>
+            <if test="updateStaff != null">UPDATE_STAFF = #{updateStaff},</if>
+        </trim>
+        where MDEDRECORDS_SURGERY_ID = #{mdedrecordsSurgeryId}
+    </update>
+
+    <delete id="deleteMdedrecordsSurgeryByMdedrecordsSurgeryId" parameterType="Long">
+        delete from mdedrecords_surgery where MDEDRECORDS_SURGERY_ID = #{mdedrecordsSurgeryId}
+    </delete>
+
+    <delete id="deleteMdedrecordsSurgeryByMdedrecordsSurgeryIds" parameterType="String">
+        delete from mdedrecords_surgery where MDEDRECORDS_SURGERY_ID in 
+        <foreach item="mdedrecordsSurgeryId" collection="array" open="(" separator="," close=")">
+            #{mdedrecordsSurgeryId}
+        </foreach>
+    </delete>
+
+</mapper>

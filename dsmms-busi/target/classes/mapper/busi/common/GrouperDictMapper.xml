@@ -1,0 +1,174 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.org.dsmms.busi.common.mapper.GrouperDictMapper">
+
+    <resultMap type="GrouperDict" id="GrouperDictResult">
+        <result property="grouperDictId" column="GROUPER_DICT_ID"/>
+        <result property="grouperDictCode" column="GROUPER_DICT_CODE"/>
+        <result property="grouperDictName" column="GROUPER_DICT_NAME"/>
+        <result property="grouperTypeCode" column="GROUPER_TYPE_CODE"/>
+        <result property="grouperTypeName" column="GROUPER_TYPE_NAME"/>
+        <result property="grouperLink" column="GROUPER_LINK"/>
+        <result property="grouperStatus" column="GROUPER_STATUS"/>
+        <result property="grouperSort" column="GROUPER_SORT"/>
+        <result property="statusCd" column="STATUS_CD"/>
+        <result property="createStaff" column="CREATE_STAFF"/>
+        <result property="createDate" column="CREATE_DATE"/>
+        <result property="updateDate" column="UPDATE_DATE"/>
+        <result property="updateStaff" column="UPDATE_STAFF"/>
+        <result property="remark" column="remark"/>
+    </resultMap>
+    <resultMap type="GrouperDictVo" id="GrouperDictResult2">
+        <result property="grouperDictId" column="GROUPER_DICT_ID"/>
+        <result property="grouperDictCode" column="GROUPER_DICT_CODE"/>
+        <result property="grouperDictName" column="GROUPER_DICT_NAME"/>
+        <result property="grouperTypeCode" column="GROUPER_TYPE_CODE"/>
+        <result property="grouperTypeName" column="GROUPER_TYPE_NAME"/>
+        <result property="grouperLink" column="GROUPER_LINK"/>
+        <result property="grouperStatus" column="GROUPER_STATUS"/>
+        <result property="grouperSort" column="GROUPER_SORT"/>
+        <result property="statusCd" column="STATUS_CD"/>
+        <result property="createStaff" column="CREATE_STAFF"/>
+        <result property="createDate" column="CREATE_DATE"/>
+        <result property="updateDate" column="UPDATE_DATE"/>
+        <result property="updateStaff" column="UPDATE_STAFF"/>
+        <result property="remark" column="remark"/>
+        <result property="SettleId" column="SETTLE_DICT_ID"/>
+        <result property="SettleCode" column="SETTLE_CODE"/>
+        <result property="SettleName" column="SETTLE_NAME"/>
+    </resultMap>
+
+    <sql id="selectGrouperDictVo">
+        select GROUPER_DICT_ID,
+               GROUPER_DICT_CODE,
+               GROUPER_DICT_NAME,
+               GROUPER_TYPE_CODE,
+               GROUPER_TYPE_NAME,
+               GROUPER_LINK,
+               GROUPER_STATUS,
+               GROUPER_SORT,
+               STATUS_CD,
+               CREATE_STAFF,
+               CREATE_DATE,
+               UPDATE_DATE,
+               UPDATE_STAFF,
+               REMARK
+        from grouper_dict
+    </sql>
+
+    <select id="selectGrouperDictList" parameterType="GrouperDict" resultMap="GrouperDictResult">
+        <include refid="selectGrouperDictVo"/>
+        <where>
+            <if test="grouperDictCode != null  and grouperDictCode != ''">and GROUPER_DICT_CODE = #{grouperDictCode}
+            </if>
+            <if test="grouperDictName != null  and grouperDictName != ''">and GROUPER_DICT_NAME like concat('%',
+                #{grouperDictName}, '%')
+            </if>
+            <if test="grouperTypeCode != null  and grouperTypeCode != ''">and GROUPER_TYPE_CODE = #{grouperTypeCode}
+            </if>
+            <if test="grouperTypeName != null  and grouperTypeName != ''">and GROUPER_TYPE_NAME like concat('%',
+                #{grouperTypeName}, '%')
+            </if>
+            <if test="grouperLink != null  and grouperLink != ''">and GROUPER_LINK = #{grouperLink}</if>
+            <if test="grouperStatus != null  and grouperStatus != ''">and GROUPER_STATUS = #{grouperStatus}</if>
+            <if test="grouperSort != null ">and GROUPER_SORT = #{grouperSort}</if>
+            <if test="statusCd != null  and statusCd != ''">and STATUS_CD = #{statusCd}</if>
+            <if test="createStaff != null  and createStaff != ''">and CREATE_STAFF = #{createStaff}</if>
+            <if test="createDate != null ">and CREATE_DATE = #{createDate}</if>
+            <if test="updateDate != null ">and UPDATE_DATE = #{updateDate}</if>
+            <if test="updateStaff != null  and updateStaff != ''">and UPDATE_STAFF = #{updateStaff}</if>
+            <if test="remark != null  and remark != ''">and REMARK = #{remark}</if>
+        </where>
+    </select>
+
+    <select id="selectGrouperDictByGrouperDictId" parameterType="Long" resultMap="GrouperDictResult2">
+        SELECT g.*, se.`SETTLE_DICT_ID`, se.`SETTLE_CODE`, se.`SETTLE_NAME`
+        FROM `grouper_dict` g
+                 LEFT JOIN `settle_grouper_rel` rel
+                           ON g.`GROUPER_DICT_ID` = rel.`GROUPER_DICT_ID`
+                 LEFT JOIN `settle_dict` se
+                           ON rel.`SETTLE_DICT_ID` = se.`SETTLE_DICT_ID`
+        where g.GROUPER_DICT_ID = #{grouperDictId}
+    </select>
+    <select id="selectGrouperDictListVo" resultMap="GrouperDictResult2">
+        SELECT g.*, se.`SETTLE_DICT_ID`, se.`SETTLE_CODE`, se.`SETTLE_NAME`
+        FROM `grouper_dict` g
+                 LEFT JOIN `settle_grouper_rel` rel
+                           ON g.`GROUPER_DICT_ID` = rel.`GROUPER_DICT_ID`
+                 LEFT JOIN `settle_dict` se
+                           ON rel.`SETTLE_DICT_ID` = se.`SETTLE_DICT_ID`
+    </select>
+
+    <insert id="insertGrouperDict" parameterType="GrouperDict" useGeneratedKeys="true" keyProperty="grouperDictId">
+        insert into grouper_dict
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="grouperDictCode != null">GROUPER_DICT_CODE,</if>
+            <if test="grouperDictName != null">GROUPER_DICT_NAME,</if>
+            <if test="grouperTypeCode != null">GROUPER_TYPE_CODE,</if>
+            <if test="grouperTypeName != null">GROUPER_TYPE_NAME,</if>
+            <if test="grouperLink != null">GROUPER_LINK,</if>
+            <if test="grouperStatus != null">GROUPER_STATUS,</if>
+            <if test="grouperSort != null">GROUPER_SORT,</if>
+            <if test="statusCd != null">STATUS_CD,</if>
+            <if test="createStaff != null">CREATE_STAFF,</if>
+            <if test="createDate != null">CREATE_DATE,</if>
+            <if test="updateDate != null">UPDATE_DATE,</if>
+            <if test="updateStaff != null">UPDATE_STAFF,</if>
+            <if test="remark != null">REMARK,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="grouperDictCode != null">#{grouperDictCode},</if>
+            <if test="grouperDictName != null">#{grouperDictName},</if>
+            <if test="grouperTypeCode != null">#{grouperTypeCode},</if>
+            <if test="grouperTypeName != null">#{grouperTypeName},</if>
+            <if test="grouperLink != null">#{grouperLink},</if>
+            <if test="grouperStatus != null">#{grouperStatus},</if>
+            <if test="grouperSort != null">#{grouperSort},</if>
+            <if test="statusCd != null">#{statusCd},</if>
+            <if test="createStaff != null">#{createStaff},</if>
+            <if test="createDate != null">#{createDate},</if>
+            <if test="updateDate != null">#{updateDate},</if>
+            <if test="updateStaff != null">#{updateStaff},</if>
+            <if test="remark != null">#{REMARK},</if>
+        </trim>
+    </insert>
+
+    <update id="updateGrouperDict" parameterType="GrouperDict">
+        update grouper_dict
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="grouperDictCode != null">GROUPER_DICT_CODE = #{grouperDictCode},</if>
+            <if test="grouperDictName != null">GROUPER_DICT_NAME = #{grouperDictName},</if>
+            <if test="grouperTypeCode != null">GROUPER_TYPE_CODE = #{grouperTypeCode},</if>
+            <if test="grouperTypeName != null">GROUPER_TYPE_NAME = #{grouperTypeName},</if>
+            <if test="grouperLink != null">GROUPER_LINK = #{grouperLink},</if>
+            <if test="grouperStatus != null">GROUPER_STATUS = #{grouperStatus},</if>
+            <if test="grouperSort != null">GROUPER_SORT = #{grouperSort},</if>
+            <if test="statusCd != null">STATUS_CD = #{statusCd},</if>
+            <if test="createStaff != null">CREATE_STAFF = #{createStaff},</if>
+            <if test="createDate != null">CREATE_DATE = #{createDate},</if>
+            <if test="updateDate != null">UPDATE_DATE = #{updateDate},</if>
+            <if test="updateStaff != null">UPDATE_STAFF = #{updateStaff},</if>
+            <if test="remark != null">REMARK = #{REMARK},</if>
+        </trim>
+        where GROUPER_DICT_ID = #{grouperDictId}
+    </update>
+    <update id="updateGrouperDictStatus">
+        update grouper_dict
+        set STATUS_CD=#{status}
+        where GROUPER_DICT_ID = #{groupDictId}
+    </update>
+
+    <delete id="deleteGrouperDictByGrouperDictId" parameterType="Long">
+        delete
+        from grouper_dict
+        where GROUPER_DICT_ID = #{grouperDictId}
+    </delete>
+
+    <delete id="deleteGrouperDictByGrouperDictIds" parameterType="String">
+        delete from grouper_dict where GROUPER_DICT_ID in
+        <foreach item="grouperDictId" collection="array" open="(" separator="," close=")">
+            #{grouperDictId}
+        </foreach>
+    </delete>
+
+</mapper>

@@ -1,0 +1,410 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.org.dsmms.busi.homepage.mapper.ListFeeDetailHisMapper">
+    
+    <resultMap type="ListFeeDetailHis" id="ListFeeDetailHisResult">
+        <result property="listFeeDetailHisId"  column="LIST_FEE_DETAIL_HIS_ID" />
+        <result property="listFeeDetailId"  column="LIST_FEE_DETAIL_ID" />
+        <result property="admissionNo"  column="ADMISSION_NO" />
+        <result property="patientId"  column="PATIENT_ID" />
+        <result property="visitSn"  column="VISIT_SN" />
+        <result property="medicalRecordNo"  column="MEDICAL_RECORD_NO" />
+        <result property="inpatientNo"  column="INPATIENT_NO" />
+        <result property="orderSn"  column="ORDER_SN" />
+        <result property="orderType"  column="ORDER_TYPE" />
+        <result property="transactionTypeCode"  column="TRANSACTION_TYPE_CODE" />
+        <result property="transactionTypeName"  column="TRANSACTION_TYPE_NAME" />
+        <result property="billdate"  column="BILLDATE" />
+        <result property="pid"  column="PID" />
+        <result property="ptype"  column="PTYPE" />
+        <result property="feetype"  column="FEETYPE" />
+        <result property="itemDate"  column="ITEM_DATE" />
+        <result property="yzxh"  column="YZXH" />
+        <result property="xh"  column="XH" />
+        <result property="bzjs"  column="BZJS" />
+        <result property="threeCategoriesItemCode"  column="THREE_CATEGORIES_ITEM_CODE" />
+        <result property="threeCategoriesItemName"  column="THREE_CATEGORIES_ITEM_NAME" />
+        <result property="threeCategoriesItemType"  column="THREE_CATEGORIES_ITEM_TYPE" />
+        <result property="threeCategoriesHospitalCode"  column="THREE_CATEGORIES_HOSPITAL_CODE" />
+        <result property="threeCategoriesHospitalName"  column="THREE_CATEGORIES_HOSPITAL_NAME" />
+        <result property="terminologyType"  column="TERMINOLOGY_TYPE" />
+        <result property="terminologyCode"  column="TERMINOLOGY_CODE" />
+        <result property="terminologyName"  column="TERMINOLOGY_NAME" />
+        <result property="medicalInsuranceType"  column="MEDICAL_INSURANCE_TYPE" />
+        <result property="itemId"  column="ITEM_ID" />
+        <result property="itemName"  column="ITEM_NAME" />
+        <result property="itemTypeId"  column="ITEM_TYPE_ID" />
+        <result property="itemTypeName"  column="ITEM_TYPE_NAME" />
+        <result property="gg"  column="GG" />
+        <result property="price"  column="PRICE" />
+        <result property="numbers"  column="NUMBERS" />
+        <result property="dw"  column="DW" />
+        <result property="doseUnit"  column="DOSE_UNIT" />
+        <result property="dosageForm"  column="DOSAGE_FORM" />
+        <result property="costs"  column="COSTS" />
+        <result property="itemOwnpayAmt"  column="ITEM_OWNPAY_AMT" />
+        <result property="itemOwnpayUltralimitAmt"  column="ITEM_OWNPAY_ULTRALIMIT_AMT" />
+        <result property="itemClaaAmt"  column="ITEM_CLAA_AMT" />
+        <result property="itemClabAmt"  column="ITEM_CLAB_AMT" />
+        <result property="itemOthAmt"  column="ITEM_OTH_AMT" />
+        <result property="sindiseCodeCode"  column="SINDISE_CODE_CODE" />
+        <result property="sindiseCodeName"  column="SINDISE_CODE_NAME" />
+        <result property="daysrgCodeCode"  column="DAYSRG_CODE_CODE" />
+        <result property="daysrgCodeName"  column="DAYSRG_CODE_NAME" />
+        <result property="physicianId"  column="PHYSICIAN_ID" />
+        <result property="physicianName"  column="PHYSICIAN_NAME" />
+        <result property="kdksmc"  column="KDKSMC" />
+        <result property="kdksdm"  column="KDKSDM" />
+        <result property="ksdm"  column="KSDM" />
+        <result property="ksmc"  column="KSMC" />
+        <result property="ynxmmc"  column="YNXMMC" />
+        <result property="tfxh"  column="TFXH" />
+        <result property="ybdm"  column="YBDM" />
+        <result property="standardTransactionTypeName"  column="STANDARD_TRANSACTION_TYPE_NAME" />
+        <result property="standardItemTypeName"  column="STANDARD_ITEM_TYPE_NAME" />
+        <result property="standardItemUnit"  column="STANDARD_ITEM_UNIT" />
+        <result property="standardOrderType"  column="STANDARD_ORDER_TYPE" />
+        <result property="jsonTransactionTypeName"  column="JSON_TRANSACTION_TYPE_NAME" />
+        <result property="jsonItemTypeName"  column="JSON_ITEM_TYPE_NAME" />
+        <result property="jsonItemUnit"  column="JSON_ITEM_UNIT" />
+        <result property="jsonOrderType"  column="JSON_ORDER_TYPE" />
+        <result property="yyId"  column="YY_ID" />
+        <result property="statusCd"  column="STATUS_CD" />
+        <result property="createDate"  column="CREATE_DATE" />
+        <result property="updateDate"  column="UPDATE_DATE" />
+        <result property="createStaff"  column="CREATE_STAFF" />
+        <result property="updateStaff"  column="UPDATE_STAFF" />
+        <result property="dumpDate"  column="DUMP_DATE" />
+        <result property="dumpStaff"  column="DUMP_STAFF" />
+    </resultMap>
+
+    <sql id="selectListFeeDetailHisVo">
+        select LIST_FEE_DETAIL_HIS_ID, LIST_FEE_DETAIL_ID, ADMISSION_NO, PATIENT_ID, VISIT_SN, MEDICAL_RECORD_NO, INPATIENT_NO, ORDER_SN, ORDER_TYPE, TRANSACTION_TYPE_CODE, TRANSACTION_TYPE_NAME, BILLDATE, PID, PTYPE, FEETYPE, ITEM_DATE, YZXH, XH, BZJS, THREE_CATEGORIES_ITEM_CODE, THREE_CATEGORIES_ITEM_NAME, THREE_CATEGORIES_ITEM_TYPE, THREE_CATEGORIES_HOSPITAL_CODE, THREE_CATEGORIES_HOSPITAL_NAME, TERMINOLOGY_TYPE, TERMINOLOGY_CODE, TERMINOLOGY_NAME, MEDICAL_INSURANCE_TYPE, ITEM_ID, ITEM_NAME, ITEM_TYPE_ID, ITEM_TYPE_NAME, GG, PRICE, NUMBERS, DW, DOSE_UNIT, DOSAGE_FORM, COSTS, ITEM_OWNPAY_AMT, ITEM_OWNPAY_ULTRALIMIT_AMT, ITEM_CLAA_AMT, ITEM_CLAB_AMT, ITEM_OTH_AMT, SINDISE_CODE_CODE, SINDISE_CODE_NAME, DAYSRG_CODE_CODE, DAYSRG_CODE_NAME, PHYSICIAN_ID, PHYSICIAN_NAME, KDKSMC, KDKSDM, KSDM, KSMC, YNXMMC, TFXH, YBDM, STANDARD_TRANSACTION_TYPE_NAME, STANDARD_ITEM_TYPE_NAME, STANDARD_ITEM_UNIT, STANDARD_ORDER_TYPE, JSON_TRANSACTION_TYPE_NAME, JSON_ITEM_TYPE_NAME, JSON_ITEM_UNIT, JSON_ORDER_TYPE, YY_ID, STATUS_CD, CREATE_DATE, UPDATE_DATE, CREATE_STAFF, UPDATE_STAFF, DUMP_DATE, DUMP_STAFF from list_fee_detail_his
+    </sql>
+
+    <select id="selectListFeeDetailHisList" parameterType="ListFeeDetailHis" resultMap="ListFeeDetailHisResult">
+        <include refid="selectListFeeDetailHisVo"/>
+        <where>  
+            <if test="listFeeDetailId != null "> and LIST_FEE_DETAIL_ID = #{listFeeDetailId}</if>
+            <if test="admissionNo != null  and admissionNo != ''"> and ADMISSION_NO = #{admissionNo}</if>
+            <if test="patientId != null  and patientId != ''"> and PATIENT_ID = #{patientId}</if>
+            <if test="visitSn != null  and visitSn != ''"> and VISIT_SN = #{visitSn}</if>
+            <if test="medicalRecordNo != null  and medicalRecordNo != ''"> and MEDICAL_RECORD_NO = #{medicalRecordNo}</if>
+            <if test="inpatientNo != null  and inpatientNo != ''"> and INPATIENT_NO = #{inpatientNo}</if>
+            <if test="orderSn != null  and orderSn != ''"> and ORDER_SN = #{orderSn}</if>
+            <if test="orderType != null  and orderType != ''"> and ORDER_TYPE = #{orderType}</if>
+            <if test="transactionTypeCode != null  and transactionTypeCode != ''"> and TRANSACTION_TYPE_CODE = #{transactionTypeCode}</if>
+            <if test="transactionTypeName != null  and transactionTypeName != ''"> and TRANSACTION_TYPE_NAME like concat('%', #{transactionTypeName}, '%')</if>
+            <if test="billdate != null "> and BILLDATE = #{billdate}</if>
+            <if test="pid != null  and pid != ''"> and PID = #{pid}</if>
+            <if test="ptype != null  and ptype != ''"> and PTYPE = #{ptype}</if>
+            <if test="feetype != null  and feetype != ''"> and FEETYPE = #{feetype}</if>
+            <if test="itemDate != null "> and ITEM_DATE = #{itemDate}</if>
+            <if test="yzxh != null  and yzxh != ''"> and YZXH = #{yzxh}</if>
+            <if test="xh != null  and xh != ''"> and XH = #{xh}</if>
+            <if test="bzjs != null  and bzjs != ''"> and BZJS = #{bzjs}</if>
+            <if test="threeCategoriesItemCode != null  and threeCategoriesItemCode != ''"> and THREE_CATEGORIES_ITEM_CODE = #{threeCategoriesItemCode}</if>
+            <if test="threeCategoriesItemName != null  and threeCategoriesItemName != ''"> and THREE_CATEGORIES_ITEM_NAME like concat('%', #{threeCategoriesItemName}, '%')</if>
+            <if test="threeCategoriesItemType != null  and threeCategoriesItemType != ''"> and THREE_CATEGORIES_ITEM_TYPE = #{threeCategoriesItemType}</if>
+            <if test="threeCategoriesHospitalCode != null  and threeCategoriesHospitalCode != ''"> and THREE_CATEGORIES_HOSPITAL_CODE = #{threeCategoriesHospitalCode}</if>
+            <if test="threeCategoriesHospitalName != null  and threeCategoriesHospitalName != ''"> and THREE_CATEGORIES_HOSPITAL_NAME like concat('%', #{threeCategoriesHospitalName}, '%')</if>
+            <if test="terminologyType != null  and terminologyType != ''"> and TERMINOLOGY_TYPE = #{terminologyType}</if>
+            <if test="terminologyCode != null  and terminologyCode != ''"> and TERMINOLOGY_CODE = #{terminologyCode}</if>
+            <if test="terminologyName != null  and terminologyName != ''"> and TERMINOLOGY_NAME like concat('%', #{terminologyName}, '%')</if>
+            <if test="medicalInsuranceType != null  and medicalInsuranceType != ''"> and MEDICAL_INSURANCE_TYPE = #{medicalInsuranceType}</if>
+            <if test="itemId != null  and itemId != ''"> and ITEM_ID = #{itemId}</if>
+            <if test="itemName != null  and itemName != ''"> and ITEM_NAME like concat('%', #{itemName}, '%')</if>
+            <if test="itemTypeId != null  and itemTypeId != ''"> and ITEM_TYPE_ID = #{itemTypeId}</if>
+            <if test="itemTypeName != null  and itemTypeName != ''"> and ITEM_TYPE_NAME like concat('%', #{itemTypeName}, '%')</if>
+            <if test="gg != null  and gg != ''"> and GG = #{gg}</if>
+            <if test="price != null "> and PRICE = #{price}</if>
+            <if test="numbers != null "> and NUMBERS = #{numbers}</if>
+            <if test="dw != null  and dw != ''"> and DW = #{dw}</if>
+            <if test="doseUnit != null  and doseUnit != ''"> and DOSE_UNIT = #{doseUnit}</if>
+            <if test="dosageForm != null  and dosageForm != ''"> and DOSAGE_FORM = #{dosageForm}</if>
+            <if test="costs != null "> and COSTS = #{costs}</if>
+            <if test="itemOwnpayAmt != null "> and ITEM_OWNPAY_AMT = #{itemOwnpayAmt}</if>
+            <if test="itemOwnpayUltralimitAmt != null "> and ITEM_OWNPAY_ULTRALIMIT_AMT = #{itemOwnpayUltralimitAmt}</if>
+            <if test="itemClaaAmt != null "> and ITEM_CLAA_AMT = #{itemClaaAmt}</if>
+            <if test="itemClabAmt != null "> and ITEM_CLAB_AMT = #{itemClabAmt}</if>
+            <if test="itemOthAmt != null "> and ITEM_OTH_AMT = #{itemOthAmt}</if>
+            <if test="sindiseCodeCode != null  and sindiseCodeCode != ''"> and SINDISE_CODE_CODE = #{sindiseCodeCode}</if>
+            <if test="sindiseCodeName != null  and sindiseCodeName != ''"> and SINDISE_CODE_NAME like concat('%', #{sindiseCodeName}, '%')</if>
+            <if test="daysrgCodeCode != null  and daysrgCodeCode != ''"> and DAYSRG_CODE_CODE = #{daysrgCodeCode}</if>
+            <if test="daysrgCodeName != null  and daysrgCodeName != ''"> and DAYSRG_CODE_NAME like concat('%', #{daysrgCodeName}, '%')</if>
+            <if test="physicianId != null  and physicianId != ''"> and PHYSICIAN_ID = #{physicianId}</if>
+            <if test="physicianName != null  and physicianName != ''"> and PHYSICIAN_NAME like concat('%', #{physicianName}, '%')</if>
+            <if test="kdksmc != null  and kdksmc != ''"> and KDKSMC = #{kdksmc}</if>
+            <if test="kdksdm != null  and kdksdm != ''"> and KDKSDM = #{kdksdm}</if>
+            <if test="ksdm != null  and ksdm != ''"> and KSDM = #{ksdm}</if>
+            <if test="ksmc != null  and ksmc != ''"> and KSMC = #{ksmc}</if>
+            <if test="ynxmmc != null  and ynxmmc != ''"> and YNXMMC = #{ynxmmc}</if>
+            <if test="tfxh != null  and tfxh != ''"> and TFXH = #{tfxh}</if>
+            <if test="ybdm != null  and ybdm != ''"> and YBDM = #{ybdm}</if>
+            <if test="standardTransactionTypeName != null  and standardTransactionTypeName != ''"> and STANDARD_TRANSACTION_TYPE_NAME like concat('%', #{standardTransactionTypeName}, '%')</if>
+            <if test="standardItemTypeName != null  and standardItemTypeName != ''"> and STANDARD_ITEM_TYPE_NAME like concat('%', #{standardItemTypeName}, '%')</if>
+            <if test="standardItemUnit != null  and standardItemUnit != ''"> and STANDARD_ITEM_UNIT = #{standardItemUnit}</if>
+            <if test="standardOrderType != null  and standardOrderType != ''"> and STANDARD_ORDER_TYPE = #{standardOrderType}</if>
+            <if test="jsonTransactionTypeName != null  and jsonTransactionTypeName != ''"> and JSON_TRANSACTION_TYPE_NAME like concat('%', #{jsonTransactionTypeName}, '%')</if>
+            <if test="jsonItemTypeName != null  and jsonItemTypeName != ''"> and JSON_ITEM_TYPE_NAME like concat('%', #{jsonItemTypeName}, '%')</if>
+            <if test="jsonItemUnit != null  and jsonItemUnit != ''"> and JSON_ITEM_UNIT = #{jsonItemUnit}</if>
+            <if test="jsonOrderType != null  and jsonOrderType != ''"> and JSON_ORDER_TYPE = #{jsonOrderType}</if>
+            <if test="yyId != null  and yyId != ''"> and YY_ID = #{yyId}</if>
+            <if test="statusCd != null  and statusCd != ''"> and STATUS_CD = #{statusCd}</if>
+            <if test="createDate != null "> and CREATE_DATE = #{createDate}</if>
+            <if test="updateDate != null "> and UPDATE_DATE = #{updateDate}</if>
+            <if test="createStaff != null  and createStaff != ''"> and CREATE_STAFF = #{createStaff}</if>
+            <if test="updateStaff != null  and updateStaff != ''"> and UPDATE_STAFF = #{updateStaff}</if>
+            <if test="dumpDate != null "> and DUMP_DATE = #{dumpDate}</if>
+            <if test="dumpStaff != null  and dumpStaff != ''"> and DUMP_STAFF = #{dumpStaff}</if>
+        </where>
+    </select>
+    
+    <select id="selectListFeeDetailHisByListFeeDetailHisId" parameterType="Long" resultMap="ListFeeDetailHisResult">
+        <include refid="selectListFeeDetailHisVo"/>
+        where LIST_FEE_DETAIL_HIS_ID = #{listFeeDetailHisId}
+    </select>
+        
+    <insert id="insertListFeeDetailHis" parameterType="ListFeeDetailHis" useGeneratedKeys="true" keyProperty="listFeeDetailHisId">
+        insert into list_fee_detail_his
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="listFeeDetailId != null">LIST_FEE_DETAIL_ID,</if>
+            <if test="admissionNo != null">ADMISSION_NO,</if>
+            <if test="patientId != null">PATIENT_ID,</if>
+            <if test="visitSn != null">VISIT_SN,</if>
+            <if test="medicalRecordNo != null">MEDICAL_RECORD_NO,</if>
+            <if test="inpatientNo != null">INPATIENT_NO,</if>
+            <if test="orderSn != null">ORDER_SN,</if>
+            <if test="orderType != null">ORDER_TYPE,</if>
+            <if test="transactionTypeCode != null">TRANSACTION_TYPE_CODE,</if>
+            <if test="transactionTypeName != null">TRANSACTION_TYPE_NAME,</if>
+            <if test="billdate != null">BILLDATE,</if>
+            <if test="pid != null">PID,</if>
+            <if test="ptype != null">PTYPE,</if>
+            <if test="feetype != null">FEETYPE,</if>
+            <if test="itemDate != null">ITEM_DATE,</if>
+            <if test="yzxh != null">YZXH,</if>
+            <if test="xh != null">XH,</if>
+            <if test="bzjs != null">BZJS,</if>
+            <if test="threeCategoriesItemCode != null">THREE_CATEGORIES_ITEM_CODE,</if>
+            <if test="threeCategoriesItemName != null">THREE_CATEGORIES_ITEM_NAME,</if>
+            <if test="threeCategoriesItemType != null">THREE_CATEGORIES_ITEM_TYPE,</if>
+            <if test="threeCategoriesHospitalCode != null">THREE_CATEGORIES_HOSPITAL_CODE,</if>
+            <if test="threeCategoriesHospitalName != null">THREE_CATEGORIES_HOSPITAL_NAME,</if>
+            <if test="terminologyType != null">TERMINOLOGY_TYPE,</if>
+            <if test="terminologyCode != null">TERMINOLOGY_CODE,</if>
+            <if test="terminologyName != null">TERMINOLOGY_NAME,</if>
+            <if test="medicalInsuranceType != null">MEDICAL_INSURANCE_TYPE,</if>
+            <if test="itemId != null">ITEM_ID,</if>
+            <if test="itemName != null">ITEM_NAME,</if>
+            <if test="itemTypeId != null">ITEM_TYPE_ID,</if>
+            <if test="itemTypeName != null">ITEM_TYPE_NAME,</if>
+            <if test="gg != null">GG,</if>
+            <if test="price != null">PRICE,</if>
+            <if test="numbers != null">NUMBERS,</if>
+            <if test="dw != null">DW,</if>
+            <if test="doseUnit != null">DOSE_UNIT,</if>
+            <if test="dosageForm != null">DOSAGE_FORM,</if>
+            <if test="costs != null">COSTS,</if>
+            <if test="itemOwnpayAmt != null">ITEM_OWNPAY_AMT,</if>
+            <if test="itemOwnpayUltralimitAmt != null">ITEM_OWNPAY_ULTRALIMIT_AMT,</if>
+            <if test="itemClaaAmt != null">ITEM_CLAA_AMT,</if>
+            <if test="itemClabAmt != null">ITEM_CLAB_AMT,</if>
+            <if test="itemOthAmt != null">ITEM_OTH_AMT,</if>
+            <if test="sindiseCodeCode != null">SINDISE_CODE_CODE,</if>
+            <if test="sindiseCodeName != null">SINDISE_CODE_NAME,</if>
+            <if test="daysrgCodeCode != null">DAYSRG_CODE_CODE,</if>
+            <if test="daysrgCodeName != null">DAYSRG_CODE_NAME,</if>
+            <if test="physicianId != null">PHYSICIAN_ID,</if>
+            <if test="physicianName != null">PHYSICIAN_NAME,</if>
+            <if test="kdksmc != null">KDKSMC,</if>
+            <if test="kdksdm != null">KDKSDM,</if>
+            <if test="ksdm != null">KSDM,</if>
+            <if test="ksmc != null">KSMC,</if>
+            <if test="ynxmmc != null">YNXMMC,</if>
+            <if test="tfxh != null">TFXH,</if>
+            <if test="ybdm != null">YBDM,</if>
+            <if test="standardTransactionTypeName != null">STANDARD_TRANSACTION_TYPE_NAME,</if>
+            <if test="standardItemTypeName != null">STANDARD_ITEM_TYPE_NAME,</if>
+            <if test="standardItemUnit != null">STANDARD_ITEM_UNIT,</if>
+            <if test="standardOrderType != null">STANDARD_ORDER_TYPE,</if>
+            <if test="jsonTransactionTypeName != null">JSON_TRANSACTION_TYPE_NAME,</if>
+            <if test="jsonItemTypeName != null">JSON_ITEM_TYPE_NAME,</if>
+            <if test="jsonItemUnit != null">JSON_ITEM_UNIT,</if>
+            <if test="jsonOrderType != null">JSON_ORDER_TYPE,</if>
+            <if test="yyId != null">YY_ID,</if>
+            <if test="statusCd != null">STATUS_CD,</if>
+            <if test="createDate != null">CREATE_DATE,</if>
+            <if test="updateDate != null">UPDATE_DATE,</if>
+            <if test="createStaff != null">CREATE_STAFF,</if>
+            <if test="updateStaff != null">UPDATE_STAFF,</if>
+            <if test="dumpDate != null">DUMP_DATE,</if>
+            <if test="dumpStaff != null">DUMP_STAFF,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="listFeeDetailId != null">#{listFeeDetailId},</if>
+            <if test="admissionNo != null">#{admissionNo},</if>
+            <if test="patientId != null">#{patientId},</if>
+            <if test="visitSn != null">#{visitSn},</if>
+            <if test="medicalRecordNo != null">#{medicalRecordNo},</if>
+            <if test="inpatientNo != null">#{inpatientNo},</if>
+            <if test="orderSn != null">#{orderSn},</if>
+            <if test="orderType != null">#{orderType},</if>
+            <if test="transactionTypeCode != null">#{transactionTypeCode},</if>
+            <if test="transactionTypeName != null">#{transactionTypeName},</if>
+            <if test="billdate != null">#{billdate},</if>
+            <if test="pid != null">#{pid},</if>
+            <if test="ptype != null">#{ptype},</if>
+            <if test="feetype != null">#{feetype},</if>
+            <if test="itemDate != null">#{itemDate},</if>
+            <if test="yzxh != null">#{yzxh},</if>
+            <if test="xh != null">#{xh},</if>
+            <if test="bzjs != null">#{bzjs},</if>
+            <if test="threeCategoriesItemCode != null">#{threeCategoriesItemCode},</if>
+            <if test="threeCategoriesItemName != null">#{threeCategoriesItemName},</if>
+            <if test="threeCategoriesItemType != null">#{threeCategoriesItemType},</if>
+            <if test="threeCategoriesHospitalCode != null">#{threeCategoriesHospitalCode},</if>
+            <if test="threeCategoriesHospitalName != null">#{threeCategoriesHospitalName},</if>
+            <if test="terminologyType != null">#{terminologyType},</if>
+            <if test="terminologyCode != null">#{terminologyCode},</if>
+            <if test="terminologyName != null">#{terminologyName},</if>
+            <if test="medicalInsuranceType != null">#{medicalInsuranceType},</if>
+            <if test="itemId != null">#{itemId},</if>
+            <if test="itemName != null">#{itemName},</if>
+            <if test="itemTypeId != null">#{itemTypeId},</if>
+            <if test="itemTypeName != null">#{itemTypeName},</if>
+            <if test="gg != null">#{gg},</if>
+            <if test="price != null">#{price},</if>
+            <if test="numbers != null">#{numbers},</if>
+            <if test="dw != null">#{dw},</if>
+            <if test="doseUnit != null">#{doseUnit},</if>
+            <if test="dosageForm != null">#{dosageForm},</if>
+            <if test="costs != null">#{costs},</if>
+            <if test="itemOwnpayAmt != null">#{itemOwnpayAmt},</if>
+            <if test="itemOwnpayUltralimitAmt != null">#{itemOwnpayUltralimitAmt},</if>
+            <if test="itemClaaAmt != null">#{itemClaaAmt},</if>
+            <if test="itemClabAmt != null">#{itemClabAmt},</if>
+            <if test="itemOthAmt != null">#{itemOthAmt},</if>
+            <if test="sindiseCodeCode != null">#{sindiseCodeCode},</if>
+            <if test="sindiseCodeName != null">#{sindiseCodeName},</if>
+            <if test="daysrgCodeCode != null">#{daysrgCodeCode},</if>
+            <if test="daysrgCodeName != null">#{daysrgCodeName},</if>
+            <if test="physicianId != null">#{physicianId},</if>
+            <if test="physicianName != null">#{physicianName},</if>
+            <if test="kdksmc != null">#{kdksmc},</if>
+            <if test="kdksdm != null">#{kdksdm},</if>
+            <if test="ksdm != null">#{ksdm},</if>
+            <if test="ksmc != null">#{ksmc},</if>
+            <if test="ynxmmc != null">#{ynxmmc},</if>
+            <if test="tfxh != null">#{tfxh},</if>
+            <if test="ybdm != null">#{ybdm},</if>
+            <if test="standardTransactionTypeName != null">#{standardTransactionTypeName},</if>
+            <if test="standardItemTypeName != null">#{standardItemTypeName},</if>
+            <if test="standardItemUnit != null">#{standardItemUnit},</if>
+            <if test="standardOrderType != null">#{standardOrderType},</if>
+            <if test="jsonTransactionTypeName != null">#{jsonTransactionTypeName},</if>
+            <if test="jsonItemTypeName != null">#{jsonItemTypeName},</if>
+            <if test="jsonItemUnit != null">#{jsonItemUnit},</if>
+            <if test="jsonOrderType != null">#{jsonOrderType},</if>
+            <if test="yyId != null">#{yyId},</if>
+            <if test="statusCd != null">#{statusCd},</if>
+            <if test="createDate != null">#{createDate},</if>
+            <if test="updateDate != null">#{updateDate},</if>
+            <if test="createStaff != null">#{createStaff},</if>
+            <if test="updateStaff != null">#{updateStaff},</if>
+            <if test="dumpDate != null">#{dumpDate},</if>
+            <if test="dumpStaff != null">#{dumpStaff},</if>
+         </trim>
+    </insert>
+
+    <update id="updateListFeeDetailHis" parameterType="ListFeeDetailHis">
+        update list_fee_detail_his
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="listFeeDetailId != null">LIST_FEE_DETAIL_ID = #{listFeeDetailId},</if>
+            <if test="admissionNo != null">ADMISSION_NO = #{admissionNo},</if>
+            <if test="patientId != null">PATIENT_ID = #{patientId},</if>
+            <if test="visitSn != null">VISIT_SN = #{visitSn},</if>
+            <if test="medicalRecordNo != null">MEDICAL_RECORD_NO = #{medicalRecordNo},</if>
+            <if test="inpatientNo != null">INPATIENT_NO = #{inpatientNo},</if>
+            <if test="orderSn != null">ORDER_SN = #{orderSn},</if>
+            <if test="orderType != null">ORDER_TYPE = #{orderType},</if>
+            <if test="transactionTypeCode != null">TRANSACTION_TYPE_CODE = #{transactionTypeCode},</if>
+            <if test="transactionTypeName != null">TRANSACTION_TYPE_NAME = #{transactionTypeName},</if>
+            <if test="billdate != null">BILLDATE = #{billdate},</if>
+            <if test="pid != null">PID = #{pid},</if>
+            <if test="ptype != null">PTYPE = #{ptype},</if>
+            <if test="feetype != null">FEETYPE = #{feetype},</if>
+            <if test="itemDate != null">ITEM_DATE = #{itemDate},</if>
+            <if test="yzxh != null">YZXH = #{yzxh},</if>
+            <if test="xh != null">XH = #{xh},</if>
+            <if test="bzjs != null">BZJS = #{bzjs},</if>
+            <if test="threeCategoriesItemCode != null">THREE_CATEGORIES_ITEM_CODE = #{threeCategoriesItemCode},</if>
+            <if test="threeCategoriesItemName != null">THREE_CATEGORIES_ITEM_NAME = #{threeCategoriesItemName},</if>
+            <if test="threeCategoriesItemType != null">THREE_CATEGORIES_ITEM_TYPE = #{threeCategoriesItemType},</if>
+            <if test="threeCategoriesHospitalCode != null">THREE_CATEGORIES_HOSPITAL_CODE = #{threeCategoriesHospitalCode},</if>
+            <if test="threeCategoriesHospitalName != null">THREE_CATEGORIES_HOSPITAL_NAME = #{threeCategoriesHospitalName},</if>
+            <if test="terminologyType != null">TERMINOLOGY_TYPE = #{terminologyType},</if>
+            <if test="terminologyCode != null">TERMINOLOGY_CODE = #{terminologyCode},</if>
+            <if test="terminologyName != null">TERMINOLOGY_NAME = #{terminologyName},</if>
+            <if test="medicalInsuranceType != null">MEDICAL_INSURANCE_TYPE = #{medicalInsuranceType},</if>
+            <if test="itemId != null">ITEM_ID = #{itemId},</if>
+            <if test="itemName != null">ITEM_NAME = #{itemName},</if>
+            <if test="itemTypeId != null">ITEM_TYPE_ID = #{itemTypeId},</if>
+            <if test="itemTypeName != null">ITEM_TYPE_NAME = #{itemTypeName},</if>
+            <if test="gg != null">GG = #{gg},</if>
+            <if test="price != null">PRICE = #{price},</if>
+            <if test="numbers != null">NUMBERS = #{numbers},</if>
+            <if test="dw != null">DW = #{dw},</if>
+            <if test="doseUnit != null">DOSE_UNIT = #{doseUnit},</if>
+            <if test="dosageForm != null">DOSAGE_FORM = #{dosageForm},</if>
+            <if test="costs != null">COSTS = #{costs},</if>
+            <if test="itemOwnpayAmt != null">ITEM_OWNPAY_AMT = #{itemOwnpayAmt},</if>
+            <if test="itemOwnpayUltralimitAmt != null">ITEM_OWNPAY_ULTRALIMIT_AMT = #{itemOwnpayUltralimitAmt},</if>
+            <if test="itemClaaAmt != null">ITEM_CLAA_AMT = #{itemClaaAmt},</if>
+            <if test="itemClabAmt != null">ITEM_CLAB_AMT = #{itemClabAmt},</if>
+            <if test="itemOthAmt != null">ITEM_OTH_AMT = #{itemOthAmt},</if>
+            <if test="sindiseCodeCode != null">SINDISE_CODE_CODE = #{sindiseCodeCode},</if>
+            <if test="sindiseCodeName != null">SINDISE_CODE_NAME = #{sindiseCodeName},</if>
+            <if test="daysrgCodeCode != null">DAYSRG_CODE_CODE = #{daysrgCodeCode},</if>
+            <if test="daysrgCodeName != null">DAYSRG_CODE_NAME = #{daysrgCodeName},</if>
+            <if test="physicianId != null">PHYSICIAN_ID = #{physicianId},</if>
+            <if test="physicianName != null">PHYSICIAN_NAME = #{physicianName},</if>
+            <if test="kdksmc != null">KDKSMC = #{kdksmc},</if>
+            <if test="kdksdm != null">KDKSDM = #{kdksdm},</if>
+            <if test="ksdm != null">KSDM = #{ksdm},</if>
+            <if test="ksmc != null">KSMC = #{ksmc},</if>
+            <if test="ynxmmc != null">YNXMMC = #{ynxmmc},</if>
+            <if test="tfxh != null">TFXH = #{tfxh},</if>
+            <if test="ybdm != null">YBDM = #{ybdm},</if>
+            <if test="standardTransactionTypeName != null">STANDARD_TRANSACTION_TYPE_NAME = #{standardTransactionTypeName},</if>
+            <if test="standardItemTypeName != null">STANDARD_ITEM_TYPE_NAME = #{standardItemTypeName},</if>
+            <if test="standardItemUnit != null">STANDARD_ITEM_UNIT = #{standardItemUnit},</if>
+            <if test="standardOrderType != null">STANDARD_ORDER_TYPE = #{standardOrderType},</if>
+            <if test="jsonTransactionTypeName != null">JSON_TRANSACTION_TYPE_NAME = #{jsonTransactionTypeName},</if>
+            <if test="jsonItemTypeName != null">JSON_ITEM_TYPE_NAME = #{jsonItemTypeName},</if>
+            <if test="jsonItemUnit != null">JSON_ITEM_UNIT = #{jsonItemUnit},</if>
+            <if test="jsonOrderType != null">JSON_ORDER_TYPE = #{jsonOrderType},</if>
+            <if test="yyId != null">YY_ID = #{yyId},</if>
+            <if test="statusCd != null">STATUS_CD = #{statusCd},</if>
+            <if test="createDate != null">CREATE_DATE = #{createDate},</if>
+            <if test="updateDate != null">UPDATE_DATE = #{updateDate},</if>
+            <if test="createStaff != null">CREATE_STAFF = #{createStaff},</if>
+            <if test="updateStaff != null">UPDATE_STAFF = #{updateStaff},</if>
+            <if test="dumpDate != null">DUMP_DATE = #{dumpDate},</if>
+            <if test="dumpStaff != null">DUMP_STAFF = #{dumpStaff},</if>
+        </trim>
+        where LIST_FEE_DETAIL_HIS_ID = #{listFeeDetailHisId}
+    </update>
+
+    <delete id="deleteListFeeDetailHisByListFeeDetailHisId" parameterType="Long">
+        delete from list_fee_detail_his where LIST_FEE_DETAIL_HIS_ID = #{listFeeDetailHisId}
+    </delete>
+
+    <delete id="deleteListFeeDetailHisByListFeeDetailHisIds" parameterType="String">
+        delete from list_fee_detail_his where LIST_FEE_DETAIL_HIS_ID in 
+        <foreach item="listFeeDetailHisId" collection="array" open="(" separator="," close=")">
+            #{listFeeDetailHisId}
+        </foreach>
+    </delete>
+
+</mapper>

@@ -1,0 +1,432 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.org.dsmms.busi.settl.mapper.InspPathologyMapper">
+    
+    <resultMap type="InspPathology" id="InspPathologyResult">
+        <result property="inspPathologyId"  column="INSP_PATHOLOGY_ID" />
+        <result property="patientId"  column="PATIENT_ID" />
+        <result property="visitSn"  column="VISIT_SN" />
+        <result property="visitType"  column="VISIT_TYPE" />
+        <result property="visitCardNo"  column="VISIT_CARD_NO" />
+        <result property="outpatientNo"  column="OUTPATIENT_NO" />
+        <result property="visitTimes"  column="VISIT_TIMES" />
+        <result property="medicalRecordNo"  column="MEDICAL_RECORD_NO" />
+        <result property="inpatientNo"  column="INPATIENT_NO" />
+        <result property="hospitalizationTimes"  column="HOSPITALIZATION_TIMES" />
+        <result property="NAME"  column="NAME" />
+        <result property="GENDER"  column="GENDER" />
+        <result property="AGE"  column="AGE" />
+        <result property="dateOfBirth"  column="DATE_OF_BIRTH" />
+        <result property="applyNo"  column="APPLY_NO" />
+        <result property="orderSn"  column="ORDER_SN" />
+        <result property="applyDatetime"  column="APPLY_DATETIME" />
+        <result property="pathologyNo"  column="PATHOLOGY_NO" />
+        <result property="pathologySn"  column="PATHOLOGY_SN" />
+        <result property="examDatetime"  column="EXAM_DATETIME" />
+        <result property="pathologyTestTypeCode"  column="PATHOLOGY_TEST_TYPE_CODE" />
+        <result property="pathologyTestType"  column="PATHOLOGY_TEST_TYPE" />
+        <result property="specimenSite"  column="SPECIMEN_SITE" />
+        <result property="specimenObtainMethod"  column="SPECIMEN_OBTAIN_METHOD" />
+        <result property="specimenType"  column="SPECIMEN_TYPE" />
+        <result property="specimenCode"  column="SPECIMEN_CODE" />
+        <result property="collectedDatetime"  column="COLLECTED_DATETIME" />
+        <result property="receivedDatetime"  column="RECEIVED_DATETIME" />
+        <result property="reportNo"  column="REPORT_NO" />
+        <result property="reportDatetime"  column="REPORT_DATETIME" />
+        <result property="stagingVersion"  column="STAGING_VERSION" />
+        <result property="clinicalStage"  column="CLINICAL_STAGE" />
+        <result property="pathoTStaging"  column="PATHO_T_STAGING" />
+        <result property="pathoNStaging"  column="PATHO_N_STAGING" />
+        <result property="pathoMStaging"  column="PATHO_M_STAGING" />
+        <result property="grossDescription"  column="GROSS_DESCRIPTION" />
+        <result property="microDescription"  column="MICRO_DESCRIPTION" />
+        <result property="pathoDiagConclusion"  column="PATHO_DIAG_CONCLUSION" />
+        <result property="ihcResults"  column="IHC_RESULTS" />
+        <result property="molTestMark"  column="MOL_TEST_MARK" />
+        <result property="molTestGeneAndMethod"  column="MOL_TEST_GENE_AND_METHOD" />
+        <result property="molTestResult"  column="MOL_TEST_RESULT" />
+        <result property="differentiationDegree"  column="DIFFERENTIATION_DEGREE" />
+        <result property="bloodVesselInfil"  column="BLOOD_VESSEL_INFIL" />
+        <result property="lymphInfilt"  column="LYMPH_INFILT" />
+        <result property="lymphMet"  column="LYMPH_MET" />
+        <result property="vascTumourThrombus"  column="VASC_TUMOUR_THROMBUS" />
+        <result property="nerveInvasion"  column="NERVE_INVASION" />
+        <result property="extendData1"  column="EXTEND_DATA1" />
+        <result property="extendData2"  column="EXTEND_DATA2" />
+        <result property="statusCd"  column="STATUS_CD" />
+        <result property="intraoperativeFreezingResult"  column="INTRAOPERATIVE_FREEZING_RESULT" />
+        <result property="RECORDER1"  column="RECORDER1" />
+        <result property="RECORDER2"  column="RECORDER2" />
+        <result property="standardGender"  column="STANDARD_GENDER" />
+        <result property="standardSpecimenSite"  column="STANDARD_SPECIMEN_SITE" />
+        <result property="standardSpecimenType"  column="STANDARD_SPECIMEN_TYPE" />
+        <result property="standardVisitType"  column="STANDARD_VISIT_TYPE" />
+        <result property="standardClinicalStage"  column="STANDARD_CLINICAL_STAGE" />
+        <result property="standardPathoTStaging"  column="STANDARD_PATHO_T_STAGING" />
+        <result property="standardPathoNStaging"  column="STANDARD_PATHO_N_STAGING" />
+        <result property="standardPathoMStaging"  column="STANDARD_PATHO_M_STAGING" />
+        <result property="standardDifferentiationDegree"  column="STANDARD_DIFFERENTIATION_DEGREE" />
+        <result property="jsonGender"  column="JSON_GENDER" />
+        <result property="jsonSpecimenSite"  column="JSON_SPECIMEN_SITE" />
+        <result property="jsonSpecimenType"  column="JSON_SPECIMEN_TYPE" />
+        <result property="jsonVisitType"  column="JSON_VISIT_TYPE" />
+        <result property="jsonClinicalStage"  column="JSON_CLINICAL_STAGE" />
+        <result property="jsonPathoTStaging"  column="JSON_PATHO_T_STAGING" />
+        <result property="jsonPathoNStaging"  column="JSON_PATHO_N_STAGING" />
+        <result property="jsonPathoMStaging"  column="JSON_PATHO_M_STAGING" />
+        <result property="jsonDifferentiationDegree"  column="JSON_DIFFERENTIATION_DEGREE" />
+        <result property="yyId"  column="YY_ID" />
+        <result property="updateTime"  column="UPDATE_TIME" />
+        <result property="createTime"  column="CREATE_TIME" />
+        <result property="createStaff"  column="CREATE_STAFF" />
+        <result property="updateStaff"  column="UPDATE_STAFF" />
+    </resultMap>
+
+    <sql id="selectInspPathologyVo">
+        select INSP_PATHOLOGY_ID, PATIENT_ID, VISIT_SN, VISIT_TYPE, VISIT_CARD_NO, OUTPATIENT_NO, VISIT_TIMES, MEDICAL_RECORD_NO, INPATIENT_NO, HOSPITALIZATION_TIMES, NAME, GENDER, AGE, DATE_OF_BIRTH, APPLY_NO, ORDER_SN, APPLY_DATETIME, PATHOLOGY_NO, PATHOLOGY_SN, EXAM_DATETIME, PATHOLOGY_TEST_TYPE_CODE, PATHOLOGY_TEST_TYPE, SPECIMEN_SITE, SPECIMEN_OBTAIN_METHOD, SPECIMEN_TYPE, SPECIMEN_CODE, COLLECTED_DATETIME, RECEIVED_DATETIME, REPORT_NO, REPORT_DATETIME, STAGING_VERSION, CLINICAL_STAGE, PATHO_T_STAGING, PATHO_N_STAGING, PATHO_M_STAGING, GROSS_DESCRIPTION, MICRO_DESCRIPTION, PATHO_DIAG_CONCLUSION, IHC_RESULTS, MOL_TEST_MARK, MOL_TEST_GENE_AND_METHOD, MOL_TEST_RESULT, DIFFERENTIATION_DEGREE, BLOOD_VESSEL_INFIL, LYMPH_INFILT, LYMPH_MET, VASC_TUMOUR_THROMBUS, NERVE_INVASION, EXTEND_DATA1, EXTEND_DATA2, STATUS_CD, INTRAOPERATIVE_FREEZING_RESULT, RECORDER1, RECORDER2, STANDARD_GENDER, STANDARD_SPECIMEN_SITE, STANDARD_SPECIMEN_TYPE, STANDARD_VISIT_TYPE, STANDARD_CLINICAL_STAGE, STANDARD_PATHO_T_STAGING, STANDARD_PATHO_N_STAGING, STANDARD_PATHO_M_STAGING, STANDARD_DIFFERENTIATION_DEGREE, JSON_GENDER, JSON_SPECIMEN_SITE, JSON_SPECIMEN_TYPE, JSON_VISIT_TYPE, JSON_CLINICAL_STAGE, JSON_PATHO_T_STAGING, JSON_PATHO_N_STAGING, JSON_PATHO_M_STAGING, JSON_DIFFERENTIATION_DEGREE, YY_ID, UPDATE_TIME, CREATE_TIME, CREATE_STAFF, UPDATE_STAFF from insp_pathology
+    </sql>
+
+    <select id="selectInspPathologyList" parameterType="InspPathology" resultMap="InspPathologyResult">
+        <include refid="selectInspPathologyVo"/>
+        <where>  
+            <if test="patientId != null  and patientId != ''"> and PATIENT_ID = #{patientId}</if>
+            <if test="visitSn != null  and visitSn != ''"> and VISIT_SN = #{visitSn}</if>
+            <if test="visitType != null  and visitType != ''"> and VISIT_TYPE = #{visitType}</if>
+            <if test="visitCardNo != null  and visitCardNo != ''"> and VISIT_CARD_NO = #{visitCardNo}</if>
+            <if test="outpatientNo != null  and outpatientNo != ''"> and OUTPATIENT_NO = #{outpatientNo}</if>
+            <if test="visitTimes != null "> and VISIT_TIMES = #{visitTimes}</if>
+            <if test="medicalRecordNo != null  and medicalRecordNo != ''"> and MEDICAL_RECORD_NO = #{medicalRecordNo}</if>
+            <if test="inpatientNo != null  and inpatientNo != ''"> and INPATIENT_NO = #{inpatientNo}</if>
+            <if test="hospitalizationTimes != null  and hospitalizationTimes != ''"> and HOSPITALIZATION_TIMES = #{hospitalizationTimes}</if>
+            <if test="NAME != null  and NAME != ''"> and NAME like concat('%', #{NAME}, '%')</if>
+            <if test="GENDER != null  and GENDER != ''"> and GENDER = #{GENDER}</if>
+            <if test="AGE != null "> and AGE = #{AGE}</if>
+            <if test="dateOfBirth != null "> and DATE_OF_BIRTH = #{dateOfBirth}</if>
+            <if test="applyNo != null  and applyNo != ''"> and APPLY_NO = #{applyNo}</if>
+            <if test="orderSn != null  and orderSn != ''"> and ORDER_SN = #{orderSn}</if>
+            <if test="applyDatetime != null "> and APPLY_DATETIME = #{applyDatetime}</if>
+            <if test="pathologyNo != null  and pathologyNo != ''"> and PATHOLOGY_NO = #{pathologyNo}</if>
+            <if test="pathologySn != null  and pathologySn != ''"> and PATHOLOGY_SN = #{pathologySn}</if>
+            <if test="examDatetime != null "> and EXAM_DATETIME = #{examDatetime}</if>
+            <if test="pathologyTestTypeCode != null  and pathologyTestTypeCode != ''"> and PATHOLOGY_TEST_TYPE_CODE = #{pathologyTestTypeCode}</if>
+            <if test="pathologyTestType != null  and pathologyTestType != ''"> and PATHOLOGY_TEST_TYPE = #{pathologyTestType}</if>
+            <if test="specimenSite != null  and specimenSite != ''"> and SPECIMEN_SITE = #{specimenSite}</if>
+            <if test="specimenObtainMethod != null  and specimenObtainMethod != ''"> and SPECIMEN_OBTAIN_METHOD = #{specimenObtainMethod}</if>
+            <if test="specimenType != null  and specimenType != ''"> and SPECIMEN_TYPE = #{specimenType}</if>
+            <if test="specimenCode != null  and specimenCode != ''"> and SPECIMEN_CODE = #{specimenCode}</if>
+            <if test="collectedDatetime != null "> and COLLECTED_DATETIME = #{collectedDatetime}</if>
+            <if test="receivedDatetime != null "> and RECEIVED_DATETIME = #{receivedDatetime}</if>
+            <if test="reportNo != null  and reportNo != ''"> and REPORT_NO = #{reportNo}</if>
+            <if test="reportDatetime != null "> and REPORT_DATETIME = #{reportDatetime}</if>
+            <if test="stagingVersion != null  and stagingVersion != ''"> and STAGING_VERSION = #{stagingVersion}</if>
+            <if test="clinicalStage != null  and clinicalStage != ''"> and CLINICAL_STAGE = #{clinicalStage}</if>
+            <if test="pathoTStaging != null  and pathoTStaging != ''"> and PATHO_T_STAGING = #{pathoTStaging}</if>
+            <if test="pathoNStaging != null  and pathoNStaging != ''"> and PATHO_N_STAGING = #{pathoNStaging}</if>
+            <if test="pathoMStaging != null  and pathoMStaging != ''"> and PATHO_M_STAGING = #{pathoMStaging}</if>
+            <if test="grossDescription != null  and grossDescription != ''"> and GROSS_DESCRIPTION = #{grossDescription}</if>
+            <if test="microDescription != null  and microDescription != ''"> and MICRO_DESCRIPTION = #{microDescription}</if>
+            <if test="pathoDiagConclusion != null  and pathoDiagConclusion != ''"> and PATHO_DIAG_CONCLUSION = #{pathoDiagConclusion}</if>
+            <if test="ihcResults != null  and ihcResults != ''"> and IHC_RESULTS = #{ihcResults}</if>
+            <if test="molTestMark != null  and molTestMark != ''"> and MOL_TEST_MARK = #{molTestMark}</if>
+            <if test="molTestGeneAndMethod != null  and molTestGeneAndMethod != ''"> and MOL_TEST_GENE_AND_METHOD = #{molTestGeneAndMethod}</if>
+            <if test="molTestResult != null  and molTestResult != ''"> and MOL_TEST_RESULT = #{molTestResult}</if>
+            <if test="differentiationDegree != null  and differentiationDegree != ''"> and DIFFERENTIATION_DEGREE = #{differentiationDegree}</if>
+            <if test="bloodVesselInfil != null  and bloodVesselInfil != ''"> and BLOOD_VESSEL_INFIL = #{bloodVesselInfil}</if>
+            <if test="lymphInfilt != null  and lymphInfilt != ''"> and LYMPH_INFILT = #{lymphInfilt}</if>
+            <if test="lymphMet != null  and lymphMet != ''"> and LYMPH_MET = #{lymphMet}</if>
+            <if test="vascTumourThrombus != null  and vascTumourThrombus != ''"> and VASC_TUMOUR_THROMBUS = #{vascTumourThrombus}</if>
+            <if test="nerveInvasion != null  and nerveInvasion != ''"> and NERVE_INVASION = #{nerveInvasion}</if>
+            <if test="extendData1 != null  and extendData1 != ''"> and EXTEND_DATA1 = #{extendData1}</if>
+            <if test="extendData2 != null  and extendData2 != ''"> and EXTEND_DATA2 = #{extendData2}</if>
+            <if test="statusCd != null "> and STATUS_CD = #{statusCd}</if>
+            <if test="intraoperativeFreezingResult != null  and intraoperativeFreezingResult != ''"> and INTRAOPERATIVE_FREEZING_RESULT = #{intraoperativeFreezingResult}</if>
+            <if test="RECORDER1 != null  and RECORDER1 != ''"> and RECORDER1 = #{RECORDER1}</if>
+            <if test="RECORDER2 != null  and RECORDER2 != ''"> and RECORDER2 = #{RECORDER2}</if>
+            <if test="standardGender != null  and standardGender != ''"> and STANDARD_GENDER = #{standardGender}</if>
+            <if test="standardSpecimenSite != null  and standardSpecimenSite != ''"> and STANDARD_SPECIMEN_SITE = #{standardSpecimenSite}</if>
+            <if test="standardSpecimenType != null  and standardSpecimenType != ''"> and STANDARD_SPECIMEN_TYPE = #{standardSpecimenType}</if>
+            <if test="standardVisitType != null  and standardVisitType != ''"> and STANDARD_VISIT_TYPE = #{standardVisitType}</if>
+            <if test="standardClinicalStage != null  and standardClinicalStage != ''"> and STANDARD_CLINICAL_STAGE = #{standardClinicalStage}</if>
+            <if test="standardPathoTStaging != null  and standardPathoTStaging != ''"> and STANDARD_PATHO_T_STAGING = #{standardPathoTStaging}</if>
+            <if test="standardPathoNStaging != null  and standardPathoNStaging != ''"> and STANDARD_PATHO_N_STAGING = #{standardPathoNStaging}</if>
+            <if test="standardPathoMStaging != null  and standardPathoMStaging != ''"> and STANDARD_PATHO_M_STAGING = #{standardPathoMStaging}</if>
+            <if test="standardDifferentiationDegree != null  and standardDifferentiationDegree != ''"> and STANDARD_DIFFERENTIATION_DEGREE = #{standardDifferentiationDegree}</if>
+            <if test="jsonGender != null  and jsonGender != ''"> and JSON_GENDER = #{jsonGender}</if>
+            <if test="jsonSpecimenSite != null  and jsonSpecimenSite != ''"> and JSON_SPECIMEN_SITE = #{jsonSpecimenSite}</if>
+            <if test="jsonSpecimenType != null  and jsonSpecimenType != ''"> and JSON_SPECIMEN_TYPE = #{jsonSpecimenType}</if>
+            <if test="jsonVisitType != null  and jsonVisitType != ''"> and JSON_VISIT_TYPE = #{jsonVisitType}</if>
+            <if test="jsonClinicalStage != null  and jsonClinicalStage != ''"> and JSON_CLINICAL_STAGE = #{jsonClinicalStage}</if>
+            <if test="jsonPathoTStaging != null  and jsonPathoTStaging != ''"> and JSON_PATHO_T_STAGING = #{jsonPathoTStaging}</if>
+            <if test="jsonPathoNStaging != null  and jsonPathoNStaging != ''"> and JSON_PATHO_N_STAGING = #{jsonPathoNStaging}</if>
+            <if test="jsonPathoMStaging != null  and jsonPathoMStaging != ''"> and JSON_PATHO_M_STAGING = #{jsonPathoMStaging}</if>
+            <if test="jsonDifferentiationDegree != null  and jsonDifferentiationDegree != ''"> and JSON_DIFFERENTIATION_DEGREE = #{jsonDifferentiationDegree}</if>
+            <if test="yyId != null  and yyId != ''"> and YY_ID = #{yyId}</if>
+            <if test="updateTime != null "> and UPDATE_TIME = #{updateTime}</if>
+            <if test="createTime != null "> and CREATE_TIME = #{createTime}</if>
+            <if test="createStaff != null "> and CREATE_STAFF = #{createStaff}</if>
+            <if test="updateStaff != null "> and UPDATE_STAFF = #{updateStaff}</if>
+        </where>
+    </select>
+    
+    <select id="selectInspPathologyByInspPathologyId" parameterType="Long" resultMap="InspPathologyResult">
+        <include refid="selectInspPathologyVo"/>
+        where INSP_PATHOLOGY_ID = #{inspPathologyId}
+    </select>
+        
+    <insert id="insertInspPathology" parameterType="InspPathology">
+        insert into insp_pathology
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="inspPathologyId != null">INSP_PATHOLOGY_ID,</if>
+            <if test="patientId != null">PATIENT_ID,</if>
+            <if test="visitSn != null">VISIT_SN,</if>
+            <if test="visitType != null">VISIT_TYPE,</if>
+            <if test="visitCardNo != null">VISIT_CARD_NO,</if>
+            <if test="outpatientNo != null">OUTPATIENT_NO,</if>
+            <if test="visitTimes != null">VISIT_TIMES,</if>
+            <if test="medicalRecordNo != null">MEDICAL_RECORD_NO,</if>
+            <if test="inpatientNo != null">INPATIENT_NO,</if>
+            <if test="hospitalizationTimes != null">HOSPITALIZATION_TIMES,</if>
+            <if test="NAME != null">NAME,</if>
+            <if test="GENDER != null">GENDER,</if>
+            <if test="AGE != null">AGE,</if>
+            <if test="dateOfBirth != null">DATE_OF_BIRTH,</if>
+            <if test="applyNo != null">APPLY_NO,</if>
+            <if test="orderSn != null">ORDER_SN,</if>
+            <if test="applyDatetime != null">APPLY_DATETIME,</if>
+            <if test="pathologyNo != null">PATHOLOGY_NO,</if>
+            <if test="pathologySn != null">PATHOLOGY_SN,</if>
+            <if test="examDatetime != null">EXAM_DATETIME,</if>
+            <if test="pathologyTestTypeCode != null">PATHOLOGY_TEST_TYPE_CODE,</if>
+            <if test="pathologyTestType != null">PATHOLOGY_TEST_TYPE,</if>
+            <if test="specimenSite != null">SPECIMEN_SITE,</if>
+            <if test="specimenObtainMethod != null">SPECIMEN_OBTAIN_METHOD,</if>
+            <if test="specimenType != null">SPECIMEN_TYPE,</if>
+            <if test="specimenCode != null">SPECIMEN_CODE,</if>
+            <if test="collectedDatetime != null">COLLECTED_DATETIME,</if>
+            <if test="receivedDatetime != null">RECEIVED_DATETIME,</if>
+            <if test="reportNo != null">REPORT_NO,</if>
+            <if test="reportDatetime != null">REPORT_DATETIME,</if>
+            <if test="stagingVersion != null">STAGING_VERSION,</if>
+            <if test="clinicalStage != null">CLINICAL_STAGE,</if>
+            <if test="pathoTStaging != null">PATHO_T_STAGING,</if>
+            <if test="pathoNStaging != null">PATHO_N_STAGING,</if>
+            <if test="pathoMStaging != null">PATHO_M_STAGING,</if>
+            <if test="grossDescription != null">GROSS_DESCRIPTION,</if>
+            <if test="microDescription != null">MICRO_DESCRIPTION,</if>
+            <if test="pathoDiagConclusion != null">PATHO_DIAG_CONCLUSION,</if>
+            <if test="ihcResults != null">IHC_RESULTS,</if>
+            <if test="molTestMark != null">MOL_TEST_MARK,</if>
+            <if test="molTestGeneAndMethod != null">MOL_TEST_GENE_AND_METHOD,</if>
+            <if test="molTestResult != null">MOL_TEST_RESULT,</if>
+            <if test="differentiationDegree != null">DIFFERENTIATION_DEGREE,</if>
+            <if test="bloodVesselInfil != null">BLOOD_VESSEL_INFIL,</if>
+            <if test="lymphInfilt != null">LYMPH_INFILT,</if>
+            <if test="lymphMet != null">LYMPH_MET,</if>
+            <if test="vascTumourThrombus != null">VASC_TUMOUR_THROMBUS,</if>
+            <if test="nerveInvasion != null">NERVE_INVASION,</if>
+            <if test="extendData1 != null">EXTEND_DATA1,</if>
+            <if test="extendData2 != null">EXTEND_DATA2,</if>
+            <if test="statusCd != null">STATUS_CD,</if>
+            <if test="intraoperativeFreezingResult != null">INTRAOPERATIVE_FREEZING_RESULT,</if>
+            <if test="RECORDER1 != null">RECORDER1,</if>
+            <if test="RECORDER2 != null">RECORDER2,</if>
+            <if test="standardGender != null">STANDARD_GENDER,</if>
+            <if test="standardSpecimenSite != null">STANDARD_SPECIMEN_SITE,</if>
+            <if test="standardSpecimenType != null">STANDARD_SPECIMEN_TYPE,</if>
+            <if test="standardVisitType != null">STANDARD_VISIT_TYPE,</if>
+            <if test="standardClinicalStage != null">STANDARD_CLINICAL_STAGE,</if>
+            <if test="standardPathoTStaging != null">STANDARD_PATHO_T_STAGING,</if>
+            <if test="standardPathoNStaging != null">STANDARD_PATHO_N_STAGING,</if>
+            <if test="standardPathoMStaging != null">STANDARD_PATHO_M_STAGING,</if>
+            <if test="standardDifferentiationDegree != null">STANDARD_DIFFERENTIATION_DEGREE,</if>
+            <if test="jsonGender != null">JSON_GENDER,</if>
+            <if test="jsonSpecimenSite != null">JSON_SPECIMEN_SITE,</if>
+            <if test="jsonSpecimenType != null">JSON_SPECIMEN_TYPE,</if>
+            <if test="jsonVisitType != null">JSON_VISIT_TYPE,</if>
+            <if test="jsonClinicalStage != null">JSON_CLINICAL_STAGE,</if>
+            <if test="jsonPathoTStaging != null">JSON_PATHO_T_STAGING,</if>
+            <if test="jsonPathoNStaging != null">JSON_PATHO_N_STAGING,</if>
+            <if test="jsonPathoMStaging != null">JSON_PATHO_M_STAGING,</if>
+            <if test="jsonDifferentiationDegree != null">JSON_DIFFERENTIATION_DEGREE,</if>
+            <if test="yyId != null">YY_ID,</if>
+            <if test="updateTime != null">UPDATE_TIME,</if>
+            <if test="createTime != null">CREATE_TIME,</if>
+            <if test="createStaff != null">CREATE_STAFF,</if>
+            <if test="updateStaff != null">UPDATE_STAFF,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="inspPathologyId != null">#{inspPathologyId},</if>
+            <if test="patientId != null">#{patientId},</if>
+            <if test="visitSn != null">#{visitSn},</if>
+            <if test="visitType != null">#{visitType},</if>
+            <if test="visitCardNo != null">#{visitCardNo},</if>
+            <if test="outpatientNo != null">#{outpatientNo},</if>
+            <if test="visitTimes != null">#{visitTimes},</if>
+            <if test="medicalRecordNo != null">#{medicalRecordNo},</if>
+            <if test="inpatientNo != null">#{inpatientNo},</if>
+            <if test="hospitalizationTimes != null">#{hospitalizationTimes},</if>
+            <if test="NAME != null">#{NAME},</if>
+            <if test="GENDER != null">#{GENDER},</if>
+            <if test="AGE != null">#{AGE},</if>
+            <if test="dateOfBirth != null">#{dateOfBirth},</if>
+            <if test="applyNo != null">#{applyNo},</if>
+            <if test="orderSn != null">#{orderSn},</if>
+            <if test="applyDatetime != null">#{applyDatetime},</if>
+            <if test="pathologyNo != null">#{pathologyNo},</if>
+            <if test="pathologySn != null">#{pathologySn},</if>
+            <if test="examDatetime != null">#{examDatetime},</if>
+            <if test="pathologyTestTypeCode != null">#{pathologyTestTypeCode},</if>
+            <if test="pathologyTestType != null">#{pathologyTestType},</if>
+            <if test="specimenSite != null">#{specimenSite},</if>
+            <if test="specimenObtainMethod != null">#{specimenObtainMethod},</if>
+            <if test="specimenType != null">#{specimenType},</if>
+            <if test="specimenCode != null">#{specimenCode},</if>
+            <if test="collectedDatetime != null">#{collectedDatetime},</if>
+            <if test="receivedDatetime != null">#{receivedDatetime},</if>
+            <if test="reportNo != null">#{reportNo},</if>
+            <if test="reportDatetime != null">#{reportDatetime},</if>
+            <if test="stagingVersion != null">#{stagingVersion},</if>
+            <if test="clinicalStage != null">#{clinicalStage},</if>
+            <if test="pathoTStaging != null">#{pathoTStaging},</if>
+            <if test="pathoNStaging != null">#{pathoNStaging},</if>
+            <if test="pathoMStaging != null">#{pathoMStaging},</if>
+            <if test="grossDescription != null">#{grossDescription},</if>
+            <if test="microDescription != null">#{microDescription},</if>
+            <if test="pathoDiagConclusion != null">#{pathoDiagConclusion},</if>
+            <if test="ihcResults != null">#{ihcResults},</if>
+            <if test="molTestMark != null">#{molTestMark},</if>
+            <if test="molTestGeneAndMethod != null">#{molTestGeneAndMethod},</if>
+            <if test="molTestResult != null">#{molTestResult},</if>
+            <if test="differentiationDegree != null">#{differentiationDegree},</if>
+            <if test="bloodVesselInfil != null">#{bloodVesselInfil},</if>
+            <if test="lymphInfilt != null">#{lymphInfilt},</if>
+            <if test="lymphMet != null">#{lymphMet},</if>
+            <if test="vascTumourThrombus != null">#{vascTumourThrombus},</if>
+            <if test="nerveInvasion != null">#{nerveInvasion},</if>
+            <if test="extendData1 != null">#{extendData1},</if>
+            <if test="extendData2 != null">#{extendData2},</if>
+            <if test="statusCd != null">#{statusCd},</if>
+            <if test="intraoperativeFreezingResult != null">#{intraoperativeFreezingResult},</if>
+            <if test="RECORDER1 != null">#{RECORDER1},</if>
+            <if test="RECORDER2 != null">#{RECORDER2},</if>
+            <if test="standardGender != null">#{standardGender},</if>
+            <if test="standardSpecimenSite != null">#{standardSpecimenSite},</if>
+            <if test="standardSpecimenType != null">#{standardSpecimenType},</if>
+            <if test="standardVisitType != null">#{standardVisitType},</if>
+            <if test="standardClinicalStage != null">#{standardClinicalStage},</if>
+            <if test="standardPathoTStaging != null">#{standardPathoTStaging},</if>
+            <if test="standardPathoNStaging != null">#{standardPathoNStaging},</if>
+            <if test="standardPathoMStaging != null">#{standardPathoMStaging},</if>
+            <if test="standardDifferentiationDegree != null">#{standardDifferentiationDegree},</if>
+            <if test="jsonGender != null">#{jsonGender},</if>
+            <if test="jsonSpecimenSite != null">#{jsonSpecimenSite},</if>
+            <if test="jsonSpecimenType != null">#{jsonSpecimenType},</if>
+            <if test="jsonVisitType != null">#{jsonVisitType},</if>
+            <if test="jsonClinicalStage != null">#{jsonClinicalStage},</if>
+            <if test="jsonPathoTStaging != null">#{jsonPathoTStaging},</if>
+            <if test="jsonPathoNStaging != null">#{jsonPathoNStaging},</if>
+            <if test="jsonPathoMStaging != null">#{jsonPathoMStaging},</if>
+            <if test="jsonDifferentiationDegree != null">#{jsonDifferentiationDegree},</if>
+            <if test="yyId != null">#{yyId},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="createStaff != null">#{createStaff},</if>
+            <if test="updateStaff != null">#{updateStaff},</if>
+         </trim>
+    </insert>
+
+    <update id="updateInspPathology" parameterType="InspPathology">
+        update insp_pathology
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="patientId != null">PATIENT_ID = #{patientId},</if>
+            <if test="visitSn != null">VISIT_SN = #{visitSn},</if>
+            <if test="visitType != null">VISIT_TYPE = #{visitType},</if>
+            <if test="visitCardNo != null">VISIT_CARD_NO = #{visitCardNo},</if>
+            <if test="outpatientNo != null">OUTPATIENT_NO = #{outpatientNo},</if>
+            <if test="visitTimes != null">VISIT_TIMES = #{visitTimes},</if>
+            <if test="medicalRecordNo != null">MEDICAL_RECORD_NO = #{medicalRecordNo},</if>
+            <if test="inpatientNo != null">INPATIENT_NO = #{inpatientNo},</if>
+            <if test="hospitalizationTimes != null">HOSPITALIZATION_TIMES = #{hospitalizationTimes},</if>
+            <if test="NAME != null">NAME = #{NAME},</if>
+            <if test="GENDER != null">GENDER = #{GENDER},</if>
+            <if test="AGE != null">AGE = #{AGE},</if>
+            <if test="dateOfBirth != null">DATE_OF_BIRTH = #{dateOfBirth},</if>
+            <if test="applyNo != null">APPLY_NO = #{applyNo},</if>
+            <if test="orderSn != null">ORDER_SN = #{orderSn},</if>
+            <if test="applyDatetime != null">APPLY_DATETIME = #{applyDatetime},</if>
+            <if test="pathologyNo != null">PATHOLOGY_NO = #{pathologyNo},</if>
+            <if test="pathologySn != null">PATHOLOGY_SN = #{pathologySn},</if>
+            <if test="examDatetime != null">EXAM_DATETIME = #{examDatetime},</if>
+            <if test="pathologyTestTypeCode != null">PATHOLOGY_TEST_TYPE_CODE = #{pathologyTestTypeCode},</if>
+            <if test="pathologyTestType != null">PATHOLOGY_TEST_TYPE = #{pathologyTestType},</if>
+            <if test="specimenSite != null">SPECIMEN_SITE = #{specimenSite},</if>
+            <if test="specimenObtainMethod != null">SPECIMEN_OBTAIN_METHOD = #{specimenObtainMethod},</if>
+            <if test="specimenType != null">SPECIMEN_TYPE = #{specimenType},</if>
+            <if test="specimenCode != null">SPECIMEN_CODE = #{specimenCode},</if>
+            <if test="collectedDatetime != null">COLLECTED_DATETIME = #{collectedDatetime},</if>
+            <if test="receivedDatetime != null">RECEIVED_DATETIME = #{receivedDatetime},</if>
+            <if test="reportNo != null">REPORT_NO = #{reportNo},</if>
+            <if test="reportDatetime != null">REPORT_DATETIME = #{reportDatetime},</if>
+            <if test="stagingVersion != null">STAGING_VERSION = #{stagingVersion},</if>
+            <if test="clinicalStage != null">CLINICAL_STAGE = #{clinicalStage},</if>
+            <if test="pathoTStaging != null">PATHO_T_STAGING = #{pathoTStaging},</if>
+            <if test="pathoNStaging != null">PATHO_N_STAGING = #{pathoNStaging},</if>
+            <if test="pathoMStaging != null">PATHO_M_STAGING = #{pathoMStaging},</if>
+            <if test="grossDescription != null">GROSS_DESCRIPTION = #{grossDescription},</if>
+            <if test="microDescription != null">MICRO_DESCRIPTION = #{microDescription},</if>
+            <if test="pathoDiagConclusion != null">PATHO_DIAG_CONCLUSION = #{pathoDiagConclusion},</if>
+            <if test="ihcResults != null">IHC_RESULTS = #{ihcResults},</if>
+            <if test="molTestMark != null">MOL_TEST_MARK = #{molTestMark},</if>
+            <if test="molTestGeneAndMethod != null">MOL_TEST_GENE_AND_METHOD = #{molTestGeneAndMethod},</if>
+            <if test="molTestResult != null">MOL_TEST_RESULT = #{molTestResult},</if>
+            <if test="differentiationDegree != null">DIFFERENTIATION_DEGREE = #{differentiationDegree},</if>
+            <if test="bloodVesselInfil != null">BLOOD_VESSEL_INFIL = #{bloodVesselInfil},</if>
+            <if test="lymphInfilt != null">LYMPH_INFILT = #{lymphInfilt},</if>
+            <if test="lymphMet != null">LYMPH_MET = #{lymphMet},</if>
+            <if test="vascTumourThrombus != null">VASC_TUMOUR_THROMBUS = #{vascTumourThrombus},</if>
+            <if test="nerveInvasion != null">NERVE_INVASION = #{nerveInvasion},</if>
+            <if test="extendData1 != null">EXTEND_DATA1 = #{extendData1},</if>
+            <if test="extendData2 != null">EXTEND_DATA2 = #{extendData2},</if>
+            <if test="statusCd != null">STATUS_CD = #{statusCd},</if>
+            <if test="intraoperativeFreezingResult != null">INTRAOPERATIVE_FREEZING_RESULT = #{intraoperativeFreezingResult},</if>
+            <if test="RECORDER1 != null">RECORDER1 = #{RECORDER1},</if>
+            <if test="RECORDER2 != null">RECORDER2 = #{RECORDER2},</if>
+            <if test="standardGender != null">STANDARD_GENDER = #{standardGender},</if>
+            <if test="standardSpecimenSite != null">STANDARD_SPECIMEN_SITE = #{standardSpecimenSite},</if>
+            <if test="standardSpecimenType != null">STANDARD_SPECIMEN_TYPE = #{standardSpecimenType},</if>
+            <if test="standardVisitType != null">STANDARD_VISIT_TYPE = #{standardVisitType},</if>
+            <if test="standardClinicalStage != null">STANDARD_CLINICAL_STAGE = #{standardClinicalStage},</if>
+            <if test="standardPathoTStaging != null">STANDARD_PATHO_T_STAGING = #{standardPathoTStaging},</if>
+            <if test="standardPathoNStaging != null">STANDARD_PATHO_N_STAGING = #{standardPathoNStaging},</if>
+            <if test="standardPathoMStaging != null">STANDARD_PATHO_M_STAGING = #{standardPathoMStaging},</if>
+            <if test="standardDifferentiationDegree != null">STANDARD_DIFFERENTIATION_DEGREE = #{standardDifferentiationDegree},</if>
+            <if test="jsonGender != null">JSON_GENDER = #{jsonGender},</if>
+            <if test="jsonSpecimenSite != null">JSON_SPECIMEN_SITE = #{jsonSpecimenSite},</if>
+            <if test="jsonSpecimenType != null">JSON_SPECIMEN_TYPE = #{jsonSpecimenType},</if>
+            <if test="jsonVisitType != null">JSON_VISIT_TYPE = #{jsonVisitType},</if>
+            <if test="jsonClinicalStage != null">JSON_CLINICAL_STAGE = #{jsonClinicalStage},</if>
+            <if test="jsonPathoTStaging != null">JSON_PATHO_T_STAGING = #{jsonPathoTStaging},</if>
+            <if test="jsonPathoNStaging != null">JSON_PATHO_N_STAGING = #{jsonPathoNStaging},</if>
+            <if test="jsonPathoMStaging != null">JSON_PATHO_M_STAGING = #{jsonPathoMStaging},</if>
+            <if test="jsonDifferentiationDegree != null">JSON_DIFFERENTIATION_DEGREE = #{jsonDifferentiationDegree},</if>
+            <if test="yyId != null">YY_ID = #{yyId},</if>
+            <if test="updateTime != null">UPDATE_TIME = #{updateTime},</if>
+            <if test="createTime != null">CREATE_TIME = #{createTime},</if>
+            <if test="createStaff != null">CREATE_STAFF = #{createStaff},</if>
+            <if test="updateStaff != null">UPDATE_STAFF = #{updateStaff},</if>
+        </trim>
+        where INSP_PATHOLOGY_ID = #{inspPathologyId}
+    </update>
+
+    <delete id="deleteInspPathologyByInspPathologyId" parameterType="Long">
+        delete from insp_pathology where INSP_PATHOLOGY_ID = #{inspPathologyId}
+    </delete>
+
+    <delete id="deleteInspPathologyByInspPathologyIds" parameterType="String">
+        delete from insp_pathology where INSP_PATHOLOGY_ID in 
+        <foreach item="inspPathologyId" collection="array" open="(" separator="," close=")">
+            #{inspPathologyId}
+        </foreach>
+    </delete>
+
+</mapper>

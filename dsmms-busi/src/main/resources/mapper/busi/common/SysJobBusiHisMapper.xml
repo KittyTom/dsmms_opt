@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.org.dsmms.busi.common.mapper.SysJobBusiHisMapper">
+    
+    <resultMap type="SysJobBusiHis" id="SysJobBusiHisResult">
+        <result property="sysJobBusiHisId"  column="SYS_JOB_BUSI_HIS_ID" />
+        <result property="sysJobBusiId"  column="SYS_JOB_BUSI_ID" />
+        <result property="busiName"  column="BUSI_NAME" />
+        <result property="busiType"  column="BUSI_TYPE" />
+        <result property="busiCode"  column="BUSI_CODE" />
+        <result property="busiStatus"  column="BUSI_STATUS" />
+        <result property="statusReason"  column="STATUS_REASON" />
+        <result property="dataKey"  column="DATA_KEY" />
+        <result property="dataType"  column="DATA_TYPE" />
+        <result property="statusCd"  column="STATUS_CD" />
+        <result property="statusDate"  column="STATUS_DATE" />
+        <result property="createStaff"  column="CREATE_STAFF" />
+        <result property="createDate"  column="CREATE_DATE" />
+        <result property="updateStaff"  column="UPDATE_STAFF" />
+        <result property="updateDate"  column="UPDATE_DATE" />
+        <result property="remark"  column="REMARK" />
+        <result property="dumpDate"  column="DUMP_DATE" />
+        <result property="dumpStaff"  column="DUMP_STAFF" />
+    </resultMap>
+
+    <sql id="selectSysJobBusiHisVo">
+        select SYS_JOB_BUSI_HIS_ID, SYS_JOB_BUSI_ID, BUSI_NAME, BUSI_TYPE, BUSI_CODE, BUSI_STATUS, STATUS_REASON, DATA_KEY, DATA_TYPE, STATUS_CD, STATUS_DATE, CREATE_STAFF, CREATE_DATE, UPDATE_STAFF, UPDATE_DATE, REMARK, DUMP_DATE, DUMP_STAFF from sys_job_busi_his
+    </sql>
+
+    <select id="selectSysJobBusiHisList" parameterType="SysJobBusiHis" resultMap="SysJobBusiHisResult">
+        <include refid="selectSysJobBusiHisVo"/>
+        <where>  
+            <if test="sysJobBusiId != null "> and SYS_JOB_BUSI_ID = #{sysJobBusiId}</if>
+            <if test="busiName != null  and busiName != ''"> and BUSI_NAME like concat('%', #{busiName}, '%')</if>
+            <if test="busiType != null  and busiType != ''"> and BUSI_TYPE = #{busiType}</if>
+            <if test="busiCode != null  and busiCode != ''"> and BUSI_CODE = #{busiCode}</if>
+            <if test="busiStatus != null  and busiStatus != ''"> and BUSI_STATUS = #{busiStatus}</if>
+            <if test="statusReason != null  and statusReason != ''"> and STATUS_REASON = #{statusReason}</if>
+            <if test="dataKey != null  and dataKey != ''"> and DATA_KEY = #{dataKey}</if>
+            <if test="dataType != null  and dataType != ''"> and DATA_TYPE = #{dataType}</if>
+            <if test="statusCd != null  and statusCd != ''"> and STATUS_CD = #{statusCd}</if>
+            <if test="statusDate != null "> and STATUS_DATE = #{statusDate}</if>
+            <if test="createStaff != null  and createStaff != ''"> and CREATE_STAFF = #{createStaff}</if>
+            <if test="createDate != null "> and CREATE_DATE = #{createDate}</if>
+            <if test="updateStaff != null  and updateStaff != ''"> and UPDATE_STAFF = #{updateStaff}</if>
+            <if test="updateDate != null "> and UPDATE_DATE = #{updateDate}</if>
+            <if test="remark != null  and remark != ''"> and REMARK = #{remark}</if>
+            <if test="dumpDate != null "> and DUMP_DATE = #{dumpDate}</if>
+            <if test="dumpStaff != null  and dumpStaff != ''"> and DUMP_STAFF = #{dumpStaff}</if>
+        </where>
+    </select>
+    
+    <select id="selectSysJobBusiHisBySysJobBusiHisId" parameterType="Long" resultMap="SysJobBusiHisResult">
+        <include refid="selectSysJobBusiHisVo"/>
+        where SYS_JOB_BUSI_HIS_ID = #{sysJobBusiHisId}
+    </select>
+        
+    <insert id="insertSysJobBusiHis" parameterType="SysJobBusiHis" useGeneratedKeys="true" keyProperty="sysJobBusiHisId">
+        insert into sys_job_busi_his
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="sysJobBusiId != null">SYS_JOB_BUSI_ID,</if>
+            <if test="busiName != null">BUSI_NAME,</if>
+            <if test="busiType != null">BUSI_TYPE,</if>
+            <if test="busiCode != null">BUSI_CODE,</if>
+            <if test="busiStatus != null">BUSI_STATUS,</if>
+            <if test="statusReason != null">STATUS_REASON,</if>
+            <if test="dataKey != null">DATA_KEY,</if>
+            <if test="dataType != null">DATA_TYPE,</if>
+            <if test="statusCd != null and statusCd != ''">STATUS_CD,</if>
+            <if test="statusDate != null">STATUS_DATE,</if>
+            <if test="createStaff != null">CREATE_STAFF,</if>
+            <if test="createDate != null">CREATE_DATE,</if>
+            <if test="updateStaff != null">UPDATE_STAFF,</if>
+            <if test="updateDate != null">UPDATE_DATE,</if>
+            <if test="remark != null">REMARK,</if>
+            <if test="dumpDate != null">DUMP_DATE,</if>
+            <if test="dumpStaff != null">DUMP_STAFF,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="sysJobBusiId != null">#{sysJobBusiId},</if>
+            <if test="busiName != null">#{busiName},</if>
+            <if test="busiType != null">#{busiType},</if>
+            <if test="busiCode != null">#{busiCode},</if>
+            <if test="busiStatus != null">#{busiStatus},</if>
+            <if test="statusReason != null">#{statusReason},</if>
+            <if test="dataKey != null">#{dataKey},</if>
+            <if test="dataType != null">#{dataType},</if>
+            <if test="statusCd != null and statusCd != ''">#{statusCd},</if>
+            <if test="statusDate != null">#{statusDate},</if>
+            <if test="createStaff != null">#{createStaff},</if>
+            <if test="createDate != null">#{createDate},</if>
+            <if test="updateStaff != null">#{updateStaff},</if>
+            <if test="updateDate != null">#{updateDate},</if>
+            <if test="remark != null">#{remark},</if>
+            <if test="dumpDate != null">#{dumpDate},</if>
+            <if test="dumpStaff != null">#{dumpStaff},</if>
+         </trim>
+    </insert>
+
+    <update id="updateSysJobBusiHis" parameterType="SysJobBusiHis">
+        update sys_job_busi_his
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="sysJobBusiId != null">SYS_JOB_BUSI_ID = #{sysJobBusiId},</if>
+            <if test="busiName != null">BUSI_NAME = #{busiName},</if>
+            <if test="busiType != null">BUSI_TYPE = #{busiType},</if>
+            <if test="busiCode != null">BUSI_CODE = #{busiCode},</if>
+            <if test="busiStatus != null">BUSI_STATUS = #{busiStatus},</if>
+            <if test="statusReason != null">STATUS_REASON = #{statusReason},</if>
+            <if test="dataKey != null">DATA_KEY = #{dataKey},</if>
+            <if test="dataType != null">DATA_TYPE = #{dataType},</if>
+            <if test="statusCd != null and statusCd != ''">STATUS_CD = #{statusCd},</if>
+            <if test="statusDate != null">STATUS_DATE = #{statusDate},</if>
+            <if test="createStaff != null">CREATE_STAFF = #{createStaff},</if>
+            <if test="createDate != null">CREATE_DATE = #{createDate},</if>
+            <if test="updateStaff != null">UPDATE_STAFF = #{updateStaff},</if>
+            <if test="updateDate != null">UPDATE_DATE = #{updateDate},</if>
+            <if test="remark != null">REMARK = #{remark},</if>
+            <if test="dumpDate != null">DUMP_DATE = #{dumpDate},</if>
+            <if test="dumpStaff != null">DUMP_STAFF = #{dumpStaff},</if>
+        </trim>
+        where SYS_JOB_BUSI_HIS_ID = #{sysJobBusiHisId}
+    </update>
+
+    <delete id="deleteSysJobBusiHisBySysJobBusiHisId" parameterType="Long">
+        delete from sys_job_busi_his where SYS_JOB_BUSI_HIS_ID = #{sysJobBusiHisId}
+    </delete>
+
+    <delete id="deleteSysJobBusiHisBySysJobBusiHisIds" parameterType="String">
+        delete from sys_job_busi_his where SYS_JOB_BUSI_HIS_ID in 
+        <foreach item="sysJobBusiHisId" collection="array" open="(" separator="," close=")">
+            #{sysJobBusiHisId}
+        </foreach>
+    </delete>
+
+</mapper>
